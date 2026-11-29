@@ -1,5 +1,16 @@
 # Robots.txt — Você Pode Tudo (vocepodetudo.com)
-# Permissões completas para indexação e rastreamento pelos motores de busca
+# Permissões completas para indexação e rastreamento pelos motores de busca e AdSense
+
+User-agent: Mediapartners-Google
+Allow: /
+
+User-agent: Google-Display-Ads-Bot
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+Allow: /src/
+Allow: /assets/
 
 User-agent: *
 Allow: /

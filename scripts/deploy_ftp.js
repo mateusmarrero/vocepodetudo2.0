@@ -15,6 +15,7 @@ async function uploadWithRetry(client, localPath, remotePath, maxRetries = 3) {
       console.warn(`\n⚠️ Tentativa ${attempt} falhou (${err.message}). Reconectando em 2s...`);
       await new Promise(r => setTimeout(r, 2000));
       try {
+        client.close();
         await client.access(ftpConfig);
         await client.cd('public_html');
       } catch (e) {}
@@ -60,7 +61,7 @@ async function deploy() {
       { local: 'calculadora-trabalhista.html', remote: 'calculadora-trabalhista.html' },
       { local: 'materiais-gratuitos.html', remote: 'materiais-gratuitos.html' },
       { local: 'downloads.html', remote: 'downloads.html' },
-      { local: 'vocepodetudo.apk', remote: 'vocepodetudo.apk' },
+      ...(process.argv.includes('--apk') ? [{ local: 'vocepodetudo.apk', remote: 'vocepodetudo.apk' }] : []),
       { local: '404.html', remote: '404.html' },
       { local: 'sobre.html', remote: 'sobre.html' },
       { local: 'contato.html', remote: 'contato.html' },

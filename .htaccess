@@ -44,6 +44,11 @@ ErrorDocument 404 /404.html
   RewriteRule ^privacidade/?$ /politica-privacidade [R=301,L]
   RewriteRule ^termos/?$ /termos-de-uso [R=301,L]
 
+  # Rota e Redirecionamento Oficial: Projeto Parceiro Já Te Contaram PcD?
+  RewriteRule ^pcd/?$ /ja-te-contaram-pcd [R=301,L]
+  RewriteRule ^jatecontarampcd/?$ /ja-te-contaram-pcd [R=301,L]
+  RewriteRule ^ja-te-contaram/?$ /ja-te-contaram-pcd [R=301,L]
+
   # Roteamento Dinâmico para Sitemap e Feed RSS (Proteção contra vazamento de agendamentos)
   RewriteRule ^sitemap\.xml$ sitemap.php [L]
   RewriteRule ^rss\.xml$ api/rss.php [L]

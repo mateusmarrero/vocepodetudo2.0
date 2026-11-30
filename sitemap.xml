@@ -138,6 +138,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://vocepodetudo.com/ja-te-contaram-pcd</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://vocepodetudo.com/recursos</loc>
     <lastmod>2026-11-22</lastmod>
     <changefreq>weekly</changefreq>

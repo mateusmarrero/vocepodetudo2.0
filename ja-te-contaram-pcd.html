@@ -1,0 +1,1471 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- SEO Completo & Metadados Estruturados -->
+  <title>Já Te Contaram PcD? — Informação, Inclusão e Oportunidades | Parceria com Você Pode Tudo</title>
+  <meta name="description" content="Espaço dedicado a compartilhar informações, orientar, apresentar oportunidades e ampliar o acesso ao conhecimento e aos direitos das pessoas com deficiência. Um projeto em parceria oficial com Você Pode Tudo.">
+  <meta name="keywords" content="Já Te Contaram PcD, inclusão PcD, direitos pessoas com deficiência, Lei de Cotas, emprego PcD, cursos em Libras gratuitos, tecnologia assistiva, BPC LOAS, Moises Souza, Você Pode Tudo">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://vocepodetudo.com/ja-te-contaram-pcd">
+
+  <!-- Open Graph / Redes Sociais / WhatsApp -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://vocepodetudo.com/ja-te-contaram-pcd">
+  <meta property="og:title" content="Já Te Contaram PcD? — Informação, Inclusão e Oportunidades">
+  <meta property="og:description" content="Espaço dedicado a orientar, apresentar oportunidades e ampliar o acesso aos direitos das pessoas com deficiência. Em parceria oficial com Você Pode Tudo.">
+  <meta property="og:image" content="https://vocepodetudo.com/assets/ja-te-contaram-pcd-parceria.jpg">
+  <meta property="og:image:secure_url" content="https://vocepodetudo.com/assets/ja-te-contaram-pcd-parceria.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Banner de Parceria Oficial: Você Pode Tudo e Já Te Contaram PcD?">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Já Te Contaram PcD? — Informação, Inclusão e Oportunidades">
+  <meta name="twitter:description" content="Informação, inclusão e oportunidades para pessoas com deficiência. Um projeto em parceria com Você Pode Tudo.">
+  <meta name="twitter:image" content="https://vocepodetudo.com/assets/ja-te-contaram-pcd-parceria.jpg">
+
+  <!-- Favicon & PWA Icons -->
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="/assets/icon-512.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="/assets/icon-192.png">
+  <link rel="apple-touch-icon" sizes="512x512" href="/assets/icon-512.png">
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#0284c7">
+
+  <!-- Resource Hints para Performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            pcd: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              200: '#bae6fd',
+              300: '#7dd3fc',
+              400: '#38bdf8',
+              500: '#0ea5e9',
+              600: '#0284c7',
+              700: '#0369a1',
+              800: '#075985',
+              900: '#0c4a6e',
+              950: '#082f49'
+            },
+            brand: {
+              green: '#009B3A',
+              yellow: '#FFDF00',
+              blue: '#002776'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons -->
+  <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="./src/style.css?v=5.04.0">
+
+  <!-- Estilos Próprios da Identidade Visual do Projeto Já Te Contaram PcD? -->
+  <style>
+    /* Identidade cromática personalizada Já Te Contaram PcD? */
+    :root {
+      --pcd-primary: #0284c7;
+      --pcd-dark: #075985;
+      --pcd-surface: #f0f9ff;
+      --pcd-border: #bae6fd;
+    }
+
+    /* Foco acessível com altíssimo contraste (WCAG 2.2 AA) */
+    a:focus-visible, button:focus-visible, [tabindex="0"]:focus-visible {
+      outline: 3px solid #0284c7 !important;
+      outline-offset: 3px !important;
+      border-radius: 0.5rem;
+    }
+
+    /* Modo de Alto Contraste para Usuários de Baixa Visão */
+    body.high-contrast {
+      background-color: #000000 !important;
+      color: #ffffff !important;
+    }
+    body.high-contrast .high-contrast-card {
+      background-color: #0b0b0b !important;
+      border-color: #ffff00 !important;
+      color: #ffffff !important;
+    }
+    body.high-contrast .high-contrast-text {
+      color: #ffff00 !important;
+    }
+    body.high-contrast a {
+      color: #7dd3fc !important;
+      text-decoration: underline !important;
+    }
+
+    /* Animações suaves e respeitosas a prefers-reduced-motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, ::before, ::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Linha visual de parceria oficial */
+    .partnership-gradient {
+      background: linear-gradient(135deg, #0284c7 0%, #0369a1 50%, #009B3A 100%);
+    }
+
+    .badge-pcd {
+      background-color: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #bae6fd;
+    }
+
+    .dark .badge-pcd {
+      background-color: rgba(12, 74, 110, 0.4);
+      color: #7dd3fc;
+      border-color: rgba(56, 189, 248, 0.3);
+    }
+  </style>
+
+  <!-- Schema.org JSON-LD para SEO e Acessibilidade -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://vocepodetudo.com/ja-te-contaram-pcd#webpage",
+        "url": "https://vocepodetudo.com/ja-te-contaram-pcd",
+        "name": "Já Te Contaram PcD? — Informação, Inclusão e Oportunidades",
+        "description": "Um espaço dedicado a compartilhar informações, orientar, apresentar oportunidades e ampliar o acesso ao conhecimento e aos direitos das pessoas com deficiência. Projeto em parceria oficial com Você Pode Tudo.",
+        "inLanguage": "pt-BR",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://vocepodetudo.com/#website",
+          "name": "Você Pode Tudo",
+          "url": "https://vocepodetudo.com/"
+        }
+      },
+      {
+        "@type": "Project",
+        "name": "Já Te Contaram PcD?",
+        "founder": {
+          "@type": "Person",
+          "name": "Moises Souza",
+          "jobTitle": "CEO Já Te Contaram PcD? | Especialista em Empregabilidade & Inclusão",
+          "sameAs": "https://www.linkedin.com/in/moises-inclus%C3%A3o-16781171/"
+        },
+        "description": "Projeto especializado em inclusão, direitos trabalhistas, educação acessível e autonomia para pessoas com deficiência.",
+        "funder": {
+          "@type": "Organization",
+          "name": "Você Pode Tudo",
+          "url": "https://vocepodetudo.com/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Início",
+            "item": "https://vocepodetudo.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Parcerias",
+            "item": "https://vocepodetudo.com/parcerias"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Já Te Contaram PcD?",
+            "item": "https://vocepodetudo.com/ja-te-contaram-pcd"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased min-h-screen flex flex-col font-sans transition-colors duration-200">
+
+  <!-- Skip Links de Acessibilidade (WCAG 2.2 AA / e-MAG) -->
+  <nav aria-label="Atalhos de acessibilidade para navegação rápida pelo teclado" class="sr-only focus-within:not-sr-only">
+    <div class="fixed top-2 left-2 z-50 flex flex-col gap-1 p-2 bg-slate-900 text-white rounded-xl shadow-2xl border border-sky-400">
+      <a href="#main-content" class="px-3 py-1.5 bg-sky-600 hover:bg-sky-500 text-white text-xs font-black rounded-lg transition-colors focus:ring-2 focus:ring-yellow-300">
+        Pular para o conteúdo principal (Alt + 1)
+      </a>
+      <a href="#assuntos" class="px-3 py-1.5 bg-sky-600 hover:bg-sky-500 text-white text-xs font-black rounded-lg transition-colors focus:ring-2 focus:ring-yellow-300">
+        Pular para navegação por assuntos (Alt + 2)
+      </a>
+      <a href="#artigos" class="px-3 py-1.5 bg-sky-600 hover:bg-sky-500 text-white text-xs font-black rounded-lg transition-colors focus:ring-2 focus:ring-yellow-300">
+        Pular para artigos em destaque (Alt + 3)
+      </a>
+      <a href="#cursos" class="px-3 py-1.5 bg-sky-600 hover:bg-sky-500 text-white text-xs font-black rounded-lg transition-colors focus:ring-2 focus:ring-yellow-300">
+        Pular para cursos e oportunidades (Alt + 4)
+      </a>
+      <a href="#sobre" class="px-3 py-1.5 bg-sky-600 hover:bg-sky-500 text-white text-xs font-black rounded-lg transition-colors focus:ring-2 focus:ring-yellow-300">
+        Pular para sobre o projeto (Alt + 5)
+      </a>
+    </div>
+  </nav>
+
+  <!-- Topo da Parceria Oficial & Barra de Acessibilidade -->
+  <aside class="bg-gradient-to-r from-sky-950 via-slate-900 to-sky-900 text-white border-b-2 border-sky-400 text-xs py-2 px-4 select-none relative z-30" aria-label="Barra institucional da parceria e utilitários de acessibilidade">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-3 flex-wrap">
+      
+      <!-- Identificação da Parceria Oficial -->
+      <div class="flex items-center gap-2 flex-wrap text-[11px] sm:text-xs">
+        <a href="/" class="inline-flex items-center gap-1.5 text-sky-200 hover:text-white font-bold transition-colors" title="Retornar à página principal do portal Você Pode Tudo">
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5 text-sky-400" aria-hidden="true"></i>
+          <span>Portal Você Pode Tudo</span>
+        </a>
+        <span class="text-sky-500" aria-hidden="true">•</span>
+        <span class="inline-flex items-center gap-1 font-semibold text-emerald-300">
+          <i data-lucide="handshake" class="w-3.5 h-3.5" aria-hidden="true"></i>
+          <span>Parceria Oficial para Inclusão e Conteúdo PcD</span>
+        </span>
+      </div>
+
+      <!-- Barra de Ferramentas de Acessibilidade (Fonte, Contraste, Tema) -->
+      <div class="flex items-center gap-2" role="toolbar" aria-label="Ferramentas de acessibilidade">
+        <span class="text-[10px] uppercase font-bold text-sky-300 hidden md:inline">Acessibilidade:</span>
+        
+        <!-- Botão Diminuir Fonte -->
+        <button 
+          id="btn-font-decrease" 
+          type="button" 
+          class="px-2 py-0.5 rounded bg-sky-900/80 hover:bg-sky-800 text-sky-200 text-xs font-bold transition-colors border border-sky-700/60"
+          title="Diminuir tamanho do texto"
+          aria-label="Diminuir tamanho do texto"
+        >
+          A-
+        </button>
+
+        <!-- Botão Fonte Normal -->
+        <button 
+          id="btn-font-reset" 
+          type="button" 
+          class="px-2 py-0.5 rounded bg-sky-900/80 hover:bg-sky-800 text-sky-200 text-xs font-bold transition-colors border border-sky-700/60"
+          title="Tamanho normal do texto"
+          aria-label="Tamanho normal do texto"
+        >
+          A
+        </button>
+
+        <!-- Botão Aumentar Fonte -->
+        <button 
+          id="btn-font-increase" 
+          type="button" 
+          class="px-2 py-0.5 rounded bg-sky-900/80 hover:bg-sky-800 text-sky-200 text-xs font-bold transition-colors border border-sky-700/60"
+          title="Aumentar tamanho do texto"
+          aria-label="Aumentar tamanho do texto"
+        >
+          A+
+        </button>
+
+        <!-- Alternar Alto Contraste -->
+        <button 
+          id="btn-high-contrast" 
+          type="button" 
+          class="px-2 py-0.5 rounded bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 text-xs font-bold transition-colors border border-amber-400/40 flex items-center gap-1"
+          title="Ativar ou desativar alto contraste"
+          aria-label="Alternar modo de alto contraste"
+        >
+          <i data-lucide="eye" class="w-3 h-3" aria-hidden="true"></i>
+          <span class="hidden sm:inline">Contraste</span>
+        </button>
+
+        <!-- Alternar Modo Escuro / Claro -->
+        <button 
+          id="btn-theme-toggle" 
+          type="button" 
+          class="px-2 py-0.5 rounded bg-sky-900/80 hover:bg-sky-800 text-sky-200 text-xs font-bold transition-colors border border-sky-700/60 flex items-center gap-1"
+          title="Alternar entre modo claro e escuro"
+          aria-label="Alternar entre tema claro e escuro"
+        >
+          <i data-lucide="moon" class="w-3 h-3 dark:hidden" aria-hidden="true"></i>
+          <i data-lucide="sun" class="w-3 h-3 hidden dark:inline" aria-hidden="true"></i>
+          <span class="hidden sm:inline dark:hidden">Escuro</span>
+          <span class="hidden sm:inline hidden dark:inline">Claro</span>
+        </button>
+      </div>
+
+    </div>
+  </aside>
+
+  <!-- Cabeçalho Principal (Header) com Identidade Própria Já Te Contaram PcD? + Parceiro -->
+  <header class="bg-white/95 dark:bg-slate-900/95 backdrop-blur-md sticky top-0 z-40 border-b border-sky-200 dark:border-sky-900/60 shadow-xs transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4">
+      
+      <!-- Brand Co-Branding: Já Te Contaram PcD? em Destaque + Você Pode Tudo Parceiro -->
+      <div class="flex items-center gap-3.5">
+        <!-- Ícone / Logo estilizado do Já Te Contaram PcD? -->
+        <a href="/ja-te-contaram-pcd" class="flex items-center gap-3 group" title="Página Inicial do projeto Já Te Contaram PcD?">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-tr from-sky-700 via-sky-600 to-sky-400 text-white flex items-center justify-center shadow-md shadow-sky-600/20 group-hover:scale-105 transition-transform flex-shrink-0 border-2 border-white dark:border-slate-800">
+            <i data-lucide="users" class="w-5 h-5 sm:w-6 sm:h-6" aria-hidden="true"></i>
+          </div>
+          <div class="leading-tight">
+            <div class="flex items-center gap-2">
+              <span class="text-lg sm:text-xl font-black tracking-tight text-slate-900 dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">
+                Já Te Contaram <span class="text-sky-600 dark:text-sky-400">PcD?</span>
+              </span>
+            </div>
+            <span class="block text-[11px] font-bold text-slate-500 dark:text-slate-400">
+              Inclusão, Direitos & Oportunidades
+            </span>
+          </div>
+        </a>
+
+        <!-- Separador visual discreto da parceria -->
+        <div class="hidden lg:flex items-center gap-2 pl-3 border-l border-slate-200 dark:border-slate-700">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Parceria:</span>
+          <a href="/" class="flex items-center gap-1.5 text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-emerald-600 transition-colors" title="Visitar Você Pode Tudo">
+            <img src="/assets/logo-icon.png" alt="Logo Você Pode Tudo" class="w-4 h-4 object-contain">
+            <span>Você Pode Tudo</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Navegação Interna da Página -->
+      <nav aria-label="Navegação da página institucional" class="hidden md:flex items-center gap-1 text-xs font-bold text-slate-700 dark:text-slate-200">
+        <a href="#assuntos" class="px-3 py-2 rounded-xl hover:bg-sky-50 dark:hover:bg-sky-950/40 hover:text-sky-600 dark:hover:text-sky-400 transition-colors">
+          Assuntos
+        </a>
+        <a href="#artigos" class="px-3 py-2 rounded-xl hover:bg-sky-50 dark:hover:bg-sky-950/40 hover:text-sky-600 dark:hover:text-sky-400 transition-colors">
+          Artigos & Guias
+        </a>
+        <a href="#cursos" class="px-3 py-2 rounded-xl hover:bg-sky-50 dark:hover:bg-sky-950/40 hover:text-sky-600 dark:hover:text-sky-400 transition-colors">
+          Cursos Gratuitos
+        </a>
+        <a href="#sobre" class="px-3 py-2 rounded-xl hover:bg-sky-50 dark:hover:bg-sky-950/40 hover:text-sky-600 dark:hover:text-sky-400 transition-colors">
+          Sobre o Projeto
+        </a>
+      </nav>
+
+      <!-- Botão de Ação / Retorno ao Blog -->
+      <div class="flex items-center gap-2">
+        <a href="/blog" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs shadow-sm shadow-sky-600/30 hover:shadow-md transition-all">
+          <i data-lucide="book-open" class="w-3.5 h-3.5" aria-hidden="true"></i>
+          <span>Blog Completo</span>
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Conteúdo Principal Semântico -->
+  <main id="main-content" class="flex-1" tabIndex="-1">
+
+    <!-- ================================================================= -->
+    <!-- 1. SEÇÃO HERO: Título, Subtítulo, Descrição, Parceria & Banner     -->
+    <!-- ================================================================= -->
+    <section class="relative overflow-hidden bg-gradient-to-b from-sky-100/60 via-white to-slate-50 dark:from-sky-950/30 dark:via-slate-900 dark:to-slate-950 py-12 sm:py-16 lg:py-20 border-b border-sky-100 dark:border-sky-900/40" aria-labelledby="hero-title">
+      
+      <!-- Detalhes visuais de fundo -->
+      <div class="absolute top-0 right-0 -mt-10 -mr-10 w-96 h-96 bg-sky-300/20 dark:bg-sky-600/10 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
+      <div class="absolute bottom-0 left-0 -mb-10 -ml-10 w-80 h-80 bg-emerald-300/15 dark:bg-emerald-600/5 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          
+          <!-- Coluna Textual: Título, Subtítulo e Descrição Exatos -->
+          <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+            
+            <!-- Badge de Parceria Oficial -->
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-black uppercase tracking-wider bg-white dark:bg-slate-800 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-700/60 shadow-xs">
+              <i data-lucide="award" class="w-4 h-4 text-sky-600 dark:text-sky-400" aria-hidden="true"></i>
+              <span>Projeto Parceiro Oficial • Espaço Exclusivo</span>
+            </div>
+
+            <!-- Título Oficial -->
+            <h1 id="hero-title" class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-slate-900 dark:text-white leading-tight">
+              Já Te Contaram <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-600 via-sky-700 to-blue-700 dark:from-sky-400 dark:to-blue-400">PcD?</span>
+            </h1>
+
+            <!-- Subtítulo Oficial -->
+            <p class="text-lg sm:text-xl font-bold text-sky-800 dark:text-sky-300 leading-snug">
+              Informação, inclusão e oportunidades para pessoas com deficiência.
+            </p>
+
+            <!-- Descrição Oficial -->
+            <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed font-normal max-w-2xl mx-auto lg:mx-0">
+              Um espaço dedicado a compartilhar informações, orientar, apresentar oportunidades e ampliar o acesso ao conhecimento e aos direitos das pessoas com deficiência.
+            </p>
+
+            <!-- Identificação Obrigatória da Parceria -->
+            <div class="p-4 rounded-2xl bg-white/80 dark:bg-slate-800/80 border border-sky-200 dark:border-sky-800/60 shadow-xs flex items-center gap-3 text-left">
+              <div class="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-950/60 text-[#009B3A] flex items-center justify-center flex-shrink-0">
+                <i data-lucide="handshake" class="w-5 h-5" aria-hidden="true"></i>
+              </div>
+              <div class="text-xs">
+                <span class="block font-black text-slate-900 dark:text-white">Identificação Oficial:</span>
+                <span class="text-slate-600 dark:text-slate-300 font-medium">Um projeto em parceria com <strong class="text-emerald-700 dark:text-emerald-400">Você Pode Tudo</strong>.</span>
+              </div>
+            </div>
+
+            <!-- Botões de Ação Rápida com Acessibilidade -->
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+              <a href="#artigos" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm shadow-md shadow-sky-600/30 hover:shadow-lg transition-all">
+                <i data-lucide="file-text" class="w-4 h-4" aria-hidden="true"></i>
+                <span>Explorar Artigos & Direitos</span>
+              </a>
+              <a href="#cursos" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md shadow-emerald-600/30 hover:shadow-lg transition-all">
+                <i data-lucide="graduation-cap" class="w-4 h-4" aria-hidden="true"></i>
+                <span>Cursos Gratuitos PcD</span>
+              </a>
+              <a href="#sobre" class="inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-sm border border-slate-200 dark:border-slate-700 shadow-xs transition-colors">
+                <i data-lucide="info" class="w-4 h-4" aria-hidden="true"></i>
+                <span>Sobre o Projeto</span>
+              </a>
+            </div>
+
+          </div>
+
+          <!-- Coluna Visual: Banner Oficial da Parceria -->
+          <div class="lg:col-span-5">
+            <div class="relative group">
+              <!-- Moldura refinada com cantos arredondados e sombra -->
+              <div class="overflow-hidden rounded-3xl bg-white dark:bg-slate-800 p-2 sm:p-3 border-2 border-sky-300 dark:border-sky-700 shadow-xl shadow-sky-950/10 transition-transform duration-300 group-hover:scale-[1.01]">
+                <img 
+                  src="/assets/ja-te-contaram-pcd-parceria.jpg" 
+                  alt="Banner oficial da Parceria Oficial: Você Pode Tudo e Já Te Contaram PcD? — Mais inclusão, conhecimento e oportunidades para toda a comunidade PcD."
+                  class="w-full h-auto object-cover rounded-2xl shadow-inner"
+                  width="1200" 
+                  height="630"
+                  loading="eager"
+                  decoding="async"
+                >
+              </div>
+              <!-- Legenda Acessível -->
+              <p class="text-center text-[11px] font-semibold text-slate-500 dark:text-slate-400 mt-2.5">
+                Arte comemorativa da união institucional dos projetos.
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- 2. NAVEGAÇÃO POR ASSUNTOS (6 Cards Visuais Interativos)            -->
+    <!-- ================================================================= -->
+    <section id="assuntos" class="py-14 sm:py-18 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800" aria-labelledby="assuntos-title">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Cabeçalho da Seção -->
+        <div class="text-center max-w-3xl mx-auto mb-12">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-sky-100 dark:bg-sky-950/60 text-sky-800 dark:text-sky-300 mb-3 border border-sky-200 dark:border-sky-800">
+            <i data-lucide="compass" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            <span>Trilhas Temáticas</span>
+          </div>
+          <h2 id="assuntos-title" class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight">
+            Navegue por Assuntos Especializados
+          </h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-2 font-medium">
+            Selecione uma área de interesse para explorar orientações práticas, direitos garantidos por lei e capacitações acessíveis.
+          </p>
+        </div>
+
+        <!-- Grid de 6 Cards de Assuntos -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+          <!-- Card 1: Direitos e Benefícios -->
+          <article class="p-6 rounded-3xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 hover:border-sky-500 dark:hover:border-sky-400 transition-all hover:shadow-lg hover:-translate-y-1 flex flex-col justify-between group">
+            <div class="space-y-4">
+              <div class="w-12 h-12 rounded-2xl bg-sky-100 dark:bg-sky-950/70 text-sky-700 dark:text-sky-300 flex items-center justify-center group-hover:scale-110 transition-transform shadow-xs">
+                <i data-lucide="scale" class="w-6 h-6" aria-hidden="true"></i>
+              </div>
+              <h3 class="text-lg font-black text-slate-900 dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">
+                Direitos e Benefícios
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-normal">
+                Conheça a Lei de Cotas (Lei 8.213/91), estabilidade no emprego, regras de demissão, BPC/LOAS, Auxílio-Inclusão e isenções legais.
+              </p>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-sky-100/80 dark:bg-sky-900/40 text-sky-800 dark:text-sky-300">Lei de Cotas</span>
+                <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-sky-100/80 dark:bg-sky-900/40 text-sky-800 dark:text-sky-300">BPC / Auxílio</span>
+              </div>
+            </div>
+            <div class="pt-5 mt-4 border-t border-slate-200/80 dark:border-slate-700/80">
+              <a href="/artigo/quais-sao-os-direitos-trabalhistas-das-pessoas-com-deficiencia-guia" class="inline-flex items-center gap-1.5 text-xs font-black text-sky-600 dark:text-sky-400 hover:underline">
+                <span>Ver artigos de Direitos</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 2: Educação e Cursos Gratuitos -->
+          <article class="p-6 rounded-3xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 hover:border-emerald-500 dark:hover:border-emerald-400 transition-all hover:shadow-lg hover:-translate-y-1 flex flex-col justify-between group">
+            <div class="space-y-4">
+              <div class="w-12 h-12 rounded-2xl bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 flex items-center justify-center group-hover:scale-110 transition-transform shadow-xs">
+                <i data-lucide="graduation-cap" class="w-6 h-6" aria-hidden="true"></i>
+              </div>
+              <h3 class="text-lg font-black text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+                Educação e Cursos Gratuitos
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-normal">
+                Capacitação com certificado emitido por órgãos oficiais (INES, Enap, CIEE): Libras Básico, letramento digital e formação profissional sem custos.
+              </p>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100/80 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-300">Libras Oficial</span>
+                <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100/80 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-300">100% Gratuito</span>
+              </div>
+            </div>
+            <div class="pt-5 mt-4 border-t border-slate-200/80 dark:border-slate-700/80">
+              <a href="#cursos" class="inline-flex items-center gap-1.5 text-xs font-black text-emerald-600 dark:text-emerald-400 hover:underline">
+                <span>Ver Cursos Disponíveis</span>
+                <i data-lucide="arrow-down" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 3: Emprego e Carreira -->
+          <article class="p-6 rounded-3xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 hover:border-sky-500 dark:hover:border-sky-400 transition-all hover:shadow-lg hover:-translate-y-1 flex flex-col justify-between group">
+            <div class="space-y-4">
+              <div class="w-12 h-12 rounded-2xl bg-sky-100 dark:bg-sky-950/70 text-sky-700 dark:text-sky-300 flex items-center justify-center group-hover:scale-110 transition-transform shadow-xs">
+                <i data-lucide="briefcase" class="w-6 h-6" aria-hidden="true"></i>
+              </div>
+              <h3 class="text-lg font-black text-slate-900 dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">
+                Emprego e Carreira
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-normal">
+                Guia prático para estruturar currículo inclusivo padrão ATS, apresentação do laudo médico caracterizador, vagas afirmativas e teletrabalho.
+              </p>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-sky-100/80 dark:bg-sky-900/40 text-sky-800 dark:text-sky-300">Currículo ATS</span>
+                <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-sky-100/80 dark:bg-sky-900/40 text-sky-800 dark:text-sky-300">Home Office</span>
+              </div>
+            </div>
+            <div class="pt-5 mt-4 border-t border-slate-200/80 dark:border-slate-700/80">
+              <a href="/artigo/como-fazer-curriculo-vagas-pcd-laudo-medico-direitos-inclusao" class="inline-flex items-center gap-1.5 text-xs font-black text-sky-600 dark:text-sky-400 hover:underline">
+                <span>Guia do Currículo PcD</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 4: Tecnologia e Acessibilidade -->
+          <article class="p-6 rounded-3xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 hover:border-blue-500 dark:hover:border-blue-400 transition-all hover:shadow-lg hover:-translate-y-1 flex flex-col justify-between group">
+            <div class="space-y-4">
+              <div class="w-12 h-12 rounded-2xl bg-blue-100 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 flex items-center justify-center group-hover:scale-110 transition-transform shadow-xs">
+                <i data-lucide="cpu" class="w-6 h-6" aria-hidden="true"></i>
+              </div>
+              <h3 class="text-lg font-black text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                Tecnologia e Acessibilidade
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-normal">
+                Ferramentas de tecnologia assistiva, leitores de tela (NVDA, TalkBack), desenho universal, comandos por voz e adaptações de postos de trabalho.
+              </p>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-blue-100/80 dark:bg-blue-900/40 text-blue-800 dark:text-blue-300">Tecnologia Assistiva</span>
+                <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-blue-100/80 dark:bg-blue-900/40 text-blue-800 dark:text-blue-300">Leitores de Tela</span>
+              </div>
+            </div>
+            <div class="pt-5 mt-4 border-t border-slate-200/80 dark:border-slate-700/80">
+              <a href="/artigo/quais-tecnologias-assistivas-ajudam-pessoas-com-deficiencia-no-trabalho" class="inline-flex items-center gap-1.5 text-xs font-black text-blue-600 dark:text-blue-400 hover:underline">
+                <span>Ver Tecnologias Assistivas</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 5: Empreendedorismo e Renda -->
+          <article class="p-6 rounded-3xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 hover:border-amber-500 dark:hover:border-amber-400 transition-all hover:shadow-lg hover:-translate-y-1 flex flex-col justify-between group">
+            <div class="space-y-4">
+              <div class="w-12 h-12 rounded-2xl bg-amber-100 dark:bg-amber-950/70 text-amber-700 dark:text-amber-300 flex items-center justify-center group-hover:scale-110 transition-transform shadow-xs">
+                <i data-lucide="trending-up" class="w-6 h-6" aria-hidden="true"></i>
+              </div>
+              <h3 class="text-lg font-black text-slate-900 dark:text-white group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">
+                Empreendedorismo e Renda
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-normal">
+                Oportunidades de geração de renda autônoma, trabalho digital remoto, regras do MEI para beneficiários do BPC e inclusão produtiva.
+              </p>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100/80 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300">Autonomia Financeira</span>
+                <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100/80 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300">Renda Própria</span>
+              </div>
+            </div>
+            <div class="pt-5 mt-4 border-t border-slate-200/80 dark:border-slate-700/80">
+              <a href="/artigo/areas-profissionais-oportunidades-inclusao-pcd" class="inline-flex items-center gap-1.5 text-xs font-black text-amber-600 dark:text-amber-400 hover:underline">
+                <span>Áreas com Mais Oportunidades</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 6: Vida Cotidiana e Inclusão -->
+          <article class="p-6 rounded-3xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 hover:border-purple-500 dark:hover:border-purple-400 transition-all hover:shadow-lg hover:-translate-y-1 flex flex-col justify-between group">
+            <div class="space-y-4">
+              <div class="w-12 h-12 rounded-2xl bg-purple-100 dark:bg-purple-950/70 text-purple-700 dark:text-purple-300 flex items-center justify-center group-hover:scale-110 transition-transform shadow-xs">
+                <i data-lucide="heart-handshake" class="w-6 h-6" aria-hidden="true"></i>
+              </div>
+              <h3 class="text-lg font-black text-slate-900 dark:text-white group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">
+                Vida Cotidiana e Inclusão
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-normal">
+                Superação de barreiras atitudinais, combate ativo ao capacitismo nos ambientes corporativos e sociais, autonomia cidadã e convivência acolhedora.
+              </p>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-purple-100/80 dark:bg-purple-900/40 text-purple-800 dark:text-purple-300">Anticapacitismo</span>
+                <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-purple-100/80 dark:bg-purple-900/40 text-purple-800 dark:text-purple-300">Cidadania</span>
+              </div>
+            </div>
+            <div class="pt-5 mt-4 border-t border-slate-200/80 dark:border-slate-700/80">
+              <a href="/artigo/como-combater-o-capacitismo-e-construir-ambiente-profissional-inclusivo" class="inline-flex items-center gap-1.5 text-xs font-black text-purple-600 dark:text-purple-400 hover:underline">
+                <span>Combate ao Capacitismo</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              </a>
+            </div>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- 3. ARTIGOS EM DESTAQUE (Mecanismo do Blog com Curadoria Moises)  -->
+    <!-- ================================================================= -->
+    <section id="artigos" class="py-14 sm:py-18 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800" aria-labelledby="artigos-title">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-sky-100 dark:bg-sky-950/60 text-sky-800 dark:text-sky-300 mb-2 border border-sky-200 dark:border-sky-800">
+              <i data-lucide="book-open" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              <span>Artigos Selecionados</span>
+            </div>
+            <h2 id="artigos-title" class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight">
+              Guias e Artigos Especializados PcD
+            </h2>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1 font-medium">
+              Conteúdos aprofundados com curadoria técnica de <strong>Moises Souza</strong>, CEO do Já Te Contaram PcD?.
+            </p>
+          </div>
+          
+          <a href="/blog?categoria=acessibilidade" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white dark:bg-slate-800 hover:bg-sky-50 dark:hover:bg-slate-700 text-sky-700 dark:text-sky-300 font-bold text-xs border border-sky-200 dark:border-slate-700 shadow-xs transition-colors self-start md:self-auto">
+            <span>Ver Todos os Artigos de Inclusão</span>
+            <i data-lucide="external-link" class="w-3.5 h-3.5" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <!-- Grid de Artigos em Destaque (Renderizados com Fallback Seguro para SEO) -->
+        <div id="artigos-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+
+          <!-- Artigo 1: Como Fazer Currículo para Vagas PCD -->
+          <article class="flex flex-col bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 hover:-translate-y-1 group">
+            <div class="relative aspect-video overflow-hidden bg-slate-100 dark:bg-slate-800">
+              <img 
+                src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=800&auto=format&fit=crop&q=80" 
+                alt="Profissional preparando currículo acessível com recursos digitais" 
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                loading="lazy"
+                width="800"
+                height="450"
+              >
+              <div class="absolute top-3 left-3">
+                <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-sky-600 text-white shadow-md">
+                  Guia Prático
+                </span>
+              </div>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+              <div class="space-y-2">
+                <div class="flex items-center gap-2 text-[11px] font-bold text-slate-500 dark:text-slate-400">
+                  <i data-lucide="clock" class="w-3.5 h-3.5 text-sky-500" aria-hidden="true"></i>
+                  <span>8 min de leitura</span>
+                  <span>•</span>
+                  <span>Carreira PcD</span>
+                </div>
+                <h3 class="text-base sm:text-lg font-black text-slate-900 dark:text-white leading-snug group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">
+                  <a href="/artigo/como-fazer-curriculo-vagas-pcd-laudo-medico-direitos-inclusao" class="focus:outline-none">
+                    Como Fazer um Currículo para Vagas PCD: Laudo Médico, Direitos e Dicas de Inclusão
+                  </a>
+                </h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 line-clamp-3 leading-relaxed font-normal">
+                  Guia prático para profissionais com deficiência: como mencionar a condição no currículo, requisitos do laudo médico, regras da Lei de Cotas e como não perder o BPC.
+                </p>
+              </div>
+
+              <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2 min-w-0">
+                  <img src="/assets/moises-souza.jpg" alt="Moises Souza" class="w-7 h-7 rounded-full object-cover border border-sky-400 flex-shrink-0">
+                  <span class="text-[11px] font-bold text-slate-700 dark:text-slate-300 truncate">Moises Souza</span>
+                </div>
+                <a href="/artigo/como-fazer-curriculo-vagas-pcd-laudo-medico-direitos-inclusao" class="text-xs font-black text-sky-600 dark:text-sky-400 hover:underline flex items-center gap-1 flex-shrink-0">
+                  <span>Ler</span>
+                  <i data-lucide="chevron-right" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Artigo 2: Pessoa com Deficiência Pode Ser Demitida? -->
+          <article class="flex flex-col bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 hover:-translate-y-1 group">
+            <div class="relative aspect-video overflow-hidden bg-slate-100 dark:bg-slate-800">
+              <img 
+                src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=800&auto=format&fit=crop&q=80" 
+                alt="Documentos e legislação trabalhista sobre inclusão e estabilidade" 
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                loading="lazy"
+                width="800"
+                height="450"
+              >
+              <div class="absolute top-3 left-3">
+                <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-blue-600 text-white shadow-md">
+                  Legislação
+                </span>
+              </div>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+              <div class="space-y-2">
+                <div class="flex items-center gap-2 text-[11px] font-bold text-slate-500 dark:text-slate-400">
+                  <i data-lucide="clock" class="w-3.5 h-3.5 text-blue-500" aria-hidden="true"></i>
+                  <span>7 min de leitura</span>
+                  <span>•</span>
+                  <span>Direito Trabalhista</span>
+                </div>
+                <h3 class="text-base sm:text-lg font-black text-slate-900 dark:text-white leading-snug group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">
+                  <a href="/artigo/pessoa-com-deficiencia-pode-ser-demitida-lei-de-cotas-direitos" class="focus:outline-none">
+                    Pessoa com Deficiência Pode Ser Demitida? Entenda a Lei de Cotas e Seus Direitos
+                  </a>
+                </h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 line-clamp-3 leading-relaxed font-normal">
+                  Uma empresa pode demitir um funcionário PcD? Conheça as regras específicas do artigo 93 da Lei nº 8.213/1991, a exigência de substituição prévia e direitos rescisórios.
+                </p>
+              </div>
+
+              <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2 min-w-0">
+                  <img src="/assets/moises-souza.jpg" alt="Moises Souza" class="w-7 h-7 rounded-full object-cover border border-sky-400 flex-shrink-0">
+                  <span class="text-[11px] font-bold text-slate-700 dark:text-slate-300 truncate">Moises Souza</span>
+                </div>
+                <a href="/artigo/pessoa-com-deficiencia-pode-ser-demitida-lei-de-cotas-direitos" class="text-xs font-black text-sky-600 dark:text-sky-400 hover:underline flex items-center gap-1 flex-shrink-0">
+                  <span>Ler</span>
+                  <i data-lucide="chevron-right" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Artigo 3: Trabalho Remoto para PcD -->
+          <article class="flex flex-col bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 hover:-translate-y-1 group">
+            <div class="relative aspect-video overflow-hidden bg-slate-100 dark:bg-slate-800">
+              <img 
+                src="https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=800&auto=format&fit=crop&q=80" 
+                alt="Profissional em home office com acessibilidade em notebook" 
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                loading="lazy"
+                width="800"
+                height="450"
+              >
+              <div class="absolute top-3 left-3">
+                <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-600 text-white shadow-md">
+                  Home Office
+                </span>
+              </div>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+              <div class="space-y-2">
+                <div class="flex items-center gap-2 text-[11px] font-bold text-slate-500 dark:text-slate-400">
+                  <i data-lucide="clock" class="w-3.5 h-3.5 text-emerald-500" aria-hidden="true"></i>
+                  <span>7 min de leitura</span>
+                  <span>•</span>
+                  <span>Teletrabalho</span>
+                </div>
+                <h3 class="text-base sm:text-lg font-black text-slate-900 dark:text-white leading-snug group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">
+                  <a href="/artigo/trabalho-remoto-para-pessoas-com-deficiencia-direitos-adaptacoes" class="focus:outline-none">
+                    Trabalho Remoto para Pessoas com Deficiência: Direitos e Adaptações
+                  </a>
+                </h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 line-clamp-3 leading-relaxed font-normal">
+                  O trabalho remoto pode ser exigido por trabalhadores PcD? Saiba como a Lei Brasileira de Inclusão e a CLT tratam as adaptações razoáveis no home office.
+                </p>
+              </div>
+
+              <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2 min-w-0">
+                  <img src="/assets/moises-souza.jpg" alt="Moises Souza" class="w-7 h-7 rounded-full object-cover border border-sky-400 flex-shrink-0">
+                  <span class="text-[11px] font-bold text-slate-700 dark:text-slate-300 truncate">Moises Souza</span>
+                </div>
+                <a href="/artigo/trabalho-remoto-para-pessoas-com-deficiencia-direitos-adaptacoes" class="text-xs font-black text-sky-600 dark:text-sky-400 hover:underline flex items-center gap-1 flex-shrink-0">
+                  <span>Ler</span>
+                  <i data-lucide="chevron-right" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Artigo 4: Concurso Público para PcD -->
+          <article class="flex flex-col bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 hover:-translate-y-1 group">
+            <div class="relative aspect-video overflow-hidden bg-slate-100 dark:bg-slate-800">
+              <img 
+                src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=800&auto=format&fit=crop&q=80" 
+                alt="Estudante se preparando para concurso público com provas adaptadas" 
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                loading="lazy"
+                width="800"
+                height="450"
+              >
+              <div class="absolute top-3 left-3">
+                <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-indigo-600 text-white shadow-md">
+                  Concursos
+                </span>
+              </div>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+              <div class="space-y-2">
+                <div class="flex items-center gap-2 text-[11px] font-bold text-slate-500 dark:text-slate-400">
+                  <i data-lucide="clock" class="w-3.5 h-3.5 text-indigo-500" aria-hidden="true"></i>
+                  <span>8 min de leitura</span>
+                  <span>•</span>
+                  <span>Serviço Público</span>
+                </div>
+                <h3 class="text-base sm:text-lg font-black text-slate-900 dark:text-white leading-snug group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">
+                  <a href="/artigo/concurso-publico-para-pcd-reserva-vagas-provas-adaptadas-direitos" class="focus:outline-none">
+                    Concurso Público para PcD: Reserva de Vagas e Provas Adaptadas
+                  </a>
+                </h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 line-clamp-3 leading-relaxed font-normal">
+                  Entenda as regras de reserva mínima de 5% de vagas em concursos federais (Decreto nº 9.508/2018), solicitação de provas adaptadas e tempo adicional.
+                </p>
+              </div>
+
+              <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2 min-w-0">
+                  <img src="/assets/moises-souza.jpg" alt="Moises Souza" class="w-7 h-7 rounded-full object-cover border border-sky-400 flex-shrink-0">
+                  <span class="text-[11px] font-bold text-slate-700 dark:text-slate-300 truncate">Moises Souza</span>
+                </div>
+                <a href="/artigo/concurso-publico-para-pcd-reserva-vagas-provas-adaptadas-direitos" class="text-xs font-black text-sky-600 dark:text-sky-400 hover:underline flex items-center gap-1 flex-shrink-0">
+                  <span>Ler</span>
+                  <i data-lucide="chevron-right" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Artigo 5: Horário Especial e Jornada Reduzida -->
+          <article class="flex flex-col bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 hover:-translate-y-1 group">
+            <div class="relative aspect-video overflow-hidden bg-slate-100 dark:bg-slate-800">
+              <img 
+                src="https://images.unsplash.com/photo-1506784365847-bbad939e9335?w=800&auto=format&fit=crop&q=80" 
+                alt="Relógio e organização de tempo de trabalho acessível" 
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                loading="lazy"
+                width="800"
+                height="450"
+              >
+              <div class="absolute top-3 left-3">
+                <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-amber-600 text-white shadow-md">
+                  Jornada de Trabalho
+                </span>
+              </div>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+              <div class="space-y-2">
+                <div class="flex items-center gap-2 text-[11px] font-bold text-slate-500 dark:text-slate-400">
+                  <i data-lucide="clock" class="w-3.5 h-3.5 text-amber-500" aria-hidden="true"></i>
+                  <span>7 min de leitura</span>
+                  <span>•</span>
+                  <span>CLT & Lei 8.112</span>
+                </div>
+                <h3 class="text-base sm:text-lg font-black text-slate-900 dark:text-white leading-snug group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">
+                  <a href="/artigo/trabalhador-com-deficiencia-horario-especial-jornada-reduzida" class="focus:outline-none">
+                    Trabalhador com Deficiência Tem Direito a Horário Especial ou Jornada Reduzida?
+                  </a>
+                </h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 line-clamp-3 leading-relaxed font-normal">
+                  Descubra o que a legislação prevê sobre jornada reduzida e horário especial para pessoas com deficiência na iniciativa privada e no serviço público.
+                </p>
+              </div>
+
+              <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2 min-w-0">
+                  <img src="/assets/moises-souza.jpg" alt="Moises Souza" class="w-7 h-7 rounded-full object-cover border border-sky-400 flex-shrink-0">
+                  <span class="text-[11px] font-bold text-slate-700 dark:text-slate-300 truncate">Moises Souza</span>
+                </div>
+                <a href="/artigo/trabalhador-com-deficiencia-horario-especial-jornada-reduzida" class="text-xs font-black text-sky-600 dark:text-sky-400 hover:underline flex items-center gap-1 flex-shrink-0">
+                  <span>Ler</span>
+                  <i data-lucide="chevron-right" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Artigo 6: Tecnologias Assistivas no Trabalho -->
+          <article class="flex flex-col bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 hover:-translate-y-1 group">
+            <div class="relative aspect-video overflow-hidden bg-slate-100 dark:bg-slate-800">
+              <img 
+                src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?w=800&auto=format&fit=crop&q=80" 
+                alt="Dispositivos de tecnologia assistiva para navegação digital e trabalho produtivo" 
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                loading="lazy"
+                width="800"
+                height="450"
+              >
+              <div class="absolute top-3 left-3">
+                <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-teal-600 text-white shadow-md">
+                  Tecnologia
+                </span>
+              </div>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+              <div class="space-y-2">
+                <div class="flex items-center gap-2 text-[11px] font-bold text-slate-500 dark:text-slate-400">
+                  <i data-lucide="clock" class="w-3.5 h-3.5 text-teal-500" aria-hidden="true"></i>
+                  <span>7 min de leitura</span>
+                  <span>•</span>
+                  <span>Autonomia Digital</span>
+                </div>
+                <h3 class="text-base sm:text-lg font-black text-slate-900 dark:text-white leading-snug group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">
+                  <a href="/artigo/quais-tecnologias-assistivas-ajudam-pessoas-com-deficiencia-no-trabalho" class="focus:outline-none">
+                    Quais Tecnologias Assistivas Ajudam Pessoas com Deficiência no Trabalho?
+                  </a>
+                </h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 line-clamp-3 leading-relaxed font-normal">
+                  Leitores de tela, linhas Braille, mouses oculares e softwares de reconhecimento de voz: como a tecnologia moderna viabiliza carreiras de alta performance.
+                </p>
+              </div>
+
+              <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2 min-w-0">
+                  <img src="/assets/moises-souza.jpg" alt="Moises Souza" class="w-7 h-7 rounded-full object-cover border border-sky-400 flex-shrink-0">
+                  <span class="text-[11px] font-bold text-slate-700 dark:text-slate-300 truncate">Moises Souza</span>
+                </div>
+                <a href="/artigo/quais-tecnologias-assistivas-ajudam-pessoas-com-deficiencia-no-trabalho" class="text-xs font-black text-sky-600 dark:text-sky-400 hover:underline flex items-center gap-1 flex-shrink-0">
+                  <span>Ler</span>
+                  <i data-lucide="chevron-right" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- 4. CURSOS E OPORTUNIDADES (Catálogo Existente do Você Pode Tudo)   -->
+    <!-- ================================================================= -->
+    <section id="cursos" class="py-14 sm:py-18 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800" aria-labelledby="cursos-title">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-3xl mx-auto mb-12">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 mb-3 border border-emerald-200 dark:border-emerald-800">
+            <i data-lucide="check-circle" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            <span>Oportunidades de Capacitação</span>
+          </div>
+          <h2 id="cursos-title" class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight">
+            Cursos Gratuitos com Certificado Oficial
+          </h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-2 font-medium">
+            Formações gratuitas selecionadas no catálogo oficial do <strong>Você Pode Tudo</strong> com foco em acessibilidade comunicacional e tecnologia assistiva.
+          </p>
+        </div>
+
+        <!-- Grid de Cursos Relevantes (Sem duplicar banco de dados) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+          <!-- Curso 1: Libras Básico -->
+          <article class="p-5 rounded-3xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 flex flex-col justify-between hover:border-emerald-500 transition-all hover:shadow-md group">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+                  100% Gratuito
+                </span>
+                <span class="text-[10px] font-bold text-slate-400">INES / Gov.br</span>
+              </div>
+
+              <h3 class="text-base font-black text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+                Libras Básico: Comunicação Inclusiva
+              </h3>
+
+              <p class="text-xs text-slate-600 dark:text-slate-300 line-clamp-3 leading-relaxed">
+                Aprenda o alfabeto manual, saudações, vocabulário cotidiano e estruturas gramaticais para atendimento inclusivo e comunicação básica em Libras.
+              </p>
+
+              <!-- Curadoria Oficial -->
+              <div class="pt-2 flex items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+                <i data-lucide="award" class="w-3.5 h-3.5 text-emerald-600 flex-shrink-0" aria-hidden="true"></i>
+                <span class="truncate">Curadoria: <strong>Moises Souza</strong></span>
+              </div>
+            </div>
+
+            <div class="pt-4 mt-4 border-t border-slate-200/80 dark:border-slate-700/80">
+              <a href="/curso/libras-basico" class="w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-xs transition-colors">
+                <span>Ver Detalhes do Curso</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- Curso 2: Libras - USP via CIEE -->
+          <article class="p-5 rounded-3xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 flex flex-col justify-between hover:border-emerald-500 transition-all hover:shadow-md group">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+                  100% Gratuito
+                </span>
+                <span class="text-[10px] font-bold text-slate-400">CIEE / USP</span>
+              </div>
+
+              <h3 class="text-base font-black text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+                Libras – USP (via CIEE)
+              </h3>
+
+              <p class="text-xs text-slate-600 dark:text-slate-300 line-clamp-3 leading-relaxed">
+                Curso online desenvolvido pela Universidade de São Paulo na plataforma Saber Virtual CIEE para formação em acessibilidade comunicacional.
+              </p>
+
+              <!-- Curadoria Oficial -->
+              <div class="pt-2 flex items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+                <i data-lucide="award" class="w-3.5 h-3.5 text-emerald-600 flex-shrink-0" aria-hidden="true"></i>
+                <span class="truncate">Curadoria: <strong>Moises Souza</strong></span>
+              </div>
+            </div>
+
+            <div class="pt-4 mt-4 border-t border-slate-200/80 dark:border-slate-700/80">
+              <a href="/curso/ciee-libras-usp" class="w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-xs transition-colors">
+                <span>Ver Detalhes do Curso</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- Curso 3: Tecnologia Assistiva e Inclusão -->
+          <article class="p-5 rounded-3xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 flex flex-col justify-between hover:border-emerald-500 transition-all hover:shadow-md group">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+                  100% Gratuito
+                </span>
+                <span class="text-[10px] font-bold text-slate-400">Escola Virtual Gov</span>
+              </div>
+
+              <h3 class="text-base font-black text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+                Tecnologia Assistiva e Inclusão
+              </h3>
+
+              <p class="text-xs text-slate-600 dark:text-slate-300 line-clamp-3 leading-relaxed">
+                Fundamentos e práticas de tecnologia assistiva para autonomia de pessoas com deficiência na educação, mercado formal e vida cotidiana.
+              </p>
+
+              <!-- Curadoria Oficial -->
+              <div class="pt-2 flex items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+                <i data-lucide="award" class="w-3.5 h-3.5 text-emerald-600 flex-shrink-0" aria-hidden="true"></i>
+                <span class="truncate">Curadoria: <strong>Moises Souza</strong></span>
+              </div>
+            </div>
+
+            <div class="pt-4 mt-4 border-t border-slate-200/80 dark:border-slate-700/80">
+              <a href="/curso/tecnologia-assistiva" class="w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-xs transition-colors">
+                <span>Ver Detalhes do Curso</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- Curso 4: Introdução à Libras (EV.G) -->
+          <article class="p-5 rounded-3xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 flex flex-col justify-between hover:border-emerald-500 transition-all hover:shadow-md group">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+                  100% Gratuito
+                </span>
+                <span class="text-[10px] font-bold text-slate-400">Escola Virtual Gov</span>
+              </div>
+
+              <h3 class="text-base font-black text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+                Introdução à Libras
+              </h3>
+
+              <p class="text-xs text-slate-600 dark:text-slate-300 line-clamp-3 leading-relaxed">
+                Capacitação pública da Enap sobre a Língua Brasileira de Sinais, facilitando o atendimento ao cidadão e a comunicação no serviço público e privado.
+              </p>
+
+              <!-- Curadoria Oficial -->
+              <div class="pt-2 flex items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+                <i data-lucide="award" class="w-3.5 h-3.5 text-emerald-600 flex-shrink-0" aria-hidden="true"></i>
+                <span class="truncate">Curadoria: <strong>Moises Souza</strong></span>
+              </div>
+            </div>
+
+            <div class="pt-4 mt-4 border-t border-slate-200/80 dark:border-slate-700/80">
+              <a href="/curso/escolavirtual-libras" class="w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-xs transition-colors">
+                <span>Ver Detalhes do Curso</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              </a>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Banner de incentivo ao catálogo geral -->
+        <div class="mt-10 p-6 rounded-3xl bg-gradient-to-r from-emerald-50 to-sky-50 dark:from-slate-800 dark:to-slate-800/80 border border-emerald-200/80 dark:border-emerald-900/60 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center flex-shrink-0">
+              <i data-lucide="sparkles" class="w-5 h-5" aria-hidden="true"></i>
+            </div>
+            <div>
+              <h4 class="text-sm font-black text-slate-900 dark:text-white">Quer mais cursos gratuitos com certificado?</h4>
+              <p class="text-xs text-slate-600 dark:text-slate-300">Explore o catálogo com mais de 100 cursos de tecnologia, administração, idiomas e desenvolvimento pessoal.</p>
+            </div>
+          </div>
+          <a href="/" class="px-5 py-2.5 rounded-xl bg-slate-900 dark:bg-white hover:bg-slate-800 dark:hover:bg-slate-100 text-white dark:text-slate-900 text-xs font-black transition-colors flex-shrink-0">
+            Acessar Catálogo Completo
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- 5. SOBRE O PROJETO (Texto Oficial Fornecido + Moises Souza)        -->
+    <!-- ================================================================= -->
+    <section id="sobre" class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800" aria-labelledby="sobre-title">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          
+          <!-- Coluna com o Texto Oficial do Briefing -->
+          <div class="lg:col-span-7 space-y-6">
+            
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-sky-100 dark:bg-sky-950/60 text-sky-800 dark:text-sky-300 border border-sky-200 dark:border-sky-800">
+              <i data-lucide="heart" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              <span>Propósito & Missão</span>
+            </div>
+
+            <!-- Título Oficial Exato -->
+            <h2 id="sobre-title" class="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 dark:text-white tracking-tight">
+              O que é o Já Te Contaram PcD?
+            </h2>
+
+            <!-- Texto Oficial Integral Fornecido -->
+            <div class="prose prose-slate dark:prose-invert max-w-none text-sm sm:text-base text-slate-700 dark:text-slate-300 space-y-4 leading-relaxed font-normal">
+              
+              <p>
+                O <strong>Já Te Contaram PcD?</strong> nasceu com o propósito de ampliar o acesso à informação, compartilhar conhecimento e aproximar pessoas com deficiência de oportunidades que podem transformar suas vidas.
+              </p>
+
+              <p>
+                Acreditamos que inclusão também significa acesso à educação, ao trabalho, à tecnologia, à cidadania e à autonomia.
+              </p>
+
+              <p>
+                Por isso, queremos construir um espaço de informação confiável, orientação e oportunidades para pessoas com deficiência, familiares e todos que acreditam em uma sociedade mais acessível.
+              </p>
+
+              <div class="p-4 sm:p-5 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800/60 text-sky-950 dark:text-sky-200 font-medium text-sm leading-relaxed">
+                O projeto conta com a parceria do <strong>Você Pode Tudo</strong>, que disponibiliza espaço em sua plataforma para ampliar o alcance dessa iniciativa.
+              </div>
+
+            </div>
+
+            <!-- Pilares do Projeto -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
+              <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xs">
+                <i data-lucide="shield-check" class="w-5 h-5 text-sky-600 mb-2" aria-hidden="true"></i>
+                <h3 class="text-xs font-black text-slate-900 dark:text-white">Informação Confiável</h3>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Direitos fundamentados na legislação brasileira vigente.</p>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xs">
+                <i data-lucide="zap" class="w-5 h-5 text-amber-500 mb-2" aria-hidden="true"></i>
+                <h3 class="text-xs font-black text-slate-900 dark:text-white">Autonomia & Carreira</h3>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Capacitação e protagonismo no mercado formal.</p>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xs">
+                <i data-lucide="users" class="w-5 h-5 text-emerald-600 mb-2" aria-hidden="true"></i>
+                <h3 class="text-xs font-black text-slate-900 dark:text-white">Inclusão Real</h3>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Ambientes de trabalho verdadeiramente acolhedores.</p>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Coluna com o Perfil do Especialista Moises Souza & Card de Parceria -->
+          <div class="lg:col-span-5 space-y-6">
+            
+            <!-- Card de Moises Souza (CEO Já Te Contaram PcD?) -->
+            <div class="p-6 sm:p-7 rounded-3xl bg-white dark:bg-slate-900 border-2 border-sky-300 dark:border-sky-700/80 shadow-lg shadow-sky-950/5">
+              <div class="flex items-center gap-2 text-xs font-bold text-sky-700 dark:text-sky-300 uppercase tracking-wider mb-4">
+                <i data-lucide="user-check" class="w-4 h-4 text-sky-600" aria-hidden="true"></i>
+                <span>Liderança do Projeto</span>
+              </div>
+
+              <div class="flex flex-col sm:flex-row items-center sm:items-start gap-5">
+                <img 
+                  src="/assets/moises-souza.jpg" 
+                  alt="Foto profissional de Moises Souza" 
+                  class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover border-2 border-sky-500 shadow-sm flex-shrink-0"
+                  width="96"
+                  height="96"
+                  loading="lazy"
+                >
+                <div class="space-y-1.5 text-center sm:text-left flex-1">
+                  <h3 class="text-lg font-black text-slate-900 dark:text-white leading-tight">
+                    Moises Souza
+                  </h3>
+                  <p class="text-xs font-bold text-sky-700 dark:text-sky-300">
+                    Especialista em Empregabilidade & Inclusão | CEO Já Te Contaram PcD?
+                  </p>
+                  <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-normal pt-1">
+                    Palestrante, consultor e criador da iniciativa Já Te Contaram PcD?. Dedicado à promoção da diversidade, combate ao capacitismo e orientação de profissionais com deficiência em todo o país.
+                  </p>
+                  
+                  <div class="pt-2">
+                    <a 
+                      href="https://www.linkedin.com/in/moises-inclus%C3%A3o-16781171/" 
+                      target="_blank" 
+                      rel="noopener noreferrer" 
+                      class="inline-flex items-center gap-1.5 text-xs text-[#0A66C2] hover:text-[#004182] font-black group"
+                    >
+                      <i data-lucide="linkedin" class="w-4 h-4 flex-shrink-0" aria-hidden="true"></i>
+                      <span class="group-hover:underline">Conectar no LinkedIn Oficial</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card Didático: Como Funciona Esta Parceria -->
+            <div class="p-6 rounded-3xl bg-gradient-to-br from-slate-100 to-sky-50 dark:from-slate-900 dark:to-slate-800/80 border border-slate-200 dark:border-slate-800 space-y-3">
+              <h4 class="text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                <i data-lucide="git-merge" class="w-4 h-4 text-emerald-600" aria-hidden="true"></i>
+                <span>Estrutura de Cooperação</span>
+              </h4>
+              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-normal">
+                O <strong>Já Te Contaram PcD?</strong> é o projeto autônomo e responsável pela produção e curadoria de conteúdo inclusivo. O portal <strong>Você Pode Tudo</strong> atua como parceiro de infraestrutura, disponibilizando espaço tecnológico e distribuição 100% gratuita para amplificar o alcance e o impacto social do projeto.
+              </p>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================================================================= -->
+  <!-- RODAPÉ INSTITUCIONAL CO-BRANDED                                    -->
+  <!-- ================================================================= -->
+  <footer class="bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 pt-12 pb-8 transition-colors" role="contentinfo">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-10 border-b border-slate-200 dark:border-slate-800">
+        
+        <!-- Coluna 1: Já Te Contaram PcD? -->
+        <div class="space-y-3 md:col-span-2">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-xl bg-sky-600 text-white flex items-center justify-center font-black text-sm">
+              <i data-lucide="users" class="w-4 h-4" aria-hidden="true"></i>
+            </div>
+            <span class="text-base font-black text-slate-900 dark:text-white">Já Te Contaram PcD?</span>
+          </div>
+          <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed font-medium max-w-md">
+            Informação, inclusão e oportunidades para pessoas com deficiência. Um projeto independente em parceria oficial com Você Pode Tudo.
+          </p>
+          <div class="text-[11px] text-sky-700 dark:text-sky-400 font-semibold flex items-center gap-1.5 pt-1">
+            <i data-lucide="check" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            <span>Conteúdo Aberto • Acessibilidade WCAG 2.2 AA • 100% Gratuito</span>
+          </div>
+        </div>
+
+        <!-- Coluna 2: Navegação Rápida -->
+        <div class="space-y-3">
+          <h4 class="text-xs font-black uppercase tracking-wider text-slate-900 dark:text-white">Nesta Página</h4>
+          <ul class="space-y-2 text-xs font-medium text-slate-600 dark:text-slate-400">
+            <li><a href="#assuntos" class="hover:text-sky-600 transition-colors">Assuntos Especializados</a></li>
+            <li><a href="#artigos" class="hover:text-sky-600 transition-colors">Artigos em Destaque</a></li>
+            <li><a href="#cursos" class="hover:text-sky-600 transition-colors">Cursos em Libras & PcD</a></li>
+            <li><a href="#sobre" class="hover:text-sky-600 transition-colors">O que é o Projeto</a></li>
+            <li><a href="#sobre" class="hover:text-sky-600 transition-colors">Quem é Moises Souza</a></li>
+          </ul>
+        </div>
+
+        <!-- Coluna 3: Links do Parceiro Você Pode Tudo -->
+        <div class="space-y-3">
+          <h4 class="text-xs font-black uppercase tracking-wider text-slate-900 dark:text-white">Portal Parceiro</h4>
+          <ul class="space-y-2 text-xs font-medium text-slate-600 dark:text-slate-400">
+            <li><a href="/" class="hover:text-emerald-600 transition-colors">Página Inicial</a></li>
+            <li><a href="/blog" class="hover:text-emerald-600 transition-colors">Blog Geral de Carreira</a></li>
+            <li><a href="/curriculo" class="hover:text-emerald-600 transition-colors">Criador de Currículo ATS</a></li>
+            <li><a href="/parcerias" class="hover:text-emerald-600 transition-colors">Página de Parcerias</a></li>
+            <li><a href="/sobre" class="hover:text-emerald-600 transition-colors">Sobre o Você Pode Tudo</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Linha Final de Copyright & Acessibilidade -->
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left text-xs text-slate-500 dark:text-slate-400">
+        <p>
+          &copy; 2026 <strong>Já Te Contaram PcD?</strong> & <strong>Você Pode Tudo</strong>. Todos os direitos reservados.
+        </p>
+        <div class="flex items-center gap-4 text-xs font-medium">
+          <a href="/termos-de-uso" class="hover:underline">Termos de Uso</a>
+          <span>•</span>
+          <a href="/politica-privacidade" class="hover:underline">Privacidade</a>
+          <span>•</span>
+          <a href="/contato" class="hover:underline">Fale Conosco</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Script Dinâmico de Acessibilidade e Interatividade -->
+  <script>
+    (function() {
+      'use strict';
+
+      // 1. Inicializar Lucide Icons
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      // 2. Utilitários de Acessibilidade: Aumentar e Diminuir Fonte
+      let currentFontSizeLevel = parseInt(localStorage.getItem('vpt_font_scale') || '0', 10);
+      const fontClasses = ['text-sm', 'text-base', 'text-lg', 'text-xl'];
+      
+      function applyFontSize() {
+        const root = document.documentElement;
+        if (currentFontSizeLevel > 0) {
+          root.style.fontSize = (100 + currentFontSizeLevel * 10) + '%';
+        } else if (currentFontSizeLevel < 0) {
+          root.style.fontSize = (100 + currentFontSizeLevel * 8) + '%';
+        } else {
+          root.style.fontSize = '100%';
+        }
+        localStorage.setItem('vpt_font_scale', currentFontSizeLevel);
+      }
+
+      const btnFontInc = document.getElementById('btn-font-increase');
+      const btnFontDec = document.getElementById('btn-font-decrease');
+      const btnFontReset = document.getElementById('btn-font-reset');
+
+      if (btnFontInc) {
+        btnFontInc.addEventListener('click', function() {
+          if (currentFontSizeLevel < 4) {
+            currentFontSizeLevel++;
+            applyFontSize();
+          }
+        });
+      }
+
+      if (btnFontDec) {
+        btnFontDec.addEventListener('click', function() {
+          if (currentFontSizeLevel > -2) {
+            currentFontSizeLevel--;
+            applyFontSize();
+          }
+        });
+      }
+
+      if (btnFontReset) {
+        btnFontReset.addEventListener('click', function() {
+          currentFontSizeLevel = 0;
+          applyFontSize();
+        });
+      }
+
+      applyFontSize();
+
+      // 3. Alternar Modo de Alto Contraste
+      const btnHighContrast = document.getElementById('btn-high-contrast');
+      let isHighContrast = localStorage.getItem('vpt_high_contrast') === 'true';
+
+      function applyHighContrast() {
+        if (isHighContrast) {
+          document.body.classList.add('high-contrast');
+        } else {
+          document.body.classList.remove('high-contrast');
+        }
+        localStorage.setItem('vpt_high_contrast', isHighContrast);
+      }
+
+      if (btnHighContrast) {
+        btnHighContrast.addEventListener('click', function() {
+          isHighContrast = !isHighContrast;
+          applyHighContrast();
+        });
+      }
+
+      applyHighContrast();
+
+      // 4. Alternar Modo Escuro / Claro
+      const btnTheme = document.getElementById('btn-theme-toggle');
+      function checkTheme() {
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+      }
+
+      if (btnTheme) {
+        btnTheme.addEventListener('click', function() {
+          if (document.documentElement.classList.contains('dark')) {
+            document.documentElement.classList.remove('dark');
+            localStorage.theme = 'light';
+          } else {
+            document.documentElement.classList.add('dark');
+            localStorage.theme = 'dark';
+          }
+        });
+      }
+
+      checkTheme();
+
+      // 5. Suporte a atalhos de teclado (Alt + 1, 2, 3, 4, 5)
+      window.addEventListener('keydown', function(e) {
+        if (e.altKey && !e.ctrlKey && !e.shiftKey) {
+          if (e.key === '1') {
+            const el = document.getElementById('main-content');
+            if (el) { el.focus(); el.scrollIntoView({ behavior: 'smooth' }); e.preventDefault(); }
+          } else if (e.key === '2') {
+            const el = document.getElementById('assuntos');
+            if (el) { el.scrollIntoView({ behavior: 'smooth' }); e.preventDefault(); }
+          } else if (e.key === '3') {
+            const el = document.getElementById('artigos');
+            if (el) { el.scrollIntoView({ behavior: 'smooth' }); e.preventDefault(); }
+          } else if (e.key === '4') {
+            const el = document.getElementById('cursos');
+            if (el) { el.scrollIntoView({ behavior: 'smooth' }); e.preventDefault(); }
+          } else if (e.key === '5') {
+            const el = document.getElementById('sobre');
+            if (el) { el.scrollIntoView({ behavior: 'smooth' }); e.preventDefault(); }
+          }
+        }
+      });
+
+    })();
+  </script>
+
+</body>
+</html>

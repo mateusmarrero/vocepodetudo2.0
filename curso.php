@@ -859,6 +859,56 @@ foreach ($faqs as $faqItem) {
           </div>
         </div>
 
+        <!-- Curadoria Especializada & Responsabilidade Editorial (E-E-A-T) -->
+        <?php
+          $isPcdCourse = ($category === 'acessibilidade') || in_array($courseId, ['libras-basico', 'ciee-libras-usp', 'tecnologia-assistiva', 'escolavirtual-libras', 'ciee-diversidade', 'sebrae-atendimento-inclusivo'], true) || (strpos(mb_strtolower($title . ' ' . $description, 'UTF-8'), 'pcd') !== false) || (strpos(mb_strtolower($title . ' ' . $description, 'UTF-8'), 'deficiên') !== false);
+          $curatorProfile = $isPcdCourse ? [
+            'name' => 'Moises Souza',
+            'role' => 'Especialista em Empregabilidade & Inclusão | CEO Já Te Contaram PcD?',
+            'badge' => 'Curador Especialista PcD & Acessibilidade',
+            'bio' => 'CEO e criador da Já Te Contaram PcD?, palestrante e consultor especializado em diversidade, inclusão e acessibilidade organizacional. Responsável pela curadoria técnica e validação de acessibilidade dos cursos desta categoria.',
+            'avatar' => 'https://vocepodetudo.com/assets/moises-souza.jpg',
+            'linkedin' => 'https://www.linkedin.com/in/moises-inclus%C3%A3o-16781171/'
+          ] : [
+            'name' => 'Mateus S. Marrero',
+            'role' => 'Fundador & Responsável Editorial',
+            'badge' => 'Fundador • Tecnologia & Curadoria Editorial',
+            'bio' => 'Profissional de TI e Segurança da Informação, idealizador do Você Pode Tudo. Responsável pela checagem de gratuidade oficial, links oficiais e integridade dos cursos do portal.',
+            'avatar' => 'https://vocepodetudo.com/assets/mateus-marrero.jpg',
+            'linkedin' => 'https://www.linkedin.com/in/mateus-marrero-68466820/'
+          ];
+        ?>
+        <div class="bg-gradient-to-br from-slate-50 via-emerald-50/20 to-slate-50 rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-xs">
+          <div class="flex items-center gap-2 text-xs font-bold text-emerald-700 uppercase tracking-wider mb-3">
+            <i data-lucide="check-circle" class="w-4 h-4 text-[#009639]"></i>
+            <span>Curadoria Oficial do Portal</span>
+          </div>
+          <div class="flex flex-col sm:flex-row items-center sm:items-start gap-4">
+            <img src="<?= htmlspecialchars($curatorProfile['avatar'], ENT_QUOTES, 'UTF-8') ?>" 
+                 alt="<?= htmlspecialchars($curatorProfile['name'], ENT_QUOTES, 'UTF-8') ?>" 
+                 class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border-2 border-emerald-500 shadow-sm flex-shrink-0">
+            <div class="space-y-1.5 text-center sm:text-left flex-1">
+              <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                <h3 class="text-base font-black text-slate-900"><?= htmlspecialchars($curatorProfile['name'], ENT_QUOTES, 'UTF-8') ?></h3>
+                <span class="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-100 text-[#005e24]">
+                  <i data-lucide="badge-check" class="w-3 h-3"></i>
+                  <span><?= htmlspecialchars($curatorProfile['badge'], ENT_QUOTES, 'UTF-8') ?></span>
+                </span>
+              </div>
+              <p class="text-xs font-bold text-emerald-800"><?= htmlspecialchars($curatorProfile['role'], ENT_QUOTES, 'UTF-8') ?></p>
+              <p class="text-xs text-slate-600 leading-relaxed"><?= htmlspecialchars($curatorProfile['bio'], ENT_QUOTES, 'UTF-8') ?></p>
+              <?php if (!empty($curatorProfile['linkedin'])): ?>
+                <div class="pt-1">
+                  <a href="<?= htmlspecialchars($curatorProfile['linkedin'], ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs text-[#0A66C2] hover:text-[#004182] font-black">
+                    <i data-lucide="linkedin" class="w-3.5 h-3.5"></i>
+                    <span>Ver Perfil Profissional</span>
+                  </a>
+                </div>
+              <?php endif; ?>
+            </div>
+          </div>
+        </div>
+
         <!-- Perguntas Frequentes (FAQ) -->
         <?php if (!empty($faqs)): ?>
           <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xs">

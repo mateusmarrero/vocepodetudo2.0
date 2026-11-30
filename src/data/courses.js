@@ -1,281 +1,5 @@
-// Catálogo Oficial de Cursos — Você Pode Tudo
-// Atualizado e enriquecido com metadados (categories, providers, tracks)
-
-const categories = [
+export const COURSES = [
   {
-    "id": "all",
-    "name": "Todos os Cursos",
-    "icon": "sparkles"
-  },
-  {
-    "id": "tecnologia",
-    "name": "Tecnologia & Informática",
-    "icon": "code"
-  },
-  {
-    "id": "profissionalização",
-    "name": "Profissionalização & Emprego",
-    "icon": "briefcase"
-  },
-  {
-    "id": "gestao",
-    "name": "Gestão & Administração",
-    "icon": "trending-up"
-  },
-  {
-    "id": "empreendedorismo",
-    "name": "Empreendedorismo",
-    "icon": "lightbulb"
-  },
-  {
-    "id": "financas",
-    "name": "Finanças & Investimentos",
-    "icon": "coins"
-  },
-  {
-    "id": "saude",
-    "name": "Saúde & Bem-estar (SUS)",
-    "icon": "heart-pulse"
-  },
-  {
-    "id": "acessibilidade",
-    "name": "Acessibilidade & Libras",
-    "icon": "accessibility"
-  },
-  {
-    "id": "artes",
-    "name": "Artes, Design & Vídeo",
-    "icon": "palette"
-  },
-  {
-    "id": "idiomas",
-    "name": "Idiomas",
-    "icon": "languages"
-  },
-  {
-    "id": "concursos",
-    "name": "Concursos & Setor Público",
-    "icon": "landmark"
-  },
-  {
-    "id": "agro",
-    "name": "Agronegócio & Sustentabilidade",
-    "icon": "sprout"
-  },
-  {
-    "id": "educação",
-    "name": "Educação & Pedagogia",
-    "icon": "graduation-cap"
-  }
-];
-
-const providers = [
-  "Todos",
-  "Curso em Vídeo",
-  "DIO",
-  "AWS Skill Builder",
-  "Cisco Networking Academy",
-  "Hackers do Bem (RNP/MCTI)",
-  "Microsoft Learn",
-  "Fundação Bradesco",
-  "Escola Virtual Gov",
-  "Você Pode Tudo",
-  "Sebrae",
-  "Fundação Estudar",
-  "Banco Central do Brasil",
-  "FGV Educação Executiva",
-  "Google Ateliê Digital",
-  "Gov.br",
-  "Cruz Vermelha Brasileira",
-  "Fiocruz",
-  "Cursa",
-  "INES / Gov.br",
-  "Duolingo",
-  "IFSP - Cursos Mooc",
-  "IOS - Instituto da Oportunidade Social",
-  "Recode",
-  "PROA",
-  "CIEE + Google",
-  "Senac - Orango",
-  "Qualifica SP (Governo de SP)",
-  "CIEE - Saber Virtual",
-  "SENAI-SP",
-  "UNA-SUS",
-  "UNA-SUS / UFMA",
-  "Senac",
-  "IFRS - MOOC",
-  "Hackers do Bem (RNP / MCTI)",
-  "Oracle (ONE & University)",
-  "Microsoft Learn Brasil",
-  "Cisco NetAcad Brasil",
-  "Fundação Bradesco (Escola Virtual)",
-  "Governo Federal (EV.G / ENAP)",
-  "AVAMEC (MEC)",
-  "AWS (Amazon Web Services)",
-  "Google (Ateliê Digital & Cloud)",
-  "Santander Open Academy",
-  "B3 Educação (Bolsa do Brasil)",
-  "Curso em Vídeo (Guanabara)",
-  "IFRS (Inst. Federal do RS)",
-  "USP (Acesso Aberto)",
-  "FIAP ON",
-  "UNA-SUS / Fiocruz",
-  "PoCA (UFSCar)",
-  "FGV Online",
-  "SENAR EaD",
-  "DIO (Digital Innovation One)",
-  "SENAI / SESI"
-];
-
-const tracks = [
-  {
-    "id": "primeiro-emprego",
-    "title": "Primeiro Emprego",
-    "description": "Do zero ao primeiro contracheque: currículo atraente, preparação para entrevistas, direitos trabalhistas e etiqueta corporativa.",
-    "icon": "briefcase",
-    "duration": "40h",
-    "badge": "Iniciante ao Mercado",
-    "color": "emerald",
-    "courses": [
-      "como-fazer-currículo",
-      "preparação-entrevistas",
-      "direitos-trabalhistas",
-      "comunicação-profissional",
-      "etiqueta-corporativa",
-      "financas-pessoais",
-      "trabalho-equipe",
-      "planejamento-carreira"
-    ]
-  },
-  {
-    "id": "informatica-basica",
-    "title": "Informática Básica Essencial",
-    "description": "Domine as ferramentas do dia a dia: Windows, Word, Excel, PowerPoint, internet segura e e-mail corporativo.",
-    "icon": "monitor",
-    "duration": "30h",
-    "badge": "Ferramentas de Escritório",
-    "color": "blue",
-    "courses": [
-      "windows-basico",
-      "word-basico",
-      "excel-basico",
-      "powerpoint-basico",
-      "internet-email",
-      "seguranca-digital"
-    ]
-  },
-  {
-    "id": "tecnologia",
-    "title": "Formação Desenvolvedor Fullstack",
-    "description": "Inicie na programação moderna: lógica de algoritmos, Git/GitHub, HTML5/CSS3, JavaScript, Python, banco de dados SQL e APIs.",
-    "icon": "code",
-    "duration": "80h",
-    "badge": "Carreira Dev",
-    "color": "indigo",
-    "courses": [
-      "logica-programação",
-      "git-github",
-      "html-css",
-      "javascript-basico",
-      "python-basico",
-      "banco-dados-sql",
-      "api-rest",
-      "react-basico",
-      "deploy-cloud",
-      "carreira-dev"
-    ]
-  },
-  {
-    "id": "ciberseguranca",
-    "title": "Cibersegurança & Defesa Digital",
-    "description": "Trilha oficial de segurança da informação: fundamentos de redes, Hackers do Bem, ciberdefesa da Cisco e proteção de dados Microsoft.",
-    "icon": "shield-check",
-    "duration": "120h",
-    "badge": "Alta Demanda",
-    "color": "emerald",
-    "courses": [
-      "hdb-formação-completa",
-      "hdb-nivelamento",
-      "cisco-ciberseguranca",
-      "cisco-redes",
-      "ms-cybersecurity",
-      "fb-seguranca-info"
-    ]
-  },
-  {
-    "id": "ia-cloud",
-    "title": "Inteligência Artificial & Nuvem",
-    "description": "Capacite-se com as gigantes globais: Oracle Next Education (ONE), IA Generativa da Microsoft, AWS Cloud e Google Cloud AI.",
-    "icon": "cpu",
-    "duration": "60h",
-    "badge": "Futuro Tech",
-    "color": "purple",
-    "courses": [
-      "oracle-one-tech",
-      "oracle-oci-foundations",
-      "ms-ia-generativa",
-      "ms-powerbi",
-      "aws-cloud-practitioner",
-      "google-ia-generativa"
-    ]
-  },
-  {
-    "id": "empreendedorismo",
-    "title": "Empreendedorismo & Criação de Negócios",
-    "description": "Da ideia ao faturamento: modelo Canvas, finanças para novos negócios, formalização de MEI e estratégias de vendas.",
-    "icon": "lightbulb",
-    "duration": "50h",
-    "badge": "Próprio Negócio",
-    "color": "amber",
-    "courses": [
-      "canvas-negocio",
-      "validação-ideia",
-      "financas-empreendedor",
-      "marketing-digital",
-      "vendas-atendimento",
-      "formalização-mei",
-      "gestao-pequenos-negocios"
-    ]
-  },
-  {
-    "id": "concursos-publicos",
-    "title": "Concursos Públicos & Carreiras de Estado",
-    "description": "Preparação para editais federais, estaduais e municipais: LGPD, Ética Pública (ENAP), Redação Nota 1000 e Matemática Básica.",
-    "icon": "landmark",
-    "duration": "50h",
-    "badge": "Aprovação",
-    "color": "blue",
-    "courses": [
-      "evg-lgpd",
-      "evg-etica",
-      "evg-gestao-tempo",
-      "bcb-financas-pessoais",
-      "ifrs-redação-enem",
-      "ifrs-matematica"
-    ]
-  },
-  {
-    "id": "melhorar-currículo",
-    "title": "Melhorar Meu Currículo & Imagem Profissional",
-    "description": "Destaque-se nos processos seletivos: currículo otimizado para robôs (ATS), LinkedIn campeão, portfólio digital e networking.",
-    "icon": "file-text",
-    "duration": "20h",
-    "badge": "Empregabilidade Rápida",
-    "color": "sky",
-    "courses": [
-      "currículo-ats",
-      "linkedin-profissional",
-      "portfolio-digital",
-      "carta-apresentação",
-      "networking-efetivo"
-    ]
-  }
-];
-
-// Catálogo Oficial de Cursos — Você Pode Tudo
-// Atualizado com ícones simples e temáticos em 2026-10-28T13:46:58.136Z
-const localCourses = [
-{
     "id": "ita-coursera-desenvolvimento-agil-padroes",
     "title": "Desenvolvimento Ágil com Padrões de Projeto",
     "provider": "ITA / Coursera",
@@ -300,7 +24,8 @@ const localCourses = [
     "reviewsCount": 1450,
     "isActive": true,
     "icon": "code-2",
-    "imageUrl": "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "usp-coursera-ciencia-computacao-python",
@@ -327,7 +52,8 @@ const localCourses = [
     "reviewsCount": 3120,
     "isActive": true,
     "icon": "code-2",
-    "imageUrl": "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "fgv-relacoes-de-consumo-cdc",
@@ -354,7 +80,8 @@ const localCourses = [
     "reviewsCount": 880,
     "isActive": true,
     "icon": "landmark",
-    "imageUrl": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "fgv-ciencia-de-dados-fundamentos",
@@ -381,7 +108,8 @@ const localCourses = [
     "reviewsCount": 1390,
     "isActive": true,
     "icon": "bar-chart-3",
-    "imageUrl": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "sebrae-gestao-financeira-caixa",
@@ -408,7 +136,8 @@ const localCourses = [
     "reviewsCount": 1670,
     "isActive": true,
     "icon": "calculator",
-    "imageUrl": "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "sebrae-mkt-digital-pequenos-negocios",
@@ -436,7 +165,8 @@ const localCourses = [
     "reviewsCount": 2410,
     "isActive": true,
     "icon": "trending-up",
-    "imageUrl": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "evg-lgpd-privacidade-conformidade",
@@ -464,7 +194,8 @@ const localCourses = [
     "reviewsCount": 1120,
     "isActive": true,
     "icon": "landmark",
-    "imageUrl": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "evg-gestao-agil-scrum",
@@ -492,7 +223,8 @@ const localCourses = [
     "reviewsCount": 1530,
     "isActive": true,
     "icon": "briefcase",
-    "imageUrl": "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "mte-microsoft-azure-ia-900",
@@ -519,7 +251,8 @@ const localCourses = [
     "reviewsCount": 1840,
     "isActive": true,
     "icon": "brain-circuit",
-    "imageUrl": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "mte-microsoft-letramento-digital",
@@ -546,7 +279,8 @@ const localCourses = [
     "reviewsCount": 2180,
     "isActive": true,
     "icon": "laptop",
-    "imageUrl": "https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "ev-comunicacao-escrita-redacao",
@@ -573,7 +307,8 @@ const localCourses = [
     "reviewsCount": 940,
     "isActive": true,
     "icon": "file-text",
-    "imageUrl": "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "ev-python-basico",
@@ -600,7 +335,8 @@ const localCourses = [
     "reviewsCount": 1250,
     "isActive": true,
     "icon": "code-2",
-    "imageUrl": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "proa-proprofissao",
@@ -626,7 +362,8 @@ const localCourses = [
     "reviewsCount": 1694,
     "isActive": true,
     "icon": "code-2",
-    "imageUrl": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "oracle-one-tech",
@@ -653,7 +390,8 @@ const localCourses = [
     "reviewsCount": 22000,
     "isActive": true,
     "icon": "brain-circuit",
-    "imageUrl": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "marketing-digital",
@@ -679,7 +417,8 @@ const localCourses = [
     "reviewsCount": 6406,
     "isActive": true,
     "icon": "trending-up",
-    "imageUrl": "https://images.unsplash.com/photo-1533750516457-a7f992034fec?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1533750516457-a7f992034fec?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "ingles-basico",
@@ -705,7 +444,8 @@ const localCourses = [
     "reviewsCount": 8050,
     "isActive": true,
     "icon": "languages",
-    "imageUrl": "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "hdb-formacao-completa",
@@ -733,7 +473,8 @@ const localCourses = [
     "reviewsCount": 18500,
     "isActive": true,
     "icon": "shield-check",
-    "imageUrl": "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "cv-python3",
@@ -760,7 +501,8 @@ const localCourses = [
     "reviewsCount": 28900,
     "isActive": true,
     "icon": "code-2",
-    "imageUrl": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "canvas-negocio",
@@ -786,7 +528,8 @@ const localCourses = [
     "reviewsCount": 5995,
     "isActive": true,
     "icon": "briefcase",
-    "imageUrl": "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "usp-python",
@@ -813,7 +556,8 @@ const localCourses = [
     "reviewsCount": 7900,
     "isActive": true,
     "icon": "code-2",
-    "imageUrl": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "unasus-idoso",
@@ -840,7 +584,8 @@ const localCourses = [
     "reviewsCount": 7100,
     "isActive": true,
     "icon": "heart-pulse",
-    "imageUrl": "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "senar-ia-agro",
@@ -867,7 +612,8 @@ const localCourses = [
     "reviewsCount": 4900,
     "isActive": true,
     "icon": "brain-circuit",
-    "imageUrl": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "santander-tech-ia",
@@ -894,7 +640,8 @@ const localCourses = [
     "reviewsCount": 14800,
     "isActive": true,
     "icon": "brain-circuit",
-    "imageUrl": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "oracle-oci-foundations",
@@ -921,7 +668,8 @@ const localCourses = [
     "reviewsCount": 7800,
     "isActive": true,
     "icon": "cloud",
-    "imageUrl": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "ms-powerbi",
@@ -948,7 +696,8 @@ const localCourses = [
     "reviewsCount": 16800,
     "isActive": true,
     "icon": "bar-chart-3",
-    "imageUrl": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "ms-ia-generativa",
@@ -975,7 +724,8 @@ const localCourses = [
     "reviewsCount": 14200,
     "isActive": true,
     "icon": "brain-circuit",
-    "imageUrl": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "linkedin-profissional",
@@ -1002,7 +752,8 @@ const localCourses = [
     "reviewsCount": 3890,
     "isActive": true,
     "icon": "compass",
-    "imageUrl": "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "ifrs-redacao-enem",
@@ -1029,7 +780,8 @@ const localCourses = [
     "reviewsCount": 6200,
     "isActive": true,
     "icon": "landmark",
-    "imageUrl": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "ifrs-ingles-1",
@@ -1056,7 +808,8 @@ const localCourses = [
     "reviewsCount": 9400,
     "isActive": true,
     "icon": "languages",
-    "imageUrl": "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "html-css",
@@ -1082,7 +835,8 @@ const localCourses = [
     "reviewsCount": 1337,
     "isActive": true,
     "icon": "code-2",
-    "imageUrl": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "hdb-nivelamento",
@@ -1109,7 +863,8 @@ const localCourses = [
     "reviewsCount": 9200,
     "isActive": true,
     "icon": "shield-check",
-    "imageUrl": "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "google-marketing-digital",
@@ -1136,7 +891,8 @@ const localCourses = [
     "reviewsCount": 25400,
     "isActive": true,
     "icon": "trending-up",
-    "imageUrl": "https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "google-ia-generativa",
@@ -1163,7 +919,8 @@ const localCourses = [
     "reviewsCount": 16700,
     "isActive": true,
     "icon": "brain-circuit",
-    "imageUrl": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "gestao-projetos-fgv",
@@ -1189,7 +946,8 @@ const localCourses = [
     "reviewsCount": 5447,
     "isActive": true,
     "icon": "briefcase",
-    "imageUrl": "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "fb-logica",
@@ -1216,7 +974,8 @@ const localCourses = [
     "reviewsCount": 16800,
     "isActive": true,
     "icon": "code-2",
-    "imageUrl": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "fb-excel-completo",
@@ -1243,7 +1002,8 @@ const localCourses = [
     "reviewsCount": 24500,
     "isActive": true,
     "icon": "table",
-    "imageUrl": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "evg-lgpd",
@@ -1270,7 +1030,8 @@ const localCourses = [
     "reviewsCount": 15200,
     "isActive": true,
     "icon": "landmark",
-    "imageUrl": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "dio-bootcamps",
@@ -1297,7 +1058,8 @@ const localCourses = [
     "reviewsCount": 17800,
     "isActive": true,
     "icon": "code-2",
-    "imageUrl": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "dio-bootcamp",
@@ -1323,7 +1085,8 @@ const localCourses = [
     "reviewsCount": 2570,
     "isActive": true,
     "icon": "cloud",
-    "imageUrl": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "curriculo-ats",
@@ -1350,7 +1113,8 @@ const localCourses = [
     "reviewsCount": 5420,
     "isActive": true,
     "icon": "brain-circuit",
-    "imageUrl": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "como-fazer-curriculo",
@@ -1376,7 +1140,8 @@ const localCourses = [
     "reviewsCount": 4214,
     "isActive": true,
     "icon": "compass",
-    "imageUrl": "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "cisco-python-essentials",
@@ -1403,7 +1168,8 @@ const localCourses = [
     "reviewsCount": 13200,
     "isActive": true,
     "icon": "code-2",
-    "imageUrl": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "cisco-ciberseguranca",
@@ -1430,7 +1196,8 @@ const localCourses = [
     "reviewsCount": 11400,
     "isActive": true,
     "icon": "shield-check",
-    "imageUrl": "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "bcb-financas-pessoais",
@@ -1457,7 +1224,8 @@ const localCourses = [
     "reviewsCount": 11400,
     "isActive": true,
     "icon": "calculator",
-    "imageUrl": "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "aws-cloud-practitioner",
@@ -1484,7 +1252,8 @@ const localCourses = [
     "reviewsCount": 18200,
     "isActive": true,
     "icon": "cloud",
-    "imageUrl": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "recode-transforma-futuros",
@@ -1510,7 +1279,8 @@ const localCourses = [
     "reviewsCount": 1420,
     "isActive": true,
     "icon": "code-2",
-    "imageUrl": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "python-basico",
@@ -1536,7 +1306,8 @@ const localCourses = [
     "reviewsCount": 1611,
     "isActive": true,
     "icon": "code-2",
-    "imageUrl": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "poca-primeiros-socorros",
@@ -1563,7 +1334,8 @@ const localCourses = [
     "reviewsCount": 4600,
     "isActive": true,
     "icon": "heart-pulse",
-    "imageUrl": "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "logica-programacao",
@@ -1589,7 +1361,8 @@ const localCourses = [
     "reviewsCount": 1200,
     "isActive": true,
     "icon": "code-2",
-    "imageUrl": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "libras-basico",
@@ -1615,7 +1388,8 @@ const localCourses = [
     "reviewsCount": 7776,
     "isActive": true,
     "icon": "accessibility",
-    "imageUrl": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80",
+    "curator": "Moises Souza — Especialista em Empregabilidade & Inclusão | CEO Já Te Contaram PcD?"
   },
   {
     "id": "hackers-nivelamento",
@@ -1641,7 +1415,8 @@ const localCourses = [
     "reviewsCount": 2844,
     "isActive": true,
     "icon": "shield-check",
-    "imageUrl": "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "excel-basico",
@@ -1667,7 +1442,8 @@ const localCourses = [
     "reviewsCount": 3666,
     "isActive": true,
     "icon": "table",
-    "imageUrl": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "avamec-tecnologia-educacao",
@@ -1694,7 +1470,8 @@ const localCourses = [
     "reviewsCount": 7100,
     "isActive": true,
     "icon": "graduation-cap",
-    "imageUrl": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "word-basico",
@@ -1720,7 +1497,8 @@ const localCourses = [
     "reviewsCount": 3529,
     "isActive": true,
     "icon": "graduation-cap",
-    "imageUrl": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "voitto-white-belt-lean-seis-sigma",
@@ -1747,7 +1525,8 @@ const localCourses = [
     "reviewsCount": 1,
     "isActive": true,
     "icon": "briefcase",
-    "imageUrl": "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "unasus-dignidade-menstrual",
@@ -1773,7 +1552,8 @@ const localCourses = [
     "reviewsCount": 5393,
     "isActive": true,
     "icon": "heart-pulse",
-    "imageUrl": "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "unasus-atencao-saude-populacoes-indigenas",
@@ -1801,7 +1581,8 @@ const localCourses = [
     "reviewsCount": 1,
     "isActive": true,
     "icon": "heart-pulse",
-    "imageUrl": "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "senai-cursos-online",
@@ -1827,7 +1608,8 @@ const localCourses = [
     "reviewsCount": 3338,
     "isActive": true,
     "icon": "compass",
-    "imageUrl": "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "senac-primeiros-socorros",
@@ -1853,7 +1635,8 @@ const localCourses = [
     "reviewsCount": 5804,
     "isActive": true,
     "icon": "heart-pulse",
-    "imageUrl": "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "sebrae-vender-online",
@@ -1879,7 +1662,8 @@ const localCourses = [
     "reviewsCount": 4571,
     "isActive": true,
     "icon": "trending-up",
-    "imageUrl": "https://images.unsplash.com/photo-1556742044-3c52d6e88c62?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1556742044-3c52d6e88c62?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "sebrae-preco-venda",
@@ -1905,7 +1689,8 @@ const localCourses = [
     "reviewsCount": 4160,
     "isActive": true,
     "icon": "trending-up",
-    "imageUrl": "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "sebrae-neuromarketing",
@@ -1931,7 +1716,8 @@ const localCourses = [
     "reviewsCount": 4982,
     "isActive": true,
     "icon": "trending-up",
-    "imageUrl": "https://images.unsplash.com/photo-1507413245164-6160d8298b31?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1507413245164-6160d8298b31?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "sebrae-fluxo-caixa",
@@ -1957,7 +1743,8 @@ const localCourses = [
     "reviewsCount": 3749,
     "isActive": true,
     "icon": "trending-up",
-    "imageUrl": "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "redes-cisco",
@@ -1983,7 +1770,8 @@ const localCourses = [
     "reviewsCount": 2707,
     "isActive": true,
     "icon": "laptop",
-    "imageUrl": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "qualifica-sp-empreenda",
@@ -2009,7 +1797,8 @@ const localCourses = [
     "reviewsCount": 2516,
     "isActive": true,
     "icon": "calculator",
-    "imageUrl": "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "producao-video",
@@ -2035,7 +1824,8 @@ const localCourses = [
     "reviewsCount": 7639,
     "isActive": true,
     "icon": "palette",
-    "imageUrl": "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "preparacao-entrevistas",
@@ -2061,7 +1851,8 @@ const localCourses = [
     "reviewsCount": 4351,
     "isActive": true,
     "icon": "compass",
-    "imageUrl": "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "orango-ia-desvendando",
@@ -2087,7 +1878,8 @@ const localCourses = [
     "reviewsCount": 2105,
     "isActive": true,
     "icon": "brain-circuit",
-    "imageUrl": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "orango-design-iniciantes",
@@ -2113,7 +1905,8 @@ const localCourses = [
     "reviewsCount": 6215,
     "isActive": true,
     "icon": "palette",
-    "imageUrl": "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "javascript-basico",
@@ -2139,7 +1932,8 @@ const localCourses = [
     "reviewsCount": 1474,
     "isActive": true,
     "icon": "code-2",
-    "imageUrl": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "ios-programacao-web",
@@ -2165,7 +1959,8 @@ const localCourses = [
     "reviewsCount": 8872,
     "isActive": true,
     "icon": "code-2",
-    "imageUrl": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "ios-dados-ia",
@@ -2191,7 +1986,8 @@ const localCourses = [
     "reviewsCount": 1283,
     "isActive": true,
     "icon": "brain-circuit",
-    "imageUrl": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "internet-email",
@@ -2217,7 +2013,8 @@ const localCourses = [
     "reviewsCount": 3940,
     "isActive": true,
     "icon": "graduation-cap",
-    "imageUrl": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "ifsp-banco-dados",
@@ -2243,7 +2040,8 @@ const localCourses = [
     "reviewsCount": 8461,
     "isActive": true,
     "icon": "bar-chart-3",
-    "imageUrl": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "hackers-especializado",
@@ -2269,7 +2067,8 @@ const localCourses = [
     "reviewsCount": 3118,
     "isActive": true,
     "icon": "shield-check",
-    "imageUrl": "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "gestao-pequenos-negocios",
@@ -2295,7 +2094,8 @@ const localCourses = [
     "reviewsCount": 6817,
     "isActive": true,
     "icon": "trending-up",
-    "imageUrl": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "financas-pessoais",
@@ -2321,7 +2121,8 @@ const localCourses = [
     "reviewsCount": 5173,
     "isActive": true,
     "icon": "calculator",
-    "imageUrl": "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "evg-seguranca-paciente-qualidade-saude",
@@ -2349,7 +2150,8 @@ const localCourses = [
     "reviewsCount": 1,
     "isActive": true,
     "icon": "heart-pulse",
-    "imageUrl": "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "evg-seguranca-informacao-todos",
@@ -2375,7 +2177,8 @@ const localCourses = [
     "reviewsCount": 1,
     "isActive": true,
     "icon": "shield-check",
-    "imageUrl": "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "evg-ia-generativa-microsoft",
@@ -2401,7 +2204,8 @@ const localCourses = [
     "reviewsCount": 1,
     "isActive": true,
     "icon": "brain-circuit",
-    "imageUrl": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "etiqueta-corporativa",
@@ -2427,7 +2231,8 @@ const localCourses = [
     "reviewsCount": 4762,
     "isActive": true,
     "icon": "trending-up",
-    "imageUrl": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "et40-produtividade-microsoft-365",
@@ -2455,7 +2260,8 @@ const localCourses = [
     "reviewsCount": 1,
     "isActive": true,
     "icon": "table",
-    "imageUrl": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "et40-letramento-digital-basico",
@@ -2483,7 +2289,8 @@ const localCourses = [
     "reviewsCount": 1,
     "isActive": true,
     "icon": "code-2",
-    "imageUrl": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "et40-fluencia-ia-copilot",
@@ -2511,7 +2318,8 @@ const localCourses = [
     "reviewsCount": 1,
     "isActive": true,
     "icon": "brain-circuit",
-    "imageUrl": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "et40-computacao-nuvem-azure",
@@ -2539,7 +2347,8 @@ const localCourses = [
     "reviewsCount": 1,
     "isActive": true,
     "icon": "cloud",
-    "imageUrl": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "et40-ciberseguranca-mundo-trabalho",
@@ -2567,7 +2376,8 @@ const localCourses = [
     "reviewsCount": 1,
     "isActive": true,
     "icon": "shield-check",
-    "imageUrl": "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "et40-analise-dados-excel-powerbi",
@@ -2595,7 +2405,8 @@ const localCourses = [
     "reviewsCount": 1,
     "isActive": true,
     "icon": "bar-chart-3",
-    "imageUrl": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "einstein-protocolos-atendimento-avc",
@@ -2623,7 +2434,8 @@ const localCourses = [
     "reviewsCount": 1,
     "isActive": true,
     "icon": "heart-pulse",
-    "imageUrl": "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "dsa-power-bi-business-intelligence",
@@ -2651,7 +2463,8 @@ const localCourses = [
     "reviewsCount": 1,
     "isActive": true,
     "icon": "brain-circuit",
-    "imageUrl": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "dsa-fundamentos-linguagem-python",
@@ -2679,7 +2492,8 @@ const localCourses = [
     "reviewsCount": 1,
     "isActive": true,
     "icon": "brain-circuit",
-    "imageUrl": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "dsa-fundamentos-engenharia-dados",
@@ -2707,7 +2521,8 @@ const localCourses = [
     "reviewsCount": 1,
     "isActive": true,
     "icon": "bar-chart-3",
-    "imageUrl": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "dsa-fundamentos-data-science-ia",
@@ -2734,7 +2549,8 @@ const localCourses = [
     "reviewsCount": 1,
     "isActive": true,
     "icon": "brain-circuit",
-    "imageUrl": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "deploy-cloud",
@@ -2760,7 +2576,8 @@ const localCourses = [
     "reviewsCount": 2296,
     "isActive": true,
     "icon": "cloud",
-    "imageUrl": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "ciee-libras-usp",
@@ -2786,7 +2603,8 @@ const localCourses = [
     "reviewsCount": 6626,
     "isActive": true,
     "icon": "accessibility",
-    "imageUrl": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80",
+    "curator": "Moises Souza — Especialista em Empregabilidade & Inclusão | CEO Já Te Contaram PcD?"
   },
   {
     "id": "ciee-lgpd",
@@ -2812,7 +2630,8 @@ const localCourses = [
     "reviewsCount": 2927,
     "isActive": true,
     "icon": "landmark",
-    "imageUrl": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "ciee-gramatica-pratica",
@@ -2838,7 +2657,8 @@ const localCourses = [
     "reviewsCount": 7037,
     "isActive": true,
     "icon": "file-text",
-    "imageUrl": "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "banco-dados-sql",
@@ -2864,7 +2684,8 @@ const localCourses = [
     "reviewsCount": 1885,
     "isActive": true,
     "icon": "bar-chart-3",
-    "imageUrl": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "avasus-suporte-basico-vida-urgencia",
@@ -2892,7 +2713,8 @@ const localCourses = [
     "reviewsCount": 1,
     "isActive": true,
     "icon": "heart-pulse",
-    "imageUrl": "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "aprendamais-saude-coletiva-epidemiologia",
@@ -2920,7 +2742,8 @@ const localCourses = [
     "reviewsCount": 1,
     "isActive": true,
     "icon": "heart-pulse",
-    "imageUrl": "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "aprendamais-desenvolvimento-saude-crianca",
@@ -2947,7 +2770,8 @@ const localCourses = [
     "reviewsCount": 1,
     "isActive": true,
     "icon": "heart-pulse",
-    "imageUrl": "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "alimentacao-saudavel",
@@ -2973,7 +2797,8 @@ const localCourses = [
     "reviewsCount": 7228,
     "isActive": true,
     "icon": "heart-pulse",
-    "imageUrl": "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "administracao-fgv",
@@ -2999,7 +2824,8 @@ const localCourses = [
     "reviewsCount": 5584,
     "isActive": true,
     "icon": "briefcase",
-    "imageUrl": "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "windows-basico",
@@ -3025,7 +2851,8 @@ const localCourses = [
     "reviewsCount": 3392,
     "isActive": true,
     "icon": "laptop",
-    "imageUrl": "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "unasus-saude-digital",
@@ -3051,7 +2878,8 @@ const localCourses = [
     "reviewsCount": 5667,
     "isActive": true,
     "icon": "heart-pulse",
-    "imageUrl": "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "unasus-infecciosas",
@@ -3078,7 +2906,8 @@ const localCourses = [
     "reviewsCount": 9400,
     "isActive": true,
     "icon": "heart-pulse",
-    "imageUrl": "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "tecnologia-assistiva",
@@ -3104,7 +2933,8 @@ const localCourses = [
     "reviewsCount": 7913,
     "isActive": true,
     "icon": "accessibility",
-    "imageUrl": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80",
+    "curator": "Moises Souza — Especialista em Empregabilidade & Inclusão | CEO Já Te Contaram PcD?"
   },
   {
     "id": "sebrae-mei",
@@ -3131,7 +2961,8 @@ const localCourses = [
     "reviewsCount": 5100,
     "isActive": true,
     "icon": "trending-up",
-    "imageUrl": "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "sebrae-marketing-primeiros-passos",
@@ -3157,7 +2988,8 @@ const localCourses = [
     "reviewsCount": 4023,
     "isActive": true,
     "icon": "trending-up",
-    "imageUrl": "https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "sebrae-gestao-financeira",
@@ -3183,7 +3015,8 @@ const localCourses = [
     "reviewsCount": 3612,
     "isActive": true,
     "icon": "trending-up",
-    "imageUrl": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "sebrae-dropshipping",
@@ -3209,7 +3042,8 @@ const localCourses = [
     "reviewsCount": 4434,
     "isActive": true,
     "icon": "trending-up",
-    "imageUrl": "https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "sebrae-customer-success",
@@ -3235,7 +3069,8 @@ const localCourses = [
     "reviewsCount": 4845,
     "isActive": true,
     "icon": "trending-up",
-    "imageUrl": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "saude-mental",
@@ -3261,7 +3096,8 @@ const localCourses = [
     "reviewsCount": 7091,
     "isActive": true,
     "icon": "heart-pulse",
-    "imageUrl": "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "recode-fluencia-ia",
@@ -3287,7 +3123,8 @@ const localCourses = [
     "reviewsCount": 1557,
     "isActive": true,
     "icon": "brain-circuit",
-    "imageUrl": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "react-basico",
@@ -3313,7 +3150,8 @@ const localCourses = [
     "reviewsCount": 2159,
     "isActive": true,
     "icon": "code-2",
-    "imageUrl": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "qualifica-sp-primeiro-emprego",
@@ -3339,7 +3177,8 @@ const localCourses = [
     "reviewsCount": 2379,
     "isActive": true,
     "icon": "compass",
-    "imageUrl": "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "powerpoint-basico",
@@ -3365,7 +3204,8 @@ const localCourses = [
     "reviewsCount": 3803,
     "isActive": true,
     "icon": "graduation-cap",
-    "imageUrl": "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "power-bi",
@@ -3391,7 +3231,8 @@ const localCourses = [
     "reviewsCount": 5858,
     "isActive": true,
     "icon": "bar-chart-3",
-    "imageUrl": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "poca-saude-mental",
@@ -3418,7 +3259,8 @@ const localCourses = [
     "reviewsCount": 3500,
     "isActive": true,
     "icon": "heart-pulse",
-    "imageUrl": "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "planejamento-carreira",
@@ -3444,7 +3286,8 @@ const localCourses = [
     "reviewsCount": 5036,
     "isActive": true,
     "icon": "compass",
-    "imageUrl": "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "orango-personagens",
@@ -3470,7 +3313,8 @@ const localCourses = [
     "reviewsCount": 6078,
     "isActive": true,
     "icon": "palette",
-    "imageUrl": "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "orango-cresca-on-line",
@@ -3496,7 +3340,8 @@ const localCourses = [
     "reviewsCount": 5256,
     "isActive": true,
     "icon": "trending-up",
-    "imageUrl": "https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "oracle-java-explorer",
@@ -3523,7 +3368,8 @@ const localCourses = [
     "reviewsCount": 6100,
     "isActive": true,
     "icon": "code-2",
-    "imageUrl": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "ios-ciberseguranca",
@@ -3549,7 +3395,8 @@ const localCourses = [
     "reviewsCount": 9146,
     "isActive": true,
     "icon": "shield-check",
-    "imageUrl": "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "ifsp-ia-educacao",
@@ -3575,7 +3422,8 @@ const localCourses = [
     "reviewsCount": 8735,
     "isActive": true,
     "icon": "brain-circuit",
-    "imageUrl": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "ifrs-portugues-adicional",
@@ -3601,7 +3449,8 @@ const localCourses = [
     "reviewsCount": 6900,
     "isActive": true,
     "icon": "languages",
-    "imageUrl": "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "hackers-basico",
@@ -3627,7 +3476,8 @@ const localCourses = [
     "reviewsCount": 2981,
     "isActive": true,
     "icon": "shield-check",
-    "imageUrl": "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "git-github",
@@ -3653,7 +3503,8 @@ const localCourses = [
     "reviewsCount": 1748,
     "isActive": true,
     "icon": "code-2",
-    "imageUrl": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "formalizacao-mei",
@@ -3679,7 +3530,8 @@ const localCourses = [
     "reviewsCount": 6680,
     "isActive": true,
     "icon": "trending-up",
-    "imageUrl": "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "financas-empreendedor",
@@ -3705,7 +3557,8 @@ const localCourses = [
     "reviewsCount": 6269,
     "isActive": true,
     "icon": "trending-up",
-    "imageUrl": "https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "escrita-profissional",
@@ -3731,7 +3584,8 @@ const localCourses = [
     "reviewsCount": 8324,
     "isActive": true,
     "icon": "file-text",
-    "imageUrl": "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "escolavirtual-libras",
@@ -3757,7 +3611,8 @@ const localCourses = [
     "reviewsCount": 6489,
     "isActive": true,
     "icon": "accessibility",
-    "imageUrl": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80",
+    "curator": "Moises Souza — Especialista em Empregabilidade & Inclusão | CEO Já Te Contaram PcD?"
   },
   {
     "id": "desenho",
@@ -3783,7 +3638,8 @@ const localCourses = [
     "reviewsCount": 7502,
     "isActive": true,
     "icon": "palette",
-    "imageUrl": "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "cv-javascript",
@@ -3810,7 +3666,8 @@ const localCourses = [
     "reviewsCount": 11200,
     "isActive": true,
     "icon": "code-2",
-    "imageUrl": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "cv-git",
@@ -3837,7 +3694,8 @@ const localCourses = [
     "reviewsCount": 8100,
     "isActive": true,
     "icon": "code-2",
-    "imageUrl": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "comunicacao-profissional",
@@ -3863,7 +3721,8 @@ const localCourses = [
     "reviewsCount": 4625,
     "isActive": true,
     "icon": "file-text",
-    "imageUrl": "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "ciee-google-dados",
@@ -3889,7 +3748,8 @@ const localCourses = [
     "reviewsCount": 1968,
     "isActive": true,
     "icon": "bar-chart-3",
-    "imageUrl": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "ciee-diversidade",
@@ -3915,7 +3775,8 @@ const localCourses = [
     "reviewsCount": 3201,
     "isActive": true,
     "icon": "graduation-cap",
-    "imageUrl": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80",
+    "curator": "Moises Souza — Especialista em Empregabilidade & Inclusão | CEO Já Te Contaram PcD?"
   },
   {
     "id": "ciee-como-falar-bem",
@@ -3941,7 +3802,8 @@ const localCourses = [
     "reviewsCount": 2790,
     "isActive": true,
     "icon": "file-text",
-    "imageUrl": "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "vendas-atendimento",
@@ -3967,7 +3829,8 @@ const localCourses = [
     "reviewsCount": 6543,
     "isActive": true,
     "icon": "trending-up",
-    "imageUrl": "https://images.unsplash.com/photo-1534536281715-e28d76689b4d?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1534536281715-e28d76689b4d?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "validacao-ideia",
@@ -3993,7 +3856,8 @@ const localCourses = [
     "reviewsCount": 6132,
     "isActive": true,
     "icon": "trending-up",
-    "imageUrl": "https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "unasus-autocuidado-literacia",
@@ -4019,7 +3883,8 @@ const localCourses = [
     "reviewsCount": 5530,
     "isActive": true,
     "icon": "heart-pulse",
-    "imageUrl": "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "trabalho-equipe",
@@ -4045,7 +3910,8 @@ const localCourses = [
     "reviewsCount": 4899,
     "isActive": true,
     "icon": "graduation-cap",
-    "imageUrl": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "senar-irrigacao",
@@ -4072,7 +3938,8 @@ const localCourses = [
     "reviewsCount": 3400,
     "isActive": true,
     "icon": "sprout",
-    "imageUrl": "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "seguranca-digital",
@@ -4098,7 +3965,8 @@ const localCourses = [
     "reviewsCount": 4077,
     "isActive": true,
     "icon": "shield-check",
-    "imageUrl": "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "sebrae-startups",
@@ -4124,7 +3992,8 @@ const localCourses = [
     "reviewsCount": 4708,
     "isActive": true,
     "icon": "trending-up",
-    "imageUrl": "https://images.unsplash.com/photo-1559136555-9303baea8ebd?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1559136555-9303baea8ebd?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "sebrae-canva",
@@ -4150,7 +4019,8 @@ const localCourses = [
     "reviewsCount": 6352,
     "isActive": true,
     "icon": "palette",
-    "imageUrl": "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "sebrae-atendimento-inclusivo",
@@ -4176,7 +4046,8 @@ const localCourses = [
     "reviewsCount": 4297,
     "isActive": true,
     "icon": "accessibility",
-    "imageUrl": "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=600&q=80",
+    "curator": "Moises Souza — Especialista em Empregabilidade & Inclusão | CEO Já Te Contaram PcD?"
   },
   {
     "id": "proa-plataforma",
@@ -4202,7 +4073,8 @@ const localCourses = [
     "reviewsCount": 2242,
     "isActive": true,
     "icon": "file-text",
-    "imageUrl": "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "primeiros-socorros",
@@ -4228,7 +4100,8 @@ const localCourses = [
     "reviewsCount": 6954,
     "isActive": true,
     "icon": "heart-pulse",
-    "imageUrl": "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "portfolio-digital",
@@ -4255,7 +4128,8 @@ const localCourses = [
     "reviewsCount": 2100,
     "isActive": true,
     "icon": "code-2",
-    "imageUrl": "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "orango-vender-redes",
@@ -4281,7 +4155,8 @@ const localCourses = [
     "reviewsCount": 5119,
     "isActive": true,
     "icon": "trending-up",
-    "imageUrl": "https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "orango-scrum-kanban",
@@ -4307,7 +4182,8 @@ const localCourses = [
     "reviewsCount": 3475,
     "isActive": true,
     "icon": "briefcase",
-    "imageUrl": "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "orango-design-grafico",
@@ -4333,7 +4209,8 @@ const localCourses = [
     "reviewsCount": 5941,
     "isActive": true,
     "icon": "palette",
-    "imageUrl": "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "networking-efetivo",
@@ -4360,7 +4237,8 @@ const localCourses = [
     "reviewsCount": 1980,
     "isActive": true,
     "icon": "compass",
-    "imageUrl": "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "ms-cybersecurity",
@@ -4387,7 +4265,8 @@ const localCourses = [
     "reviewsCount": 7900,
     "isActive": true,
     "icon": "shield-check",
-    "imageUrl": "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "ms-azure-fundamentals",
@@ -4414,7 +4293,8 @@ const localCourses = [
     "reviewsCount": 19500,
     "isActive": true,
     "icon": "cloud",
-    "imageUrl": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "lideranca-sebrae",
@@ -4440,7 +4320,8 @@ const localCourses = [
     "reviewsCount": 5721,
     "isActive": true,
     "icon": "trending-up",
-    "imageUrl": "https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "ios-suporte-ti",
@@ -4466,7 +4347,8 @@ const localCourses = [
     "reviewsCount": 9009,
     "isActive": true,
     "icon": "trending-up",
-    "imageUrl": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "ifsp-java-logica",
@@ -4492,7 +4374,8 @@ const localCourses = [
     "reviewsCount": 8598,
     "isActive": true,
     "icon": "code-2",
-    "imageUrl": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "ifrs-matematica",
@@ -4519,7 +4402,8 @@ const localCourses = [
     "reviewsCount": 4700,
     "isActive": true,
     "icon": "landmark",
-    "imageUrl": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "ifrs-ingles-6",
@@ -4545,7 +4429,8 @@ const localCourses = [
     "reviewsCount": 6763,
     "isActive": true,
     "icon": "languages",
-    "imageUrl": "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "ifrs-espanhol-1",
@@ -4572,7 +4457,8 @@ const localCourses = [
     "reviewsCount": 3600,
     "isActive": true,
     "icon": "languages",
-    "imageUrl": "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "ifrs-banco-dados",
@@ -4599,7 +4485,8 @@ const localCourses = [
     "reviewsCount": 3900,
     "isActive": true,
     "icon": "bar-chart-3",
-    "imageUrl": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "ia-microsoft",
@@ -4625,7 +4512,8 @@ const localCourses = [
     "reviewsCount": 3255,
     "isActive": true,
     "icon": "brain-circuit",
-    "imageUrl": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "fotografia",
@@ -4651,7 +4539,8 @@ const localCourses = [
     "reviewsCount": 7365,
     "isActive": true,
     "icon": "palette",
-    "imageUrl": "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "fgv-relacoes-inter",
@@ -4678,7 +4567,8 @@ const localCourses = [
     "reviewsCount": 1100,
     "isActive": true,
     "icon": "landmark",
-    "imageUrl": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "fgv-gestao-projetos",
@@ -4705,7 +4595,8 @@ const localCourses = [
     "reviewsCount": 2200,
     "isActive": true,
     "icon": "trending-up",
-    "imageUrl": "https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "fb-seguranca-info",
@@ -4732,7 +4623,8 @@ const localCourses = [
     "reviewsCount": 5200,
     "isActive": true,
     "icon": "shield-check",
-    "imageUrl": "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "fb-html-css",
@@ -4759,7 +4651,8 @@ const localCourses = [
     "reviewsCount": 3900,
     "isActive": true,
     "icon": "code-2",
-    "imageUrl": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "fb-comunicacao-escrita",
@@ -4786,7 +4679,8 @@ const localCourses = [
     "reviewsCount": 4200,
     "isActive": true,
     "icon": "file-text",
-    "imageUrl": "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "evg-etica",
@@ -4813,7 +4707,8 @@ const localCourses = [
     "reviewsCount": 6800,
     "isActive": true,
     "icon": "landmark",
-    "imageUrl": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "espanhol-basico",
@@ -4839,7 +4734,8 @@ const localCourses = [
     "reviewsCount": 8187,
     "isActive": true,
     "icon": "languages",
-    "imageUrl": "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "educacao-financeira",
@@ -4865,7 +4761,8 @@ const localCourses = [
     "reviewsCount": 5310,
     "isActive": true,
     "icon": "calculator",
-    "imageUrl": "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "direitos-trabalhistas",
@@ -4891,7 +4788,8 @@ const localCourses = [
     "reviewsCount": 4488,
     "isActive": true,
     "icon": "landmark",
-    "imageUrl": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "cisco-redes",
@@ -4918,7 +4816,8 @@ const localCourses = [
     "reviewsCount": 8900,
     "isActive": true,
     "icon": "laptop",
-    "imageUrl": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "ciee-producao-textos",
@@ -4944,7 +4843,8 @@ const localCourses = [
     "reviewsCount": 7174,
     "isActive": true,
     "icon": "file-text",
-    "imageUrl": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "ciee-processos-seletivos",
@@ -4970,7 +4870,8 @@ const localCourses = [
     "reviewsCount": 2653,
     "isActive": true,
     "icon": "compass",
-    "imageUrl": "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "ciee-google-suporte-ti",
@@ -4996,7 +4897,8 @@ const localCourses = [
     "reviewsCount": 1831,
     "isActive": true,
     "icon": "laptop",
-    "imageUrl": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "ciee-feedback",
@@ -5022,7 +4924,8 @@ const localCourses = [
     "reviewsCount": 3064,
     "isActive": true,
     "icon": "compass",
-    "imageUrl": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "ciee-accountability",
@@ -5048,7 +4951,8 @@ const localCourses = [
     "reviewsCount": 3886,
     "isActive": true,
     "icon": "briefcase",
-    "imageUrl": "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "carreira-dev",
@@ -5074,7 +4978,8 @@ const localCourses = [
     "reviewsCount": 2433,
     "isActive": true,
     "icon": "compass",
-    "imageUrl": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "b3-investimentos",
@@ -5101,7 +5006,8 @@ const localCourses = [
     "reviewsCount": 8400,
     "isActive": true,
     "icon": "calculator",
-    "imageUrl": "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "api-rest",
@@ -5127,7 +5033,8 @@ const localCourses = [
     "reviewsCount": 2022,
     "isActive": true,
     "icon": "code-2",
-    "imageUrl": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "senai-seguranca",
@@ -5154,7 +5061,8 @@ const localCourses = [
     "reviewsCount": 1350,
     "isActive": true,
     "icon": "landmark",
-    "imageUrl": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "evg-gestao-tempo",
@@ -5181,7 +5089,8 @@ const localCourses = [
     "reviewsCount": 4200,
     "isActive": true,
     "icon": "briefcase",
-    "imageUrl": "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "carta-apresentacao",
@@ -5208,7 +5117,8 @@ const localCourses = [
     "reviewsCount": 3120,
     "isActive": true,
     "icon": "file-text",
-    "imageUrl": "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "unasus-cuidados-paliativos-aps",
@@ -5236,7 +5146,8 @@ const localCourses = [
     "reviewsCount": 3820,
     "isActive": true,
     "icon": "heart-handshake",
-    "imageUrl": "https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "anvisa-biosseguranca-controle-infeccao",
@@ -5264,7 +5175,8 @@ const localCourses = [
     "reviewsCount": 5410,
     "isActive": true,
     "icon": "shield-check",
-    "imageUrl": "https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "avasus-atencao-saude-mulher-prenatal",
@@ -5292,7 +5204,8 @@ const localCourses = [
     "reviewsCount": 4150,
     "isActive": true,
     "icon": "baby",
-    "imageUrl": "https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "fiocruz-vigilancia-epidemiologica-imunizacoes",
@@ -5320,7 +5233,8 @@ const localCourses = [
     "reviewsCount": 6200,
     "isActive": true,
     "icon": "syringe",
-    "imageUrl": "https://images.unsplash.com/photo-1631815589968-fdb09a223b1e?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1631815589968-fdb09a223b1e?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "unasus-acolhimento-recepcao-unidades-saude",
@@ -5348,7 +5262,8 @@ const localCourses = [
     "reviewsCount": 3540,
     "isActive": true,
     "icon": "user-check",
-    "imageUrl": "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "poca-farmacologia-uso-racional-medicamentos",
@@ -5376,7 +5291,8 @@ const localCourses = [
     "reviewsCount": 4210,
     "isActive": true,
     "icon": "pill",
-    "imageUrl": "https://images.unsplash.com/photo-1471864190281-a93a3070b6de?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1471864190281-a93a3070b6de?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "aprendamais-biosseguranca-estetica",
@@ -5405,7 +5321,8 @@ const localCourses = [
     "reviewsCount": 4250,
     "isActive": true,
     "icon": "shield-check",
-    "imageUrl": "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "sebrae-atendimento-gestao-salao-beleza",
@@ -5434,7 +5351,8 @@ const localCourses = [
     "reviewsCount": 3890,
     "isActive": true,
     "icon": "sparkles",
-    "imageUrl": "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "poca-cuidados-pele-cosmetologia",
@@ -5463,7 +5381,8 @@ const localCourses = [
     "reviewsCount": 3120,
     "isActive": true,
     "icon": "flower-2",
-    "imageUrl": "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "evg-boas-praticas-higiene-beleza",
@@ -5492,7 +5411,8 @@ const localCourses = [
     "reviewsCount": 2950,
     "isActive": true,
     "icon": "shield-check",
-    "imageUrl": "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "ifrs-tecnicas-maquiagem-produtos",
@@ -5521,7 +5441,8 @@ const localCourses = [
     "reviewsCount": 3780,
     "isActive": true,
     "icon": "sparkles",
-    "imageUrl": "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "aprendamais-drenagem-massoterapia-estetica",
@@ -5550,7 +5471,8 @@ const localCourses = [
     "reviewsCount": 3490,
     "isActive": true,
     "icon": "heart-pulse",
-    "imageUrl": "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "kultivi-design-sobrancelhas-visagismo",
@@ -5579,7 +5501,8 @@ const localCourses = [
     "reviewsCount": 4120,
     "isActive": true,
     "icon": "scissors",
-    "imageUrl": "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "sebrae-marketing-vendas-beleza-estetica",
@@ -5608,7 +5531,8 @@ const localCourses = [
     "reviewsCount": 4380,
     "isActive": true,
     "icon": "smile",
-    "imageUrl": "https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "fiap-on-big-data-analytics",
@@ -5636,7 +5560,8 @@ const localCourses = [
     "reviewsCount": 2480,
     "isActive": true,
     "icon": "bar-chart-3",
-    "imageUrl": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "fiap-on-blockchain-advanced",
@@ -5664,7 +5589,8 @@ const localCourses = [
     "reviewsCount": 1340,
     "isActive": true,
     "icon": "shield-check",
-    "imageUrl": "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "fiap-on-business-intelligence",
@@ -5692,7 +5618,8 @@ const localCourses = [
     "reviewsCount": 1920,
     "isActive": true,
     "icon": "trending-up",
-    "imageUrl": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "fiap-on-cloud-computing-data-science",
@@ -5720,7 +5647,8 @@ const localCourses = [
     "reviewsCount": 1760,
     "isActive": true,
     "icon": "cloud",
-    "imageUrl": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "fiap-on-cybersecurity",
@@ -5748,7 +5676,8 @@ const localCourses = [
     "reviewsCount": 3150,
     "isActive": true,
     "icon": "shield-check",
-    "imageUrl": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "fiap-on-customer-experience-management",
@@ -5776,7 +5705,8 @@ const localCourses = [
     "reviewsCount": 1410,
     "isActive": true,
     "icon": "briefcase",
-    "imageUrl": "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "fiap-on-design-grafico",
@@ -5804,7 +5734,8 @@ const localCourses = [
     "reviewsCount": 2080,
     "isActive": true,
     "icon": "palette",
-    "imageUrl": "https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "fiap-on-design-thinking",
@@ -5832,7 +5763,8 @@ const localCourses = [
     "reviewsCount": 2650,
     "isActive": true,
     "icon": "compass",
-    "imageUrl": "https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "fiap-on-devops-agile-culture",
@@ -5860,7 +5792,8 @@ const localCourses = [
     "reviewsCount": 2190,
     "isActive": true,
     "icon": "code-2",
-    "imageUrl": "https://images.unsplash.com/photo-1618401471353-b98afee0b2eb?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1618401471353-b98afee0b2eb?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "fiap-on-gestao-infraestrutura-ti",
@@ -5888,7 +5821,8 @@ const localCourses = [
     "reviewsCount": 1620,
     "isActive": true,
     "icon": "laptop",
-    "imageUrl": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "fiap-on-gestao-financeira-empresas",
@@ -5916,7 +5850,8 @@ const localCourses = [
     "reviewsCount": 1540,
     "isActive": true,
     "icon": "calculator",
-    "imageUrl": "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "fiap-on-inteligencia-artificial-computacional",
@@ -5944,7 +5879,8 @@ const localCourses = [
     "reviewsCount": 3420,
     "isActive": true,
     "icon": "brain-circuit",
-    "imageUrl": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "fiap-on-leadership-communication",
@@ -5972,7 +5908,8 @@ const localCourses = [
     "reviewsCount": 1890,
     "isActive": true,
     "icon": "briefcase",
-    "imageUrl": "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "fiap-on-linux-fundamentos",
@@ -6000,7 +5937,8 @@ const localCourses = [
     "reviewsCount": 2740,
     "isActive": true,
     "icon": "code-2",
-    "imageUrl": "https://images.unsplash.com/photo-1629654297299-c8506221ca97?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1629654297299-c8506221ca97?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "fiap-on-java-fundamentos",
@@ -6028,7 +5966,8 @@ const localCourses = [
     "reviewsCount": 2890,
     "isActive": true,
     "icon": "code-2",
-    "imageUrl": "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "fiap-on-marketing-social-media",
@@ -6056,7 +5995,8 @@ const localCourses = [
     "reviewsCount": 1950,
     "isActive": true,
     "icon": "trending-up",
-    "imageUrl": "https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "fiap-on-mobile-marketing",
@@ -6084,7 +6024,8 @@ const localCourses = [
     "reviewsCount": 1380,
     "isActive": true,
     "icon": "trending-up",
-    "imageUrl": "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "fiap-on-python",
@@ -6112,7 +6053,8 @@ const localCourses = [
     "reviewsCount": 4210,
     "isActive": true,
     "icon": "code-2",
-    "imageUrl": "https://images.unsplash.com/photo-1526379095098-d400fd0bf935?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1526379095098-d400fd0bf935?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "fiap-on-solucoes-tecnologicas-emergentes",
@@ -6140,7 +6082,8 @@ const localCourses = [
     "reviewsCount": 1610,
     "isActive": true,
     "icon": "brain-circuit",
-    "imageUrl": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "fiap-on-user-experience-ux",
@@ -6168,7 +6111,8 @@ const localCourses = [
     "reviewsCount": 2370,
     "isActive": true,
     "icon": "palette",
-    "imageUrl": "https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "evg-sei-usar-4",
@@ -6196,7 +6140,8 @@ const localCourses = [
     "reviewsCount": 5840,
     "isActive": true,
     "icon": "landmark",
-    "imageUrl": "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "evg-nova-lei-licitacoes-14133",
@@ -6224,7 +6169,8 @@ const localCourses = [
     "reviewsCount": 4320,
     "isActive": true,
     "icon": "landmark",
-    "imageUrl": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "evg-analise-dados-tomada-decisao",
@@ -6252,7 +6198,8 @@ const localCourses = [
     "reviewsCount": 2910,
     "isActive": true,
     "icon": "bar-chart-3",
-    "imageUrl": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "evg-gestao-conflitos-negociacao",
@@ -6280,7 +6227,8 @@ const localCourses = [
     "reviewsCount": 3670,
     "isActive": true,
     "icon": "briefcase",
-    "imageUrl": "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "evg-design-politicas-publicas",
@@ -6308,7 +6256,8 @@ const localCourses = [
     "reviewsCount": 1850,
     "isActive": true,
     "icon": "compass",
-    "imageUrl": "https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "evg-ia-simplificar-dia-a-dia",
@@ -6336,7 +6285,8 @@ const localCourses = [
     "reviewsCount": 4950,
     "isActive": true,
     "icon": "brain-circuit",
-    "imageUrl": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "evg-boas-praticas-manipulacao-alimentos",
@@ -6364,7 +6314,8 @@ const localCourses = [
     "reviewsCount": 8920,
     "isActive": true,
     "icon": "heart-pulse",
-    "imageUrl": "https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "sicoob-educacao-financeira",
@@ -6391,7 +6342,8 @@ const localCourses = [
     "reviewsCount": 1680,
     "isActive": true,
     "icon": "wallet",
-    "imageUrl": "https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "unova-contas-a-pagar-e-receber",
@@ -6419,7 +6371,8 @@ const localCourses = [
     "reviewsCount": 2340,
     "isActive": true,
     "icon": "receipt",
-    "imageUrl": "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "unova-analise-de-balancos",
@@ -6447,7 +6400,8 @@ const localCourses = [
     "reviewsCount": 1120,
     "isActive": true,
     "icon": "bar-chart-3",
-    "imageUrl": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "primecursos-contabilidade-e-financas",
@@ -6474,7 +6428,8 @@ const localCourses = [
     "reviewsCount": 3100,
     "isActive": true,
     "icon": "calculator",
-    "imageUrl": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "fgv-financas-e-economia-empresarial",
@@ -6502,7 +6457,8 @@ const localCourses = [
     "reviewsCount": 4210,
     "isActive": true,
     "icon": "landmark",
-    "imageUrl": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "infomoney-acoes-e-dividendos",
@@ -6530,7 +6486,8 @@ const localCourses = [
     "reviewsCount": 1850,
     "isActive": true,
     "icon": "trending-up",
-    "imageUrl": "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "einstein-primeiros-socorros-sbv",
@@ -6558,7 +6515,8 @@ const localCourses = [
     "reviewsCount": 3890,
     "isActive": true,
     "icon": "heart-pulse",
-    "imageUrl": "https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "einstein-biosseguranca-infeccoes",
@@ -6585,7 +6543,8 @@ const localCourses = [
     "reviewsCount": 2140,
     "isActive": true,
     "icon": "shield-plus",
-    "imageUrl": "https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "gupy-recrutamento-selecao-estrategico",
@@ -6613,7 +6572,8 @@ const localCourses = [
     "reviewsCount": 5420,
     "isActive": true,
     "icon": "user-check",
-    "imageUrl": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "solides-departamento-pessoal-pratica",
@@ -6641,7 +6601,8 @@ const localCourses = [
     "reviewsCount": 3190,
     "isActive": true,
     "icon": "file-spreadsheet",
-    "imageUrl": "https://images.unsplash.com/photo-1450133064473-71024230f91b?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1450133064473-71024230f91b?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "kultivi-ingles-completo-fluencia",
@@ -6669,7 +6630,8 @@ const localCourses = [
     "reviewsCount": 12800,
     "isActive": true,
     "icon": "languages",
-    "imageUrl": "https://images.unsplash.com/photo-1546410531-bb4caa6b424d?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1546410531-bb4caa6b424d?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "kultivi-espanhol-mercado-trabalho",
@@ -6697,7 +6659,8 @@ const localCourses = [
     "reviewsCount": 4650,
     "isActive": true,
     "icon": "message-square",
-    "imageUrl": "https://images.unsplash.com/photo-1527866959252-deab85ef7d1b?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1527866959252-deab85ef7d1b?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "cruzeiro-do-sul-empreendedorismo-pequenos-negocios",
@@ -6725,7 +6688,8 @@ const localCourses = [
     "reviewsCount": 2780,
     "isActive": true,
     "icon": "lightbulb",
-    "imageUrl": "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   },
   {
     "id": "senar-gestao-sustentavel-agronegocio",
@@ -6753,20 +6717,7 @@ const localCourses = [
     "reviewsCount": 3410,
     "isActive": true,
     "icon": "sprout",
-    "imageUrl": "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=600&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=600&q=80",
+    "curator": "Mateus S. Marrero — Fundador e Responsável Editorial"
   }
 ];
-if (typeof window !== 'undefined') {
-  window.localCourses = localCourses;
-  window.COURSES_DATA = localCourses;
-  window.PORTAL_DATA = {
-    categories: categories,
-    providers: providers,
-    tracks: tracks,
-    courses: localCourses
-  };
-}
-
-if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { categories, providers, tracks, courses: localCourses, localCourses };
-}

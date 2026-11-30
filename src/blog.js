@@ -184,12 +184,12 @@
               <p class="text-xs text-slate-600 line-clamp-3 leading-relaxed mb-4">
                 ${escapeHTML(post.excerpt)}
               </p>
-              <div class="flex items-center justify-between text-[11px] text-slate-400 font-semibold pt-3 border-t border-slate-100">
-                <span class="flex items-center gap-1">
-                  <i data-lucide="user" class="w-3 h-3 text-slate-400"></i>
-                  ${escapeHTML(post.author || 'Equipe Você Pode Tudo')}
+              <div class="flex items-center justify-between text-[11px] text-slate-500 font-semibold pt-3 border-t border-slate-100 gap-2">
+                <span class="flex items-center gap-1.5 min-w-0" title="${escapeHTML(post.author || 'Você Pode Tudo')}">
+                  <i data-lucide="user" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
+                  <span class="truncate">${escapeHTML(post.author || 'Você Pode Tudo')}</span>
                 </span>
-                <span class="inline-flex items-center gap-1 text-[11px] font-bold text-purple-700 bg-purple-50 px-2 py-0.5 rounded-md border border-purple-200 shadow-2xs" title="Total de cliques e leituras registradas">
+                <span class="inline-flex items-center gap-1 text-[11px] font-bold text-purple-700 bg-purple-50 px-2 py-0.5 rounded-md border border-purple-200 shadow-2xs shrink-0" title="Total de cliques e leituras registradas">
                   <i data-lucide="eye" class="w-3 h-3 text-purple-600"></i>
                   ${Number(post.views_count || 0).toLocaleString('pt-BR')} cliques
                 </span>
@@ -557,8 +557,8 @@
       'datePublished': post.created_at || new Date().toISOString(),
       'dateModified': post.created_at || new Date().toISOString(),
       'author': [{
-        '@type': 'Organization',
-        'name': post.author || 'Equipe Você Pode Tudo',
+        '@type': 'Person',
+        'name': post.author || 'Você Pode Tudo',
         'url': 'https://vocepodetudo.com'
       }],
       'publisher': {
@@ -774,7 +774,7 @@
     if (timeEl) {
       timeEl.innerHTML = `<i data-lucide="clock" class="w-3.5 h-3.5"></i> <span>${post.read_time_minutes || 5} min de leitura</span>`;
     }
-    if (authorEl) authorEl.textContent = post.author || 'Equipe Você Pode Tudo';
+    if (authorEl) authorEl.textContent = post.author || 'Você Pode Tudo';
     if (dateEl) dateEl.textContent = post.created_at ? new Date(post.created_at.replace(/-/g, '/')).toLocaleDateString('pt-BR') : 'Publicado recentemente';
     if (viewsEl) {
       viewsEl.innerHTML = `<i data-lucide="eye" class="w-3.5 h-3.5 text-purple-600"></i> <span class="font-black text-purple-700">${Number(post.views_count || 0).toLocaleString('pt-BR')} cliques</span>`;

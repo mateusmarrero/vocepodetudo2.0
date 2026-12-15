@@ -11,7 +11,7 @@
   "theme_color": "#009639",
   "lang": "pt-BR",
   "dir": "ltr",
-  "prefer_related_applications": true,
+  "prefer_related_applications": false,
   "categories": [
     "education",
     "productivity",
@@ -54,7 +54,7 @@
     {
       "name": "Catálogo de Cursos",
       "short_name": "Cursos",
-      "description": "Explorar 174 cursos gratuitos com certificado",
+      "description": "Explorar 538 cursos gratuitos com certificado",
       "url": "/#catalog",
       "icons": [
         {

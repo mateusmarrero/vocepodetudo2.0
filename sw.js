@@ -1,9 +1,9 @@
 /**
- * Service Worker - Você Pode Tudo PWA (v5.39.9)
+ * Service Worker - Você Pode Tudo PWA (v5.40.2)
  * Resiliente, seguro e com expurgo ativo de cache.
  */
 
-const CACHE_NAME = 'vocepodetudo-pwa-v5.39.9';
+const CACHE_NAME = 'vocepodetudo-pwa-v5.40.2';
 
 const PRECACHE_ASSETS = [
   '/',
@@ -36,6 +36,7 @@ const PRECACHE_ASSETS = [
   '/manifest.json',
   '/src/tailwind.css',
   '/src/style.css',
+  '/src/course-cert.js',
   '/src/app.js',
   '/src/curriculo.js',
   '/src/curriculo.css',
@@ -45,6 +46,7 @@ const PRECACHE_ASSETS = [
   '/src/teste-vocacional.js',
   '/src/data/courses.js',
   '/src/data/course_details.js',
+  '/src/data/verified_syllabi.json',
   '/src/data/career_quiz.js',
   '/assets/icon-192.png',
   '/assets/icon-512.png',

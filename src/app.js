@@ -373,6 +373,11 @@
                 return merged;
               })();
           const nextSig = nextCourses.length + ':' + (nextCourses[0]?.id || '') + ':' + (nextCourses[nextCourses.length - 1]?.id || '');
+          if (data.catalogUpdatedAt) {
+            state.catalogUpdatedAt = data.catalogUpdatedAt;
+            const catUpdatedEl = document.getElementById('stat-catalog-updated');
+            if (catUpdatedEl) catUpdatedEl.textContent = `Catálogo: ${data.catalogUpdatedAt}`;
+          }
           state.allCourses = nextCourses;
           if (prevSig !== nextSig) {
             renderCourses();
@@ -444,7 +449,7 @@
         adminBtn.className = 'inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold text-slate-600 hover:text-[#002776] bg-slate-100 hover:bg-slate-200 border border-slate-200 transition-all cursor-pointer shadow-sm';
         adminBtn.title = 'Abrir Painel de Administração em Janela Separada';
       }
-      if (window.lucide) window.lucide.createIcons({ root: adminBtn });
+      if (window.lucide) window.lucide.createIcons({ root: modal });
     }
   }
 
@@ -558,13 +563,29 @@
     return score;
   }
 
-  function getCourseCertStatus(course) {
-    if (!course) return 'none';
-    if (course.certificateStatus === 'free' || course.certificateStatus === 'paid_optional' || course.certificateStatus === 'none') {
-      return course.certificateStatus;
+  function formatCourseVerifiedDateBr(rawDate) {
+    const s = String(rawDate || '').trim();
+    const m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (!m) return '';
+    return `${m[3]}/${m[2]}/${m[1]}`;
+  }
+
+  function getCourseCertMeta(course) {
+    if (typeof window !== 'undefined' && window.VPTCourseCert && typeof window.VPTCourseCert.getCourseCertMeta === 'function') {
+      return window.VPTCourseCert.getCourseCertMeta(course);
     }
-    if (course.hasFreeCertificate) return 'free';
-    return String(course.certificateNote || '').toLowerCase().includes('opcional') ? 'paid_optional' : 'none';
+    throw new Error('VPTCourseCert não carregado');
+  }
+
+  function getCourseCertStatus(course) {
+    return getCourseCertMeta(course).status;
+  }
+
+  function getFilteredCourseTags(course) {
+    if (typeof window !== 'undefined' && window.VPTCourseCert && typeof window.VPTCourseCert.filterCourseTags === 'function') {
+      return window.VPTCourseCert.filterCourseTags(course && course.tags);
+    }
+    return Array.isArray(course && course.tags) ? course.tags : [];
   }
 
   // Mecanismo de Busca e Filtros
@@ -649,59 +670,63 @@
       const safeIcon = escapeHTML(track.icon || 'compass');
 
       return `
-        <button 
-          data-track-id="${escapeHTML(track.id)}"
-          class="track-btn p-3.5 rounded-2xl border-2 text-left transition-all flex flex-col justify-between ${
+        <article
+          class="relative rounded-2xl border-2 text-left transition-all flex flex-col justify-between ${
             isSelected 
-              ? 'bg-[#002776] text-white border-[#ffcc29] shadow-lg scale-102' 
+              ? 'bg-[#002776] text-white border-[#ffcc29] shadow-lg scale-[1.02]' 
               : 'bg-white hover:border-[#009639] border-slate-200 text-slate-800 shadow-sm hover:shadow'
           }"
         >
-          <div>
-            <div class="flex items-center justify-between gap-1 mb-2">
-              <span class="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-md ${
-                isSelected ? 'bg-white/20 text-[#ffcc29]' : 'bg-emerald-50 text-[#00702a] border border-emerald-200'
-              }">
-                <i data-lucide="${safeIcon}" class="w-3.5 h-3.5"></i>
-                <span>Trilha</span>
-              </span>
-              <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${
-                isSelected ? 'bg-white/10 text-white' : 'bg-slate-100 text-slate-600'
-              }">
-                ${safeDuration}
-              </span>
+          <button
+            type="button"
+            data-track-id="${escapeHTML(track.id)}"
+            class="track-btn p-3.5 pb-2 text-left w-full flex-1 flex flex-col justify-between cursor-pointer rounded-t-2xl"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-1 mb-2">
+                <span class="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-md ${
+                  isSelected ? 'bg-white/20 text-[#ffcc29]' : 'bg-emerald-50 text-[#00702a] border border-emerald-200'
+                }">
+                  <i data-lucide="${safeIcon}" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                  <span>Trilha</span>
+                </span>
+                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${
+                  isSelected ? 'bg-white/10 text-white' : 'bg-slate-100 text-slate-600'
+                }">
+                  ${safeDuration}
+                </span>
+              </div>
+              <h3 class="text-xs sm:text-sm font-black leading-tight mb-1 ${isSelected ? 'text-white' : 'text-[#002776]'}">
+                ${safeTitle}
+              </h3>
+              <p class="text-[11px] line-clamp-2 leading-relaxed ${isSelected ? 'text-blue-100' : 'text-slate-500'}">
+                ${safeDesc}
+              </p>
             </div>
-            <h3 class="text-xs sm:text-sm font-black leading-tight mb-1 ${isSelected ? 'text-white' : 'text-[#002776]'}">
-              ${safeTitle}
-            </h3>
-            <p class="text-[11px] line-clamp-2 leading-relaxed ${isSelected ? 'text-blue-100' : 'text-slate-500'}">
-              ${safeDesc}
-            </p>
-          </div>
-          <div class="mt-2.5 pt-2 border-t ${isSelected ? 'border-white/20' : 'border-slate-100'} flex items-center justify-between gap-2 text-[10px] font-bold">
-            <span class="${isSelected ? 'text-[#ffcc29]' : 'text-[#009639]'}">
+          </button>
+          <div class="px-3.5 pb-3 pt-2 border-t ${isSelected ? 'border-white/20' : 'border-slate-100'} flex items-center justify-between gap-2 text-[10px] font-bold">
+            <span class="${isSelected ? 'text-[#ffcc29]' : 'text-[#00702a]'}">
               ${isSelected ? '✓ Trilha Ativa' : 'Iniciar Trilha →'}
             </span>
             <div class="flex items-center gap-1.5">
-              <span class="${isSelected ? 'text-blue-200' : 'text-slate-400'}">
+              <span class="${isSelected ? 'text-blue-200' : 'text-slate-500'}">
                 ${(track.courses || []).length} cursos
               </span>
-              <span
-                role="button"
-                tabindex="0"
+              <button
+                type="button"
                 data-share-track-id="${escapeHTML(track.id)}"
                 data-share-track-title="${safeTitle}"
                 data-share-track-count="${(track.courses || []).length}"
                 data-share-track-duration="${safeDuration}"
-                class="share-quick-track-btn p-1 rounded-lg ${isSelected ? 'bg-white/15 hover:bg-white/25 text-white' : 'bg-slate-100 hover:bg-emerald-50 text-slate-600 hover:text-[#009639]'} transition-colors"
+                class="share-quick-track-btn p-1.5 min-w-[32px] min-h-[32px] inline-flex items-center justify-center rounded-lg ${isSelected ? 'bg-white/15 hover:bg-white/25 text-white' : 'bg-slate-100 hover:bg-emerald-50 text-slate-600 hover:text-[#00702a]'} transition-colors cursor-pointer"
                 title="Compartilhar trilha ${safeTitle}"
                 aria-label="Compartilhar trilha ${safeTitle}"
               >
-                <i data-lucide="share-2" class="w-3 h-3 pointer-events-none"></i>
-              </span>
+                <i data-lucide="share-2" class="w-3 h-3 pointer-events-none" aria-hidden="true"></i>
+              </button>
             </div>
           </div>
-        </button>
+        </article>
       `;
     }).join('');
 
@@ -789,7 +814,7 @@
                 <a 
                   href="/curso/${encodeURIComponent(course.id || '')}" 
                   class="font-bold text-[#009639] hover:underline flex items-center gap-1 flex-shrink-0"
-                  aria-label="Ver página e ementa do curso ${safeTitle}"
+                  aria-label="Ver página e detalhes do curso ${safeTitle}"
                 >
                   <span>Ver Curso</span>
                   <i data-lucide="arrow-right" class="w-3 h-3"></i>
@@ -844,7 +869,7 @@
             </button>
 
             <a
-              href="https://api.whatsapp.com/send?text=${encodeURIComponent(`Olha essa Trilha de Aprendizagem 100% gratuita no Você Pode Tudo: "${track.title}" (${trackCourses.length} cursos com certificado grátis • ${track.duration || '40h'})! Acesse: https://vocepodetudo.com/?trilha=${encodeURIComponent(track.id)}`)}"
+              href="https://api.whatsapp.com/send?text=${encodeURIComponent(`Olha essa Trilha de Aprendizagem com aulas gratuitas no Você Pode Tudo: "${track.title}" (${trackCourses.length} cursos • ${track.duration || '40h'})! Acesse: https://vocepodetudo.com/?trilha=${encodeURIComponent(track.id)}`)}"
               target="_blank"
               rel="noopener noreferrer"
               class="p-3 rounded-xl border border-emerald-300 bg-emerald-50 text-[#00702a] hover:bg-emerald-100 transition-colors flex-shrink-0"
@@ -878,7 +903,7 @@
         const tCount = shareBtn.getAttribute('data-share-track-count') || '0';
         const tDur = shareBtn.getAttribute('data-share-track-duration') || '';
         const trackUrl = `https://vocepodetudo.com/?trilha=${encodeURIComponent(tId)}`;
-        const customText = `Olha essa Trilha de Aprendizagem 100% gratuita no Você Pode Tudo: "${tTitle}" (${tCount} cursos com certificado grátis${tDur ? ' • ' + tDur : ''})! Comece agora: ${trackUrl}`;
+        const customText = `Olha essa Trilha de Aprendizagem com aulas gratuitas no Você Pode Tudo: "${tTitle}" (${tCount} cursos${tDur ? ' • ' + tDur : ''})! Comece agora: ${trackUrl}`;
         openShareModal(tTitle, `Trilha de Aprendizagem • ${tCount} cursos`, trackUrl, customText);
       });
     });
@@ -888,8 +913,8 @@
       shareAllTracksBtn.dataset.bound = '1';
       shareAllTracksBtn.addEventListener('click', () => {
         const tracksUrl = 'https://vocepodetudo.com/?view=tracks';
-        const customText = `Confira as Trilhas de Aprendizagem Guiadas 100% gratuitas com certificado do Você Pode Tudo: ${tracksUrl}`;
-        openShareModal('Trilhas de Aprendizagem Guiadas', 'Roteiros Oficiais Gratuitos • Você Pode Tudo', tracksUrl, customText);
+        const customText = `Confira as Trilhas de Aprendizagem Guiadas com aulas gratuitas no Você Pode Tudo: ${tracksUrl}`;
+        openShareModal('Trilhas de Aprendizagem Guiadas', 'Roteiros de Estudo • Você Pode Tudo', tracksUrl, customText);
       });
     }
 
@@ -1230,23 +1255,53 @@
       }
     }
 
-    // Lazy load fallback caso a ementa ainda não esteja preenchida no DOM
+    // Lazy load fallback e carregamento sob demanda das ementas verificadas reais
     const innerContainer = card.querySelector('.course-expanded-inner');
-    if (shouldExpand && innerContainer && !innerContainer.querySelector('.course-expanded-content')) {
-      const course = (state.allCourses || []).find(c => String(c.id) === String(courseId));
+    const course = (state.allCourses || []).find(c => String(c.id) === String(courseId));
+    const hasVerified = Boolean(course && typeof window.hasCourseVerifiedSyllabus === 'function' && window.hasCourseVerifiedSyllabus(course));
+
+    const renderInnerExpandedContent = () => {
+      if (!innerContainer || !course) return;
       const getDetailsHtmlFn = (typeof getCourseExpandedDetailsHtml === 'function')
         ? getCourseExpandedDetailsHtml
         : (typeof window !== 'undefined' && typeof window.getCourseExpandedDetailsHtml === 'function')
           ? window.getCourseExpandedDetailsHtml
           : null;
-      if (course && getDetailsHtmlFn) {
-        try {
-          const html = getDetailsHtmlFn(course);
-          innerContainer.insertAdjacentHTML('afterbegin', html);
-        } catch (e) {
-          console.warn('[CourseDetails] Erro lazy:', e);
+      if (!getDetailsHtmlFn) return;
+      try {
+        const existing = innerContainer.querySelector('.course-expanded-content');
+        if (existing) existing.remove();
+        innerContainer.insertAdjacentHTML('afterbegin', getDetailsHtmlFn(course));
+        if (window.lucide && detailsContainer) {
+          window.lucide.createIcons({ root: detailsContainer });
         }
+      } catch (e) {
+        console.warn('[CourseDetails] Erro lazy:', e);
       }
+    };
+
+    if (shouldExpand && innerContainer && !innerContainer.querySelector('.course-expanded-content')) {
+      renderInnerExpandedContent();
+    }
+    if (shouldExpand && !state.verifiedSyllabiLoaded && !state.verifiedSyllabiLoadingPromise) {
+      state.verifiedSyllabiLoadingPromise = fetch('./src/data/verified_syllabi.json')
+        .then(r => (r.ok ? r.json() : null))
+        .then(map => {
+          state.verifiedSyllabiLoaded = true;
+          if (map && typeof window.setVerifiedSyllabiMap === 'function') {
+            window.setVerifiedSyllabiMap(map);
+          }
+          if (card.classList.contains('is-expanded')) {
+            renderInnerExpandedContent();
+          }
+        })
+        .catch(() => {
+          state.verifiedSyllabiLoaded = true;
+        });
+    } else if (shouldExpand && state.verifiedSyllabiLoadingPromise && !state.verifiedSyllabiLoaded) {
+      state.verifiedSyllabiLoadingPromise.then(() => {
+        if (card.classList.contains('is-expanded')) renderInnerExpandedContent();
+      });
     }
 
     if (shouldExpand) {
@@ -1257,7 +1312,7 @@
         toggleBtn.classList.remove('bg-slate-100', 'text-slate-800', 'border-slate-300/80');
       }
       if (toggleLabel) {
-        toggleLabel.textContent = 'Recolher Ementa e Detalhes';
+        toggleLabel.textContent = hasVerified ? 'Recolher Ementa e Detalhes' : 'Recolher Detalhes';
       }
       if (detailsContainer) {
         detailsContainer.classList.add('is-open');
@@ -1292,7 +1347,7 @@
         toggleBtn.classList.add('bg-slate-100', 'text-slate-800', 'border-slate-300/80');
       }
       if (toggleLabel) {
-        toggleLabel.textContent = 'Ver Ementa e Detalhes';
+        toggleLabel.textContent = hasVerified ? 'Ver Ementa e Detalhes' : 'Detalhes do curso';
       }
       if (detailsContainer) {
         detailsContainer.classList.remove('is-open');
@@ -1315,31 +1370,21 @@
     const coursePageUrl = `/curso/${encodeURIComponent(course.id)}`;
     const courseCoverImg = escapeHTML(course.imageUrl || 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=600&q=80');
     
-    const certStatus = getCourseCertStatus(course);
-    const certBadge = certStatus === 'free'
-      ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-[#00702a] border border-emerald-300">
-           <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
-           Certificado Gratuito
-         </span>`
-      : certStatus === 'paid_optional'
-        ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-900 border border-amber-300">
-             <i data-lucide="info" class="w-3.5 h-3.5"></i>
-             Aulas Grátis • Cert. Pago
-           </span>`
-        : `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-800 border border-slate-300">
-             <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
-             Sem Certificado (Ouvinte)
-           </span>`;
+    const certMeta = getCourseCertMeta(course);
+    const certStatus = certMeta.status;
+    const certBadge = `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] ${certMeta.badgeClasses}">
+      <i data-lucide="${certMeta.badgeIcon}" class="w-3.5 h-3.5"></i>
+      ${escapeHTML(certMeta.badgeLabel)}
+    </span>`;
 
-    const tagsHtml = (course.tags || []).slice(0, 2).map(tag => `
+    const tagsHtml = getFilteredCourseTags(course).slice(0, 2).map(tag => `
       <span class="inline-block px-2 py-0.5 rounded-md text-[10px] font-semibold bg-slate-100 text-slate-700 border border-slate-200">
         #${escapeHTML(tag)}
       </span>
     `).join('');
 
     const deepLinkUrl = `https://vocepodetudo.com/?curso=${encodeURIComponent(course.id)}`;
-    const shareCertPart = certStatus === 'free' ? ' e certificado grátis' : '';
-    const shareMsg = `Olha esse curso gratuito que encontrei no Você Pode Tudo: "${safeTitle}" (${safeProvider}) com ${course.workloadHours}h${shareCertPart}! Acesse: ${deepLinkUrl}`;
+    const shareMsg = `Olha esse ${certMeta.shareSentence} que encontrei no Você Pode Tudo: "${safeTitle}" (${safeProvider}) com ${course.workloadHours}h! Acesse: ${deepLinkUrl}`;
     const directWhatsappUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareMsg)}`;
 
     let expandedDetailsInnerHtml = '';
@@ -1357,6 +1402,16 @@
       }
     }
 
+    const hasVerifiedSyllabus = (typeof window !== 'undefined' && typeof window.hasCourseVerifiedSyllabus === 'function')
+      ? window.hasCourseVerifiedSyllabus(course)
+      : false;
+    const expandBtnText = hasVerifiedSyllabus
+      ? (isExpanded ? 'Recolher Ementa e Detalhes' : 'Ver Ementa e Detalhes')
+      : (isExpanded ? 'Recolher Detalhes' : 'Detalhes do curso');
+    const expandBtnTitle = hasVerifiedSyllabus
+      ? 'Ver módulos da ementa e detalhes deste curso'
+      : 'Ver detalhes factuais e link oficial deste curso';
+
     return `
       <article 
         class="course-card animate-fade-in-up flex flex-col justify-between bg-white dark:bg-slate-800/95 border border-slate-200/90 dark:border-slate-700/80 rounded-2xl p-4 sm:p-5 shadow-xs hover:shadow-xl hover:border-[#009639] hover:-translate-y-1 transition-all duration-200 relative group cursor-pointer ${isExpanded ? 'is-expanded' : ''}" 
@@ -1368,7 +1423,7 @@
       >
         <div>
           <!-- Capa do Curso com Imagem em Alta Resolução & Lazy Loading -->
-          <a href="${coursePageUrl}" class="block relative w-full aspect-video rounded-xl overflow-hidden bg-slate-100 mb-3.5 border border-slate-200 shadow-2xs group-hover:shadow-md transition-all cursor-pointer" title="Ver página e ementa do curso ${safeTitle}">
+          <a href="${coursePageUrl}" class="block relative w-full aspect-video rounded-xl overflow-hidden bg-slate-100 mb-3.5 border border-slate-200 shadow-2xs group-hover:shadow-md transition-all cursor-pointer" title="${hasVerifiedSyllabus ? 'Ver página e ementa do curso' : 'Ver página e detalhes do curso'} ${safeTitle}">
             <img 
               src="${courseCoverImg}" 
               alt="${safeTitle}" 
@@ -1459,8 +1514,10 @@
             </span>
             <span class="text-slate-300">•</span>
             <span class="inline-flex items-center gap-1 font-bold text-[#00702a]">
-              <i data-lucide="shield-check" class="w-3.5 h-3.5 text-[#009639]"></i>
-              ${(course.realReviewsCount && course.realReviewsCount > 0 && course.rating) ? (course.rating.toFixed(1) + ' (' + course.realReviewsCount + ')') : 'Verificado'}
+              <i data-lucide="${course.verifiedAt ? 'shield-check' : 'layers'}" class="w-3.5 h-3.5 text-[#009639]"></i>
+              ${(course.realReviewsCount && course.realReviewsCount > 0 && course.rating)
+                ? (course.rating.toFixed(1) + ' (' + course.realReviewsCount + ')')
+                : (formatCourseVerifiedDateBr(course.verifiedAt) ? ('Verif. ' + formatCourseVerifiedDateBr(course.verifiedAt)) : 'Curadoria')}
             </span>
           </div>
 
@@ -1471,18 +1528,18 @@
             </div>
           </div>
 
-          <!-- Botão Intuitivo de Expansão de Ementa & Detalhes -->
+          <!-- Botão Intuitivo de Expansão (Ementa somente quando verificada; caso contrário Detalhes do curso) -->
           <button 
             type="button"
             class="toggle-course-details-btn w-full mb-3 py-2 px-3 rounded-xl font-bold text-xs ${isExpanded ? 'bg-emerald-50 text-[#00702a] border-emerald-300' : 'bg-slate-100 hover:bg-slate-200 text-slate-800 border-slate-300/80'} border flex items-center justify-between transition-all group/toggle cursor-pointer"
             aria-expanded="${isExpanded ? 'true' : 'false'}"
             aria-controls="course-details-${escapeHTML(course.id)}"
             data-course-id="${escapeHTML(course.id)}"
-            title="Ver ementa, pré-requisitos e informações de certificação"
+            title="${expandBtnTitle}"
           >
             <span class="flex items-center gap-1.5 font-bold pointer-events-none">
               <span class="inline-flex items-center justify-center"><i data-lucide="list-checks" class="w-3.5 h-3.5 text-[#009639]"></i></span>
-              <span class="toggle-btn-label">${isExpanded ? 'Recolher Ementa e Detalhes' : 'Ver Ementa e Detalhes'}</span>
+              <span class="toggle-btn-label">${expandBtnText}</span>
             </span>
             <i data-lucide="chevron-down" class="toggle-chevron w-4 h-4 text-slate-500 group-hover/toggle:text-slate-900 pointer-events-none transition-transform duration-300"></i>
           </button>
@@ -1528,12 +1585,12 @@
           </div>
         </div>
 
-        <!-- Contêiner Expansível com Ementa e Detalhes Ricos -->
+        <!-- Contêiner Expansível de Detalhes / Ementa -->
         <div 
           id="course-details-${escapeHTML(course.id)}" 
           class="course-expanded-details ${isExpanded ? 'is-open' : ''}" 
           role="region" 
-          aria-label="Ementa e detalhes do curso ${safeTitle}" 
+          aria-label="${hasVerifiedSyllabus ? 'Ementa e detalhes do curso' : 'Detalhes do curso'} ${safeTitle}" 
           aria-hidden="${isExpanded ? 'false' : 'true'}"
         >
           <div class="course-expanded-inner">
@@ -1548,7 +1605,7 @@
                 data-course-title="${safeTitle}"
                 data-course-provider="${safeProvider}"
                 data-course-category="${escapeHTML(course.category || 'Geral')}"
-                aria-label="Ver página com ementa e acesso ao curso ${safeTitle}"
+                aria-label="Ver página e acesso ao curso ${safeTitle}"
               >
                 <span>Acessar Página do Curso</span>
                 <i data-lucide="arrow-right" class="w-3 h-3 group-hover/cta:translate-x-0.5 transition-transform"></i>
@@ -1909,34 +1966,6 @@
   }
 
   // Renderizar Cards de Cursos no Catálogo com Carregamento Progressivo Suave
-  
-  function createInFeedCourseAdHtml(index) {
-    return `
-      <div class="course-card course-ad-card bg-slate-50 dark:bg-slate-800/80 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-5 flex flex-col justify-between items-center text-center overflow-hidden min-h-[340px] transition-all hover:shadow-md">
-        <div class="w-full flex items-center justify-between text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2">
-          <span>Parceiro Educacional</span>
-          <span class="px-2 py-0.5 rounded-md bg-amber-100 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 font-black">Patrocinado</span>
-        </div>
-        <div class="w-full flex-1 flex flex-col items-center justify-center py-2 overflow-hidden">
-          <ins class="adsbygoogle"
-               style="display:block; text-align:center; min-width:250px; min-height:280px;"
-               data-ad-layout="in-article"
-               data-ad-format="fluid"
-               data-ad-client="ca-pub-9421145457118515"
-               data-ad-slot="1234567890"></ins>
-          <div class="ad-fallback text-xs text-slate-500 dark:text-slate-400 font-semibold mt-3 max-w-xs">
-            Apoie o portal gratuito Você Pode Tudo conhecendo os cursos recomendados por nossos parceiros!
-          </div>
-        </div>
-        <div class="w-full pt-3 border-t border-slate-200 dark:border-slate-700/60 flex items-center justify-center gap-2">
-          <a href="curriculo" class="inline-flex items-center gap-1 text-xs font-black text-[#002776] dark:text-blue-400 hover:underline">
-            <i data-lucide="award" class="w-3.5 h-3.5"></i>
-            <span>Destaque seu currículo hoje</span>
-          </a>
-        </div>
-      </div>
-    `;
-  }
 
   let resultsHighlightTimer = null;
   function renderResultsCountHeader(visibleCount, totalFiltered, highlightChange = false) {
@@ -2197,6 +2226,12 @@ function renderCourses(resetPagination = true) {
       else if (status === 'paid_optional') paidOptionalCount += 1;
       else auditedCount += 1;
     });
+
+    const catUpdatedEl = document.getElementById('stat-catalog-updated');
+    const updatedDate = state.catalogUpdatedAt || (window.PORTAL_DATA && window.PORTAL_DATA.catalogUpdatedAt) || '';
+    if (catUpdatedEl && updatedDate) {
+      catUpdatedEl.textContent = `Catálogo: ${updatedDate}`;
+    }
 
     if (totalCoursesEl) animateNumericText(totalCoursesEl, total);
     if (totalProvidersEl) animateNumericText(totalProvidersEl, uniqueProviders.size);
@@ -2654,16 +2689,15 @@ function renderCourses(resetPagination = true) {
         const course = (state.allCourses || []).find(c => c.id === stepDef.id) || {
           id: stepDef.id,
           title: stepDef.label,
-          provider: 'Instituição Parceira Oficial',
+          provider: 'Instituição Ofertante',
           workloadHours: 20,
           hasFreeCertificate: true,
-          certificateNote: 'Certificado 100% Gratuito',
+          certificateStatus: 'free',
           url: 'https://vocepodetudo.com'
         };
 
-        const certBadge = course.hasFreeCertificate 
-          ? '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-black bg-emerald-100 text-[#00702a] border border-emerald-300"><i data-lucide="award" class="w-3 h-3"></i> Certificado 100% Gratuito</span>'
-          : '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-black bg-blue-100 text-[#002776] border border-blue-200"><i data-lucide="book-open" class="w-3 h-3"></i> Modo Ouvinte Gratuito</span>';
+        const certMeta = getCourseCertMeta(course);
+        const certBadge = `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] ${certMeta.badgeClasses}"><i data-lucide="${certMeta.badgeIcon}" class="w-3 h-3"></i> ${escapeHTML(certMeta.badgeLabel)}</span>`;
 
         return `
           <div class="bg-white border-2 border-slate-200 hover:border-[#009639] rounded-2xl p-4 sm:p-5 shadow-xs transition-all flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
@@ -2692,9 +2726,9 @@ function renderCourses(resetPagination = true) {
                     <span>${course.workloadHours} horas</span>
                   </span>
                   <span>•</span>
-                  <span class="text-[#009639] font-black flex items-center gap-1">
-                    <i data-lucide="check-circle" class="w-3.5 h-3.5"></i>
-                    <span>100% Gratuito</span>
+                  <span class="${certMeta.badgeTextClass} font-black flex items-center gap-1">
+                    <i data-lucide="${certMeta.badgeIcon}" class="w-3.5 h-3.5"></i>
+                    <span>${escapeHTML(certMeta.cardCostLabel)}</span>
                   </span>
                 </div>
               </div>
@@ -2742,9 +2776,11 @@ function renderCourses(resetPagination = true) {
       }).slice(0, 6);
 
       if (matchingRelated.length === 0) {
-        relatedContainer.innerHTML = `<div class="col-span-full py-4 text-center text-xs text-slate-500 font-medium">Os 5 cursos oficiais acima compõem a seleção principal para esta área.</div>`;
+        relatedContainer.innerHTML = `<div class="col-span-full py-4 text-center text-xs text-slate-500 font-medium">Os 5 cursos acima compõem a seleção principal para esta área.</div>`;
       } else {
-        relatedContainer.innerHTML = matchingRelated.map(c => `
+        relatedContainer.innerHTML = matchingRelated.map(c => {
+          const relMeta = getCourseCertMeta(c);
+          return `
           <div class="bg-white border border-slate-200 hover:border-[#002776] rounded-2xl p-4 shadow-2xs transition-all flex flex-col justify-between">
             <div class="space-y-2 mb-3">
               <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded bg-blue-50 text-[#002776] border border-blue-200 inline-block">
@@ -2758,7 +2794,7 @@ function renderCourses(resetPagination = true) {
               </p>
             </div>
             <div class="flex items-center justify-between pt-2 border-t border-slate-100 text-xs">
-              <span class="font-bold text-[#009639]">${c.workloadHours}h • 100% Grátis</span>
+              <span class="font-bold ${relMeta.badgeTextClass}">${c.workloadHours}h • ${escapeHTML(relMeta.cardCostLabel)}</span>
               <a 
                 href="/curso/${encodeURIComponent(c.id)}" 
                 class="font-black text-[#002776] hover:underline flex items-center gap-1"
@@ -2771,7 +2807,8 @@ function renderCourses(resetPagination = true) {
               </a>
             </div>
           </div>
-        `).join('');
+        `;
+        }).join('');
       }
     }
 
@@ -2823,8 +2860,7 @@ function renderCourses(resetPagination = true) {
 
   function openCareerExploreModal() {
     if (!window.CAREER_QUIZ) return;
-    const modal = document.getElementById('career-explore-modal',
-          'takedown-modal');
+    const modal = document.getElementById('career-explore-modal');
     const gridEl = document.getElementById('career-explore-grid');
     if (!modal || !gridEl) return;
 
@@ -3173,6 +3209,7 @@ function renderCourses(resetPagination = true) {
         }
 
         // 2. Fallback Local caso o servidor não esteja ativo
+        const newCertMeta = getCourseCertMeta({ hasFreeCertificate: certFree });
         const newCourse = {
           id: 'admin-' + Date.now(),
           title: title,
@@ -3181,13 +3218,14 @@ function renderCourses(resetPagination = true) {
           providerColor: 'bg-emerald-50 text-emerald-900 border-emerald-300 font-black',
           category: category,
           categoryName: category,
-          description: desc || 'Curso oficial catalogado pela moderação do portal Você Pode Tudo.',
+          description: desc || 'Curso catalogado pela curadoria do portal Você Pode Tudo.',
           url: safeUrl,
           workloadHours: workload,
-          hasFreeCertificate: certFree,
-          certificateNote: certFree ? 'Certificado 100% Gratuito' : 'Modo Ouvinte Gratuito',
+          hasFreeCertificate: newCertMeta.hasFreeCertificate,
+          certificateStatus: newCertMeta.status,
+          certificateNote: newCertMeta.defaultNote,
           level: level,
-          tags: ['Oficial', 'Novo', provider],
+          tags: ['Novo', provider],
           featured: true,
           rating: 0,
           reviewsCount: 0
@@ -5438,7 +5476,7 @@ function renderCourses(resetPagination = true) {
           <head>
             <meta charset="UTF-8">
             <title>Dossiê Oficial de Audiência & Mídia Kit — Você Pode Tudo</title>
-            <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css">
+            <link rel="stylesheet" href="/src/tailwind.css">
             <style>
               body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: 30px; color: #0f172a; }
               @media print {
@@ -6709,7 +6747,7 @@ function renderCourses(resetPagination = true) {
           <head>
             <meta charset="UTF-8">
             <title>Histórico e Comprovante de Capacitação — ${escapeHTML(s.name)}</title>
-            <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css">
+            <link rel="stylesheet" href="/src/tailwind.css">
             <style>
               body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: 40px; color: #0f172a; }
               @media print {
@@ -7642,7 +7680,7 @@ function renderCourses(resetPagination = true) {
       document.getElementById('btn-reconfigure-schedule')?.classList.remove('hidden');
       document.getElementById('btn-print-schedule')?.classList.remove('hidden');
       updateScheduleProgress();
-      if (window.lucide) window.lucide.createIcons({ root: adminBtn });
+      if (window.lucide) window.lucide.createIcons({ root: modal });
     });
 
     document.getElementById('btn-reconfigure-schedule')?.addEventListener('click', () => {

@@ -204,9 +204,9 @@ if (!$post) {
       <title><?= htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8') ?></title>
       <meta name="robots" content="noindex, follow">
   <!-- Tailwind CSS Pré-compilado (Performance Máxima) -->
-  <link rel="stylesheet" href="/src/tailwind.css?v=5.21.5">
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.40.0">
       <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-      <link rel="stylesheet" href="/src/style.css?v=5.31.7">
+      <link rel="stylesheet" href="/src/style.css?v=5.40.0">
     </head>
     <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between antialiased">
   <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#ffcc29] focus:text-slate-950 focus:font-black focus:rounded-xl focus:shadow-2xl focus:outline-none focus:ring-4 focus:ring-blue-600">Ir para o conteúdo principal</a>
@@ -669,13 +669,13 @@ if ($isPreview) {
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
 
   <!-- Tailwind CSS Pré-compilado (Performance Máxima) -->
-  <link rel="stylesheet" href="/src/tailwind.css?v=5.21.5">
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.40.0">
 
   <!-- Lucide Icons -->
   <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
   <!-- Estilos Globais -->
-  <link rel="stylesheet" href="/src/style.css?v=5.31.7">
+  <link rel="stylesheet" href="/src/style.css?v=5.40.0">
 
   <!-- Estilos Ricos de Leitura Tipográfica e Impressão -->
   <style>
@@ -1076,7 +1076,7 @@ if ($isPreview) {
         <img src="/assets/logo-icon.png" alt="Logo Oficial Você Pode Tudo" width="36" height="36" class="h-8 sm:h-9 w-auto object-contain drop-shadow-xs group-hover:scale-105 transition-transform flex-shrink-0">
         <div class="flex flex-col">
           <span class="text-base sm:text-lg font-black tracking-tight leading-none text-slate-900 group-hover:text-[#009639] transition-colors">
-            Você<span class="text-[#009639]">Pode</span><span class="text-[#ffcc29]">Tudo</span>
+            Você<span class="text-[#009639]">Pode</span><span class="text-[#d97706]">Tudo</span>
           </span>
           <span class="text-[9px] uppercase font-bold tracking-wider text-slate-400">
             Cursos & Oportunidades
@@ -1107,7 +1107,7 @@ if ($isPreview) {
 
   <!-- Conteúdo Principal do Artigo -->
   <main id="main-content" tabindex="-1" class="flex-1 py-8 px-4 sm:px-6">
-    <article class="max-w-4xl mx-auto bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden p-6 sm:p-10">
+    <article class="max-w-3xl mx-auto bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden p-6 sm:p-10">
 
       <!-- Breadcrumbs Estruturados -->
       <nav aria-label="Breadcrumb" class="mb-6 text-xs text-slate-500 flex items-center gap-1.5 flex-wrap">

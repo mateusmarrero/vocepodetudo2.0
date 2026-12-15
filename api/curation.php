@@ -195,7 +195,8 @@ switch ($action) {
         } else {
             $hasFreeCert = !empty($courseData['hasFreeCertificate']) || !empty($courseData['certificate']);
         }
-        $certNote = trim($inputData['certificateNote'] ?? ($hasFreeCert ? 'Certificado Oficial Gratuito' : 'Modo Ouvinte Gratuito'));
+        $certMetaCur = vptGetCourseCertMeta(['hasFreeCertificate' => (bool)$hasFreeCert]);
+        $certNote = trim($inputData['certificateNote'] ?? $certMetaCur['defaultNote']);
         $level = trim($inputData['level'] ?? $courseData['level'] ?? 'Iniciante');
         $desc = trim($inputData['description'] ?? $courseData['description'] ?? '');
         $featured = !empty($inputData['featured']) ? 1 : 0;
@@ -210,9 +211,10 @@ switch ($action) {
 
         $providerTag = mb_substr($provider, 0, 15);
         $providerColor = $courseData['providerColor'] ?? 'bg-slate-50 text-slate-800 border-slate-300 font-black';
-        $tags = isset($inputData['tags']) && is_array($inputData['tags']) 
-            ? $inputData['tags'] 
-            : ($courseData['tags'] ?? ['Oficial', $provider]);
+        $rawTags = isset($inputData['tags']) && is_array($inputData['tags'])
+            ? $inputData['tags']
+            : ($courseData['tags'] ?? ['Novo', $provider]);
+        $tags = vptStripOfficialTags($rawTags);
         $tagsJson = json_encode($tags, JSON_UNESCAPED_UNICODE);
 
         $pdo = function_exists('tryGetDBConnection') ? tryGetDBConnection() : null;

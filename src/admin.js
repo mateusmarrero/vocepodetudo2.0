@@ -594,7 +594,8 @@
 
     window.switchAdminTab = function(tabId, sectionId) {
       const btn = document.getElementById(tabId);
-      if (!btn) return;
+      const sectionEl = document.getElementById(sectionId);
+      if (!btn && !sectionEl) return;
 
       // Remover classe ativa de todos no Desktop
       document.querySelectorAll('.tab-nav-btn').forEach(b => {
@@ -602,12 +603,15 @@
         b.classList.add('text-slate-700', 'hover:text-[#002776]', 'hover:bg-white');
       });
 
-      // Adicionar classe ativa ao botão clicado no Desktop
-      btn.classList.add('bg-[#002776]', 'text-white', 'shadow-sm');
-      btn.classList.remove('text-slate-700', 'hover:text-[#002776]', 'hover:bg-white');
+      // Adicionar classe ativa ao botão clicado no Desktop (se existir)
+      if (btn) {
+        btn.classList.add('bg-[#002776]', 'text-white', 'shadow-sm');
+        btn.classList.remove('text-slate-700', 'hover:text-[#002776]', 'hover:bg-white');
+      }
 
       // Atualizar Módulo Selecionado no botão do Hambúrguer Mobile
-      const tabName = btn.querySelector('span')?.textContent || 'Módulo';
+      const mobileItem = document.querySelector(`.admin-mobile-tab-item[data-target-tab="${tabId}"]`);
+      const tabName = btn?.querySelector('span')?.textContent || mobileItem?.querySelector('span')?.textContent || 'Módulo';
       const mobileCurrentNameEl = document.getElementById('admin-mobile-current-tab-name');
       if (mobileCurrentNameEl) {
         mobileCurrentNameEl.textContent = tabName;
@@ -763,37 +767,6 @@
         }
       });
     });
-
-    // Botão de Logout Mobile
-    if (mobileLogoutBtn) {
-      mobileLogoutBtn.addEventListener('click', () => {
-        document.getElementById('panel-logout-btn')?.click();
-      });
-    }
-    // Função Global para Abrir/Fechar Menu Hambúrguer Mobile
-    window.toggleAdminMobileMenu = function(forceClose) {
-      const drawer = document.getElementById('admin-mobile-nav-drawer');
-      const chevron = document.getElementById('admin-mobile-chevron');
-      const menuIcon = document.getElementById('admin-mobile-menu-icon');
-      const btn = document.getElementById('admin-mobile-menu-toggle-btn');
-      if (!drawer) return;
-
-      if (forceClose === true) {
-        drawer.classList.add('hidden');
-        if (btn) btn.setAttribute('aria-expanded', 'false');
-        if (chevron) chevron.style.transform = 'rotate(0deg)';
-        if (menuIcon) menuIcon.setAttribute('data-lucide', 'menu');
-      } else {
-        const willOpen = drawer.classList.contains('hidden');
-        drawer.classList.toggle('hidden');
-        if (btn) btn.setAttribute('aria-expanded', willOpen);
-        if (chevron) chevron.style.transform = willOpen ? 'rotate(180deg)' : 'rotate(0deg)';
-        if (menuIcon) menuIcon.setAttribute('data-lucide', willOpen ? 'x' : 'menu');
-      }
-
-      if (window.syncAdminMobileBadges) window.syncAdminMobileBadges();
-      if (window.lucide) window.lucide.createIcons();
-    };
 
     // Botão de Logout Mobile
     if (mobileLogoutBtn) {
@@ -1488,9 +1461,10 @@
 
         <!-- Certificado -->
         <td class="py-3 px-4 whitespace-nowrap">
-          <span class="px-2 py-0.5 rounded-md text-[10px] font-black uppercase ${c.hasFreeCertificate ? 'bg-emerald-100 text-[#00702a]' : 'bg-slate-100 text-slate-600'}">
-            ${c.hasFreeCertificate ? '100% Gratuito' : 'Modo Ouvinte'}
-          </span>
+          ${(() => {
+            const certMeta = (window.VPTCourseCert && window.VPTCourseCert.getCourseCertMeta(c)) || { badgeClasses: 'bg-slate-100 text-slate-600', badgeLabel: c.hasFreeCertificate ? 'Certificado Gratuito' : 'Modo Ouvinte' };
+            return `<span class="px-2 py-0.5 rounded-md text-[10px] font-black uppercase ${certMeta.badgeClasses}">${escapeHTML(certMeta.badgeLabel)}</span>`;
+          })()}
         </td>
 
         <!-- Ações -->

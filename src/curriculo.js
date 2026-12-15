@@ -1904,10 +1904,10 @@
               Recomendado para lojas de roupas, comércio, vendas, recepção e atendimento.
             </p>
             <div class="flex items-center gap-2 flex-wrap">
-              <label class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-50 text-[#009B3A] hover:bg-emerald-100 border border-emerald-200 cursor-pointer inline-flex items-center gap-1.5 transition-colors shadow-2xs">
-                <i data-lucide="${d.foto ? 'refresh-cw' : 'camera'}" class="w-3.5 h-3.5"></i>
+              <label class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-50 text-[#00702a] hover:bg-emerald-100 border border-emerald-200 cursor-pointer inline-flex items-center gap-1.5 transition-colors shadow-2xs focus-within:ring-2 focus-within:ring-[#009639]">
+                <i data-lucide="${d.foto ? 'refresh-cw' : 'camera'}" class="w-3.5 h-3.5" aria-hidden="true"></i>
                 <span>${d.foto ? 'Trocar Foto' : 'Adicionar Foto'}</span>
-                <input type="file" id="input-foto" accept="image/png, image/jpeg, image/webp" class="hidden" onchange="window.cvApp.handlePhotoUpload(this)">
+                <input type="file" id="input-foto" accept="image/png, image/jpeg, image/webp" class="sr-only" onchange="window.cvApp.handlePhotoUpload(this)">
               </label>
               ${d.foto ? `
                 <button type="button" onclick="window.cvApp.removePhoto()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold text-rose-600 hover:bg-rose-50 border border-rose-200 inline-flex items-center gap-1 transition-colors cursor-pointer">

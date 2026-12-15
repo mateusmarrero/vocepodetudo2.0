@@ -116,11 +116,28 @@ if (!$course && !empty($courseId)) {
     }
 }
 
-// Se o curso ainda não tiver imageUrl ou veio do MySQL sem imagem, associar do cache
-if ($course && empty($course['imageUrl'])) {
+// Enriquecer dados canônicos (imagem, certificateStatus, certificateNote, categoryName) a partir do catálogo cache/seed
+if ($course) {
     foreach ($allCourses as $c) {
-        if ($c['id'] === $course['id'] && !empty($c['imageUrl'])) {
-            $course['imageUrl'] = $c['imageUrl'];
+        if ($c['id'] === $course['id']) {
+            if (empty($course['imageUrl']) && !empty($c['imageUrl'])) {
+                $course['imageUrl'] = $c['imageUrl'];
+            }
+            if (empty($course['certificateStatus']) && !empty($c['certificateStatus'])) {
+                $course['certificateStatus'] = $c['certificateStatus'];
+            }
+            if (!empty($c['certificateNote'])) {
+                $course['certificateNote'] = $c['certificateNote'];
+            }
+            if (isset($c['hasFreeCertificate'])) {
+                $course['hasFreeCertificate'] = (bool)$c['hasFreeCertificate'];
+            }
+            if (empty($course['categoryName']) && !empty($c['categoryName'])) {
+                $course['categoryName'] = $c['categoryName'];
+            }
+            if (!isset($course['verifiedAt']) && !empty($c['verifiedAt'])) {
+                $course['verifiedAt'] = $c['verifiedAt'];
+            }
             break;
         }
     }
@@ -159,7 +176,7 @@ if (!$course) {
       <meta name="robots" content="noindex, follow">
       <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-icon.png">
   <!-- Tailwind CSS Pré-compilado (Performance Máxima) -->
-  <link rel="stylesheet" href="/src/tailwind.css?v=5.21.5">
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.40.0">
       <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     </head>
     <body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col justify-between">
@@ -220,22 +237,15 @@ $category = htmlspecialchars((string)($course['categoryName'] ?? $course['catego
 $description = htmlspecialchars((string)$course['description'], ENT_QUOTES, 'UTF-8');
 $workload = (int)($course['workloadHours'] ?? 20);
 $level = htmlspecialchars((string)($course['level'] ?? 'Iniciante'), ENT_QUOTES, 'UTF-8');
-$rawCertStatus = (string)($course['certificateStatus'] ?? '');
-if (in_array($rawCertStatus, ['free', 'paid_optional', 'none'], true)) {
-    $certStatus = $rawCertStatus;
-} elseif (!empty($course['hasFreeCertificate'])) {
-    $certStatus = 'free';
-} else {
-    $noteLower = mb_strtolower((string)($course['certificateNote'] ?? ''), 'UTF-8');
-    $certStatus = (strpos($noteLower, 'opcional') !== false || strpos($noteLower, 'pago') !== false) ? 'paid_optional' : 'none';
-}
-$hasCert = ($certStatus === 'free');
-$defaultCertNote = $certStatus === 'free'
-    ? 'Certificado gratuito incluso'
-    : ($certStatus === 'paid_optional'
-        ? 'Aulas gratuitas • Certificado opcional pago na plataforma'
-        : 'Sem certificado (modo ouvinte gratuito)');
-$certNote = htmlspecialchars((string)($course['certificateNote'] ?? $defaultCertNote), ENT_QUOTES, 'UTF-8');
+$certMeta = vptGetCourseCertMeta($course);
+$certStatus = $certMeta['status'];
+$hasCert = $certMeta['hasFreeCertificate'];
+$verifiedAtIso = vptNormalizeVerifiedIso($course['verifiedAt'] ?? null);
+$verifiedDateBr = vptFormatCourseVerifiedDate($course['verifiedAt'] ?? null);
+$certNote = htmlspecialchars((string)($course['certificateNote'] ?? $certMeta['defaultNote']), ENT_QUOTES, 'UTF-8');
+$seoPageTitle = htmlspecialchars(vptFormatCoursePageTitle((string)$course['title'], (string)($course['providerTag'] ?? $course['provider']), $certMeta), ENT_QUOTES, 'UTF-8');
+$seoSocialTitle = htmlspecialchars(vptFormatCourseSocialTitle((string)$course['title'], (string)$course['provider'], $certMeta), ENT_QUOTES, 'UTF-8');
+$seoMetaDescription = htmlspecialchars(vptFormatCourseMetaDescription((string)$course['title'], $workload, (string)$course['provider'], $certMeta), ENT_QUOTES, 'UTF-8');
 $realRatingEntry = null;
 $ratingsCacheFile = __DIR__ . '/api/cache_ratings.json';
 if (file_exists($ratingsCacheFile)) {
@@ -259,19 +269,17 @@ $rating = $hasRealRating ? number_format((float)$realRatingEntry['avg'], 1) : '0
 $reviews = $hasRealRating ? (int)$realRatingEntry['count'] : 0;
 $courseUrl = htmlspecialchars((string)$course['url'], ENT_QUOTES, 'UTF-8');
 $canonicalUrl = 'https://vocepodetudo.com/curso/' . htmlspecialchars((string)$course['id'], ENT_QUOTES, 'UTF-8');
-$shareCertText = $certStatus === 'free'
-    ? 'curso gratuito com certificado'
-    : ($certStatus === 'paid_optional' ? 'curso gratuito (certificado opcional pago)' : 'curso gratuito');
+$shareCertText = $certMeta['shareCertText'];
 $shareMessage = "Olha esse {$shareCertText} que encontrei no Você Pode Tudo: \"{$course['title']}\" ({$course['provider']}) com {$workload}h de conteúdo! Veja os detalhes: {$canonicalUrl}";
 $whatsappShareUrl = 'https://api.whatsapp.com/send?text=' . urlencode($shareMessage);
 $telegramShareUrl = 'https://t.me/share/url?url=' . urlencode($canonicalUrl) . '&text=' . urlencode($shareMessage);
 
-// Tags do curso
-$tags = is_array($course['tags'] ?? null) ? $course['tags'] : [];
+// Tags do curso (sem #Oficial)
+$tags = vptStripOfficialTags(is_array($course['tags'] ?? null) ? $course['tags'] : []);
 
 // Obter detalhes do cache enriquecido (sem inventar ementa de modelo)
 $d = $allDetails[$course['id']] ?? [];
-$hasVerifiedSyllabus = !empty($d['hasVerifiedSyllabus']) && !empty($d['syllabus']) && is_array($d['syllabus']);
+$hasVerifiedSyllabus = vptHasRealSyllabus($d);
 $syllabus = $hasVerifiedSyllabus ? $d['syllabus'] : [];
 
 $learningOutcomes = ($hasVerifiedSyllabus && !empty($d['learningOutcomes']) && is_array($d['learningOutcomes']))
@@ -286,8 +294,10 @@ if ($certStatus !== 'free' && !empty($learningOutcomes)) {
 }
 
 $passingScore = htmlspecialchars((string)($d['passingScore'] ?? '60%'), ENT_QUOTES, 'UTF-8');
-$minEducation = htmlspecialchars((string)($d['minEducation'] ?? 'Ensino Fundamental II ou Médio em andamento'), ENT_QUOTES, 'UTF-8');
-$targetAudience = htmlspecialchars((string)($d['targetAudience'] ?? 'Estudantes, profissionais em busca de qualificação e pessoas interessadas em adquirir novas competências.'), ENT_QUOTES, 'UTF-8');
+$rawMinEducation = vptGetFactualMinEducation($d);
+$rawTargetAudience = vptGetFactualTargetAudience($d);
+$minEducation = htmlspecialchars($rawMinEducation, ENT_QUOTES, 'UTF-8');
+$targetAudience = htmlspecialchars($rawTargetAudience, ENT_QUOTES, 'UTF-8');
 $providerProfile = $d['providerProfile'] ?? [
     'name' => $course['provider'],
     'description' => "{$course['provider']} é uma instituição que disponibiliza conteúdos educacionais gratuitos online.",
@@ -340,9 +350,9 @@ foreach ($faqs as $faqItem) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   
   <!-- SEO & Meta Tags Oficiais do Google -->
-  <title><?= $title ?> Grátis | <?= $providerTag ?> — Você Pode Tudo</title>
-  <meta name="description" content="Curso gratuito <?= $title ?> com <?= $workload ?>h de conteúdo ministrado por <?= $provider ?>. Veja pré-requisitos, condições de certificação e acesse a plataforma da instituição.">
-  <meta name="keywords" content="<?= $title ?>, curso gratis <?= $provider ?>, ementa <?= $title ?>, <?= $hasCert ? 'certificado ' . $title . ', ' : '' ?>vocepodetudo">
+  <title><?= $seoPageTitle ?></title>
+  <meta name="description" content="<?= $seoMetaDescription ?>">
+  <meta name="keywords" content="<?= $title ?>, <?= $provider ?>, <?= $hasCert ? 'certificado gratuito ' . $title . ', ' : ($certStatus === 'paid_optional' ? 'aulas gratis certificado pago, ' : 'modo ouvinte aulas gratis, ') ?>vocepodetudo">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="<?= $canonicalUrl ?>">
 
@@ -351,8 +361,8 @@ foreach ($faqs as $faqItem) {
   <meta property="og:site_name" content="Você Pode Tudo">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:url" content="<?= $canonicalUrl ?>">
-  <meta property="og:title" content="<?= $title ?> — Curso Gratuito Online | <?= $provider ?>">
-  <meta property="og:description" content="<?= $description ?> Carga horária: <?= $workload ?>h. <?= $certNote ?>.">
+  <meta property="og:title" content="<?= $seoSocialTitle ?>">
+  <meta property="og:description" content="<?= $description ?> Carga horária: <?= $workload ?>h. <?= htmlspecialchars($certMeta['metaDescCondition'], ENT_QUOTES, 'UTF-8') ?>.">
   <meta property="og:image" content="<?= htmlspecialchars($coverImage, ENT_QUOTES, 'UTF-8') ?>">
   <meta property="og:image:secure_url" content="<?= htmlspecialchars($coverImage, ENT_QUOTES, 'UTF-8') ?>">
   <meta property="og:image:width" content="1200">
@@ -362,8 +372,8 @@ foreach ($faqs as $faqItem) {
 
   <!-- Twitter Cards -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="<?= $title ?> — Curso Gratuito (<?= $provider ?>)">
-  <meta name="twitter:description" content="<?= $description ?>">
+  <meta name="twitter:title" content="<?= $seoSocialTitle ?>">
+  <meta name="twitter:description" content="<?= $seoMetaDescription ?>">
   <meta name="twitter:image" content="<?= htmlspecialchars($coverImage, ENT_QUOTES, 'UTF-8') ?>">
 
   <!-- Favicon & PWA -->
@@ -382,8 +392,8 @@ foreach ($faqs as $faqItem) {
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
 
   <!-- Tailwind CSS Pré-compilado (Performance Máxima) -->
-  <link rel="stylesheet" href="/src/tailwind.css?v=5.21.5">
-  <link rel="stylesheet" href="/src/style.css?v=5.31.7">
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.40.0">
+  <link rel="stylesheet" href="/src/style.css?v=5.40.0">
   <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
   <!-- Consent Mode v2 & Banner LGPD -->
@@ -419,8 +429,8 @@ foreach ($faqs as $faqItem) {
           "category": "Free",
           "price": "0.00",
           "priceCurrency": "BRL",
-          "availability": "https://schema.org/InStock",
-          "validFrom": "2026-01-01"
+          "availability": "https://schema.org/InStock"<?php if ($verifiedAtIso !== ''): ?>,
+          "validFrom": "<?= htmlspecialchars($verifiedAtIso, ENT_QUOTES, 'UTF-8') ?>"<?php endif; ?>
         },
         "hasCourseInstance": {
           "@type": "CourseInstance",
@@ -526,7 +536,7 @@ foreach ($faqs as $faqItem) {
         </div>
         <div class="flex flex-col">
           <span class="text-base sm:text-xl font-black tracking-tight leading-none text-slate-900 group-hover:text-[#009639] transition-colors">
-            Você<span class="text-[#009639]">Pode</span><span class="text-[#ffcc29]">Tudo</span>
+            Você<span class="text-[#009639]">Pode</span><span class="text-[#d97706]">Tudo</span>
           </span>
           <span class="text-[9px] sm:text-[10px] font-bold text-slate-500 uppercase tracking-widest mt-0.5">
             Cursos Gratuitos
@@ -586,22 +596,10 @@ foreach ($faqs as $faqItem) {
               <i data-lucide="tag" class="w-3.5 h-3.5 text-slate-400"></i>
               <?= $category ?>
             </span>
-            <?php if ($certStatus === 'free'): ?>
-              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold bg-emerald-50 text-[#00702a] border border-emerald-300">
-                <i data-lucide="award" class="w-3.5 h-3.5 text-[#009639]"></i>
-                Certificado Gratuito Incluso
-              </span>
-            <?php elseif ($certStatus === 'paid_optional'): ?>
-              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold bg-amber-50 text-amber-900 border border-amber-300">
-                <i data-lucide="info" class="w-3.5 h-3.5 text-amber-600"></i>
-                Aulas Gratuitas • Certificado Opcional Pago
-              </span>
-            <?php else: ?>
-              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-800 border border-slate-300">
-                <i data-lucide="book-open" class="w-3.5 h-3.5 text-slate-600"></i>
-                Sem Certificado (Modo Ouvinte)
-              </span>
-            <?php endif; ?>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold <?= $certMeta['pageBadgeClasses'] ?>">
+              <i data-lucide="<?= $certMeta['badgeIcon'] ?>" class="w-3.5 h-3.5"></i>
+              <?= htmlspecialchars($certMeta['pageBadgeLabel'], ENT_QUOTES, 'UTF-8') ?>
+            </span>
           </div>
 
           <!-- Título do Curso -->
@@ -619,8 +617,8 @@ foreach ($faqs as $faqItem) {
             </div>
             <?php else: ?>
             <div class="flex items-center gap-1.5 text-[#00702a]">
-              <i data-lucide="shield-check" class="w-4 h-4 text-[#009639]"></i>
-              <strong class="font-bold">Curadoria Independente Verificada</strong>
+              <i data-lucide="<?= $verifiedDateBr !== '' ? 'shield-check' : 'layers' ?>" class="w-4 h-4 text-[#009639]"></i>
+              <strong class="font-bold"><?= $verifiedDateBr !== '' ? 'Link e condições verificados em ' . htmlspecialchars($verifiedDateBr, ENT_QUOTES, 'UTF-8') : 'Curadoria Independente' ?></strong>
             </div>
             <?php endif; ?>
             <span class="text-slate-300">•</span>
@@ -653,9 +651,9 @@ foreach ($faqs as $faqItem) {
           <!-- 6 Cards de Destaques Rápidos -->
           <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 my-6">
             <div class="p-3 bg-emerald-50/60 rounded-2xl border border-emerald-200">
-              <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-800 block"><?= $certStatus === 'paid_optional' ? 'Acesso às Aulas' : 'Investimento' ?></span>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-800 block"><?= htmlspecialchars($certMeta['accessInvestmentLabel'], ENT_QUOTES, 'UTF-8') ?></span>
               <strong class="text-[#00702a] text-sm font-black flex items-center gap-1 mt-0.5">
-                <i data-lucide="check" class="w-4 h-4"></i> <?= $certStatus === 'paid_optional' ? 'Aulas gratuitas' : ($certStatus === 'none' ? 'Aulas gratuitas' : '100% Gratuito') ?>
+                <i data-lucide="check" class="w-4 h-4"></i> <?= htmlspecialchars($certMeta['accessInvestmentValue'], ENT_QUOTES, 'UTF-8') ?>
               </strong>
             </div>
             <div class="p-3 bg-blue-50/60 rounded-2xl border border-blue-200">
@@ -677,15 +675,15 @@ foreach ($faqs as $faqItem) {
               </strong>
             </div>
             <div class="p-3 bg-slate-50 rounded-2xl border border-slate-200">
-              <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">Escolaridade</span>
-              <strong class="text-slate-800 text-xs font-bold block truncate mt-0.5" title="<?= $minEducation ?>">
-                <?= $minEducation ?>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 block"><?= $minEducation !== '' ? 'Pré-requisitos' : 'Nível' ?></span>
+              <strong class="text-slate-800 text-xs font-bold block truncate mt-0.5" title="<?= $minEducation !== '' ? $minEducation : $level ?>">
+                <?= $minEducation !== '' ? $minEducation : $level ?>
               </strong>
             </div>
             <div class="p-3 bg-slate-50 rounded-2xl border border-slate-200">
               <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">Certificação</span>
               <strong class="text-slate-800 text-xs font-bold block truncate mt-0.5">
-                <?= $certStatus === 'free' ? 'Gratuita inclusa' : ($certStatus === 'paid_optional' ? 'Opcional (paga)' : 'Sem certificado') ?>
+                <?= htmlspecialchars($certMeta['certificationSummary'], ENT_QUOTES, 'UTF-8') ?>
               </strong>
             </div>
           </div>
@@ -729,9 +727,15 @@ foreach ($faqs as $faqItem) {
                   </tr>
                   <tr class="hover:bg-slate-50/50">
                     <td class="py-2.5 px-4 font-bold text-slate-900">Certificado</td>
-                    <td class="py-2.5 px-4"><?= $certStatus === 'free' ? 'Gratuito incluso na plataforma da instituição' : ($certStatus === 'paid_optional' ? 'Opcional e pago na plataforma da instituição (aulas gratuitas)' : 'Não emite certificado (modo ouvinte gratuito)') ?></td>
+                    <td class="py-2.5 px-4"><?= htmlspecialchars($certMeta['tableCertCell'], ENT_QUOTES, 'UTF-8') ?></td>
                   </tr>
-                  <?php if ($certStatus === 'free'): ?>
+                  <?php if ($verifiedDateBr !== ''): ?>
+            <div class="flex items-center gap-2">
+              <i data-lucide="shield-check" class="w-4 h-4 text-[#009639] flex-shrink-0"></i>
+              <span>Link e condições verificados em <strong><?= htmlspecialchars($verifiedDateBr, ENT_QUOTES, 'UTF-8') ?></strong></span>
+            </div>
+            <?php endif; ?>
+            <?php if ($certStatus === 'free'): ?>
                   <tr class="hover:bg-slate-50/50">
                     <td class="py-2.5 px-4 font-bold text-slate-900">Critério de Aprovação</td>
                     <td class="py-2.5 px-4">Nota mínima <?= $passingScore ?> nas avaliações da plataforma</td>
@@ -772,7 +776,8 @@ foreach ($faqs as $faqItem) {
         </div>
         <?php endif; ?>
 
-        <!-- Ementa Completa e Módulos Estruturados -->
+        <?php if ($hasVerifiedSyllabus): ?>
+        <!-- Ementa Completa e Módulos Estruturados (Apenas quando há ementa real verificada) -->
         <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xs">
           <div class="flex items-center justify-between mb-6 gap-3 flex-wrap">
             <div>
@@ -780,18 +785,13 @@ foreach ($faqs as $faqItem) {
                 <i data-lucide="layers" class="w-5 h-5 text-[#009639]"></i>
                 <span>Ementa do Curso</span>
               </h2>
-              <p class="text-xs sm:text-sm text-slate-500 mt-1">
-                <?= !empty($syllabus) ? 'Conteúdo programático conferido para esta formação:' : 'Consulte a grade curricular atualizada diretamente na plataforma ofertante:' ?>
-              </p>
+              <p class="text-xs sm:text-sm text-slate-500 mt-1">Conteúdo programático conferido para esta formação:</p>
             </div>
-            <?php if (!empty($syllabus)): ?>
             <span class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-50 text-[#00702a] border border-emerald-200">
               <?= count($syllabus) ?> Módulos
             </span>
-            <?php endif; ?>
           </div>
 
-          <?php if (!empty($syllabus)): ?>
           <div class="space-y-4">
             <?php foreach ($syllabus as $idx => $mod): ?>
               <div class="border border-slate-200 rounded-2xl p-5 hover:border-emerald-300 transition-colors bg-slate-50/50">
@@ -821,19 +821,64 @@ foreach ($faqs as $faqItem) {
               </div>
             <?php endforeach; ?>
           </div>
-          <?php else: ?>
-          <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div class="space-y-1">
-              <p class="text-sm font-bold text-slate-900">Ementa completa no site da instituição</p>
-              <p class="text-xs text-slate-600">Os módulos e aulas atualizados deste curso ficam disponíveis diretamente na página da instituição ofertante (<?= $provider ?>).</p>
+        </div>
+        <?php else: ?>
+        <!-- Detalhes do Curso (Somente dados factuais disponíveis na base, sem prometer ementa ausente) -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xs">
+          <div class="mb-5">
+            <h2 class="text-xl sm:text-2xl font-black text-slate-900 flex items-center gap-2">
+              <i data-lucide="info" class="w-5 h-5 text-[#002776]"></i>
+              <span>Detalhes do Curso</span>
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">Dados cadastrados na curadoria do portal para esta formação:</p>
+          </div>
+
+          <dl class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm mb-5">
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+              <dt class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Instituição Ofertante</dt>
+              <dd class="font-bold text-slate-900 mt-0.5"><?= $provider ?></dd>
             </div>
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+              <dt class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Carga Horária</dt>
+              <dd class="font-bold text-slate-900 mt-0.5"><?= $workload ?> horas estimadas</dd>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+              <dt class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Status do Certificado</dt>
+              <dd class="font-bold <?= $certMeta['badgeTextClass'] ?> mt-0.5"><?= htmlspecialchars($certMeta['pageBadgeLabel'], ENT_QUOTES, 'UTF-8') ?></dd>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+              <dt class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Nível</dt>
+              <dd class="font-bold text-slate-900 mt-0.5"><?= $level ?></dd>
+            </div>
+            <?php if ($minEducation !== ''): ?>
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 sm:col-span-2">
+              <dt class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Pré-requisitos informados</dt>
+              <dd class="font-semibold text-slate-800 mt-0.5 leading-relaxed"><?= $minEducation ?></dd>
+            </div>
+            <?php endif; ?>
+            <?php if ($targetAudience !== ''): ?>
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 sm:col-span-2">
+              <dt class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Para quem é</dt>
+              <dd class="font-semibold text-slate-800 mt-0.5 leading-relaxed"><?= $targetAudience ?></dd>
+            </div>
+            <?php endif; ?>
+            <?php if ($verifiedDateBr !== ''): ?>
+            <div class="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200 sm:col-span-2">
+              <dt class="text-[11px] font-bold uppercase tracking-wider text-emerald-900">Conferência na Instituição</dt>
+              <dd class="font-bold text-[#00702a] mt-0.5">Link e condições verificados em <?= htmlspecialchars($verifiedDateBr, ENT_QUOTES, 'UTF-8') ?></dd>
+            </div>
+            <?php endif; ?>
+          </dl>
+
+          <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <p class="text-xs text-slate-600">Ainda não catalogamos os módulos detalhados deste curso. Acesse a página oficial para inscrição e conteúdo completo.</p>
             <a href="<?= $courseUrl ?>" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-black bg-[#002776] hover:bg-blue-900 text-white transition-colors shrink-0">
-              <span>Ver ementa no site da instituição</span>
+              <span>Acessar página oficial (<?= $providerTag ?>)</span>
               <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
             </a>
           </div>
-          <?php endif; ?>
         </div>
+        <?php endif; ?>
 
         <!-- Metodologia e Certificação -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -853,7 +898,13 @@ foreach ($faqs as $faqItem) {
                 <i data-lucide="check" class="w-4 h-4 text-[#009639] flex-shrink-0 mt-0.5"></i>
                 <span><strong>Acesso online:</strong> compatível com celular, tablet ou computador.</span>
               </li>
-              <?php if ($certStatus === 'free'): ?>
+              <?php if ($verifiedDateBr !== ''): ?>
+            <div class="flex items-center gap-2">
+              <i data-lucide="shield-check" class="w-4 h-4 text-[#009639] flex-shrink-0"></i>
+              <span>Link e condições verificados em <strong><?= htmlspecialchars($verifiedDateBr, ENT_QUOTES, 'UTF-8') ?></strong></span>
+            </div>
+            <?php endif; ?>
+            <?php if ($certStatus === 'free'): ?>
               <li class="flex items-start gap-2">
                 <i data-lucide="check" class="w-4 h-4 text-[#009639] flex-shrink-0 mt-0.5"></i>
                 <span><strong>Aprovação:</strong> atinja os critérios da plataforma (referência de <strong><?= $passingScore ?></strong>) para emitir o certificado.</span>
@@ -878,6 +929,12 @@ foreach ($faqs as $faqItem) {
               <i data-lucide="<?= $certStatus === 'free' ? 'shield-check' : 'info' ?>" class="w-5 h-5"></i>
             </div>
             <h3 class="text-base font-black text-slate-900 mb-2">Condições do Certificado</h3>
+            <?php if ($verifiedDateBr !== ''): ?>
+            <div class="flex items-center gap-2">
+              <i data-lucide="shield-check" class="w-4 h-4 text-[#009639] flex-shrink-0"></i>
+              <span>Link e condições verificados em <strong><?= htmlspecialchars($verifiedDateBr, ENT_QUOTES, 'UTF-8') ?></strong></span>
+            </div>
+            <?php endif; ?>
             <?php if ($certStatus === 'free'): ?>
             <ul class="text-xs text-slate-600 space-y-2 leading-relaxed">
               <li class="flex items-start gap-2">
@@ -940,11 +997,12 @@ foreach ($faqs as $faqItem) {
             </div>
 
             <!-- Palavras-chave ATS -->
-            <?php if (!empty($d['resumeTips']['atsKeywords'])): ?>
+            <?php $cleanAtsKeywords = vptStripOfficialTags(is_array($d['resumeTips']['atsKeywords'] ?? null) ? $d['resumeTips']['atsKeywords'] : []); ?>
+            <?php if (!empty($cleanAtsKeywords)): ?>
               <div>
                 <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 block mb-1.5">Palavras-chave essenciais para incluir no CV:</span>
                 <div class="flex flex-wrap gap-1.5">
-                  <?php foreach ($d['resumeTips']['atsKeywords'] as $kw): ?>
+                  <?php foreach ($cleanAtsKeywords as $kw): ?>
                     <span class="px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-blue-50 text-blue-800 border border-blue-200">
                       #<?= htmlspecialchars($kw, ENT_QUOTES, 'UTF-8') ?>
                     </span>
@@ -1097,11 +1155,11 @@ foreach ($faqs as $faqItem) {
             </span>
             <div class="flex items-baseline gap-2">
               <span class="text-2xl sm:text-3xl font-black text-[#009639]">
-                <?= $certStatus === 'free' ? 'Grátis' : 'Aulas Grátis' ?>
+                <?= htmlspecialchars($certMeta['sidebarHeadline'], ENT_QUOTES, 'UTF-8') ?>
               </span>
             </div>
             <p class="text-xs text-slate-600 font-medium mt-1">
-              <?= $certStatus === 'free' ? 'Aulas e certificado gratuitos na plataforma ofertante.' : ($certStatus === 'paid_optional' ? 'Aulas: 100% gratuitas • Certificado: opcional pago na plataforma.' : 'Aulas: 100% gratuitas em modo ouvinte (sem certificado).') ?>
+              <?= htmlspecialchars($certMeta['sidebarDesc'], ENT_QUOTES, 'UTF-8') ?>
             </p>
           </div>
 
@@ -1138,6 +1196,12 @@ foreach ($faqs as $faqItem) {
               <i data-lucide="check-circle-2" class="w-4 h-4 text-[#009639] flex-shrink-0"></i>
               <span>Carga horária estimada: <?= $workload ?>h</span>
             </div>
+            <?php if ($verifiedDateBr !== ''): ?>
+            <div class="flex items-center gap-2">
+              <i data-lucide="shield-check" class="w-4 h-4 text-[#009639] flex-shrink-0"></i>
+              <span>Link e condições verificados em <strong><?= htmlspecialchars($verifiedDateBr, ENT_QUOTES, 'UTF-8') ?></strong></span>
+            </div>
+            <?php endif; ?>
             <?php if ($certStatus === 'free'): ?>
             <div class="flex items-center gap-2">
               <i data-lucide="check-circle-2" class="w-4 h-4 text-[#009639] flex-shrink-0"></i>
@@ -1168,7 +1232,7 @@ foreach ($faqs as $faqItem) {
           <div>
             <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-emerald-50 text-[#00702a] border border-emerald-200 mb-1.5">
               <i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#009639]"></i>
-              Outras Oportunidades Gratuitas
+              Outras Oportunidades no Catálogo
             </span>
             <h2 class="text-xl sm:text-2xl font-black text-slate-900">
               Cursos Relacionados Recomendados
@@ -1187,6 +1251,7 @@ foreach ($faqs as $faqItem) {
             $rcImg = htmlspecialchars((string)($rc['imageUrl'] ?? $defaultImage), ENT_QUOTES, 'UTF-8');
             $rcUrl = '/curso/' . htmlspecialchars((string)$rc['id'], ENT_QUOTES, 'UTF-8');
             $rcHours = (int)($rc['workloadHours'] ?? 20);
+            $rcCertMeta = vptGetCourseCertMeta($rc);
           ?>
             <article class="bg-white rounded-2xl border border-slate-200 hover:border-[#009639] p-4 transition-all hover:shadow-lg flex flex-col justify-between group">
               <div>
@@ -1210,7 +1275,7 @@ foreach ($faqs as $faqItem) {
                 </h3>
               </div>
               <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 mt-2">
-                <span class="text-xs font-black text-[#00702a]">100% Gratuito</span>
+                <span class="text-xs font-black <?= $rcCertMeta['badgeTextClass'] ?>"><?= htmlspecialchars($rcCertMeta['cardCostLabel'], ENT_QUOTES, 'UTF-8') ?></span>
                 <a href="<?= $rcUrl ?>" class="inline-flex items-center gap-1 text-xs font-black text-emerald-700 hover:text-emerald-900">
                   <span>Ver Curso</span>
                   <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
@@ -1244,7 +1309,7 @@ foreach ($faqs as $faqItem) {
   </div>
 
   <!-- Rodapé Oficial do Portal -->
-  <footer class="bg-slate-900 text-slate-300 pt-12 pb-8 border-t-4 border-[#009639] text-xs">
+  <footer class="bg-slate-900 text-slate-300 pt-12 pb-24 lg:pb-8 border-t-4 border-[#009639] text-xs">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-10">
         <div class="md:col-span-2 space-y-3">

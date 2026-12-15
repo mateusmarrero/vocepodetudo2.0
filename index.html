@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   
   <!-- SEO Básico & Otimização para Mecanismos de Busca (Google, Bing) -->
-  <title>Você Pode Tudo — 538 Cursos Online Gratuitos (527 com Certificado Grátis)</title>
+  <title>Você Pode Tudo — 538 Cursos com Aulas Gratuitas (527 com Certificado Grátis)</title>
   <meta name="description" content="Curadoria independente com 538 cursos online de aulas gratuitas, incluindo 527 com certificado gratuito (Bradesco, Gov.br, Microsoft, Oracle, Cisco, USP). Trilhas de TI, IA e carreira.">
   <meta name="keywords" content="cursos gratuitos, cursos online gratis com certificado, cursos MEC, fundação bradesco cursos, hackers do bem, microsoft learn brasil, oracle ONE, cisco networking academy, primeiro emprego, concurso público cursos grátis, você pode tudo, VCPDTD, cursos livres brasil, qualificação profissional gratuita">
   <meta name="author" content="Você Pode Tudo">
@@ -32,7 +32,7 @@
   <!-- Open Graph / Facebook / WhatsApp / LinkedIn / Telegram (Previsão de Compartilhamento) -->
   <meta property="og:locale" content="pt_BR">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Você Pode Tudo — 538 Cursos Online Gratuitos (527 com Certificado Grátis)">
+  <meta property="og:title" content="Você Pode Tudo — 538 Cursos com Aulas Gratuitas (527 com Certificado Grátis)">
   <meta property="og:description" content="538 cursos online com aulas gratuitas — incluindo 527 com certificado gratuito das maiores instituições (Fundação Bradesco, Gov.br, AEB, Microsoft, Oracle, Hackers do Bem, Cisco). Aprenda no seu ritmo e turbine seu currículo!">
   <meta property="og:url" content="https://vocepodetudo.com/">
   <meta property="og:site_name" content="Você Pode Tudo">
@@ -44,7 +44,7 @@
 
   <!-- Twitter / X Cards -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Você Pode Tudo — 538 Cursos Online Gratuitos (527 com Certificado Grátis)">
+  <meta name="twitter:title" content="Você Pode Tudo — 538 Cursos com Aulas Gratuitas (527 com Certificado Grátis)">
   <meta name="twitter:description" content="538 cursos online com aulas gratuitas e 527 opções com certificado grátis nas maiores instituições. Descubra trilhas de primeiro emprego, programação, ciências espaciais, cibersegurança e concursos.">
   <meta name="twitter:image" content="https://vocepodetudo.com/assets/og-banner.jpg">
   <meta name="twitter:image:alt" content="Portal Você Pode Tudo">
@@ -201,7 +201,7 @@
   </script>
 
   <!-- Tailwind CSS Pré-compilado (Performance Máxima) -->
-  <link rel="stylesheet" href="/src/tailwind.css?v=5.21.5">
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.40.0">
 
   <!-- Lucide Icons (Versão Fixada para Integridade e Segurança) -->
   <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
@@ -238,8 +238,7 @@
      crossorigin="anonymous"></script>
 
   <!-- Estilos Personalizados e Acessibilidade -->
-  <link rel="stylesheet" href="/src/style.css?v=5.31.7" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="/src/style.css?v=5.31.7"></noscript>
+  <link rel="stylesheet" href="/src/style.css?v=5.40.0">
 
   <!-- Google Rich Snippets: Schema.org Course Catalog -->
   <script type="application/ld+json">
@@ -347,7 +346,7 @@
   <!-- Banner de Comunicados & Avisos Globais do Portal (Dinâmico / Administrável) -->
   <aside 
     id="global-announcement-banner" 
-    class="hidden bg-gradient-to-r from-amber-500 via-[#ffcc29] to-amber-500 text-slate-950 px-3 py-2 text-xs font-black border-b-2 border-amber-600 shadow-xs relative z-35 animate-fade-in"
+    class="hidden bg-gradient-to-r from-amber-500 via-[#ffcc29] to-amber-500 text-slate-950 px-3 py-2 text-xs font-black border-b-2 border-amber-600 shadow-xs relative z-30 animate-fade-in"
     role="alert"
     aria-label="Comunicado do Portal"
   >
@@ -384,6 +383,7 @@
           alt="Logo Você Pode Tudo" 
           width="36" 
           height="36" 
+          fetchpriority="high"
           decoding="async" 
           class="h-8 sm:h-9 w-auto object-contain drop-shadow-xs group-hover:scale-105 transition-transform flex-shrink-0"
         >
@@ -448,10 +448,6 @@
               <button type="button" id="tab-career-test-btn" role="tab" aria-selected="false" class="w-full text-left px-3 py-2 rounded-lg font-bold text-slate-700 hover:bg-slate-50 hover:text-[#002776] flex items-center gap-2 cursor-pointer">
                 <i data-lucide="target" class="w-3.5 h-3.5 text-[#009639]"></i>
                 <span>Teste Vocacional</span>
-              </button>
-              <button type="button" id="btn-open-schedule-nav" onclick="window.openStudyScheduleModal && window.openStudyScheduleModal()" class="w-full text-left px-3 py-2 rounded-lg font-bold text-slate-700 hover:bg-slate-50 hover:text-[#009639] flex items-center gap-2 cursor-pointer">
-                <i data-lucide="calendar-check-2" class="w-3.5 h-3.5 text-[#009639]"></i>
-                <span>Plano de Estudos Semanal</span>
               </button>
               <a href="simulador-entrevista" class="w-full text-left px-3 py-2 rounded-lg font-bold text-slate-700 hover:bg-slate-50 hover:text-[#002776] flex items-center gap-2">
                 <i data-lucide="mic" class="w-3.5 h-3.5 text-blue-600"></i>
@@ -520,7 +516,7 @@
           >
             <i data-lucide="user" class="w-3.5 h-3.5 text-[#002776]"></i>
             <span>Minha Área</span>
-            <span class="favorites-count-badge hidden px-1.5 py-0.2 rounded-full text-[9px] font-black bg-rose-600 text-white">0</span>
+            <span class="favorites-count-badge hidden px-1.5 py-0.5 rounded-full text-[9px] font-black bg-rose-600 text-white">0</span>
             <i data-lucide="chevron-down" class="w-3 h-3 text-slate-400 nav-cascata-arrow transition-transform"></i>
           </button>
 
@@ -545,7 +541,7 @@
                     <span class="text-[9px] text-slate-400 block">Meus favoritos salvos</span>
                   </div>
                 </div>
-                <span class="favorites-count-badge hidden px-1.5 py-0.2 rounded-full text-[9px] font-black bg-rose-600 text-white">0</span>
+                <span class="favorites-count-badge hidden px-1.5 py-0.5 rounded-full text-[9px] font-black bg-rose-600 text-white">0</span>
               </button>
 
               <!-- Área do Aluno -->
@@ -645,7 +641,7 @@
     </div>
 
     <!-- Menu Gaveta Mobile com Accordions Multinível Recolhíveis -->
-    <div id="mobile-nav-drawer" class="hidden lg:hidden border-t border-slate-200 bg-white/98 backdrop-blur-md px-3 py-2.5 shadow-lg animate-fade-in">
+    <div id="mobile-nav-drawer" class="hidden lg:hidden border-t border-slate-200 bg-white/95 backdrop-blur-md px-3 py-2.5 shadow-lg animate-fade-in">
       <div class="space-y-1.5">
         
         <!-- Atalho Projeto Parceiro: Já Te Contaram PcD? no Menu Mobile -->
@@ -666,7 +662,7 @@
           href="https://chat.whatsapp.com/FN9jb73jdKs1UYq0BbIC3j" 
           target="_blank" 
           rel="noopener noreferrer" 
-          class="w-full flex items-center justify-between p-2.5 rounded-xl bg-gradient-to-r from-[#25D366] to-[#128C7E] text-white font-bold text-xs shadow-sm hover:shadow transition-all cursor-pointer mb-2 active:scale-98"
+          class="w-full flex items-center justify-between p-2.5 rounded-xl bg-gradient-to-r from-[#15803d] to-[#115e59] text-white font-bold text-xs shadow-sm hover:shadow transition-all cursor-pointer mb-2 active:scale-98"
           title="Entrar no Grupo do WhatsApp"
         >
           <div class="flex items-center gap-2">
@@ -697,7 +693,7 @@
               onclick="document.getElementById('tab-catalog-btn')?.click(); document.getElementById('mobile-nav-drawer').classList.add('hidden');"
             >
               <span>Catálogo Geral de Cursos</span>
-              <span id="mobile-nav-catalog-count" class="text-[9px] font-black bg-emerald-200 text-emerald-900 px-1 py-0.2 rounded">538</span>
+              <span id="mobile-nav-catalog-count" class="text-[9px] font-black bg-emerald-200 text-emerald-900 px-1 py-0.5 rounded">538</span>
             </button>
             <button 
               id="mobile-tab-tracks-btn"
@@ -706,7 +702,7 @@
               onclick="document.getElementById('tab-tracks-btn')?.click(); document.getElementById('mobile-nav-drawer').classList.add('hidden');"
             >
               <span>Trilhas Profissionais Guiadas</span>
-              <span class="text-[9px] font-black bg-[#ffcc29] text-slate-950 px-1 py-0.2 rounded">8 Trilhas</span>
+              <span class="text-[9px] font-black bg-[#ffcc29] text-slate-950 px-1 py-0.5 rounded">8 Trilhas</span>
             </button>
             <button 
               id="mobile-tab-career-btn"
@@ -715,7 +711,7 @@
               onclick="document.getElementById('tab-career-test-btn')?.click(); document.getElementById('mobile-nav-drawer').classList.add('hidden');"
             >
               <span>Teste Vocacional & Perfil</span>
-              <span class="text-[9px] font-black bg-amber-100 text-amber-900 px-1 py-0.2 rounded">Novo</span>
+              <span class="text-[9px] font-black bg-amber-100 text-amber-900 px-1 py-0.5 rounded">Novo</span>
             </button>
           </div>
         </div>
@@ -741,7 +737,7 @@
                 <i data-lucide="file-check-2" class="w-3.5 h-3.5 text-[#009B3A]"></i>
                 <span>Criador de Currículos em PDF</span>
               </div>
-              <span class="text-[9px] font-black bg-[#ffdf00] text-slate-950 px-1 py-0.2 rounded">12 Modelos</span>
+              <span class="text-[9px] font-black bg-[#ffdf00] text-slate-950 px-1 py-0.5 rounded">12 Modelos</span>
             </a>
             <a 
               href="vagas" 
@@ -752,7 +748,7 @@
                 <i data-lucide="briefcase" class="w-3.5 h-3.5 text-[#002776] dark:text-blue-400"></i>
                 <span>Mural de Vagas & Estágios</span>
               </div>
-              <span class="text-[9px] font-black bg-[#ffdf00] text-[#002776] px-1 py-0.2 rounded">Novo</span>
+              <span class="text-[9px] font-black bg-[#ffdf00] text-[#002776] px-1 py-0.5 rounded">Novo</span>
             </a>
             <a 
               href="blog" 
@@ -763,7 +759,7 @@
                 <i data-lucide="book-open" class="w-3.5 h-3.5 text-[#009639] dark:text-emerald-400"></i>
                 <span>Blog & Dicas de Entrevista</span>
               </div>
-              <span class="text-[9px] font-black bg-emerald-200 dark:bg-emerald-800 text-emerald-900 dark:text-emerald-100 px-1 py-0.2 rounded">Novo</span>
+              <span class="text-[9px] font-black bg-emerald-200 dark:bg-emerald-800 text-emerald-900 dark:text-emerald-100 px-1 py-0.5 rounded">Novo</span>
             </a>
           </div>
         </div>
@@ -779,7 +775,7 @@
               <span>Central Acadêmica</span>
             </div>
             <div class="flex items-center gap-1.5">
-              <span class="text-[9px] font-black bg-[#ffdf00] text-[#002776] px-1 py-0.2 rounded">Novo</span>
+              <span class="text-[9px] font-black bg-[#ffdf00] text-[#002776] px-1 py-0.5 rounded">Novo</span>
               <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 nav-mobile-accordion-arrow"></i>
             </div>
           </button>
@@ -792,7 +788,7 @@
                 <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-[#002776]"></i>
                 <span>Hub Central Acadêmica</span>
               </div>
-              <span class="text-[9px] font-black bg-[#002776] text-white px-1.5 py-0.2 rounded">Principal</span>
+              <span class="text-[9px] font-black bg-[#002776] text-white px-1.5 py-0.5 rounded">Principal</span>
             </a>
             <a 
               href="/gerador-referencias-abnt" 
@@ -802,7 +798,7 @@
                 <i data-lucide="book-check" class="w-3.5 h-3.5 text-[#009B3A]"></i>
                 <span>Gerador de Referências ABNT</span>
               </div>
-              <span class="text-[9px] font-black bg-emerald-100 text-emerald-800 px-1 py-0.2 rounded">NBR 6023</span>
+              <span class="text-[9px] font-black bg-emerald-100 text-emerald-800 px-1 py-0.5 rounded">NBR 6023</span>
             </a>
             <a 
               href="/assistente-curriculo-lattes" 
@@ -812,7 +808,7 @@
                 <i data-lucide="award" class="w-3.5 h-3.5 text-amber-600"></i>
                 <span>Assistente Currículo Lattes</span>
               </div>
-              <span class="text-[9px] font-black bg-amber-100 text-amber-900 px-1 py-0.2 rounded">CNPq</span>
+              <span class="text-[9px] font-black bg-amber-100 text-amber-900 px-1 py-0.5 rounded">CNPq</span>
             </a>
             <a 
               href="artigo/como-criar-curriculo-lattes-guia-iniciantes-passo-a-passo" 
@@ -850,7 +846,7 @@
                 <i data-lucide="heart" class="w-3.5 h-3.5 text-rose-500"></i>
                 <span>Cursos Salvos</span>
               </div>
-              <span class="favorites-count-badge hidden px-1.5 py-0.2 rounded-full text-[9px] font-black bg-rose-600 text-white">0</span>
+              <span class="favorites-count-badge hidden px-1.5 py-0.5 rounded-full text-[9px] font-black bg-rose-600 text-white">0</span>
             </button>
 
             <button 
@@ -935,7 +931,7 @@
               <i data-lucide="shield-check" class="w-4 h-4 text-[#009639]"></i>
               <span>Indicadores da Curadoria Verificada</span>
             </span>
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/60 text-[#00702a] dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/60">Atualizado 2026</span>
+            <span id="stat-catalog-updated" class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/60 text-[#00702a] dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/60 tabular-nums">Catálogo: 15/12/2026</span>
           </div>
 
           <div class="grid grid-cols-2 gap-3">
@@ -953,7 +949,7 @@
             </div>
             <div class="bg-slate-50/90 dark:bg-slate-800/70 rounded-xl p-3.5 border border-slate-100 dark:border-slate-700/60">
               <div class="text-xl sm:text-2xl font-extrabold text-[#008031] dark:text-emerald-400 tabular-nums">R$ 0,00</div>
-              <div class="text-[11px] font-semibold text-slate-600 dark:text-slate-400 mt-0.5">Acesso Livre a Todos</div>
+              <div class="text-[11px] font-semibold text-slate-600 dark:text-slate-400 mt-0.5">Aulas Grátis p/ Todos (527 c/ cert.)</div>
             </div>
           </div>
 
@@ -1074,7 +1070,7 @@
             <div>
               <h3 class="text-xs font-black uppercase tracking-wider text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
                 <span>Continuar de Onde Parou</span>
-                <span class="text-[9px] font-black bg-emerald-100 text-[#00702a] px-1.5 py-0.2 rounded-full">Recentes</span>
+                <span class="text-[9px] font-black bg-emerald-100 text-[#00702a] px-1.5 py-0.5 rounded-full">Recentes</span>
               </h3>
             </div>
           </div>
@@ -1896,7 +1892,7 @@
             Iniciativa aberta de utilidade pública que reúne <span data-stat="total-courses">538</span> cursos gratuitos (<span data-stat="free-certs">527</span> com certificado gratuito) de <span data-stat="total-institutions">55</span> instituições, além de mural de vagas e ferramentas de carreira.
           </p>
           <div class="flex items-center gap-2 pt-1 flex-wrap">
-            <a href="https://chat.whatsapp.com/FN9jb73jdKs1UYq0BbIC3j" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#25D366] hover:bg-[#20ba59] text-white font-black text-xs shadow-xs transition-all" title="Entrar no Grupo do WhatsApp">
+            <a href="https://chat.whatsapp.com/FN9jb73jdKs1UYq0BbIC3j" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#15803d] hover:bg-[#166534] text-white font-black text-xs shadow-xs transition-all" title="Entrar no Grupo do WhatsApp">
               <svg class="w-3.5 h-3.5 fill-current text-white flex-shrink-0" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
               <span>Grupo VIP WhatsApp</span>
             </a>
@@ -3570,7 +3566,7 @@
       <div class="flex-1">
         <h3 class="text-xs sm:text-sm font-black text-white flex items-center gap-1.5 mb-1">
           <span>Privacidade & LGPD</span>
-          <span class="text-[10px] uppercase font-bold text-[#ffdf00] bg-[#002776] px-1.5 py-0.2 rounded border border-[#ffdf00]/30">Brasil</span>
+          <span class="text-[10px] uppercase font-bold text-[#ffdf00] bg-[#002776] px-1.5 py-0.5 rounded border border-[#ffdf00]/30">Brasil</span>
         </h3>
         <p class="text-[11px] sm:text-xs text-slate-300 font-medium leading-relaxed mb-3">
           Utilizamos armazenamento essencial (para salvar seus favoritos e preferências) e cookies de parceiros como o <strong>Google AdSense</strong> para manter nossos cursos e ferramentas 100% gratuitos. Consulte nossa <a href="/politica-privacidade" class="underline text-emerald-300 hover:text-white font-bold">Política de Privacidade</a> e <a href="/politica-de-cookies" class="underline text-emerald-300 hover:text-white font-bold">Política de Cookies</a>.
@@ -3711,7 +3707,7 @@
   </div>
 
   <!-- Container de Mensagens Toast -->
-  <div id="toast-container" class="fixed bottom-22 right-5 z-50 flex flex-col gap-2 max-w-sm pointer-events-none" aria-live="polite"></div>
+  <div id="toast-container" class="fixed bottom-20 right-5 z-50 flex flex-col gap-2 max-w-sm pointer-events-none" aria-live="polite"></div>
 
   <!-- Integração Oficial com o VLibras (Componente Único /src/vlibras.js) -->
   <script defer src="/src/vlibras.js?v=5.39.6"></script>
@@ -3753,7 +3749,7 @@
   <!-- Painel Expansível de Acessibilidade Visual (Bottom-sheet no Mobile / Flyout no Desktop) -->
   <div 
     id="visual-accessibility-panel" 
-    class="hidden fixed inset-x-0 bottom-0 sm:inset-auto sm:right-14 sm:top-1/2 sm:-translate-y-1/2 w-full sm:w-84 sm:max-w-sm bg-white text-slate-900 rounded-t-3xl sm:rounded-3xl shadow-2xl border-t-4 sm:border-4 border-[#002776] p-4 sm:p-5 animate-fade-in-up sm:animate-fade-in max-h-[85vh] overflow-y-auto"
+    class="hidden fixed inset-x-0 bottom-0 sm:inset-auto sm:right-14 sm:top-1/2 sm:-translate-y-1/2 w-full sm:w-80 sm:max-w-sm bg-white text-slate-900 rounded-t-3xl sm:rounded-3xl shadow-2xl border-t-4 sm:border-4 border-[#002776] p-4 sm:p-5 animate-fade-in-up sm:animate-fade-in max-h-[85vh] overflow-y-auto overscroll-contain"
     style="z-index: 2147483645;"
     role="dialog"
     aria-modal="true"
@@ -3838,7 +3834,7 @@
         >
           <i data-lucide="contrast" class="w-3.5 h-3.5 text-[#ffdf00]"></i>
           <span>Alternar Alto Contraste</span>
-          <kbd class="ml-1 bg-[#00143d] text-[#ffdf00] px-1.5 py-0.2 rounded text-[9px]">Alt+4</kbd>
+          <kbd class="ml-1 bg-[#00143d] text-[#ffdf00] px-1.5 py-0.5 rounded text-[9px]">Alt+4</kbd>
         </button>
       </div>
 
@@ -3912,15 +3908,15 @@
         </div>
         <div class="flex items-center justify-between">
           <span>Ir para Conteúdo</span>
-          <kbd class="bg-white border border-slate-300 px-1.5 py-0.2 rounded font-mono text-[10px] text-slate-900 font-bold">Alt + 1</kbd>
+          <kbd class="bg-white border border-slate-300 px-1.5 py-0.5 rounded font-mono text-[10px] text-slate-900 font-bold">Alt + 1</kbd>
         </div>
         <div class="flex items-center justify-between">
           <span>Ir para a Busca</span>
-          <kbd class="bg-white border border-slate-300 px-1.5 py-0.2 rounded font-mono text-[10px] text-slate-900 font-bold">Alt + 2</kbd>
+          <kbd class="bg-white border border-slate-300 px-1.5 py-0.5 rounded font-mono text-[10px] text-slate-900 font-bold">Alt + 2</kbd>
         </div>
         <div class="flex items-center justify-between">
           <span>Alto Contraste</span>
-          <kbd class="bg-white border border-slate-300 px-1.5 py-0.2 rounded font-mono text-[10px] text-slate-900 font-bold">Alt + 4</kbd>
+          <kbd class="bg-white border border-slate-300 px-1.5 py-0.5 rounded font-mono text-[10px] text-slate-900 font-bold">Alt + 4</kbd>
         </div>
       </div>
 
@@ -4080,10 +4076,11 @@
   <!-- Google Identity Services (Login com Google) -->
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 
-  <!-- Carregamento dos Scripts da Aplicação (defer + Cache-Busting v=5.20.0) -->
-  <script defer src="./src/data/courses.js?v=5.20.0"></script>
-  <script defer src="./src/data/course_details.js?v=5.20.0"></script>
-  <script defer src="./src/data/career_quiz.js?v=5.20.0"></script>
-  <script defer src="/src/app.js?v=5.25.5"></script>
+  <!-- Carregamento dos Scripts da Aplicação (defer + Cache-Busting v=5.40.0) -->
+  <script defer src="/src/course-cert.js?v=5.40.1"></script>
+  <script defer src="./src/data/courses.js?v=5.40.2"></script>
+  <script defer src="./src/data/course_details.js?v=5.40.1"></script>
+  <script defer src="./src/data/career_quiz.js?v=5.40.0"></script>
+  <script defer src="/src/app.js?v=5.40.2"></script>
 </body>
 </html>

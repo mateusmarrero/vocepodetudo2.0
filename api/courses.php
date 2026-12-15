@@ -239,6 +239,13 @@ switch ($action) {
                         $canonicalHasVerifiedSyllabus = false;
                     }
 
+                        $rawTags = !empty($c['tags']) ? (json_decode($c['tags'], true) ?: array_map('trim', explode(',', $c['tags']))) : [];
+                        $certMeta = vptGetCourseCertMeta([
+                            'certificateStatus' => $canonicalCertStatus,
+                            'hasFreeCertificate' => $canonicalHasFree,
+                            'certificateNote' => $canonicalCertNote
+                        ]);
+
                     return [
                         'id' => $cid,
                         'title' => $c['title'],
@@ -251,12 +258,13 @@ switch ($action) {
                         'description' => $c['description'] ?: '',
                         'url' => $c['url'],
                         'workloadHours' => (int) $c['workloadHours'],
-                        'hasFreeCertificate' => $canonicalHasFree,
-                        'certificateStatus' => $canonicalCertStatus,
-                        'certificateNote' => $canonicalCertNote,
+                        'hasFreeCertificate' => $certMeta['hasFreeCertificate'],
+                        'certificateStatus' => $certMeta['status'],
+                        'certificateNote' => $canonicalCertNote ?: $certMeta['defaultNote'],
                         'hasVerifiedSyllabus' => $canonicalHasVerifiedSyllabus,
+                        'verifiedAt' => ($catItem['verifiedAt'] ?? null) ?: null,
                         'level' => $c['level'] ?: 'Iniciante',
-                        'tags' => !empty($c['tags']) ? (json_decode($c['tags'], true) ?: array_map('trim', explode(',', $c['tags']))) : [],
+                        'tags' => vptStripOfficialTags(is_array($rawTags) ? $rawTags : []),
                         'featured' => (bool) $c['featured'],
                         'rating' => (float) ($c['rating'] ?: 5.0),
                         'reviewsCount' => (int) ($c['reviewsCount'] ?: 100),
@@ -362,6 +370,9 @@ switch ($action) {
         $limit = isset($_GET['limit']) ? max(1, min(100, (int)$_GET['limit'])) : null;
         $totalCourses = count($courses);
 
+        $catalogMtime = file_exists($cacheFile) ? @filemtime($cacheFile) : false;
+        $catalogUpdatedAt = $catalogMtime ? date('d/m/Y', $catalogMtime) : null;
+
         if ($page !== null && $limit !== null) {
             $offset = ($page - 1) * $limit;
             $pagedCourses = array_slice($courses, $offset, $limit);
@@ -373,6 +384,7 @@ switch ($action) {
                 'page' => $page,
                 'limit' => $limit,
                 'hasMore' => $hasMore,
+                'catalogUpdatedAt' => $catalogUpdatedAt,
                 'courses' => $pagedCourses
             ]);
             break;
@@ -381,6 +393,7 @@ switch ($action) {
         jsonResponse([
             'success' => true,
             'count' => $totalCourses,
+            'catalogUpdatedAt' => $catalogUpdatedAt,
             'courses' => $courses
         ]);
         break;
@@ -501,8 +514,10 @@ switch ($action) {
         $id = 'curso-' . time() . '-' . mt_rand(100, 999);
         $providerTag = mb_substr($provider, 0, 15);
         $providerColor = 'bg-emerald-50 text-emerald-900 border-emerald-300 font-black';
-        $tagsJson = json_encode(['Oficial', 'Novo', $provider], JSON_UNESCAPED_UNICODE);
-        $certNote = $hasFreeCert ? 'Certificado 100% Gratuito' : 'Modo Ouvinte Gratuito';
+        $cleanTags = vptStripOfficialTags(['Novo', $provider]);
+        $tagsJson = json_encode($cleanTags, JSON_UNESCAPED_UNICODE);
+        $certMetaNew = vptGetCourseCertMeta(['hasFreeCertificate' => (bool)$hasFreeCert]);
+        $certNote = $certMetaNew['defaultNote'];
 
         $newCourse = [
             'id' => $id,
@@ -515,10 +530,11 @@ switch ($action) {
             'description' => $desc,
             'url' => $url,
             'workloadHours' => $workloadHours,
-            'hasFreeCertificate' => (bool)$hasFreeCert,
+            'hasFreeCertificate' => $certMetaNew['hasFreeCertificate'],
+            'certificateStatus' => $certMetaNew['status'],
             'certificateNote' => $certNote,
             'level' => $level,
-            'tags' => ['Oficial', 'Novo', $provider],
+            'tags' => $cleanTags,
             'featured' => (bool)$featured,
             'rating' => 5.0,
             'reviewsCount' => 1,

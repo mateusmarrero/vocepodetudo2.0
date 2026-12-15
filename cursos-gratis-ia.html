@@ -25,9 +25,9 @@
   <meta name="theme-color" content="#002776">
 
   <!-- Tailwind CSS Pré-compilado (Performance Máxima) -->
-  <link rel="stylesheet" href="/src/tailwind.css?v=5.21.5">
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.40.0">
   <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <link rel="stylesheet" href="/src/style.css?v=5.31.7">
+  <link rel="stylesheet" href="/src/style.css?v=5.40.0">
   <!-- Google AdSense Oficial -->
     <script>
     window.dataLayer = window.dataLayer || [];
@@ -107,10 +107,8 @@
         <a href="/" class="px-3 py-2 rounded-xl text-xs font-black text-slate-700 dark:text-slate-200 hover:text-[#009639] hover:bg-emerald-50 dark:hover:bg-slate-800 transition-all">
           Cursos Grátis
         </a>
-        <a href="sobre" class="hover:text-emerald-400 transition-colors">Quem Somos</a>
-        <span>•</span>
-        <a href="contato" class="hover:text-emerald-400 transition-colors">Fale Conosco</a>
-        <span>•</span>
+        <a href="sobre" class="px-3 py-2 rounded-xl text-xs font-black text-slate-700 hover:text-[#009639] hover:bg-emerald-50 transition-all">Quem Somos</a>
+        <a href="contato" class="px-3 py-2 rounded-xl text-xs font-black text-slate-700 hover:text-[#009639] hover:bg-emerald-50 transition-all">Fale Conosco</a>
         <a href="curriculo" class="px-3 py-2 rounded-xl text-xs font-black text-slate-700 dark:text-slate-200 hover:text-[#009639] hover:bg-emerald-50 dark:hover:bg-slate-800 transition-all flex items-center gap-1.5">
           <i data-lucide="file-text" class="w-3.5 h-3.5 text-emerald-600"></i>
           <span>Criar Currículo</span>
@@ -571,7 +569,7 @@
     const drawer = document.getElementById('mobile-drawer');
     document.getElementById('mobile-menu-toggle-btn')?.addEventListener('click', () => drawer.classList.remove('hidden'));
     document.getElementById('mobile-drawer-close-btn')?.addEventListener('click', () => drawer.classList.add('hidden'));
-    lucide.createIcons();
+    document.addEventListener("DOMContentLoaded", () => { if (window.lucide) window.lucide.createIcons(); });
   </script>
   <script src="./src/cookie-banner.js?v=4.83.0"></script>
   <!-- VLibras Widget Oficial (Componente Único) -->

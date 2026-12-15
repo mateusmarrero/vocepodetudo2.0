@@ -443,8 +443,6 @@
     document.getElementById('form-calc-13')?.dispatchEvent(new Event('input'));
     document.getElementById('form-calc-rescisao')?.dispatchEvent(new Event('input'));
   });
-})();
-
 
   // ===========================================================================
   // COMPARADOR CLT VS PJ
@@ -535,3 +533,4 @@
       if (window.lucide) window.lucide.createIcons();
     });
   }
+})();

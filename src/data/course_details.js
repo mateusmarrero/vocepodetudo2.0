@@ -21,9 +21,52 @@
     root.CourseDetailsModule = exp;
     root.getCourseExpandedDetails = exp.getCourseExpandedDetails;
     root.getCourseExpandedDetailsHtml = exp.getCourseExpandedDetailsHtml;
+    root.hasCourseVerifiedSyllabus = exp.hasCourseVerifiedSyllabus;
+    root.setVerifiedSyllabiMap = exp.setVerifiedSyllabiMap;
   }
 })(typeof self !== 'undefined' ? self : this, function () {
 
+  var sharedCertApi = (typeof window !== 'undefined' && window.VPTCourseCert)
+    ? window.VPTCourseCert
+    : (typeof require === 'function' ? require('../course-cert.js') : null);
+
+  function getCertMetaFromSource(course) {
+    if (sharedCertApi && typeof sharedCertApi.getCourseCertMeta === 'function') {
+      return sharedCertApi.getCourseCertMeta(course);
+    }
+    if (typeof window !== 'undefined' && window.VPTCourseCert && typeof window.VPTCourseCert.getCourseCertMeta === 'function') {
+      return window.VPTCourseCert.getCourseCertMeta(course);
+    }
+    return { status: 'none', hasFreeCertificate: false, shortLabel: 'Sem certificado', defaultNote: 'Sem certificado' };
+  }
+
+  function resolveCertStatus(course) {
+    return getCertMetaFromSource(course).status;
+  }
+
+  function cleanCourseTags(tags) {
+    var fn = (sharedCertApi && sharedCertApi.filterCourseTags)
+      || (typeof window !== 'undefined' && window.VPTCourseCert && window.VPTCourseCert.filterCourseTags);
+    return typeof fn === 'function' ? fn(tags) : (Array.isArray(tags) ? tags : []);
+  }
+
+  var VERIFIED_SYLLABUS_IDS = new Set(["aeb-professor-globe-observer","aeb-cientista-globe","aeb-protocolo-arvores","aeb-programacao-algoritmos-python","aeb-minicurso-fibra-optica-geoplano","aeb-minicurso-celulas-solares-circuito","aeb-minicurso-arduino","aeb-linguagens-de-programacao","aeb-introducao-oceanografia-fisica","aeb-introducao-meteorologia","aeb-vamos-fazer-ciencia-agua-pedosfera","aeb-narrativas-visuais-com-ia","aeb-engenharia-produto-aeroespacial","aeb-curso-de-astronomia","aeb-misterios-do-universo","aeb-sensoriamento-remoto","aeb-astronomia-basica-libras-audiodescricao","aeb-maturidade-tecnologica-metricas","aeb-voo-universo-foguetes","aeb-introducao-nanossatelites","aeb-fisica-foguetes-espaco-gravidade","aeb-fisica-foguetes-conceitos-iniciais","aeb-introducao-propulsao-espacial","aeb-introducao-astronautica-analoga","aeb-experimentacao-lancamento-foguetes","aeb-satelites","aeb-viagens-espaciais-sonho-realidade","aeb-trajetoria-orcamentaria-setor-espacial","aeb-historia-setor-espacial","aeb-geopolitica-aeroespacial","aeb-direito-espacial-basico","aeb-aprendizagem-projetos-gamificacao","aeb-storytelling-sala-aula-invertida","aeb-gestao-projetos-aeroespaciais","aeb-seguranca-defesa-espaco-exterior","aeb-metodologias-ativas-ciencias-aeroespaciais","aeb-saude-autossuficiencia-espacos-analogos","ifrs-conhecendo-o-ifrs","ifrs-agente-de-desenvolvimento-socioambiental","ifrs-agente-de-gestao-de-residuos-solidos","ifrs-alimentacao-nutricao-e-saude-infantil","ifrs-altas-habilidades-superdotacao-no-brasil-percurs","ifrs-altas-habilidades-superdotacao-conceitos","ifrs-biologia","ifrs-burnout-reconhecimento-prevencao-e-cuidado","ifrs-coronavirus-conceitos-e-cuidados","ifrs-cuidado-saude-e-desenvolvimento-na-infancia","ifrs-cuidador-de-idoso","ifrs-cuidador-infantil","ifrs-cuidados-na-infancia-conceitos-iniciais","ifrs-educacao-ambiental","ifrs-epidemiologia","ifrs-exercitando-a-paternidade-cuidado-e-autocuidado","ifrs-existe-o-aquecimento-global","ifrs-geologia-ambiental","ifrs-gerenciamento-de-residuos","ifrs-objetivos-de-desenvolvimento-sustentavel-ods","ifrs-planejamento-ambiental","ifrs-primeiros-socorros-para-profissionais-de-saude","ifrs-promocao-da-saude-e-organizacao-do-trabalho-comu","ifrs-protecao-e-resiliencia-da-populacao-idosa-em-sit","ifrs-psicologia-aplicada-a-reabilitacao","ifrs-psicologia-do-trabalho","ifrs-reciclador","ifrs-saude-comunitaria-e-promocao-da-saude","ifrs-saude-ocupacional","ifrs-sustentabilidade-ambiental-social-e-economica","ifrs-vigilancia-e-promocao-em-saude","ifrs-educacao-financeira","ifrs-estatistica-conceitos-e-representacoes","ifrs-estatistica-medidas-de-posicao-e-dispersao","ifrs-funcoes-matematicas-aplicadas-a-area-da-saude-i","ifrs-matematica-em-diferentes-contextos-parte-1","ifrs-matematica-em-diferentes-contextos-parte-2","ifrs-matematica-em-diferentes-contextos-parte-3","ifrs-matematica-financeira","ifrs-operacionalizacao-de-valores-monetarios","ifrs-probabilidade-conceitos-iniciais","ifrs-quimica","ifrs-sistemas-de-unidades-conversoes-e-analise-dimens","ifrs-acesso-a-informacao-cientifica-e-tecnologica","ifrs-era-vargas-1930-1945","ifrs-filosofia-i","ifrs-geografia-e-bncc-do-pensamento-espacial-as-prati","ifrs-geografia-e-geopolitica-na-atualidade","ifrs-geografia-i","ifrs-geografia-ii","ifrs-historia-da-africa-pre-colonial","ifrs-historia-da-america-astecas-maias-incas-e-tupis","ifrs-historia-do-brasil","ifrs-historia-do-rio-grande-do-sul","ifrs-historia-geral","ifrs-sociologia","ifrs-alfabetizacao-e-letramento","ifrs-aprendizagem-significativa","ifrs-assistente-de-secretaria-escolar","ifrs-assistente-escolar","ifrs-autismo-em-sala-de-aula-estrategias-de-inclusao","ifrs-auxiliar-pedagogico","ifrs-como-usar-o-laboratorio-de-informatica-nas-aulas","ifrs-cuidado-e-desenvolvimento-na-educacao-infantil","ifrs-cuidador-de-estudantes-com-autismo-no-ambiente-e","ifrs-cultura-digital-e-educacao-midiatica","ifrs-didatica","ifrs-direitos-humanos-diversidade-e-inclusao-educacio","ifrs-educacao-brasileira","ifrs-educacao-de-jovens-e-adultos-integrada-a-educaca","ifrs-educacao-profissional-e-o-novo-ensino-medio","ifrs-extensao-para-estudantes","ifrs-gestao-de-documentos-e-organizacao-escolar","ifrs-gestao-em-educacao-escolar","ifrs-gestor-escolar","ifrs-introducao-a-organizacao-das-nacoes-unidas-e-as","ifrs-monitor-de-transporte-escolar","ifrs-organizacao-do-trabalho-escolar","ifrs-personalizacao-do-ensino-a-partir-de-metodologia","ifrs-pesquisa-em-sala-de-aula-na-educacao-basica","ifrs-possibilidades-para-a-fabricacao-digital-de-recu","ifrs-projetos-educacionais-e-interdisciplinares","ifrs-psicologia-da-aprendizagem","ifrs-tecnologia-assistiva-no-contexto-educacional","ifrs-abordagens-pedagogicas-modernas-na-educacao-a-di","ifrs-acessibilidade-de-materiais-didaticos-em-ambient","ifrs-avaliacao-na-educacao-a-distancia","ifrs-criacao-de-videoaulas-na-educacao-a-distancia","ifrs-cursos-online-abertos-e-massivos-teoria-e-pratic","ifrs-cursos-regulares-presenciais-com-carga-horaria-a","ifrs-docencia-e-avaliacao-na-graduacao-ead-como-plane","ifrs-educacao-a-distancia","ifrs-ensino-e-aprendizagem-na-ead","ifrs-gamificacao-no-moodle-na-educacao-a-distancia","ifrs-implementacao-e-gestao-de-cursos-de-graduacao-ea","ifrs-marco-regulatorio-da-graduacao-ead-fundamentos","ifrs-mediacao-pedagogica-na-educacao-a-distancia","ifrs-moodle-basico-para-professores","ifrs-o-uso-de-aplicativos-web-na-construcao-de-materi","ifrs-planejamento-de-disciplinas-com-carga-horaria-de","ifrs-qualidade-de-cursos-em-educacao-a-distancia","ifrs-repositorios-de-materiais-didaticos-digitais-e-d","ifrs-tecnicas-de-escrita-para-educacao-a-distancia","ifrs-administracao-estrategica","ifrs-administracao-financeira","ifrs-administracao-fundamentos","ifrs-agente-de-desenvolvimento-cooperativista","ifrs-almoxarife","ifrs-assistente-administrativo","ifrs-assistente-administrativo-no-servico-publico","ifrs-assistente-de-contabilidade","ifrs-assistente-de-logistica","ifrs-assistente-de-recursos-humanos","ifrs-assistente-de-servicos-em-comercio-exterior","ifrs-assistente-de-tesouraria","ifrs-assistente-financeiro","ifrs-atendimento-comunicacao-e-praticas-administrativ","ifrs-comunicacao-e-atendimento-ao-cliente","ifrs-contabilidade-publica","ifrs-contratos","ifrs-convenios","ifrs-cooperativismo-governanca-e-gestao-coletiva","ifrs-direito-administrativo","ifrs-direito-nocoes","ifrs-etica-no-servico-publico","ifrs-financas-publicas","ifrs-financas-orcamento-e-controle-no-setor-publico","ifrs-gerenciamento-de-equipes","ifrs-gestao-de-carreiras-e-participacao-em-processos","ifrs-gestao-de-pessoas-e-relacoes-de-trabalho","ifrs-gestao-de-pessoas-conceitos-e-processos","ifrs-gestao-de-tempo-e-organizacao","ifrs-gestor-de-microempresa","ifrs-iniciacao-ao-servico-publico-nos-institutos-fede","ifrs-licitacoes","ifrs-lideranca-e-trabalho-em-equipe","ifrs-logistica-operacional-e-gestao-de-estoques","ifrs-logistica-reversa","ifrs-logistica-estoques-e-distribuicao","ifrs-marketing-digital-e-redes-sociais","ifrs-marketing-publico","ifrs-marketing-conceitos-e-estrategias","ifrs-metodos-de-pesquisa-conceitos-introdutorios","ifrs-microempreendedor-individual","ifrs-operacoes-logisticas-e-cadeia-de-suprimentos","ifrs-organizacao-sistemas-e-metodos","ifrs-planejamento-e-execucao-na-gestao-publica-munici","ifrs-planejamento-e-gestao-governamental","ifrs-planejamento-financeiro","ifrs-por-que-quando-e-como-construir-mapas-de-riscos","ifrs-projetos-elaboracao-e-gestao","ifrs-resolucao-de-conflitos-e-negociacao","ifrs-rotinas-trabalhistas-e-organizacao-administrativ","ifrs-secretario","ifrs-secretario-extra-agosto","ifrs-trilha-para-o-empreendedorismo-organizando-a-sua","ifrs-vendedor","ifrs-ensino-de-portugues-brasileiro-como-lingua-de-ac","ifrs-espanhol-2","ifrs-generos-textuais-academicos","ifrs-ingles-3","ifrs-ingles-4","ifrs-ingles-5","ifrs-ingles-7","ifrs-ingles-8","ifrs-ingles-9","ifrs-ingles-10","ifrs-ingles-11","ifrs-ingles-12","ifrs-ingles-13","ifrs-ingles-14","ifrs-libras-para-professores","ifrs-libras-compreensao-basica","ifrs-lingua-portuguesa-e-cultura-brasileira-para-estr","ifrs-lingua-portuguesa-e-cultura-brasileira-para-est-10543","ifrs-literatura","ifrs-palavra-brincada-infancia-literatura-e-contacao","ifrs-politicas-publicas-para-a-leitura-praticas-a-par","ifrs-portugues-instrumental","ifrs-administrador-de-banco-de-dados","ifrs-apresentacoes-google","ifrs-automacao-de-sistemas","ifrs-banco-de-dados-oracle-pl-sql","ifrs-bibliotecas-graficas-no-contexto-dos-jogos-digit","ifrs-computacao-fundamentos","ifrs-css3-estilizando-paginas-web-com-estilo","ifrs-descoberta-de-conhecimento-em-bases-de-dados-fun","ifrs-desenvolvimento-backend-com-php-poo-e-integracao","ifrs-documentos-google-editor-de-textos","ifrs-gestao-de-projetos-de-software-com-pmbok-guia-es","ifrs-google-drive","ifrs-html5-fundamentos-para-construcao-de-paginas-web","ifrs-inkscape","ifrs-instalador-e-reparador-de-redes-de-computadores","ifrs-javascript-fundamentos-para-desenvolvimento-web","ifrs-logica-de-programacao-comecando-a-desenvolver-se","ifrs-logica-de-programacao-deixando-os-seus-programas","ifrs-logica-de-programacao-multiplos-valores-e-modulo","ifrs-node-js-introducao-ao-desenvolvimento-de-apis-mo","ifrs-php-para-iniciantes-fundamentos-praticos-para-o","ifrs-planilhas-google-planilha-eletronica","ifrs-programacao-basica-com-java-i","ifrs-programacao-basica-com-java-ii","ifrs-programacao-basica-com-java-iii","ifrs-programador-web","ifrs-projeto-de-sistemas-web","ifrs-raspberry-pi-basico-para-iot","ifrs-raspberry-pi-e-aplicacoes","ifrs-react-native-criacao-de-aplicativos-moveis-moder","ifrs-react-construindo-single-page-applications-dinam","ifrs-scrum-gerenciando-projetos-de-software-com-agili","ifrs-windows-server-2016-active-directory","ifrs-windows-server-2016-instalacao-e-administracao","ifrs-impressao-3d-para-iniciantes","ifrs-soldagem-com-eletrodo-revestido","ifrs-tintas-industriais-tipos-aplicacoes-e-caracteriz","ifrs-zelador","ifrs-agente-de-alimentacao-escolar","ifrs-alimentacao-saudavel-e-sustentavel-na-escola","ifrs-analise-sensorial","ifrs-bebidas-conceitos-e-tipos","ifrs-bolos-caseiros-tecnicas-essenciais","ifrs-confeitaria","ifrs-gastronomia-eventos","ifrs-gastronomia-historia","ifrs-higiene-e-controle-de-qualidade-de-alimentos","ifrs-legislacao-de-alimentos","ifrs-organizacao-de-estacao-de-trabalho-e-mise-en-pla","ifrs-panificacao","ifrs-assistente-de-producao-cultural","ifrs-audiovisuais-arte-tecnica-e-linguagem","ifrs-cerimonialista","ifrs-eventos-e-gastronomia","ifrs-eventos-conceitos","ifrs-eventos-tipos","ifrs-organizador-de-eventos","ifrs-planejamento-cerimonial-e-gestao-de-eventos","ifrs-planejamento-cerimonial-e-producao-de-eventos","ifrs-tecnicas-fotograficas","ifrs-agricultor-agroflorestal","ifrs-agricultor-familiar","ifrs-agricultura-e-desenvolvimento-rural-sustentavel","ifrs-aquicultor","ifrs-aspectos-reprodutivos-de-bovinos","ifrs-auxiliar-de-agroecologia","ifrs-fruticultor","ifrs-viticultura-conceitos-basicos","ifrs-agencias-de-viagem-e-turismo","ifrs-agente-de-informacoes-turisticas","ifrs-agente-de-recepcao-e-reservas-em-meios-de-hosped","ifrs-camareira-em-meios-de-hospedagem","ifrs-condutor-de-turismo-de-pesca-turmas-2026b","ifrs-condutor-de-turismo-em-espacos-culturais-locais","ifrs-geografia-e-turismo","ifrs-operacoes-de-hotelaria-e-atendimento"]);
+
+  var verifiedSyllabiMap = null;
+  function setVerifiedSyllabiMap(map) {
+    if (map && typeof map === 'object') {
+      verifiedSyllabiMap = map;
+    }
+  }
+
+  function hasCourseVerifiedSyllabus(courseOrId) {
+    var cid = typeof courseOrId === 'string' ? courseOrId : (courseOrId && courseOrId.id) || '';
+    if (!cid) return false;
+    if (SPECIFIC_COURSE_SYLLABUS[cid] && Array.isArray(SPECIFIC_COURSE_SYLLABUS[cid].syllabus) && SPECIFIC_COURSE_SYLLABUS[cid].syllabus.length > 0) {
+      return true;
+    }
+    return VERIFIED_SYLLABUS_IDS.has(cid);
+  }
   // Base curricular de cursos com curadoria específica
   const SPECIFIC_COURSE_SYLLABUS = {
     // Cursos Oficiais do Aprenda Mais MEC
@@ -785,7 +828,7 @@
     const provider = course.provider || 'Instituição Ofertante';
     const title = course.title || 'Curso de Capacitação';
     const category = course.categoryName || course.category || 'Geral';
-    const tags = Array.isArray(course.tags) ? course.tags : [];
+    const tags = cleanCourseTags(course.tags);
     const certStatus = resolveCertStatus(course);
 
     // Formatação pronta para copiar
@@ -826,57 +869,41 @@
     const workload = Number(course.workloadHours) || 20;
     const level = course.level || 'Iniciante';
     const category = course.category || 'geral';
-    const certStatus = resolveCertStatus(course);
-    const hasFreeCert = certStatus === 'free';
-    const certNote = course.certificateNote || (
-      certStatus === 'free'
-        ? 'Certificado gratuito incluso'
-        : certStatus === 'paid_optional'
-          ? 'Aulas gratuitas • Certificado opcional pago na plataforma'
-          : 'Sem certificado (modo ouvinte gratuito)'
-    );
+    const certMeta = getCertMetaFromSource(course);
+    const certStatus = certMeta.status;
+    const hasFreeCert = certMeta.hasFreeCertificate;
+    const certNote = course.certificateNote || certMeta.defaultNote;
     const url = course.url || 'https://vocepodetudo.com';
 
-    // 1. Apenas ementa específica conferida por ID (nunca inventar ementa de modelo genérico)
+    // 1. Apenas ementa específica conferida por ID ou carregada da base real (nunca inventar ementa genérica)
     const specificData = SPECIFIC_COURSE_SYLLABUS[courseId] || null;
-    const hasVerifiedSyllabus = Boolean(specificData && Array.isArray(specificData.syllabus) && specificData.syllabus.length > 0);
-    const syllabus = hasVerifiedSyllabus ? specificData.syllabus : [];
+    const loadedData = (verifiedSyllabiMap && verifiedSyllabiMap[courseId]) || course.verifiedDetails || null;
+    const realSyllabus = (specificData && Array.isArray(specificData.syllabus) && specificData.syllabus.length > 0)
+      ? specificData.syllabus
+      : (loadedData && Array.isArray(loadedData.syllabus) && loadedData.syllabus.length > 0 ? loadedData.syllabus : []);
+    const hasVerifiedSyllabus = realSyllabus.length > 0 || hasCourseVerifiedSyllabus(courseId);
+    const syllabus = realSyllabus;
     const learningOutcomes = specificData && specificData.learningOutcomes ? specificData.learningOutcomes : [];
     const passingScore = specificData && specificData.passingScorePercent ? specificData.passingScorePercent : getPassingScoreForCourse(course);
 
-    // 4. Pré-requisitos & Público-Alvo
-    let minEducation = 'Ensino Fundamental II ou Médio em andamento';
-    if (level === 'Intermediário') {
-      minEducation = 'Ensino Médio em andamento ou completo';
-    } else if (level === 'Avançado') {
-      minEducation = 'Ensino Médio completo ou Superior em andamento';
-    }
-    if (specificData && specificData.minEducation) {
-      minEducation = specificData.minEducation;
-    }
+    // 4. Pré-requisitos & Público-Alvo (somente quando existentes de forma específica na base)
+    const minEducation = (specificData && specificData.minEducation)
+      || (loadedData && loadedData.minEducation)
+      || '';
 
-    let targetAudience = `Estudantes, profissionais em busca de qualificação para o mercado de trabalho e qualquer pessoa interessada em dominar ${title}.`;
-    if (specificData && specificData.targetAudience) {
-      targetAudience = specificData.targetAudience;
-    }
+    const targetAudience = (specificData && specificData.targetAudience)
+      || (loadedData && loadedData.targetAudience)
+      || '';
 
     const prerequisites = {
       recommendedEducation: minEducation,
-      targetAudience: targetAudience,
-      requiredKnowledge: level === 'Iniciante' 
-        ? 'Nenhum conhecimento prévio na área é exigido. Você aprenderá tudo do absoluto zero.'
-        : 'Conhecimentos básicos de informática e noções introdutórias do assunto.',
-      equipment: [
-        'Computador (Desktop ou Notebook) ou Smartphone (celular Android / iOS)',
-        'Navegador web moderno (Google Chrome, Edge, Safari ou Firefox)',
-        'Conexão estável com a internet para assistir videoaulas e responder avaliações'
-      ]
+      targetAudience: targetAudience
     };
 
     // 5. Metodologia de Ensino & Avaliação
     const isMec = normalizeText(provider).includes('mec') || normalizeText(url).includes('mec.gov.br') || normalizeText(provider).includes('aprenda mais');
     const methodology = {
-      modality: '100% Online, Gratuito e Autoinstrucional (MOOC)',
+      modality: '100% Online e Autoinstrucional (aulas gratuitas)',
       schedule: 'Estude no seu próprio ritmo, sem horários fixos de aula e com acesso 24 horas por dia.',
       learningResources: [
         'Videoaulas didáticas e explicativas',
@@ -957,101 +984,94 @@
     const details = getCourseExpandedDetails(course);
     if (!details) return '';
 
-    const hasSyllabus = Array.isArray(details.syllabus) && details.syllabus.length > 0;
-    const certStatus = details.certificateStatus || (details.hasFreeCertificate ? 'free' : 'none');
-    const certShortLabel = certStatus === 'free'
-      ? 'Gratuito incluso'
-      : certStatus === 'paid_optional'
-        ? 'Pago / opcional'
-        : 'Sem certificado';
-    const evalShortLabel = certStatus === 'none'
-      ? 'Modo ouvinte livre'
-      : `Nota mín. ${escapeHtml(details.methodology?.passingScore || '60%')}`;
+    const hasLoadedSyllabus = Array.isArray(details.syllabus) && details.syllabus.length > 0;
+    const isVerifiedCourse = Boolean(details.hasVerifiedSyllabus);
+    const certMeta = getCertMetaFromSource(course);
+    const certShortLabel = certMeta.shortLabel;
+    const factualMinEd = (details.prerequisites && details.prerequisites.recommendedEducation) || '';
+    const factualAudience = (details.prerequisites && details.prerequisites.targetAudience) || '';
 
-    // Módulos resumidos e diretos (máximo 4 tópicos em lista enxuta)
-    const modulesCompactHtml = hasSyllabus
-      ? details.syllabus.slice(0, 4).map(m => `
-        <li class="flex items-center gap-1.5 py-0.5 text-[11px] text-slate-700 leading-tight">
-          <span class="w-3.5 h-3.5 rounded-full bg-emerald-100 text-[#00702a] text-[9px] font-black flex items-center justify-center flex-shrink-0">
-            ${m.number}
-          </span>
-          <span class="truncate font-medium">${escapeHtml(m.title)}</span>
-        </li>
-      `).join('')
-      : `<li class="py-1 text-[11px] text-slate-600 leading-snug">Ementa completa disponível no site da instituição: <a href="${escapeHtml(details.url)}" target="_blank" rel="noopener noreferrer" class="font-bold text-[#002776] underline">${escapeHtml(details.provider)}</a></li>`;
-
-    // Tags ATS compactas (máximo 3)
-    const atsTagsCompact = (details.resumeTips?.atsKeywords || []).slice(0, 3).map(kw => `
-      <span class="inline-block px-1.5 py-0.5 rounded bg-blue-50 text-blue-800 border border-blue-200 text-[10px] font-medium">
-        #${escapeHtml(kw)}
-      </span>
-    `).join('');
-
-    return `
-      <div class="course-expanded-content text-left space-y-2 pt-2 border-t border-slate-200 text-slate-800">
-        
-        <!-- Bloco 1: Ementa Rápida -->
-        <div class="p-2 rounded-xl bg-slate-50 border border-slate-200/90">
-          <div class="flex items-center justify-between mb-1">
+    const modulesSectionHtml = hasLoadedSyllabus
+      ? `
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/90">
+          <div class="flex items-center justify-between mb-1.5">
             <span class="text-[11px] font-bold text-slate-900 flex items-center gap-1">
-              <span>📖</span> ${hasSyllabus ? `Conteúdo (${details.totalModules} Módulos)` : 'Ementa do Curso'}
+              <span>📖</span> Conteúdo (${details.totalModules} ${details.totalModules === 1 ? 'Módulo' : 'Módulos'})
             </span>
             <span class="text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">
               ${details.workloadHours}h estimadas
             </span>
           </div>
           <ul class="space-y-0.5">
-            ${modulesCompactHtml}
+            ${details.syllabus.slice(0, 4).map(m => `
+              <li class="flex items-center gap-1.5 py-0.5 text-[11px] text-slate-700 leading-tight">
+                <span class="w-3.5 h-3.5 rounded-full bg-emerald-100 text-[#00702a] text-[9px] font-black flex items-center justify-center flex-shrink-0">
+                  ${m.number}
+                </span>
+                <span class="truncate font-medium">${escapeHtml(m.title)}</span>
+              </li>
+            `).join('')}
           </ul>
-        </div>
+        </div>`
+      : isVerifiedCourse
+        ? `<div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/90 text-[11px] text-slate-600">Carregando módulos reais da ementa...</div>`
+        : '';
 
-        <!-- Bloco 2: 4 Pílulas de Informações Importantes em Grid 2x2 -->
+    return `
+      <div class="course-expanded-content text-left space-y-2 pt-2 border-t border-slate-200 text-slate-800">
+        ${modulesSectionHtml}
+
+        <!-- Informações Factuais Cadastradas -->
         <div class="grid grid-cols-2 gap-1.5 text-xs">
-          <!-- Certificado -->
+          <div class="p-1.5 rounded-lg bg-slate-50 border border-slate-200 flex items-center gap-1.5">
+            <i data-lucide="building-2" class="w-3.5 h-3.5 text-[#002776] flex-shrink-0"></i>
+            <div class="min-w-0">
+              <span class="block text-[9.5px] font-bold text-slate-600 uppercase tracking-wide leading-none">Instituição</span>
+              <span class="text-[10.5px] font-semibold text-slate-800 truncate block">${escapeHtml(details.provider)}</span>
+            </div>
+          </div>
+
+          <div class="p-1.5 rounded-lg bg-slate-50 border border-slate-200 flex items-center gap-1.5">
+            <i data-lucide="clock" class="w-3.5 h-3.5 text-[#009639] flex-shrink-0"></i>
+            <div class="min-w-0">
+              <span class="block text-[9.5px] font-bold text-slate-600 uppercase tracking-wide leading-none">Carga Horária</span>
+              <span class="text-[10.5px] font-semibold text-slate-800 truncate block">${details.workloadHours}h estimadas</span>
+            </div>
+          </div>
+
           <div class="p-1.5 rounded-lg bg-emerald-50/70 border border-emerald-200 flex items-center gap-1.5">
             <i data-lucide="file-badge" class="w-3.5 h-3.5 text-emerald-600 flex-shrink-0"></i>
             <div class="min-w-0">
               <span class="block text-[9.5px] font-bold text-emerald-900 uppercase tracking-wide leading-none">Certificado</span>
-              <span class="text-[10.5px] font-semibold text-slate-700 truncate block">${certShortLabel}</span>
+              <span class="text-[10.5px] font-semibold text-slate-700 truncate block">${escapeHtml(certShortLabel)}</span>
             </div>
           </div>
 
-          <!-- Avaliação -->
-          <div class="p-1.5 rounded-lg bg-amber-50/70 border border-amber-200 flex items-center gap-1.5">
-            <i data-lucide="clipboard-check" class="w-3.5 h-3.5 text-amber-600 flex-shrink-0"></i>
-            <div class="min-w-0">
-              <span class="block text-[9.5px] font-bold text-amber-900 uppercase tracking-wide leading-none">Avaliação</span>
-              <span class="text-[10.5px] font-semibold text-slate-700 truncate block">${evalShortLabel}</span>
-            </div>
-          </div>
-
-          <!-- Formato / Pré-requisitos -->
-          <div class="p-1.5 rounded-lg bg-slate-50 border border-slate-200 flex items-center gap-1.5">
-            <i data-lucide="users" class="w-3.5 h-3.5 text-[#002776] flex-shrink-0"></i>
-            <div class="min-w-0">
-              <span class="block text-[9.5px] font-bold text-slate-600 uppercase tracking-wide leading-none">Pré-requisito</span>
-              <span class="text-[10.5px] font-semibold text-slate-700 truncate block">${escapeHtml(details.prerequisites?.recommendedEducation || 'Livre')}</span>
-            </div>
-          </div>
-
-          <!-- Metodologia / Formato -->
           <div class="p-1.5 rounded-lg bg-blue-50/70 border border-blue-200 flex items-center gap-1.5">
-            <i data-lucide="award" class="w-3.5 h-3.5 text-blue-600 flex-shrink-0"></i>
+            <i data-lucide="bar-chart-2" class="w-3.5 h-3.5 text-blue-600 flex-shrink-0"></i>
             <div class="min-w-0">
-              <span class="block text-[9.5px] font-bold text-blue-900 uppercase tracking-wide leading-none">Metodologia</span>
-              <span class="text-[10.5px] font-semibold text-slate-700 truncate block">100% Online</span>
+              <span class="block text-[9.5px] font-bold text-blue-900 uppercase tracking-wide leading-none">Nível</span>
+              <span class="text-[10.5px] font-semibold text-slate-700 truncate block">${escapeHtml(details.level)}</span>
             </div>
           </div>
         </div>
 
-        <!-- Bloco 3: Destaque no Currículo (Linha Única) -->
-        <div class="flex items-center gap-1 overflow-hidden text-[10px] text-slate-500 pt-0.5">
-          <span class="font-bold text-slate-600 flex-shrink-0">No Currículo:</span>
-          <div class="flex items-center gap-1 truncate">
-            ${atsTagsCompact}
-          </div>
-        </div>
+        ${factualMinEd ? `
+        <div class="p-2 rounded-lg bg-slate-50 border border-slate-200 text-[11px] text-slate-700 leading-snug">
+          <strong class="text-slate-900">Pré-requisitos:</strong> ${escapeHtml(factualMinEd)}
+        </div>` : ''}
 
+        ${factualAudience ? `
+        <div class="p-2 rounded-lg bg-slate-50 border border-slate-200 text-[11px] text-slate-700 leading-snug">
+          <strong class="text-slate-900">Para quem é:</strong> ${escapeHtml(factualAudience)}
+        </div>` : ''}
+
+        <div class="pt-0.5 text-[11px]">
+          <a href="${escapeHtml(details.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-bold text-[#002776] hover:underline">
+            <span>Link oficial: ${escapeHtml(details.provider)}</span>
+            <i data-lucide="external-link" class="w-3 h-3"></i>
+          </a>
+        </div>
       </div>
     `;
   }
@@ -1069,6 +1089,8 @@
   return {
     getCourseExpandedDetails: getCourseExpandedDetails,
     getCourseExpandedDetailsHtml: getCourseExpandedDetailsHtml,
+    hasCourseVerifiedSyllabus: hasCourseVerifiedSyllabus,
+    setVerifiedSyllabiMap: setVerifiedSyllabiMap,
     escapeHtml: escapeHtml
   };
 });

@@ -1163,7 +1163,6 @@
     if (answerInput) {
       answerInput.value = '';
       answerInput.disabled = false;
-      answerInput.focus();
     }
     if (wordCounter) {
       wordCounter.textContent = '0 palavras (ideal: 40-120)';

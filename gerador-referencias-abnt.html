@@ -42,8 +42,8 @@
   <meta name="theme-color" content="#002776">
 
   <!-- Tailwind CSS Pré-compilado (Performance Máxima) -->
-  <link rel="stylesheet" href="/src/tailwind.css?v=5.21.5">
-  <link rel="stylesheet" href="/src/style.css?v=5.31.7">
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.40.0">
+  <link rel="stylesheet" href="/src/style.css?v=5.40.0">
 
   <!-- Lucide Icons -->
   <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
@@ -268,7 +268,7 @@
           </div>
           <div>
             <label for="book-year" class="block text-xs font-black text-slate-800 mb-1">Ano *</label>
-            <input type="text" id="book-year" placeholder="Ex: 2021" class="w-full px-3 py-2 rounded-xl text-sm bg-slate-50 border-2 border-slate-200 focus:border-[#002776] outline-none" required>
+            <input type="text" id="book-year" data-abnt-required="true" placeholder="Ex: 2021" class="w-full px-3 py-2 rounded-xl text-sm bg-slate-50 border-2 border-slate-200 focus:border-[#002776] outline-none" required>
           </div>
         </div>
 
@@ -660,12 +660,15 @@
         }
       });
 
-      // Alternar campos
+      // Alternar campos e atributos required apenas nos campos visíveis
       ['book', 'article', 'website', 'thesis', 'law'].forEach(t => {
         const el = document.getElementById('fields-' + t);
         if (el) {
-          if (t === type) el.classList.remove('hidden');
-          else el.classList.add('hidden');
+          const isActive = t === type;
+          el.classList.toggle('hidden', !isActive);
+          el.querySelectorAll('[data-abnt-required="true"]').forEach(inp => {
+            inp.required = isActive;
+          });
         }
       });
 

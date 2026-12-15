@@ -805,3 +805,216 @@ function vptClearAuthCookies(string $cookieName): void {
         ]);
     }
 }
+
+/**
+ * Fonte única de verdade para rotulagem de certificado e limpeza de tags promocionais (PHP).
+ * Mantém paridade 1:1 com src/course-cert.js.
+ */
+function vptGetCourseCertMeta(array $course): array {
+    $rawStatus = (string)($course['certificateStatus'] ?? '');
+    if (in_array($rawStatus, ['free', 'paid_optional', 'none'], true)) {
+        $status = $rawStatus;
+    } elseif (!empty($course['hasFreeCertificate'])) {
+        $status = 'free';
+    } else {
+        $noteLower = mb_strtolower((string)($course['certificateNote'] ?? ''), 'UTF-8');
+        $status = (strpos($noteLower, 'opcional') !== false || strpos($noteLower, 'pago') !== false || strpos($noteLower, 'cert. pago') !== false)
+            ? 'paid_optional'
+            : 'none';
+    }
+
+    $map = [
+        'free' => [
+            'status' => 'free',
+            'hasFreeCertificate' => true,
+            'badgeLabel' => 'Certificado Gratuito',
+            'pageBadgeLabel' => 'Certificado Gratuito Incluso',
+            'shortLabel' => 'Gratuito incluso',
+            'cardCostLabel' => '100% Gratuito',
+            'defaultNote' => 'Certificado gratuito incluso',
+            'badgeClasses' => 'bg-emerald-100 text-[#00702a] border border-emerald-300',
+            'pageBadgeClasses' => 'bg-emerald-50 text-[#00702a] border border-emerald-300',
+            'badgeTextClass' => 'text-[#00702a]',
+            'badgeIcon' => 'check-circle-2',
+            'metaDescCondition' => 'Aulas e certificado gratuitos na plataforma ofertante',
+            'shareCertText' => 'curso gratuito com certificado',
+            'accessInvestmentLabel' => 'Investimento',
+            'accessInvestmentValue' => '100% Gratuito',
+            'sidebarHeadline' => 'Grátis',
+            'sidebarDesc' => 'Aulas e certificado gratuitos na plataforma ofertante.',
+            'certificationSummary' => 'Gratuita inclusa',
+            'tableCertCell' => 'Gratuito incluso na plataforma da instituição',
+        ],
+        'paid_optional' => [
+            'status' => 'paid_optional',
+            'hasFreeCertificate' => false,
+            'badgeLabel' => 'Aulas Grátis • Cert. Pago',
+            'pageBadgeLabel' => 'Aulas grátis • Cert. pago',
+            'shortLabel' => 'Aulas grátis • Cert. pago',
+            'cardCostLabel' => 'Aulas grátis • Cert. pago',
+            'defaultNote' => 'Aulas gratuitas • Certificado opcional pago na plataforma',
+            'badgeClasses' => 'bg-amber-100 text-amber-900 border border-amber-300',
+            'pageBadgeClasses' => 'bg-amber-50 text-amber-900 border border-amber-300',
+            'badgeTextClass' => 'text-amber-800',
+            'badgeIcon' => 'info',
+            'metaDescCondition' => 'Aulas grátis • Cert. pago (emissão opcional na plataforma)',
+            'shareCertText' => 'curso com aulas grátis e certificado opcional pago',
+            'accessInvestmentLabel' => 'Acesso às Aulas',
+            'accessInvestmentValue' => 'Aulas grátis • Cert. pago',
+            'sidebarHeadline' => 'Aulas Grátis',
+            'sidebarDesc' => 'Aulas: 100% gratuitas • Certificado: opcional pago na plataforma.',
+            'certificationSummary' => 'Opcional (paga)',
+            'tableCertCell' => 'Opcional e pago na plataforma da instituição (aulas gratuitas)',
+        ],
+        'none' => [
+            'status' => 'none',
+            'hasFreeCertificate' => false,
+            'badgeLabel' => 'Sem Certificado (Ouvinte)',
+            'pageBadgeLabel' => 'Sem Certificado (Modo Ouvinte)',
+            'shortLabel' => 'Sem certificado (Ouvinte)',
+            'cardCostLabel' => 'Sem Certificado (Ouvinte)',
+            'defaultNote' => 'Sem certificado (modo ouvinte gratuito)',
+            'badgeClasses' => 'bg-slate-100 text-slate-800 border border-slate-300',
+            'pageBadgeClasses' => 'bg-slate-100 text-slate-800 border border-slate-300',
+            'badgeTextClass' => 'text-slate-700',
+            'badgeIcon' => 'book-open',
+            'metaDescCondition' => 'Aulas gratuitas em modo ouvinte, sem emissão de certificado',
+            'shareCertText' => 'curso em modo ouvinte com aulas gratuitas',
+            'accessInvestmentLabel' => 'Acesso às Aulas',
+            'accessInvestmentValue' => 'Aulas grátis (Ouvinte)',
+            'sidebarHeadline' => 'Aulas Grátis',
+            'sidebarDesc' => 'Aulas: 100% gratuitas em modo ouvinte (sem certificado).',
+            'certificationSummary' => 'Sem certificado',
+            'tableCertCell' => 'Não emite certificado (modo ouvinte gratuito)',
+        ],
+    ];
+
+    return $map[$status];
+}
+
+function vptStripOfficialTags(array $tags): array {
+    $filtered = [];
+    foreach ($tags as $t) {
+        $val = trim((string)$t);
+        if ($val === '') continue;
+        if (preg_match('/^oficial$/iu', $val)) continue;
+        if (preg_match('/certificado\s+oficial/iu', $val)) continue;
+        $filtered[] = $val;
+    }
+    return array_values($filtered);
+}
+
+function vptFormatCoursePageTitle(string $rawTitle, string $rawProviderTag, array $certMeta): string {
+    $title = trim($rawTitle);
+    $providerTag = trim($rawProviderTag);
+    $hasFreeWord = (bool)preg_match('/\b(gr[aá]tis|gratuit[ao]s?)\b/iu', $title);
+    $status = $certMeta['status'] ?? 'none';
+
+    if ($status === 'free') {
+        $lead = $hasFreeWord ? $title : "{$title} Grátis";
+        return "{$lead} | {$providerTag} — Você Pode Tudo";
+    }
+    if ($status === 'paid_optional') {
+        $cleanTitle = trim((string)preg_replace('/\s+(?:gr[aá]tis|gratuit[ao]s?)$/iu', '', $title));
+        if ($cleanTitle === '') $cleanTitle = $title;
+        return "{$cleanTitle} — Aulas grátis • Cert. pago | {$providerTag} — Você Pode Tudo";
+    }
+    if ($hasFreeWord) {
+        return "{$title} (Modo Ouvinte) | {$providerTag} — Você Pode Tudo";
+    }
+    return "{$title} — Aulas grátis (Modo Ouvinte) | {$providerTag} — Você Pode Tudo";
+}
+
+function vptFormatCourseSocialTitle(string $rawTitle, string $rawProvider, array $certMeta): string {
+    $title = trim($rawTitle);
+    $provider = trim($rawProvider);
+    $hasFreeWord = (bool)preg_match('/\b(gr[aá]tis|gratuit[ao]s?)\b/iu', $title);
+    $status = $certMeta['status'] ?? 'none';
+
+    if ($status === 'free') {
+        $lead = $hasFreeWord ? $title : "{$title} — Curso Gratuito";
+        return "{$lead} | {$provider}";
+    }
+    if ($status === 'paid_optional') {
+        return "{$title} — Aulas grátis • Cert. pago | {$provider}";
+    }
+    return $hasFreeWord
+        ? "{$title} (Modo Ouvinte) | {$provider}"
+        : "{$title} — Aulas grátis (Modo Ouvinte) | {$provider}";
+}
+
+function vptFormatCourseMetaDescription(string $rawTitle, int $workload, string $rawProvider, array $certMeta): string {
+    $title = trim($rawTitle);
+    $provider = trim($rawProvider);
+    $status = $certMeta['status'] ?? 'none';
+
+    if ($status === 'free') {
+        return "Curso {$title} com {$workload}h ministrado por {$provider}. Aulas e certificado gratuitos na instituição. Veja pré-requisitos e acesse a plataforma.";
+    }
+    if ($status === 'paid_optional') {
+        return "Curso {$title} ({$workload}h) ministrado por {$provider}. Aulas grátis • Cert. pago (emissão opcional na plataforma). Veja pré-requisitos e acesse a instituição.";
+    }
+    return "Curso {$title} ({$workload}h) ministrado por {$provider}. Aulas gratuitas em modo ouvinte, sem emissão de certificado. Veja detalhes e acesse a plataforma.";
+}
+
+function vptHasRealSyllabus(array $detail): bool {
+    if (empty($detail['hasVerifiedSyllabus']) || empty($detail['syllabus']) || !is_array($detail['syllabus'])) {
+        return false;
+    }
+    foreach ($detail['syllabus'] as $mod) {
+        $text = trim((string)($mod['title'] ?? '')) . ' ' . trim((string)($mod['description'] ?? ''));
+        if (preg_match('/Fundamentos e Prática de |Fundamentos da Pele, Cabelo|Prepare-se para o processo seletivo do IFRS|Curso gratuito oficial do IFRS \(/iu', $text)) {
+            return false;
+        }
+    }
+    return true;
+}
+
+function vptGetFactualTargetAudience(array $detail): string {
+    $val = trim((string)($detail['targetAudience'] ?? ''));
+    if ($val === '') return '';
+    $boilerplate = [
+        'Analistas, assistentes administrativos, estudantes de TI, gestores e profissionais que trabalham com métricas e relatórios.',
+        'Iniciantes em tecnologia, estudantes de computação, profissionais em transição de carreira e desenvolvedores em busca de reciclagem.',
+        'Técnicos e auxiliares de enfermagem, cuidadores de idosos, agentes de saúde, socorristas e estudantes de graduação em saúde.',
+        'Profissionais de estética, manicures, cabeleireiros, maquiadores, micropigmentadores e empreendedores da área da beleza.',
+        'Estudantes, profissionais em busca de qualificação e pessoas interessadas em adquirir novas competências.'
+    ];
+    if (in_array($val, $boilerplate, true) || preg_match('/qualquer pessoa interessada em dominar/iu', $val)) {
+        return '';
+    }
+    return $val;
+}
+
+function vptGetFactualMinEducation(array $detail): string {
+    $val = trim((string)($detail['minEducation'] ?? ''));
+    if ($val === '') return '';
+    $boilerplate = [
+        'Ensino Médio em andamento ou completo',
+        'Ensino Fundamental II ou Médio em andamento',
+        'Ensino Médio completo ou Superior em andamento'
+    ];
+    if (in_array($val, $boilerplate, true)) {
+        return '';
+    }
+    return $val;
+}
+
+function vptNormalizeVerifiedIso(?string $rawDate): string {
+    $s = trim((string)($rawDate ?? ''));
+    if ($s === '') return '';
+    if (preg_match('/^(\d{4}-\d{2}-\d{2})/', $s, $m)) {
+        $dt = DateTime::createFromFormat('Y-m-d', $m[1]);
+        if ($dt && $dt->format('Y-m-d') === $m[1]) {
+            return $m[1];
+        }
+    }
+    return '';
+}
+
+function vptFormatCourseVerifiedDate(?string $rawDate): string {
+    $iso = vptNormalizeVerifiedIso($rawDate);
+    if ($iso === '') return '';
+    $dt = DateTime::createFromFormat('Y-m-d', $iso);
+    return $dt ? $dt->format('d/m/Y') : '';
+}

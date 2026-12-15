@@ -225,11 +225,10 @@ html.high-contrast textarea {
 /* No Desktop (>= 768px): Posicionado na lateral DIREITA, com margem vertical garantida abaixo do VLibras */
 @media (min-width: 768px) {
   #visual-accessibility-widget {
-    right: 0 !important;
-    left: auto !important;
-    top: auto !important;
-    bottom: 5.75rem !important;
-    transform: none !important;
+    right: 0;
+    left: auto;
+    bottom: 5.75rem;
+    transform: none;
   }
 
   #visual-accessibility-toggle-btn {
@@ -274,9 +273,15 @@ html.high-contrast #visual-accessibility-panel button {
    RESPONSIVIDADE MOBILE & REFINAMENTOS DE LAYOUT (PORTAL VCPDTD)
    ============================================================== */
 html, body {
-  overflow-x: hidden !important;
+  overflow-x: clip !important;
   max-width: 100%;
   width: 100%;
+}
+
+section[id],
+main[id],
+[id] {
+  scroll-margin-top: 5rem;
 }
 
 /* Touch targets ergonômicos e acessíveis em dispositivos móveis */

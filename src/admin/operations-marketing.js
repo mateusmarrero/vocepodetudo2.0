@@ -110,23 +110,61 @@ document.addEventListener("DOMContentLoaded", () => { setupNewsletterBroadcastFe
   let adminMessages = [];
   let selectedMessageId = null;
 
+  function getMessagesAdminToken() {
+    return state.token
+      || localStorage.getItem('vpt_admin_token')
+      || sessionStorage.getItem('vpt_auth_token')
+      || sessionStorage.getItem('vpt_admin_token')
+      || '';
+  }
+
+  function decodeContactEntities(str) {
+    if (str === null || str === undefined) return '';
+    return String(str)
+      .replace(/&#0*39;|&#x0*27;/gi, "'")
+      .replace(/&quot;/gi, '"')
+      .replace(/&lt;/gi, '<')
+      .replace(/&gt;/gi, '>')
+      .replace(/&amp;/gi, '&');
+  }
+
+  function getActiveMessagesFilters() {
+    const filter = document.querySelector('.msg-filter-btn.active')?.getAttribute('data-filter') || 'all';
+    const search = document.getElementById('input-search-messages')?.value || '';
+    return { filter, search };
+  }
+
   async function fetchMessagesData() {
+    const container = document.getElementById('messages-list-container');
     try {
-      const token = state.token || localStorage.getItem('vpt_admin_token') || sessionStorage.getItem('vpt_admin_token');
+      const token = getMessagesAdminToken();
       const res = await fetch(`${API_BASE}/contact.php?action=list&t=${Date.now()}`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
-      if (!res.ok) return;
+      if (!res.ok) {
+        if (container && adminMessages.length === 0) {
+          container.innerHTML = `<div class="p-8 text-center text-rose-600 text-xs font-bold">Não foi possível carregar mensagens (HTTP ${res.status}).</div>`;
+        }
+        return;
+      }
       const data = await res.json();
       if (data && data.success) {
         adminMessages = data.messages || [];
         updateMessagesBadges(data);
-        renderMessagesUI();
+        const { filter, search } = getActiveMessagesFilters();
+        renderMessagesUI(filter, search);
+      } else if (container && adminMessages.length === 0) {
+        container.innerHTML = `<div class="p-8 text-center text-rose-600 text-xs font-bold">${escapeHTML(data?.error || 'Erro ao carregar mensagens.')}</div>`;
       }
     } catch (e) {
       console.warn('[Messages] Erro ao carregar mensagens:', e);
+      if (container && adminMessages.length === 0) {
+        container.innerHTML = `<div class="p-8 text-center text-rose-600 text-xs font-bold">Erro de conexão ao buscar mensagens.</div>`;
+      }
     }
   }
+  window.fetchMessagesData = fetchMessagesData;
+  if (window.VPTAdmin) window.VPTAdmin.fetchMessagesData = fetchMessagesData;
 
   function updateMessagesBadges(data) {
     const totalEl = document.getElementById('msg-stat-total');
@@ -189,14 +227,18 @@ document.addEventListener("DOMContentLoaded", () => { setupNewsletterBroadcastFe
       if (isReplied) { badgeBg = 'bg-emerald-100 text-emerald-700 font-bold'; badgeText = 'Respondida'; }
       if (m.status === 'arquivada') { badgeBg = 'bg-slate-100 text-slate-500'; badgeText = 'Arquivada'; }
 
+      const nome = decodeContactEntities(m.nome || 'Visitante');
+      const assunto = decodeContactEntities(m.assunto || 'Contato Geral');
+      const mensagem = decodeContactEntities(m.mensagem || '');
+
       return `
-        <div class="p-3.5 hover:bg-slate-50 cursor-pointer transition-colors ${isSelected ? 'bg-blue-50/70 border-l-4 border-[#002776]' : ''}" onclick="window.selectAdminMessage('${m.id}')">
+        <div class="p-3.5 hover:bg-slate-50 cursor-pointer transition-colors ${isSelected ? 'bg-blue-50/70 border-l-4 border-[#002776]' : ''}" onclick="window.selectAdminMessage('${escapeHTML(m.id)}')">
           <div class="flex items-center justify-between gap-2 mb-1">
-            <span class="font-bold text-xs text-slate-900 truncate ${isUnread ? 'font-black text-[#002776]' : ''}">${escapeHTML(m.nome || 'Visitante')}</span>
+            <span class="font-bold text-xs text-slate-900 truncate ${isUnread ? 'font-black text-[#002776]' : ''}">${escapeHTML(nome)}</span>
             <span class="px-2 py-0.5 rounded-full text-[9px] ${badgeBg}">${badgeText}</span>
           </div>
-          <div class="text-[11px] font-bold text-slate-700 truncate mb-1">${escapeHTML(m.assunto || 'Contato Geral')}</div>
-          <p class="text-[10px] text-slate-500 line-clamp-1 mb-1.5">${escapeHTML(m.mensagem || '')}</p>
+          <div class="text-[11px] font-bold text-slate-700 truncate mb-1">${escapeHTML(assunto)}</div>
+          <p class="text-[10px] text-slate-500 line-clamp-1 mb-1.5">${escapeHTML(mensagem)}</p>
           <div class="text-[9px] text-slate-400">📅 ${escapeHTML(m.data || '')}</div>
         </div>
       `;
@@ -208,19 +250,20 @@ document.addEventListener("DOMContentLoaded", () => { setupNewsletterBroadcastFe
     const msg = adminMessages.find(m => m.id === id);
     if (!msg) return;
 
-    renderMessagesUI();
+    const { filter, search } = getActiveMessagesFilters();
+    renderMessagesUI(filter, search);
 
     const emptyPanel = document.getElementById('message-detail-empty');
     const contentPanel = document.getElementById('message-detail-content');
     if (emptyPanel) emptyPanel.classList.add('hidden');
     if (contentPanel) contentPanel.classList.remove('hidden');
 
-    document.getElementById('msg-detail-subject').textContent = msg.assunto || 'Sem assunto';
-    document.getElementById('msg-detail-sender').textContent = msg.nome || 'Visitante';
-    document.getElementById('msg-detail-email').textContent = msg.email || '';
+    document.getElementById('msg-detail-subject').textContent = decodeContactEntities(msg.assunto || 'Sem assunto');
+    document.getElementById('msg-detail-sender').textContent = decodeContactEntities(msg.nome || 'Visitante');
+    document.getElementById('msg-detail-email').textContent = decodeContactEntities(msg.email || '');
     document.getElementById('msg-detail-date').textContent = msg.data || '';
     document.getElementById('msg-detail-ip').textContent = msg.ip || '127.0.0.1';
-    document.getElementById('msg-detail-body').textContent = msg.mensagem || '';
+    document.getElementById('msg-detail-body').textContent = decodeContactEntities(msg.mensagem || '');
 
     const badge = document.getElementById('msg-detail-status-badge');
     if (badge) {
@@ -244,7 +287,7 @@ document.addEventListener("DOMContentLoaded", () => { setupNewsletterBroadcastFe
     if (replyHist && replyHistText) {
       if (msg.reply) {
         replyHist.classList.remove('hidden');
-        replyHistText.textContent = msg.reply;
+        replyHistText.textContent = decodeContactEntities(msg.reply);
       } else {
         replyHist.classList.add('hidden');
       }
@@ -258,16 +301,30 @@ document.addEventListener("DOMContentLoaded", () => { setupNewsletterBroadcastFe
 
   async function updateMessageStatusOnServer(id, newStatus) {
     try {
-      const token = state.token || localStorage.getItem('vpt_admin_token') || sessionStorage.getItem('vpt_admin_token');
-      await fetch(`${API_BASE}/contact.php?action=update_status`, {
+      const token = getMessagesAdminToken();
+      const res = await fetch(`${API_BASE}/contact.php?action=update_status`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
         body: JSON.stringify({ id, status: newStatus })
       });
+      if (!res.ok) return false;
       const m = adminMessages.find(item => item.id === id);
       if (m) m.status = newStatus;
-      fetchMessagesData();
-    } catch (e) {}
+      await fetchMessagesData();
+      if (selectedMessageId === id) {
+        const updated = adminMessages.find(item => item.id === id);
+        if (updated) {
+          const badge = document.getElementById('msg-detail-status-badge');
+          if (badge && updated.status === 'lida') {
+            badge.className = 'px-2.5 py-1 rounded-full text-[10px] font-black bg-blue-100 text-blue-700 uppercase';
+            badge.textContent = 'Lida';
+          }
+        }
+      }
+      return true;
+    } catch (e) {
+      return false;
+    }
   }
 
   // Ações de Botões de Mensagens
@@ -300,17 +357,17 @@ document.addEventListener("DOMContentLoaded", () => { setupNewsletterBroadcastFe
     });
 
     // Marcar como lida / arquivar / excluir
-    document.getElementById('btn-msg-mark-read')?.addEventListener('click', () => {
+    document.getElementById('btn-msg-mark-read')?.addEventListener('click', async () => {
       if (selectedMessageId) {
-        updateMessageStatusOnServer(selectedMessageId, 'lida');
-        showToast('Mensagem marcada como lida.', 'success');
+        const ok = await updateMessageStatusOnServer(selectedMessageId, 'lida');
+        showToast(ok ? 'Mensagem marcada como lida.' : 'Não foi possível atualizar o status.', ok ? 'success' : 'error');
       }
     });
 
-    document.getElementById('btn-msg-archive')?.addEventListener('click', () => {
+    document.getElementById('btn-msg-archive')?.addEventListener('click', async () => {
       if (selectedMessageId) {
-        updateMessageStatusOnServer(selectedMessageId, 'arquivada');
-        showToast('Mensagem arquivada com sucesso.', 'info');
+        const ok = await updateMessageStatusOnServer(selectedMessageId, 'arquivada');
+        showToast(ok ? 'Mensagem arquivada com sucesso.' : 'Não foi possível arquivar.', ok ? 'info' : 'error');
       }
     });
 
@@ -318,20 +375,22 @@ document.addEventListener("DOMContentLoaded", () => { setupNewsletterBroadcastFe
       if (!selectedMessageId) return;
       if (!confirm('Deseja realmente excluir esta mensagem permanentemente?')) return;
       try {
-        const token = state.token || localStorage.getItem('vpt_admin_token') || sessionStorage.getItem('vpt_admin_token');
+        const token = getMessagesAdminToken();
         const res = await fetch(`${API_BASE}/contact.php?action=delete`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
           body: JSON.stringify({ id: selectedMessageId })
         });
         const data = await res.json();
-        if (data.success) {
+        if (res.ok && data.success) {
           adminMessages = adminMessages.filter(m => m.id !== selectedMessageId);
           selectedMessageId = null;
           document.getElementById('message-detail-content')?.classList.add('hidden');
           document.getElementById('message-detail-empty')?.classList.remove('hidden');
-          renderMessagesUI();
+          await fetchMessagesData();
           showToast('Mensagem excluída.', 'success');
+        } else {
+          showToast(data?.error || 'Erro ao excluir mensagem.', 'error');
         }
       } catch (e) {
         showToast('Erro ao excluir mensagem.', 'error');
@@ -344,7 +403,7 @@ document.addEventListener("DOMContentLoaded", () => { setupNewsletterBroadcastFe
       const msg = adminMessages.find(m => m.id === selectedMessageId);
       if (!msg || !replyModal) return;
       document.getElementById('reply-msg-id').value = msg.id;
-      document.getElementById('reply-msg-to').value = `${msg.nome} <${msg.email}>`;
+      document.getElementById('reply-msg-to').value = `${decodeContactEntities(msg.nome || 'Visitante')} <${decodeContactEntities(msg.email || '')}>`;
       document.getElementById('reply-msg-text').value = '';
       replyModal.classList.remove('hidden');
     });
@@ -359,17 +418,17 @@ document.addEventListener("DOMContentLoaded", () => { setupNewsletterBroadcastFe
       if (!id || !text) return;
 
       try {
-        const token = state.token || localStorage.getItem('vpt_admin_token') || sessionStorage.getItem('vpt_admin_token');
+        const token = getMessagesAdminToken();
         const res = await fetch(`${API_BASE}/contact.php?action=reply`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
           body: JSON.stringify({ id, reply_text: text })
         });
         const data = await res.json();
-        if (data.success) {
+        if (res.ok && data.success) {
           showToast('Resposta enviada com sucesso!', 'success');
           replyModal?.classList.add('hidden');
-          fetchMessagesData();
+          await fetchMessagesData();
           if (selectedMessageId === id) window.selectAdminMessage(id);
         } else {
           showToast(data.error || 'Erro ao enviar resposta.', 'error');

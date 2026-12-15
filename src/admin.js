@@ -581,6 +581,13 @@
           }
         }
       });
+
+      const msgDesk = document.getElementById('badge-unread-messages');
+      const msgMob = document.getElementById('badge-unread-messages-mobile');
+      if (msgDesk && msgMob) {
+        msgMob.textContent = msgDesk.textContent;
+        msgMob.classList.toggle('hidden', msgDesk.classList.contains('hidden'));
+      }
     }
 
     window.syncAdminMobileBadges = syncMobileBadges;
@@ -666,7 +673,8 @@
       } else if (tabId === 'tab-btn-social' && shouldLoadTab(tabId)) {
         if (typeof fetchSocialAutopostConfig === 'function') fetchSocialAutopostConfig();
       } else if (tabId === 'tab-btn-messages' && shouldLoadTab(tabId)) {
-        if (typeof fetchMessagesData === 'function') fetchMessagesData();
+        const loadMessages = window.fetchMessagesData || window.VPTAdmin?.fetchMessagesData;
+        if (typeof loadMessages === 'function') loadMessages();
       } else if (tabId === 'tab-btn-ratings' && shouldLoadTab(tabId)) {
         if (typeof fetchRatingsData === 'function') fetchRatingsData();
       } else if (tabId === 'tab-btn-banners' && shouldLoadTab(tabId)) {
@@ -831,6 +839,9 @@
         runIfTabIdle('tab-btn-newsletter', typeof fetchAdminNewsletterData === 'function' ? fetchAdminNewsletterData : null),
         runIfTabIdle('tab-btn-push', typeof fetchAdminPushData === 'function' ? fetchAdminPushData : null),
         runIfTabIdle('tab-btn-announcement', loadAnnouncementData),
+        (hasPermission('messages', 'view') && typeof (window.fetchMessagesData || window.VPTAdmin?.fetchMessagesData) === 'function')
+          ? runIfTabIdle('tab-btn-messages', window.fetchMessagesData || window.VPTAdmin.fetchMessagesData)
+          : Promise.resolve(),
         (hasPermission('users', 'view') && typeof window.fetchAdminUsersData === 'function')
           ? runIfTabIdle('tab-btn-users', window.fetchAdminUsersData)
           : Promise.resolve()

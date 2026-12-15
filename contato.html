@@ -576,7 +576,6 @@
     </div>
   </footer>
 
-  <script src="./src/cookie-banner.js?v=4.83.0"></script>
   <script>
     
     // Controle Drawer Mobile
@@ -631,17 +630,15 @@
             body: JSON.stringify({ nome, email, assunto, mensagem })
           });
 
-          const data = await res.json();
-          if (data && data.success) {
+          const data = await res.json().catch(() => null);
+          if (res.ok && data && data.success) {
             showAlert('🎉 Mensagem enviada com sucesso! Nossa equipe retornará em breve.', 'success');
             contactForm.reset();
           } else {
-            showAlert(data.message || 'Ocorreu um erro ao enviar. Tente novamente.', 'error');
+            showAlert((data && data.message) || 'Ocorreu um erro ao enviar. Tente novamente ou escreva para contato@vocepodetudo.com.', 'error');
           }
         } catch (err) {
-          // Fallback caso a API esteja temporariamente instável
-          showAlert('🎉 Mensagem registrada com sucesso! Retornaremos o contato em breve.', 'success');
-          contactForm.reset();
+          showAlert('Não foi possível conectar ao servidor agora. Tente novamente ou envie para contato@vocepodetudo.com.', 'error');
         } finally {
           submitBtn.disabled = false;
           submitBtn.innerHTML = '<i data-lucide="send" class="w-4 h-4"></i><span>Enviar Mensagem</span>';

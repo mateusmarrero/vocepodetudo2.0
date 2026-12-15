@@ -820,6 +820,17 @@
                 <span class="px-1.5 py-0.2 rounded-full text-[9px] font-black bg-emerald-100 text-emerald-800 uppercase pointer-events-none">3x/dia</span>
               </button>
               <button 
+                id="tab-btn-messages" 
+                data-perm-module="messages"
+                class="tab-nav-btn px-2.5 py-1.5 rounded-xl text-slate-700 hover:text-[#002776] hover:bg-white flex items-center gap-1.5 cursor-pointer transition-all"
+                onclick="if(window.switchAdminTab){window.switchAdminTab('tab-btn-messages','section-messages')}"
+                title="Central de Mensagens & Fale Conosco"
+              >
+                <i data-lucide="inbox" class="w-4 h-4 text-blue-600 pointer-events-none"></i>
+                <span class="pointer-events-none">Mensagens</span>
+                <span id="badge-unread-messages" class="hidden px-1.5 py-0.2 rounded-full text-[10px] font-black bg-rose-600 text-white pointer-events-none">0</span>
+              </button>
+              <button 
                 id="tab-btn-system" 
                 data-perm-module="system"
                 class="tab-nav-btn px-2.5 py-1.5 rounded-xl text-slate-700 hover:text-[#002776] hover:bg-white flex items-center gap-1.5 cursor-pointer transition-all"
@@ -3943,6 +3954,16 @@
           </div>
           
           <div class="flex items-center gap-2">
+            <a 
+              href="/contato" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              class="px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-[#002776] border border-blue-200 text-xs font-black transition-all flex items-center gap-1.5"
+              title="Abrir formulário público Fale Conosco"
+            >
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              <span>Abrir Fale Conosco</span>
+            </a>
             <button 
               type="button" 
               id="btn-refresh-messages"
@@ -6051,11 +6072,11 @@ Sitemap: https://vocepodetudo.com/sitemap.xml</pre>
   <!-- Toast Notification Flutuante -->
   <div id="admin-toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none flex items-center gap-2 px-4 py-3 rounded-2xl shadow-2xl text-xs font-black text-white"></div>
 
-  <!-- SCRIPT CENTRAL DA ADMINISTRAÇÃO (com Cache-Busting v=5.31.1) -->
-  <script defer src="./src/admin.js?v=5.31.1"></script>
+  <!-- SCRIPT CENTRAL DA ADMINISTRAÇÃO (com Cache-Busting v=5.31.2) -->
+  <script defer src="./src/admin.js?v=5.31.2"></script>
   <script defer src="./src/admin/blog.js?v=5.30.0"></script>
   <script defer src="./src/admin/newsletter-push.js?v=5.24.0"></script>
-  <script defer src="./src/admin/operations-marketing.js?v=5.19.6"></script>
+  <script defer src="./src/admin/operations-marketing.js?v=5.19.7"></script>
   <script defer src="./src/admin/seo-panel.js?v=5.19.6"></script>
   <script defer src="./src/admin/social-links.js?v=5.19.6"></script>
   <script defer src="./src/admin/users.js?v=5.24.0"></script>
@@ -6102,11 +6123,16 @@ Sitemap: https://vocepodetudo.com/sitemap.xml</pre>
         'tab-btn-students': 'section-students',
         'tab-btn-jobs': 'section-jobs',
         'tab-btn-blog': 'section-blog',
+        'tab-btn-announcement': 'section-announcement',
         'tab-btn-newsletter': 'section-newsletter',
         'tab-btn-push': 'section-push',
         'tab-btn-quiz': 'section-quiz',
         'tab-btn-mediakit': 'section-mediakit',
+        'tab-btn-banners': 'section-banners',
         'tab-btn-social': 'section-social',
+        'tab-btn-messages': 'section-messages',
+        'tab-btn-ratings': 'section-ratings',
+        'tab-btn-audit': 'section-audit',
         'tab-btn-system': 'section-system',
         'tab-btn-users': 'section-users'
       };
@@ -6129,6 +6155,9 @@ Sitemap: https://vocepodetudo.com/sitemap.xml</pre>
         }
         if (btn.id === 'tab-btn-resumes' && typeof window.fetchResumesData === 'function') {
           window.fetchResumesData();
+        }
+        if (btn.id === 'tab-btn-messages' && typeof window.fetchMessagesData === 'function') {
+          window.fetchMessagesData();
         }
         if (window.lucide) window.lucide.createIcons();
       }

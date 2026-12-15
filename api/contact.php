@@ -7,6 +7,8 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/config.php';
+header('Content-Type: application/json; charset=utf-8');
+vptApplyCors();
 
 $cacheFile = __DIR__ . '/cache_contacts.json';
 
@@ -30,12 +32,14 @@ function saveContactsCache(string $path, array $data): bool {
 // -------------------------------------------------------------
 // VERIFICA SE É UMA REQUISIÇÃO ADMINISTRATIVA
 // -------------------------------------------------------------
-$headers = getallheaders();
-$authHeader = $headers['Authorization'] ?? $headers['authorization'] ?? '';
+$headers = function_exists('getallheaders') ? getallheaders() : [];
+$authHeader = $headers['Authorization'] ?? $headers['authorization'] ?? $_SERVER['HTTP_AUTHORIZATION'] ?? $_SERVER['REDIRECT_HTTP_AUTHORIZATION'] ?? '';
 $isAdminReq = !empty($authHeader) && stripos($authHeader, 'Bearer ') === 0;
+$requestedAction = (string) ($_GET['action'] ?? '');
+$isAdminAction = in_array($requestedAction, ['list', 'update_status', 'delete', 'reply'], true);
 
-if ($isAdminReq || isset($_GET['admin'])) {
-    $action = $_GET['action'] ?? 'list';
+if ($isAdminReq || isset($_GET['admin']) || $isAdminAction) {
+    $action = $requestedAction !== '' ? $requestedAction : 'list';
     $contactPerm = ($action === 'delete') ? 'delete' : (($action === 'list') ? 'view' : 'create_edit');
     $auth = requireAdminPermission('messages', $contactPerm);
     $contacts = loadContactsCache($cacheFile);
@@ -221,7 +225,14 @@ if (count($contacts) > 500) {
     $contacts = array_slice($contacts, 0, 500);
 }
 
-saveContactsCache($cacheFile, $contacts);
+if (!saveContactsCache($cacheFile, $contacts)) {
+    http_response_code(500);
+    echo json_encode([
+        'success' => false,
+        'message' => 'Não foi possível salvar sua mensagem no momento. Envie diretamente para contato@vocepodetudo.com.'
+    ], JSON_UNESCAPED_UNICODE);
+    exit;
+}
 
 // Notificar administrador por e-mail se configurado (cabeçalhos sanitizados contra CRLF injection)
 @mail('contato@vocepodetudo.com', "[Você Pode Tudo] Nova mensagem de $nome: $assunto", "Mensagem de: $nome ($email)\n\n$mensagem", "From: contato@vocepodetudo.com\r\nReply-To: $email");

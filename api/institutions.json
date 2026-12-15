@@ -1,0 +1,382 @@
+[
+  {
+    "id": "aeb-escola-virtual-gov-br",
+    "name": "AEB Escola Virtual (Gov.br)",
+    "aliases": [],
+    "courseCount": 37
+  },
+  {
+    "id": "aprenda-mais-mec",
+    "name": "Aprenda Mais (MEC)",
+    "aliases": [
+      "Aprenda Mais (MEC / Rede Federal)",
+      "MEC (Aprenda Mais)"
+    ],
+    "courseCount": 4
+  },
+  {
+    "id": "avamec-mec",
+    "name": "AVAMEC (MEC)",
+    "aliases": [],
+    "courseCount": 1
+  },
+  {
+    "id": "avasus-ministerio-da-saude-ufrn",
+    "name": "AVASUS (Ministério da Saúde / UFRN)",
+    "aliases": [],
+    "courseCount": 2
+  },
+  {
+    "id": "aws-skill-builder",
+    "name": "AWS Skill Builder",
+    "aliases": [
+      "AWS (Amazon Web Services)"
+    ],
+    "courseCount": 2
+  },
+  {
+    "id": "b3-educacao-bolsa-do-brasil",
+    "name": "B3 Educação (Bolsa do Brasil)",
+    "aliases": [],
+    "courseCount": 1
+  },
+  {
+    "id": "banco-central-do-brasil",
+    "name": "Banco Central do Brasil",
+    "aliases": [],
+    "courseCount": 3
+  },
+  {
+    "id": "ciee-saber-virtual",
+    "name": "CIEE - Saber Virtual",
+    "aliases": [],
+    "courseCount": 9
+  },
+  {
+    "id": "ciee-google",
+    "name": "CIEE + Google",
+    "aliases": [],
+    "courseCount": 2
+  },
+  {
+    "id": "cisco-networking-academy",
+    "name": "Cisco Networking Academy",
+    "aliases": [
+      "Cisco NetAcad Brasil"
+    ],
+    "courseCount": 4
+  },
+  {
+    "id": "cruz-vermelha-brasileira",
+    "name": "Cruz Vermelha Brasileira",
+    "aliases": [],
+    "courseCount": 1
+  },
+  {
+    "id": "cruzeiro-do-sul-virtual",
+    "name": "Cruzeiro do Sul Virtual",
+    "aliases": [],
+    "courseCount": 1
+  },
+  {
+    "id": "cursa",
+    "name": "Cursa",
+    "aliases": [],
+    "courseCount": 3
+  },
+  {
+    "id": "curso-em-video",
+    "name": "Curso em Vídeo",
+    "aliases": [
+      "Curso em Vídeo (Guanabara)"
+    ],
+    "courseCount": 8
+  },
+  {
+    "id": "data-science-academy-dsa",
+    "name": "Data Science Academy (DSA)",
+    "aliases": [],
+    "courseCount": 4
+  },
+  {
+    "id": "dio-digital-innovation-one",
+    "name": "DIO (Digital Innovation One)",
+    "aliases": [
+      "DIO"
+    ],
+    "courseCount": 4
+  },
+  {
+    "id": "duolingo",
+    "name": "Duolingo",
+    "aliases": [],
+    "courseCount": 2
+  },
+  {
+    "id": "escola-de-pessoas-solides",
+    "name": "Escola de Pessoas Sólides",
+    "aliases": [],
+    "courseCount": 1
+  },
+  {
+    "id": "escola-do-trabalhador-4-0-mte-microsoft",
+    "name": "Escola do Trabalhador 4.0 (MTE / Microsoft)",
+    "aliases": [
+      "Escola do Trabalhador 4.0 / Microsoft"
+    ],
+    "courseCount": 8
+  },
+  {
+    "id": "escola-virtual-de-governo-ev-g",
+    "name": "Escola Virtual de Governo (EV.G)",
+    "aliases": [
+      "Escola Virtual de Governo (EV.G / Anvisa)",
+      "Escola Virtual de Governo (EV.G / Microsoft)",
+      "Escola Virtual de Governo (EV.G / RNP)",
+      "Escola Virtual de Governo (EVG)",
+      "Escola Virtual Gov",
+      "Escola Virtual Gov (EV.G / Anvisa)",
+      "EV.G / ENAP",
+      "Governo Federal (EV.G / ENAP)"
+    ],
+    "courseCount": 26
+  },
+  {
+    "id": "fgv",
+    "name": "FGV",
+    "aliases": [
+      "FGV Educação Executiva",
+      "FGV Online"
+    ],
+    "courseCount": 8
+  },
+  {
+    "id": "fiap-on",
+    "name": "FIAP ON",
+    "aliases": [],
+    "courseCount": 20
+  },
+  {
+    "id": "fiocruz",
+    "name": "Fiocruz",
+    "aliases": [],
+    "courseCount": 2
+  },
+  {
+    "id": "fundacao-bradesco",
+    "name": "Fundação Bradesco",
+    "aliases": [
+      "Fundação Bradesco (Escola Virtual)"
+    ],
+    "courseCount": 14
+  },
+  {
+    "id": "fundacao-estudar",
+    "name": "Fundação Estudar",
+    "aliases": [],
+    "courseCount": 1
+  },
+  {
+    "id": "ginead",
+    "name": "Ginead",
+    "aliases": [],
+    "courseCount": 1
+  },
+  {
+    "id": "google-atelie-digital",
+    "name": "Google Ateliê Digital",
+    "aliases": [
+      "Google (Ateliê Digital & Cloud)"
+    ],
+    "courseCount": 3
+  },
+  {
+    "id": "gov-br",
+    "name": "Gov.br",
+    "aliases": [],
+    "courseCount": 1
+  },
+  {
+    "id": "gupy-academy-rh",
+    "name": "Gupy Academy RH",
+    "aliases": [],
+    "courseCount": 1
+  },
+  {
+    "id": "hackers-do-bem-rnp-mcti",
+    "name": "Hackers do Bem (RNP / MCTI)",
+    "aliases": [
+      "Hackers do Bem (RNP/MCTI)"
+    ],
+    "courseCount": 5
+  },
+  {
+    "id": "hospital-albert-einstein",
+    "name": "Hospital Albert Einstein",
+    "aliases": [
+      "Ensino Einstein (Instituto Albert Einstein)"
+    ],
+    "courseCount": 3
+  },
+  {
+    "id": "ifrs-instituto-federal-do-rs",
+    "name": "IFRS (Instituto Federal do RS)",
+    "aliases": [
+      "IFRS - MOOC",
+      "IFRS (Inst. Federal do RS)"
+    ],
+    "courseCount": 271
+  },
+  {
+    "id": "ifsp-cursos-mooc",
+    "name": "IFSP - Cursos Mooc",
+    "aliases": [],
+    "courseCount": 3
+  },
+  {
+    "id": "ines-gov-br",
+    "name": "INES / Gov.br",
+    "aliases": [],
+    "courseCount": 1
+  },
+  {
+    "id": "infomoney-b3",
+    "name": "InfoMoney / B3",
+    "aliases": [],
+    "courseCount": 1
+  },
+  {
+    "id": "instituto-sicoob",
+    "name": "Instituto Sicoob",
+    "aliases": [],
+    "courseCount": 1
+  },
+  {
+    "id": "ios-instituto-da-oportunidade-social",
+    "name": "IOS - Instituto da Oportunidade Social",
+    "aliases": [],
+    "courseCount": 4
+  },
+  {
+    "id": "ita-coursera",
+    "name": "ITA / Coursera",
+    "aliases": [],
+    "courseCount": 1
+  },
+  {
+    "id": "kultivi",
+    "name": "Kultivi",
+    "aliases": [],
+    "courseCount": 3
+  },
+  {
+    "id": "microsoft-learn",
+    "name": "Microsoft Learn",
+    "aliases": [
+      "Microsoft Learn Brasil"
+    ],
+    "courseCount": 6
+  },
+  {
+    "id": "oracle-one-university",
+    "name": "Oracle (ONE & University)",
+    "aliases": [],
+    "courseCount": 3
+  },
+  {
+    "id": "poca-ufscar",
+    "name": "PoCA (UFSCar)",
+    "aliases": [],
+    "courseCount": 4
+  },
+  {
+    "id": "prime-cursos",
+    "name": "Prime Cursos",
+    "aliases": [],
+    "courseCount": 1
+  },
+  {
+    "id": "proa",
+    "name": "PROA",
+    "aliases": [],
+    "courseCount": 2
+  },
+  {
+    "id": "qualifica-sp-governo-de-sp",
+    "name": "Qualifica SP (Governo de SP)",
+    "aliases": [],
+    "courseCount": 2
+  },
+  {
+    "id": "recode",
+    "name": "Recode",
+    "aliases": [],
+    "courseCount": 2
+  },
+  {
+    "id": "santander-open-academy",
+    "name": "Santander Open Academy",
+    "aliases": [],
+    "courseCount": 2
+  },
+  {
+    "id": "sebrae",
+    "name": "Sebrae",
+    "aliases": [
+      "Sebrae Nacional"
+    ],
+    "courseCount": 24
+  },
+  {
+    "id": "senac",
+    "name": "Senac",
+    "aliases": [
+      "Senac - Orango"
+    ],
+    "courseCount": 8
+  },
+  {
+    "id": "senai",
+    "name": "SENAI",
+    "aliases": [
+      "SENAI / SESI",
+      "SENAI-SP"
+    ],
+    "courseCount": 2
+  },
+  {
+    "id": "senar-ead",
+    "name": "SENAR EaD",
+    "aliases": [
+      "Senar EAD"
+    ],
+    "courseCount": 3
+  },
+  {
+    "id": "una-sus",
+    "name": "UNA-SUS",
+    "aliases": [
+      "UNA-SUS / Fiocruz",
+      "UNA-SUS / UFMA"
+    ],
+    "courseCount": 8
+  },
+  {
+    "id": "unova-cursos",
+    "name": "Unova Cursos",
+    "aliases": [],
+    "courseCount": 2
+  },
+  {
+    "id": "usp-acesso-aberto",
+    "name": "USP (Acesso Aberto)",
+    "aliases": [],
+    "courseCount": 1
+  },
+  {
+    "id": "voitto-educacao",
+    "name": "Voitto Educação",
+    "aliases": [],
+    "courseCount": 1
+  }
+]

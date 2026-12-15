@@ -14,25 +14,9 @@ header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
 header('X-Frame-Options: SAMEORIGIN');
 
-$origin = $_SERVER['HTTP_ORIGIN'] ?? '';
-$allowedOrigins = ['https://vocepodetudo.com', 'https://www.vocepodetudo.com', 'http://localhost:3000', 'http://localhost:3333', 'http://localhost:3456'];
-if (in_array($origin, $allowedOrigins, true)) {
-    header("Access-Control-Allow-Origin: $origin");
-} else {
-    header("Access-Control-Allow-Origin: https://vocepodetudo.com");
-}
-header('Access-Control-Allow-Methods: GET, POST, OPTIONS');
-header('Access-Control-Allow-Headers: Content-Type, Authorization, X-Requested-With');
-header('Access-Control-Allow-Credentials: true');
-
-if (($_SERVER['REQUEST_METHOD'] ?? '') === 'OPTIONS') {
-    http_response_code(200);
-    exit;
-}
-
 require_once __DIR__ . '/config.php';
+vptApplyCors();
 
-$CRON_SECRET = 'vpt_social_cron_2026_secure';
 $configFile = __DIR__ . '/config_social.json';
 $historyFile = __DIR__ . '/cache_social_history.json';
 $coursesCacheFile = __DIR__ . '/cache_courses.json';
@@ -40,35 +24,21 @@ $coursesSeedFile = __DIR__ . '/seed_courses.json';
 
 $action = $_GET['action'] ?? $_POST['action'] ?? 'get_config';
 $isCli = (php_sapi_name() === 'cli' || empty($_SERVER['REMOTE_ADDR']));
-$cronKeyParam = $_GET['cron_key'] ?? $_POST['cron_key'] ?? '';
 
 // =========================================================================
 // CONTROLE DE ACESSO
 // =========================================================================
-$isAuthorized = false;
 if ($isCli) {
-    $isAuthorized = true;
     $action = $argv[1] ?? 'run';
-} elseif (in_array($action, ['run', 'check_video_caps'], true) && $cronKeyParam === $CRON_SECRET) {
-    $isAuthorized = true;
+} elseif (in_array($action, ['run', 'check_video_caps'], true) && vptVerifyCronKey(CRON_SECRET_SOCIAL)) {
+    // Execução autorizada via Cron Key secreta em tempo constante
 } else {
-    // Exige sessão de administrador via Bearer Token
-    $authHeader = $_SERVER['HTTP_AUTHORIZATION'] ?? $_SERVER['REDIRECT_HTTP_AUTHORIZATION'] ?? '';
-    if (preg_match('/Bearer\s+(\S+)/i', $authHeader, $matches)) {
-        if (function_exists('verifyToken') && verifyToken($matches[1])) {
-            $isAuthorized = true;
-        }
+    $isMutating = in_array($action, ['save_config', 'run', 'test_post'], true);
+    if ($isMutating && ($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') {
+        jsonResponse(['error' => true, 'message' => 'Método não permitido. Ações mutáveis exigem POST.'], 405);
     }
-}
-
-if (!$isAuthorized) {
-    if (ob_get_length()) ob_clean();
-    http_response_code(401);
-    echo json_encode([
-        'success' => false,
-        'error' => 'Acesso não autorizado ao módulo de Redes Sociais.'
-    ], JSON_UNESCAPED_UNICODE);
-    exit;
+    $socialPerm = $isMutating ? 'create_edit' : 'view';
+    requireAdminPermission('social', $socialPerm);
 }
 
 // =========================================================================
@@ -96,7 +66,15 @@ function getSocialConfig(string $file): array {
     if (file_exists($file)) {
         $data = json_decode((string)@file_get_contents($file), true);
         if (is_array($data)) {
-            return array_replace_recursive($default, $data);
+            $cfg = array_replace_recursive($default, $data);
+            if (function_exists('vptDecryptSecret')) {
+                foreach (['facebook', 'instagram', 'linkedin'] as $net) {
+                    if (!empty($cfg[$net]['access_token'])) {
+                        $cfg[$net]['access_token'] = vptDecryptSecret((string)$cfg[$net]['access_token']);
+                    }
+                }
+            }
+            return $cfg;
         }
     }
     return $default;
@@ -104,7 +82,14 @@ function getSocialConfig(string $file): array {
 
 function saveSocialConfig(string $file, array $cfg): bool {
     $cfg['updated_at'] = date('c');
-    return @file_put_contents($file, json_encode($cfg, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE)) !== false;
+    if (function_exists('vptEncryptSecret')) {
+        foreach (['facebook', 'instagram', 'linkedin'] as $net) {
+            if (!empty($cfg[$net]['access_token'])) {
+                $cfg[$net]['access_token'] = vptEncryptSecret((string)$cfg[$net]['access_token']);
+            }
+        }
+    }
+    return @file_put_contents($file, json_encode($cfg, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE), LOCK_EX) !== false;
 }
 
 function maskSecret(string $val): string {

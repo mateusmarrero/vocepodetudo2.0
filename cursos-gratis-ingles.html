@@ -24,12 +24,10 @@
   <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" content="#005e24">
 
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = { darkMode: 'class' };
-  </script>
-  <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js"></script>
-  <link rel="stylesheet" href="./src/style.css?v=4.83.0">
+  <!-- Tailwind CSS Pré-compilado (Performance Máxima) -->
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.21.5">
+  <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <link rel="stylesheet" href="/src/style.css?v=5.31.7">
 
   <!-- Schema.org Dados Estruturados -->
   <script type="application/ld+json">
@@ -46,11 +44,21 @@
   }
   </script>
   <!-- Google AdSense Oficial -->
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9421145457118515"
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function(){var c=null;try{c=localStorage.getItem('vpt_lgpd_consent');}catch(e){}var g=(c==='all')?'granted':'denied';gtag('consent','default',{'ad_storage':g,'ad_user_data':g,'ad_personalization':g,'analytics_storage':g,'wait_for_update':500});})();
+  </script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9421145457118515"
      crossorigin="anonymous"></script>
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Cursos Grátis de Inglês do Básico ao Mercado 2026 — Você Pode Tudo">
   <meta name="twitter:image" content="https://vocepodetudo.com/assets/og-banner.jpg">
+  <!-- Fonte Oficial Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
 </head>
 <body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col transition-colors">
   
@@ -118,7 +126,7 @@
 
       <!-- Botão CTA & Mobile Menu Toggle -->
       <div class="flex items-center gap-2">
-        <a href="/" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl font-black text-xs bg-purple-700 text-white hover:bg-purple-800 transition-all shadow-sm">
+        <a href="/" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl font-black text-xs bg-[#002776] text-white hover:bg-[#001a4e] transition-all shadow-sm">
           <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-amber-300"></i>
           <span>Área do Aluno</span>
         </a>
@@ -357,21 +365,33 @@
       </div>
     </section>
 
+    <!-- Guia Editorial & Estratégia de Estudo de Inglês -->
+    <section class="mt-10 pt-8 border-t border-slate-200 dark:border-slate-800 space-y-6 text-slate-700 dark:text-slate-300">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <article class="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs space-y-2.5">
+          <h2 class="text-base font-black text-slate-900 dark:text-white">Como Aprender Inglês do Zero sem Pagar Mensalidade</h2>
+          <p class="text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+            Aprender inglês gratuitamente exige constância diária mais do que cursos caros. Reserve 20 a 30 minutos por dia alternando gramática essencial, leitura de textos curtos e escuta ativa (listening) com áudios nativos. Os cursos gratuitos de instituições públicas e plataformas parceiras oferecem módulos progressivos do nível básico (A1/A2) ao intermediário (B1/B2).
+          </p>
+        </article>
+        <article class="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs space-y-2.5">
+          <h2 class="text-base font-black text-slate-900 dark:text-white">Inglês Técnico para Tecnologia, Atendimento e Negócios</h2>
+          <p class="text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+            Mesmo antes da fluência completa, dominar o vocabulário técnico da sua área já abre portas para vagas melhores. Combine os estudos de idioma com nossas trilhas de <a href="/cursos-gratis-programacao" class="text-[#00702a] dark:text-emerald-400 font-bold underline">Programação</a>, <a href="/cursos-gratis-ia" class="text-[#00702a] dark:text-emerald-400 font-bold underline">Inteligência Artificial</a> e <a href="/cursos-gratis-administracao" class="text-[#00702a] dark:text-emerald-400 font-bold underline">Administração</a>.
+          </p>
+        </article>
+      </div>
+      <div class="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-2.5">
+        <h3 class="text-sm font-black text-slate-900 dark:text-white">Como Declarar Seu Nível de Inglês no Currículo</h3>
+        <p class="text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+          Seja honesto ao preencher seu <a href="/curriculo" class="text-[#00702a] dark:text-emerald-400 font-bold underline">Currículo Profissional</a>: informe exatamente se possui leitura técnica, escrita ou conversação básica/intermediária e inclua os certificados gratuitos concluídos para comprovar dedicação contínua.
+        </p>
+      </div>
+    </section>
+
   </main>
 
   <!-- Rodapé Institucional Oficial -->
-  
-  <!-- Bloco Oficial AdSense Rodapé -->
-  <div class="max-w-6xl mx-auto px-4 my-8 text-center">
-    <div class="p-2 bg-white dark:bg-slate-900 rounded-2xl border border-dashed border-slate-200 dark:border-slate-800 text-center overflow-hidden">
-      <span class="block text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-1.5">Publicidade</span>
-      <ins class="adsbygoogle" style="display:block; min-width:250px; min-height:90px;"
-           data-ad-client="ca-pub-9421145457118515"
-           data-ad-format="auto"
-           data-full-width-responsive="true"></ins>
-      <script>try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch(e) { console.debug("[AdSense]", e); }</script>
-    </div>
-  </div>
 
   <footer class="bg-slate-900 text-slate-400 text-xs py-8 border-t border-slate-800 mt-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-3">
@@ -428,5 +448,7 @@
     }
   </script>
   <script src="./src/cookie-banner.js?v=4.83.0"></script>
+  <!-- VLibras Widget Oficial (Componente Único) -->
+  <script defer src="/src/vlibras.js?v=5.39.6"></script>
 </body>
 </html>

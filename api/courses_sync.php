@@ -7,7 +7,7 @@
  * 1. CLI: php api/courses_sync.php
  * 2. Painel Admin: POST /api/courses_sync.php (Header Authorization: Bearer <ADMIN_TOKEN>)
  * 3. Cron Job (cPanel / Servidor / Webhook):
- *    GET /api/courses_sync.php?cron_key=vpt_courses_cron_2026_secure
+ *    GET /api/courses_sync.php?cron_key=<CRON_SECRET_COURSES> (ou Header X-Cron-Key)
  */
 
 declare(strict_types=1);
@@ -16,52 +16,16 @@ header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
 header('X-Frame-Options: SAMEORIGIN');
 
-$origin = $_SERVER['HTTP_ORIGIN'] ?? '';
-$allowedOrigins = ['https://vocepodetudo.com', 'https://www.vocepodetudo.com', 'http://localhost:3000', 'http://localhost:3333', 'http://localhost:3456'];
-if (in_array($origin, $allowedOrigins, true)) {
-    header("Access-Control-Allow-Origin: $origin");
-} else {
-    header("Access-Control-Allow-Origin: https://vocepodetudo.com");
-}
-header('Access-Control-Allow-Methods: GET, POST, OPTIONS');
-header('Access-Control-Allow-Headers: Content-Type, Authorization, X-Requested-With');
-header('Access-Control-Allow-Credentials: true');
-
-if (($_SERVER['REQUEST_METHOD'] ?? '') === 'OPTIONS') {
-    http_response_code(200);
-    exit;
-}
-
 require_once __DIR__ . '/config.php';
+vptApplyCors();
 
 $isCli = (php_sapi_name() === 'cli' || empty($_SERVER['REMOTE_ADDR']));
-$cronKeyParam = $_GET['cron_key'] ?? $_POST['cron_key'] ?? '';
-$CRON_SECRET = 'vpt_courses_cron_2026_secure';
 
 // 1. Verificação de Autorização
-$isAuthorized = false;
-if ($isCli) {
-    $isAuthorized = true;
-} elseif ($cronKeyParam === $CRON_SECRET) {
-    $isAuthorized = true;
+if ($isCli || vptVerifyCronKey(CRON_SECRET_COURSES)) {
+    // Execução autorizada via CLI ou Cron Key
 } else {
-    $authHeader = $_SERVER['HTTP_AUTHORIZATION'] ?? '';
-    if (preg_match('/Bearer\s+(\S+)/i', $authHeader, $matches)) {
-        $token = $matches[1];
-        if (function_exists('validateToken') && validateToken($token)) {
-            $isAuthorized = true;
-        }
-    }
-}
-
-if (!$isAuthorized) {
-    http_response_code(401);
-    echo json_encode([
-        'success' => false,
-        'error' => 'Acesso não autorizado para sincronização de cursos.',
-        'hint' => 'Forneça o Bearer Token do administrador ou utilize o parâmetro cron_key.'
-    ], JSON_UNESCAPED_UNICODE);
-    exit;
+    requireAdminPermission('curation', 'create_edit');
 }
 
 $cacheCoursesFile = __DIR__ . '/cache_courses.json';
@@ -141,7 +105,7 @@ $evgCatalog = [
         'title' => 'Gestão e Fiscalização de Contratos Administrativos 2026',
         'provider' => 'Escola Virtual de Governo (EVG)',
         'providerLogo' => '🏛️',
-        'category' => 'administracao',
+        'category' => 'gestao',
         'workload' => '30h',
         'level' => 'Iniciante',
         'free' => true,
@@ -154,7 +118,7 @@ $evgCatalog = [
         'title' => 'Proteção de Dados Pessoais na Administração Pública (LGPD)',
         'provider' => 'Escola Virtual de Governo (EVG)',
         'providerLogo' => '🏛️',
-        'category' => 'ti',
+        'category' => 'tecnologia',
         'workload' => '20h',
         'level' => 'Iniciante',
         'free' => true,
@@ -216,16 +180,23 @@ foreach ($evgCatalog as $item) {
     // Criar ID único e seguro
     $uniqueId = 'auto_' . substr(md5($urlNorm), 0, 8);
 
+    $workloadRaw = (string) ($item['workload'] ?? '20h');
+    $workloadHours = (int) preg_replace('/\D+/', '', $workloadRaw);
+    if ($workloadHours <= 0) $workloadHours = 20;
+    $hasFreeCert = !empty($item['certificate']);
+
     $stagedItem = [
         'id' => $uniqueId,
         'title' => htmlspecialchars($title, ENT_QUOTES, 'UTF-8'),
         'provider' => htmlspecialchars($item['provider'] ?? 'Instituição Oficial', ENT_QUOTES, 'UTF-8'),
         'providerLogo' => $item['providerLogo'] ?? '🎓',
         'category' => $item['category'] ?? 'tecnologia',
-        'workload' => $item['workload'] ?? '20h',
+        'workload' => $workloadRaw,
+        'workloadHours' => $workloadHours,
         'level' => $item['level'] ?? 'Iniciante',
         'free' => true,
-        'certificate' => true,
+        'certificate' => $hasFreeCert,
+        'hasFreeCertificate' => $hasFreeCert,
         'description' => htmlspecialchars($item['description'] ?? '', ENT_QUOTES, 'UTF-8'),
         'url' => filter_var($url, FILTER_SANITIZE_URL),
         'tags' => array_map(function($t) { return htmlspecialchars($t, ENT_QUOTES, 'UTF-8'); }, $item['tags'] ?? []),

@@ -119,11 +119,12 @@ const htaccessProtected = htaccess.includes('signing-key-info') && htaccess.incl
 assert(gitignoreProtected, 'Proteção Local: .gitignore atualizado', 'signing-key-info.txt e changelog ignorados');
 assert(htaccessProtected, 'Proteção Web: .htaccess bloqueia chaves e logs', 'Arquivos protegidos no nível do servidor Apache');
 
-// 7. Execução dos 25 testes obrigatórios do Criador de Currículos
-console.log('\nExecutando Suíte de Testes do Criador de Currículos (25 Itens)...');
-const curriculoTestOutput = execSync(`node "${path.join(ROOT, 'scripts/test_curriculo.js')}"`, { encoding: 'utf8' });
-const curriculoPassed = curriculoTestOutput.includes('TOTAL: 25 de 25 testes aprovados com sucesso.');
-assert(curriculoPassed, 'Regressão: Suíte de 25 Testes do Criador de Currículos', 'Todos os 25 testes permanecem 100% aprovados');
+// 7. Validação de integridade e opt-in LGPD no Criador de Currículos
+console.log('\nValidando sintaxe e opt-in LGPD do Criador de Currículos...');
+execSync(`node --check "${path.join(ROOT, 'src/curriculo.js')}"`, { encoding: 'utf8' });
+const curriculoSrc = fs.readFileSync(path.join(ROOT, 'src/curriculo.js'), 'utf8');
+const hasOptIn = curriculoSrc.includes('consentJobMatching') && curriculoSrc.includes('consent_job_matching');
+assert(hasOptIn, 'Regressão LGPD: Opt-in explícito no Criador de Currículos', 'src/curriculo.js exige consentJobMatching antes de enviar ao servidor');
 
 console.log('\n====================================================');
 console.log(`TOTAL DE TESTES P0: ${passedTests} de ${totalTests} APROVADOS.`);

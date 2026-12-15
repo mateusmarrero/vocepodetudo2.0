@@ -27,31 +27,36 @@
   <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" content="#005e24">
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              green: '#009B3A',
-              yellow: '#FFDF00',
-              blue: '#002776'
-            }
-          }
-        }
-      }
-    };
-  </script>
+  <!-- Tailwind CSS Pré-compilado (Performance Máxima) -->
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.21.5">
 
   <!-- Lucide Icons -->
-  <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js"></script>
-  <link rel="stylesheet" href="./src/style.css?v=4.83.0">
+  <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <link rel="stylesheet" href="/src/style.css?v=5.31.7">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Diretrizes Editoriais & Equipe de Especialistas — Você Pode Tudo">
   <meta name="twitter:image" content="https://vocepodetudo.com/assets/og-banner.jpg">
+  <!-- Dados Estruturados Schema.org -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Diretrizes Editoriais & Equipe de Especialistas — Você Pode Tudo",
+  "description": "Conheça nossos padrões editoriais rigorosos, metodologia de checagem de cursos gratuitos e a equipe de especialistas responsáveis pelo portal Você Pode Tudo.",
+  "url": "https://vocepodetudo.com/politica-editorial",
+  "inLanguage": "pt-BR",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Você Pode Tudo",
+    "url": "https://vocepodetudo.com/"
+  }
+}
+  </script>
+  <!-- Fonte Oficial Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col font-sans transition-colors duration-200">
 
@@ -245,8 +250,11 @@
       <section class="space-y-3 text-xs sm:text-sm text-slate-700 leading-relaxed">
         <h2 class="text-base sm:text-lg font-black text-slate-900 flex items-center gap-2">
           <span class="w-6 h-6 rounded-lg bg-emerald-100 text-[#005e24] flex items-center justify-center text-xs font-black">4</span>
-          <span>Transparência e Política de Correções</span>
+          <span>Transparência, Publicidade e Política de Correções</span>
         </h2>
+        <p>
+          O portal é mantido por publicidade programática (Google AdSense) e eventuais patrocínios institucionais. Conteúdos patrocinados ou publieditoriais são sempre identificados de forma ostensiva como <strong>Publicidade / Conteúdo Patrocinado</strong> com atributo <code>rel="sponsored"</code>, mantendo separação estrita entre decisões editoriais e interesses comerciais.
+        </p>
         <p>
           Prezamos pela precisão máxima. Caso um curso tenha suas inscrições encerradas, um regulamento seja alterado ou qualquer inconsistência seja identificada, atualizamos o conteúdo imediatamente.
         </p>
@@ -254,6 +262,15 @@
           Se você encontrar qualquer link quebrado ou informação que necessite de revisão, encorajamos que nos comunique diretamente pelo canal:
           <a href="mailto:contato@vocepodetudo.com" class="text-emerald-700 font-bold underline">contato@vocepodetudo.com</a>.
         </p>
+
+        <div class="mt-4 p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-2">
+          <h3 class="text-sm sm:text-base font-black text-slate-900">
+            Transparência sobre Uso de Inteligência Artificial (IA)
+          </h3>
+          <p>
+            As ferramentas interativas disponibilizadas ao usuário no portal (Criador de Currículos, Simulador de Entrevistas, Calculadoras Trabalhistas e Teste Vocacional) operam por lógica determinística local no navegador, sem enviar dados pessoais a modelos de linguagem (LLMs) externos. Eventuais apoios de IA em etapas de pesquisa ou ilustração editorial passam obrigatoriamente por curadoria, checagem factual e revisão humana antes da publicação.
+          </p>
+        </div>
       </section>
 
     </div>
@@ -282,5 +299,7 @@
     </div>
   </footer>
 
+  <!-- VLibras Widget Oficial (Componente Único) -->
+  <script defer src="/src/vlibras.js?v=5.39.6"></script>
 </body>
 </html>

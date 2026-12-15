@@ -27,31 +27,36 @@
   <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" content="#002776">
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              green: '#009B3A',
-              yellow: '#FFDF00',
-              blue: '#002776'
-            }
-          }
-        }
-      }
-    };
-  </script>
+  <!-- Tailwind CSS Pré-compilado (Performance Máxima) -->
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.21.5">
 
   <!-- Lucide Icons -->
-  <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js"></script>
-  <link rel="stylesheet" href="./src/style.css?v=4.86.0">
+  <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <link rel="stylesheet" href="/src/style.css?v=5.31.7">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Conformidade com a LGPD (Lei 13.709/2018) — Você Pode Tudo">
   <meta name="twitter:image" content="https://vocepodetudo.com/assets/og-banner.jpg">
+  <!-- Dados Estruturados Schema.org -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Conformidade com a LGPD (Lei 13.709/2018) — Você Pode Tudo",
+  "description": "Portal de transparência e conformidade com a Lei Geral de Proteção de Dados (LGPD) no Você Pode Tudo. Conheça seus direitos como titular e nosso canal de atendimento do DPO.",
+  "url": "https://vocepodetudo.com/lgpd",
+  "inLanguage": "pt-BR",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Você Pode Tudo",
+    "url": "https://vocepodetudo.com/"
+  }
+}
+  </script>
+  <!-- Fonte Oficial Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col font-sans transition-colors duration-200">
 
@@ -134,19 +139,19 @@
         <div>
           <h2 class="text-base sm:text-lg font-black text-slate-900 mb-2">1. Princípio da Minimização de Dados (Privacy by Design)</h2>
           <p>
-            Adotamos a diretriz de <em>coleta mínima</em>: não exigimos cadastros prévios com documentos como CPF, RG ou dados financeiros para que você navegue pelo portal, consulte os 155 cursos gratuitos, utilize as calculadoras trabalhistas ou acesse o mural de vagas.
+            Adotamos a diretriz de <em>coleta mínima</em>: não exigimos cadastros prévios com documentos como CPF, RG ou dados financeiros para que você navegue pelo portal, consulte os mais de 240 cursos gratuitos, utilize as calculadoras trabalhistas ou acesse o mural de vagas.
           </p>
         </div>
 
         <div>
-          <h2 class="text-base sm:text-lg font-black text-slate-900 mb-2">2. Processamento Local no Criador de Currículos</h2>
+          <h2 class="text-base sm:text-lg font-black text-slate-900 mb-2">2. Privacidade e Autorização no Criador de Currículos</h2>
           <p>
-            Nosso Criador de Currículos foi desenhado segundo o princípio de <strong>Privacidade por Padrão</strong>:
+            Nosso Criador de Currículos adota a <strong>Privacidade por Padrão (Privacy by Default)</strong> com controle de escolha pelo titular:
           </p>
           <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-950 mt-2">
             <p class="font-bold mb-1">Como funciona na prática?</p>
             <p class="text-xs text-emerald-900">
-              Todas as informações profissionais digitadas (endereço, telefone, formação, histórico) são processadas exclusivamente na memória local do seu navegador. O arquivo PDF é gerado e baixado no seu dispositivo sem passar por banco de dados ou servidores do Você Pode Tudo.
+              Por padrão, os rascunhos permanecem na memória local do seu navegador e o PDF é gerado sem envio ao servidor. O currículo só é gravado no banco de dados do Você Pode Tudo caso você marque explicitamente a caixa de autorização (<em>opt-in</em>) para receber indicações de vagas compatíveis com o seu perfil, podendo solicitar a exclusão definitiva a qualquer momento na página de <a href="exclusao-de-dados" class="underline font-bold">Exclusão de Dados</a>.
             </p>
           </div>
         </div>
@@ -270,5 +275,7 @@
       }
     });
   </script>
+  <!-- VLibras Widget Oficial (Componente Único) -->
+  <script defer src="/src/vlibras.js?v=5.39.6"></script>
 </body>
 </html>

@@ -6,7 +6,7 @@
   
   <!-- SEO & Metadados -->
   <title>Funcionalidades da Plataforma — Você Pode Tudo</title>
-  <meta name="description" content="Conheça todas as funcionalidades gratuitas do Você Pode Tudo: catálogo de 155 cursos com certificado, mural de vagas, gerador de currículos ATS, simulador de entrevista e calculadoras trabalhistas.">
+  <meta name="description" content="Conheça todas as funcionalidades gratuitas do Você Pode Tudo: catálogo de mais de 280 cursos com certificado, mural de vagas, gerador de currículos ATS, simulador de entrevista e calculadoras trabalhistas.">
   <meta name="keywords" content="funcionalidades você pode tudo, recursos vocepodetudo, cursos gratuitos certificado, gerador de currículo grátis, mural de vagas, simulador entrevista">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="https://vocepodetudo.com/funcionalidades">
@@ -27,34 +27,36 @@
   <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" content="#002776">
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              green: '#009B3A',
-              yellow: '#FFDF00',
-              blue: '#002776'
-            }
-          }
-        }
-      }
-    };
-  </script>
+  <!-- Tailwind CSS Pré-compilado (Performance Máxima) -->
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.21.5">
 
   <!-- Lucide Icons -->
-  <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js"></script>
-  <link rel="stylesheet" href="./src/style.css?v=4.86.0">
-
-  <!-- Google AdSense Oficial -->
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9421145457118515" crossorigin="anonymous"></script>
+  <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <link rel="stylesheet" href="/src/style.css?v=5.31.7">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Funcionalidades da Plataforma — Você Pode Tudo">
   <meta name="twitter:image" content="https://vocepodetudo.com/assets/og-banner.jpg">
+  <!-- Dados Estruturados Schema.org -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Funcionalidades da Plataforma — Você Pode Tudo",
+  "description": "Conheça todas as funcionalidades gratuitas do Você Pode Tudo: catálogo de mais de 280 cursos com certificado, mural de vagas, gerador de currículos ATS, simulador de entrevista e calculadoras trabalhistas.",
+  "url": "https://vocepodetudo.com/funcionalidades",
+  "inLanguage": "pt-BR",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Você Pode Tudo",
+    "url": "https://vocepodetudo.com/"
+  }
+}
+  </script>
+  <!-- Fonte Oficial Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col font-sans transition-colors duration-200">
 
@@ -160,7 +162,7 @@
             <div class="w-12 h-12 rounded-2xl bg-blue-50 text-[#002776] flex items-center justify-center mb-4 border border-blue-100">
               <i data-lucide="award" class="w-6 h-6"></i>
             </div>
-            <h3 class="text-lg font-black text-slate-900 mb-2">155 Cursos com Certificado Oficial</h3>
+            <h3 class="text-lg font-black text-slate-900 mb-2">538+ Cursos com Certificado Oficial</h3>
             <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
               Curadoria rigorosa das instituições mais respeitadas: Fundação Bradesco, Escola Virtual Gov.br, Microsoft, Cisco, Oracle, PoCA UFSCar, USP e Hackers do Bem. Todos com certificado válido nacionalmente.
             </p>
@@ -398,5 +400,7 @@
       }
     });
   </script>
+  <!-- VLibras Widget Oficial (Componente Único) -->
+  <script defer src="/src/vlibras.js?v=5.39.6"></script>
 </body>
 </html>

@@ -1,7 +1,8 @@
 <?php
 // Você Pode Tudo — API Proxy de Notícias Oficiais do Brasil (Agência Brasil / EBC)
+require_once __DIR__ . '/config.php';
+vptApplyCors();
 header('Content-Type: application/json; charset=utf-8');
-header('Access-Control-Allow-Origin: *');
 header('Cache-Control: public, max-age=600'); // Cache no navegador por 10 minutos
 
 $cacheFile = __DIR__ . '/cache_news.json';
@@ -31,8 +32,8 @@ foreach ($feedUrls as $url) {
             'user_agent' => 'VocePodeTudo/1.0 (+https://vocepodetudo.com)'
         ],
         'ssl' => [
-            'verify_peer' => false,
-            'verify_peer_name' => false
+            'verify_peer' => true,
+            'verify_peer_name' => true
         ]
     ]);
 

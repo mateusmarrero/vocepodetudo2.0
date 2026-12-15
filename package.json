@@ -5,7 +5,9 @@
   "main": "index.html",
   "scripts": {
     "start": "npx serve .",
-    "deploy": "node scripts/deploy_ftp.js"
+    "build:css": "tailwindcss -i ./src/tailwind.input.css -o ./src/tailwind.css --minify",
+    "deploy": "node scripts/deploy_ftp.js",
+    "test:security": "node scripts/test_p0_security.js"
   },
   "keywords": [
     "cursos-gratuitos",
@@ -16,6 +18,7 @@
   "author": "",
   "license": "MIT",
   "devDependencies": {
-    "basic-ftp": "^6.2.3"
+    "basic-ftp": "^6.2.3",
+    "tailwindcss": "^3.4.19"
   }
 }

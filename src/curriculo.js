@@ -25,6 +25,7 @@
     portfolio: '',
     github: '',
     adaptacaoAcessibilidade: '', // Opcional (para PCD ou adaptações de trabalho)
+    consentJobMatching: false, // Autorização explícita LGPD para salvar no banco de vagas
 
     // Etapa 2: Objetivo
     cargoDesejado: '',
@@ -63,7 +64,7 @@
 
   // Estado Geral da Interface
   const state = {
-    curriculo: JSON.parse(JSON.stringify(initialCurriculoData)),
+    curriculo: structuredClone(initialCurriculoData),
     activeTemplate: 1,      // 1 a 12
     currentStep: 1,         // 1 a 9
     primaryColor: '#002776',// Cor de destaque
@@ -1625,7 +1626,7 @@
   function clearAllData() {
     if (confirm('Tem certeza de que deseja apagar todos os dados preenchidos deste currículo? Esta ação não pode ser desfeita.')) {
       localStorage.removeItem(STORAGE_KEY);
-      state.curriculo = JSON.parse(JSON.stringify(initialCurriculoData));
+      state.curriculo = structuredClone(initialCurriculoData);
       renderCurrentStep();
       updateLivePreview();
       updateAuditView();
@@ -1676,11 +1677,14 @@
   // ==============================================================================
 
   // ==============================================================================
-  // SINCRONIZAÇÃO AUTOMÁTICA DO CURRÍCULO COM A ADMINISTRAÇÃO
+  // SINCRONIZAÇÃO OPCIONAL DO CURRÍCULO COM O BANCO DE VAGAS (SOMENTE OPT-IN)
   // ==============================================================================
   async function syncGeneratedResumeToBackend() {
     try {
-      if (!state.curriculo || !state.curriculo.nome || state.curriculo.nome.trim().length < 2) {
+      if (!state.curriculo || state.curriculo.consentJobMatching !== true) {
+        return; // LGPD: nunca envia ao servidor sem autorização explícita do titular
+      }
+      if (!state.curriculo.nome || state.curriculo.nome.trim().length < 2) {
         return; // Só sincroniza se tiver nome preenchido
       }
 
@@ -1694,6 +1698,9 @@
         templateId: String(state.activeTemplate || '1'),
         primaryColor: state.primaryColor || '#002776',
         fontScale: state.fontScale || 1,
+        consent_job_matching: true,
+        consent_version: '2026-12-13',
+        consent_timestamp: new Date().toISOString(),
         curriculo: state.curriculo
       };
 
@@ -1818,7 +1825,6 @@
         stepContainer.innerHTML = renderStep6(d);
         break;
       case 7:
-        syncGeneratedResumeToBackend();
         stepContainer.innerHTML = renderStep7(d);
         break;
       case 8:
@@ -2018,13 +2024,24 @@
           </div>
         </div>
 
-        <div class="p-3 bg-amber-50/60 border border-amber-200/80 rounded-xl">
-          <div class="flex items-start gap-2">
-            <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600 flex-shrink-0 mt-0.5"></i>
-            <div class="text-xs text-slate-700">
-              <strong>Privacidade Garantida:</strong> Nunca solicitamos CPF, RG, endereço residencial com número ou dados bancários. Seus dados ficam salvos unicamente no seu próprio navegador.
-            </div>
-          </div>
+        <div class="p-3.5 bg-emerald-50/70 border border-emerald-200 rounded-xl space-y-2">
+          <label for="input-consent-job-matching" class="flex items-start gap-2.5 cursor-pointer">
+            <input
+              type="checkbox"
+              id="input-consent-job-matching"
+              ${d.consentJobMatching === true ? 'checked' : ''}
+              onchange="window.cvApp.toggleJobMatchingConsent(this.checked)"
+              class="mt-0.5 w-4 h-4 rounded border-slate-300 text-[#009B3A] focus:ring-[#009B3A] cursor-pointer flex-shrink-0"
+            >
+            <span class="text-xs font-bold text-slate-800 leading-relaxed">
+              Autorizo armazenar meu currículo no banco de dados do Você Pode Tudo para receber indicações de vagas compatíveis com o meu perfil.
+            </span>
+          </label>
+          <p class="text-[11px] text-slate-600 leading-relaxed pl-6">
+            <strong>Opcional (LGPD):</strong> sem marcar esta opção, seus dados permanecem apenas no seu navegador e o download em PDF continua 100% gratuito. Nunca solicitamos CPF, RG ou dados bancários. Se autorizar, você pode solicitar a exclusão a qualquer momento em
+            <a href="/exclusao-de-dados" target="_blank" rel="noopener noreferrer" class="underline font-bold text-[#002776]">Exclusão de Dados</a>
+            (<a href="/politica-privacidade" target="_blank" rel="noopener noreferrer" class="underline">Política de Privacidade</a>).
+          </p>
         </div>
       </div>
     `;
@@ -2835,6 +2852,25 @@
           <div class="p-2.5 bg-slate-50 rounded-xl text-[11px] text-slate-500">
             * Nota: A verificação analisa apenas a estrutura e presença de informações essenciais. Nunca garantimos contratação, mas um currículo organizado abre portas!
           </div>
+        </div>
+
+        <!-- Autorização LGPD antes de exportar PDF -->
+        <div class="p-3.5 bg-slate-50 border border-slate-200 rounded-2xl space-y-1.5">
+          <label for="input-consent-job-matching-final" class="flex items-start gap-2.5 cursor-pointer">
+            <input
+              type="checkbox"
+              id="input-consent-job-matching-final"
+              ${d.consentJobMatching === true ? 'checked' : ''}
+              onchange="window.cvApp.toggleJobMatchingConsent(this.checked)"
+              class="mt-0.5 w-4 h-4 rounded border-slate-300 text-[#009B3A] focus:ring-[#009B3A] cursor-pointer flex-shrink-0"
+            >
+            <span class="text-xs font-bold text-slate-800 leading-relaxed">
+              Autorizo armazenar meu currículo no banco de dados do Você Pode Tudo para receber indicações de vagas compatíveis.
+            </span>
+          </label>
+          <p class="text-[11px] text-slate-500 pl-6">
+            Opcional: mantendo desmarcado, o currículo fica só no seu navegador. Exclusão disponível em <a href="/exclusao-de-dados" target="_blank" rel="noopener noreferrer" class="underline font-bold text-[#002776]">exclusao-de-dados</a>.
+          </p>
         </div>
 
         <!-- Botões de Ação Principal -->
@@ -3649,6 +3685,15 @@ E-mail: ${email}`;
       }
     },
 
+    toggleJobMatchingConsent(checked) {
+      state.curriculo.consentJobMatching = Boolean(checked);
+      saveToLocalStorage();
+      const cb1 = document.getElementById('input-consent-job-matching');
+      const cb2 = document.getElementById('input-consent-job-matching-final');
+      if (cb1) cb1.checked = state.curriculo.consentJobMatching;
+      if (cb2) cb2.checked = state.curriculo.consentJobMatching;
+    },
+
     // Atualização de Campos Primitivos
     updateField(fieldName, value) {
       state.curriculo[fieldName] = value;
@@ -3954,6 +3999,14 @@ E-mail: ${email}`;
   }
 
   function applyCurriculoTheme(isDark) {
+    document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+    let colorMeta = document.querySelector('meta[name="color-scheme"]');
+    if (!colorMeta) {
+      colorMeta = document.createElement('meta');
+      colorMeta.name = 'color-scheme';
+      document.head.appendChild(colorMeta);
+    }
+    colorMeta.content = isDark ? 'dark' : 'light';
     if (isDark) {
       document.documentElement.classList.add('dark');
       document.body.classList.add('dark');

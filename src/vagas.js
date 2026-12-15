@@ -63,6 +63,15 @@
     const icon = document.getElementById('dark-mode-icon');
     const isDark = localStorage.getItem('vpt_theme') === 'dark';
 
+    document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+    let colorMeta = document.querySelector('meta[name="color-scheme"]');
+    if (!colorMeta) {
+      colorMeta = document.createElement('meta');
+      colorMeta.name = 'color-scheme';
+      document.head.appendChild(colorMeta);
+    }
+    colorMeta.content = isDark ? 'dark' : 'light';
+
     if (isDark) {
       document.documentElement.classList.add('dark');
       if (icon) icon.setAttribute('data-lucide', 'sun');
@@ -74,6 +83,9 @@
     if (toggleBtn) {
       toggleBtn.addEventListener('click', () => {
         const currentlyDark = document.documentElement.classList.contains('dark');
+        const nextDark = !currentlyDark;
+        document.documentElement.style.colorScheme = nextDark ? 'dark' : 'light';
+        colorMeta.content = nextDark ? 'dark' : 'light';
         if (currentlyDark) {
           document.documentElement.classList.remove('dark');
           localStorage.setItem('vpt_theme', 'light');
@@ -153,17 +165,69 @@
       'trainee': 'FULL_TIME'
     };
 
+    const cepByUf = {
+      AC: '69900-000', AL: '57020-000', AM: '69005-000', AP: '68900-000',
+      BA: '40010-000', CE: '60010-000', DF: '70040-000', ES: '29010-000',
+      GO: '74010-000', MA: '65010-000', MG: '30110-000', MS: '79002-000',
+      MT: '78005-000', PA: '66010-000', PB: '58010-000', PE: '50010-000',
+      PI: '64000-000', PR: '80010-000', RJ: '20010-000', RN: '59010-000',
+      RO: '76801-000', RR: '69301-000', RS: '90010-000', SC: '88010-000',
+      SE: '49010-000', SP: '01001-000', TO: '77001-000'
+    };
+
+    function parseBaseSalary(salaryText) {
+      const text = String(salaryText || '').trim();
+      if (!text || !/\d/.test(text)) return null;
+      let currency = 'BRL';
+      if (/\bUSD\b|US\$|(?:^|[^R])\$/.test(text)) currency = 'USD';
+      else if (/\bEUR\b|€/.test(text)) currency = 'EUR';
+
+      let unitText = 'MONTH';
+      if (/\b(hora|horas|hour|hours|hr)\b|\/h\b/i.test(text)) unitText = 'HOUR';
+      else if (/\b(ano|anos|year|years|anual)\b|\/y\b/i.test(text)) unitText = 'YEAR';
+      else if (/\b(semana|week)\b/i.test(text)) unitText = 'WEEK';
+      else if (/\b(dia|day)\b/i.test(text)) unitText = 'DAY';
+
+      const matches = text.match(/\d{1,3}(?:[.,]\d{3})*(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?/g);
+      if (!matches) return null;
+      const nums = matches.map(raw => {
+        let clean = raw;
+        if (/^\d{1,3}(\.\d{3})+(,\d{1,2})?$/.test(clean)) clean = clean.replace(/\./g, '').replace(',', '.');
+        else if (/^\d{1,3}(,\d{3})+(\.\d{1,2})?$/.test(clean)) clean = clean.replace(/,/g, '');
+        else if (clean.includes(',') && !clean.includes('.')) {
+          const parts = clean.split(',');
+          clean = parts[1].length === 3 ? clean.replace(/,/g, '') : clean.replace(',', '.');
+        }
+        return parseFloat(clean);
+      }).filter(n => Number.isFinite(n) && n > 0);
+      if (nums.length === 0) return null;
+
+      const quantValue = { '@type': 'QuantitativeValue', unitText };
+      if (nums.length >= 2 && nums[0] !== nums[1]) {
+        quantValue.minValue = Math.min(nums[0], nums[1]);
+        quantValue.maxValue = Math.max(nums[0], nums[1]);
+      } else {
+        quantValue.value = nums[0];
+      }
+      return { '@type': 'MonetaryAmount', currency, value: quantValue };
+    }
+
     const structured = jobs.slice(0, 15).map(function(j, idx) {
       var isRemote = j.modality === 'remoto';
       var city = j.city || 'São Paulo';
       var state = j.state || 'SP';
       var datePosted = j.date || '2026-11-10';
 
+      var jobCanonicalUrl = 'https://vocepodetudo.com/vaga/' + encodeURIComponent(String(j.id || idx));
+      var rawApply = String(j.apply_url || j.url || '').trim();
+      var orgSameAs = /^https?:\/\//i.test(rawApply) ? rawApply : 'https://vocepodetudo.com/vagas';
+
       var posting = {
         '@context': 'https://schema.org/',
         '@type': 'JobPosting',
         'title': j.title,
         'description': (j.description || j.title) + ' - Inscrição gratuita no Portal Você Pode Tudo.',
+        'url': jobCanonicalUrl,
         'identifier': {
           '@type': 'PropertyValue',
           'name': j.company || 'Empresa Parceira',
@@ -175,10 +239,15 @@
         'hiringOrganization': {
           '@type': 'Organization',
           'name': j.company || 'Empresa Confidencial',
-          'sameAs': 'https://vocepodetudo.com/vagas'
+          'sameAs': orgSameAs
         },
-        'directApply': true
+        'directApply': false
       };
+
+      var baseSalary = parseBaseSalary(j.salary);
+      if (baseSalary) {
+        posting.baseSalary = baseSalary;
+      }
 
       if (isRemote) {
         posting.jobLocationType = 'TELECOMMUTE';
@@ -187,6 +256,7 @@
           'name': 'BR'
         };
       } else {
+        var zip = String(j.postal_code || j.cep || '').trim() || cepByUf[String(state).toUpperCase().trim()] || '01001-000';
         posting.jobLocation = {
           '@type': 'Place',
           'address': {
@@ -194,6 +264,7 @@
             'streetAddress': 'Centro',
             'addressLocality': city,
             'addressRegion': state,
+            'postalCode': zip,
             'addressCountry': 'BR'
           }
         };
@@ -221,7 +292,7 @@
     }
 
     if (filteredJobs.length === 0) {
-      grid.innerHTML = '';
+      grid.replaceChildren();
       if (emptyState) emptyState.classList.remove('hidden');
       return;
     }
@@ -236,10 +307,16 @@
       const locationText = job.modality === 'remoto' 
         ? 'Todo o Brasil (100% Remoto)' 
         : `${escapeHTML(job.city || 'Principal')}, ${escapeHTML(job.state || 'BR')}`;
+      const jobIdEncoded = encodeURIComponent(String(job.id));
+      const jobPageUrl = `/vaga/${jobIdEncoded}`;
+      const jobCanonicalUrl = `https://vocepodetudo.com/vaga/${jobIdEncoded}`;
+      const rawApplyUrl = String(job.apply_url || job.url || '').trim();
+      const hasValidExternalApply = /^https?:\/\//i.test(rawApplyUrl);
 
-      const shareMsg = `🚨 *Vaga de Emprego / Estágio Aberta*\n💼 *${job.title}*\n🏢 *Empresa:* ${job.company}\n📍 *Local:* ${locationText}\n💰 *Salário:* ${salaryText}\n\n👉 Inscrição 100% gratuita no Mural de Vagas:\nhttps://vocepodetudo.com/vagas`;
+      const shareMsg = `🚨 *Vaga de Emprego / Estágio Aberta*\n💼 *${job.title}*\n🏢 *Empresa:* ${job.company}\n📍 *Local:* ${locationText}\n💰 *Salário:* ${salaryText}\n\n👉 Veja os detalhes e candidate-se grátis:\n${jobCanonicalUrl}`;
       const shareWaUrl = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(shareMsg);
 
+      const isPcd = isPcdJob(job);
       const isRemote = job.modality === 'remoto';
       const modalityClass = isRemote 
         ? 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800' 
@@ -247,15 +324,18 @@
 
       const typeClass = job.type === 'jovem_aprendiz'
         ? 'bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800'
-        : 'bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/40 dark:text-purple-300 dark:border-purple-800';
+        : 'bg-blue-50 text-[#002776] border-blue-200 dark:bg-blue-950/40 dark:text-blue-300 dark:border-blue-800';
 
       jobCardsHtml.push(`
         <article class="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200/80 dark:border-slate-700 shadow-sm hover:shadow-xl hover:border-[#002776]/30 dark:hover:border-blue-500/30 transition-all flex flex-col justify-between group">
           <div>
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border ${typeClass}">
-                ${escapeHTML(typeLabel)}
-              </span>
+            <div class="flex items-center justify-between gap-2 mb-3 flex-wrap">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border ${typeClass}">
+                  ${escapeHTML(typeLabel)}
+                </span>
+                ${isPcd ? '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-50 text-sky-800 border border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800">Inclusiva PcD</span>' : ''}
+              </div>
               <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${modalityClass}">
                 <i data-lucide="${isRemote ? 'wifi' : 'map-pin'}" class="w-3 h-3"></i>
                 ${escapeHTML(modalityLabel)}
@@ -263,7 +343,9 @@
             </div>
 
             <h3 class="text-base sm:text-lg font-black text-slate-900 dark:text-white leading-tight mb-1 group-hover:text-[#002776] dark:group-hover:text-blue-400 transition-colors">
-              ${escapeHTML(job.title)}
+              <a href="${jobPageUrl}" class="hover:underline focus:outline-none">
+                ${escapeHTML(job.title)}
+              </a>
             </h3>
             
             <p class="text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 mb-3 flex items-center gap-1.5">
@@ -278,7 +360,7 @@
               </div>
               <div class="flex items-center gap-2">
                 <i data-lucide="banknote" class="w-3.5 h-3.5 text-emerald-500 shrink-0"></i>
-                <span class="font-bold text-slate-700 dark:text-slate-200">${salaryText}</span>
+                <span class="font-bold text-slate-700 dark:text-slate-200 tabular-nums">${salaryText}</span>
               </div>
             </div>
 
@@ -289,14 +371,26 @@
 
           <div class="pt-4 border-t border-slate-100 dark:border-slate-700/60 flex items-center gap-2">
             <a 
-              href="${escapeHTML(job.url || '#')}" 
-              target="_blank" 
-              rel="noopener noreferrer" 
+              href="${jobPageUrl}" 
               class="flex-1 py-2.5 px-4 rounded-xl bg-[#002776] hover:bg-[#001c54] text-white text-xs font-black transition-all shadow-xs hover:shadow-md flex items-center justify-center gap-1.5 text-center"
             >
-              <span>Candidatar-se</span>
-              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              <span>Ver Detalhes e Candidatar-se</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
             </a>
+
+            ${hasValidExternalApply ? `
+            <a 
+              href="${escapeHTML(rawApplyUrl)}" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              onclick="window.trackJobClick && window.trackJobClick(${Number(job.id)})"
+              class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 transition-all shadow-xs flex items-center justify-center shrink-0"
+              title="Ir direto para o site oficial da vaga"
+              aria-label="Ir direto para o site oficial da vaga ${escapeHTML(job.title)}"
+            >
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+            </a>
+            ` : ''}
 
             <a 
               href="${shareWaUrl}" 
@@ -311,10 +405,6 @@
         </article>
       `);
 
-      // Injetar anúncio a cada 6 vagas
-      if ((idx + 1) % 6 === 0 && (idx + 1) < filteredJobs.length) {
-        jobCardsHtml.push(createJobInFeedAdHtml((idx + 1) / 6));
-      }
     });
 
     grid.innerHTML = jobCardsHtml.join('');
@@ -326,18 +416,6 @@
 
     // Injetar dados estruturados Schema.org JobPosting para Google for Jobs
     updateGoogleJobsSchema(filteredJobs);
-
-    try {
-      if (location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
-        const ads = grid.querySelectorAll('.adsbygoogle:not([data-adsbygoogle-status])');
-        ads.forEach(ad => {
-          ad.setAttribute('data-adsbygoogle-status', 'pending');
-          (window.adsbygoogle = window.adsbygoogle || []).push({});
-        });
-      }
-    } catch (e) {
-      // Bloqueador de anúncio ativo
-    }
     return;
     const _ignoredOldLoop = filteredJobs.map(job => {
       const typeLabel = JOB_TYPE_LABELS[job.type] || 'Oportunidade';
@@ -355,7 +433,7 @@
         : job.type === 'jovem_aprendiz' 
         ? 'bg-blue-100 text-blue-800' 
         : job.type === 'trainee'
-        ? 'bg-purple-100 text-purple-800'
+        ? 'bg-blue-100 text-[#002776]'
         : 'bg-amber-100 text-amber-900';
 
       const modalityBadgeClass = job.modality === 'remoto'
@@ -454,11 +532,20 @@
     if (window.lucide) window.lucide.createIcons();
   }
 
+  function isPcdJob(job) {
+    const text = normalizeText(`${job.title || ''} ${job.area || ''} ${job.description || ''} ${job.requirements || ''}`);
+    return text.includes('pcd') || text.includes('deficiencia') || text.includes('deficiente') || text.includes('lei de cotas');
+  }
+
   function applyJobsFilters() {
     const rawTokens = currentJobSearchFilter ? normalizeText(currentJobSearchFilter).split(/\s+/).filter(Boolean) : [];
 
     filteredJobs = jobsData.filter(job => {
-      if (currentJobTypeFilter !== 'all' && job.type !== currentJobTypeFilter) return false;
+      if (currentJobTypeFilter === 'pcd') {
+        if (!isPcdJob(job)) return false;
+      } else if (currentJobTypeFilter !== 'all' && job.type !== currentJobTypeFilter) {
+        return false;
+      }
       if (currentJobModalityFilter !== 'all' && job.modality !== currentJobModalityFilter) return false;
 
       if (rawTokens.length > 0) {
@@ -549,13 +636,13 @@
   async function trackJobClick(jobId) {
     if (!jobId) return;
     try {
-      fetch('api/jobs.php?action=click', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ id: Number(jobId) })
+      fetch('/api/jobs.php?action=click&id=' + encodeURIComponent(String(jobId)), {
+        method: 'GET',
+        keepalive: true
       }).catch(() => {});
     } catch (e) {}
   }
+  window.trackJobClick = trackJobClick;
 
   async function init() {
     initDarkMode();
@@ -619,6 +706,7 @@
       searchInput.addEventListener('keydown', (e) => {
         if (e.key === 'Enter') {
           e.preventDefault();
+          if (e.isComposing || e.keyCode === 229) return;
           triggerSearch(true);
         }
       });
@@ -720,7 +808,7 @@
         updateSearchClearBtn();
       }
 
-      if (typeParam && ['estagio', 'jovem_aprendiz', 'junior', 'trainee', 'outro'].includes(typeParam)) {
+      if (typeParam && ['estagio', 'jovem_aprendiz', 'junior', 'trainee', 'outro', 'pcd'].includes(typeParam)) {
         currentJobTypeFilter = typeParam;
         document.querySelectorAll('.job-type-pill').forEach(pill => {
           if (pill.dataset.type === typeParam) {
@@ -746,8 +834,7 @@
         const data = await res.json();
         if (data && data.success && Array.isArray(data.jobs)) {
           jobsData = data.jobs;
-          filteredJobs = [...jobsData];
-          renderJobsGrid();
+          applyJobsFilters();
           return;
         }
       }

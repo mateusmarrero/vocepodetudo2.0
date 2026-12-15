@@ -37,30 +37,14 @@
   <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" content="#002776">
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              green: '#009B3A',
-              yellow: '#FFDF00',
-              blue: '#002776'
-            }
-          }
-        }
-      }
-    };
-  </script>
+  <!-- Tailwind CSS Pré-compilado (Performance Máxima) -->
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.21.5">
 
   <!-- Lucide Icons -->
-  <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js"></script>
+  <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
   <!-- Estilos Globais -->
-  <link rel="stylesheet" href="./src/style.css?v=4.83.0">
+  <link rel="stylesheet" href="/src/style.css?v=5.31.7">
 
   <!-- Dados Estruturados Schema.org -->
   <script type="application/ld+json">
@@ -80,10 +64,21 @@
   </script>
 
   <!-- Google AdSense Oficial -->
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9421145457118515"
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function(){var c=null;try{c=localStorage.getItem('vpt_lgpd_consent');}catch(e){}var g=(c==='all')?'granted':'denied';gtag('consent','default',{'ad_storage':g,'ad_user_data':g,'ad_personalization':g,'analytics_storage':g,'wait_for_update':500});})();
+  </script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9421145457118515"
      crossorigin="anonymous"></script>
+  <!-- Fonte Oficial Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
 </head>
-<body class="bg-slate-100 text-slate-800 antialiased min-h-screen flex flex-col font-sans transition-colors duration-200">
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col font-sans transition-colors duration-200">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#ffcc29] focus:text-slate-950 focus:font-black focus:rounded-xl focus:shadow-2xl focus:outline-none focus:ring-4 focus:ring-blue-600">Ir para o conteúdo principal</a>
 
   <!-- Barra de Utilidades do Topo -->
   <aside class="bg-gradient-to-r from-[#005e24] via-[#008031] to-[#005e24] text-white border-b-2 border-[#ffcc29] text-xs py-1.5 px-3 select-none relative z-30">
@@ -200,20 +195,8 @@
     </div>
   </section>
 
-  <!-- Espaço para Google AdSense Topo -->
-  <div class="max-w-4xl mx-auto px-4 pt-6 text-center">
-    <div class="p-2 bg-slate-50 dark:bg-slate-800/40 rounded-2xl border border-dashed border-slate-200 dark:border-slate-700 text-center overflow-hidden">
-      <span class="block text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-1.5">Publicidade</span>
-      <ins class="adsbygoogle" style="display:block; min-width:250px; min-height:90px;"
-           data-ad-client="ca-pub-9421145457118515"
-           data-ad-format="auto"
-           data-full-width-responsive="true"></ins>
-      <script>try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch(e) { console.debug("[AdSense]", e); }</script>
-    </div>
-  </div>
-
   <!-- Conteúdo Principal -->
-  <main class="max-w-4xl mx-auto px-4 py-8 flex-1 w-full space-y-8">
+  <main id="main-content" tabindex="-1" class="max-w-4xl mx-auto px-4 py-8 flex-1 w-full space-y-8">
 
     <!-- VISÃO 1: Questionário Passo a Passo -->
     <div id="tv-question-view" class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-10 border-2 border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
@@ -373,17 +356,46 @@
 
     </div>
 
-    <!-- Espaço para Google AdSense Rodapé -->
-    <div class="pt-4 text-center">
-      <div class="p-2 bg-slate-50 dark:bg-slate-800/40 rounded-2xl border border-dashed border-slate-200 dark:border-slate-700 text-center overflow-hidden">
-        <span class="block text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-1.5">Publicidade</span>
-        <ins class="adsbygoogle" style="display:block; min-width:250px; min-height:90px;"
-             data-ad-client="ca-pub-9421145457118515"
-             data-ad-format="auto"
-             data-full-width-responsive="true"></ins>
-        <script>try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch(e) { console.debug("[AdSense]", e); }</script>
+    <!-- Guia Editorial & Metodologia do Teste Vocacional -->
+    <section class="mt-10 pt-8 border-t border-slate-200 dark:border-slate-800 space-y-6 text-slate-700 dark:text-slate-300">
+      <div class="text-center max-w-3xl mx-auto space-y-2">
+        <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">Como Funciona Nosso Teste Vocacional Gratuito</h2>
+        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+          Entender suas afinidades profissionais é o primeiro passo para escolher um curso técnico, graduação ou trilha de capacitação com mais segurança. Nosso questionário analisa interesses práticos, estilo de resolução de problemas e preferências de ambiente de trabalho.
+        </p>
       </div>
-    </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <article class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs space-y-2">
+          <h3 class="text-sm font-black text-slate-900 dark:text-white">1. Perfil Analítico e Tecnologia</h3>
+          <p class="text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+            Indicado para quem gosta de lógica, dados, programação, cibersegurança e automação. Após o resultado, você pode iniciar trilhas gratuitas em <a href="/cursos-gratis-programacao" class="text-[#00702a] dark:text-emerald-400 font-bold underline">Programação</a>, <a href="/cursos-gratis-ia" class="text-[#00702a] dark:text-emerald-400 font-bold underline">Inteligência Artificial</a> ou <a href="/cursos-gratis-excel" class="text-[#00702a] dark:text-emerald-400 font-bold underline">Excel Avançado</a>.
+          </p>
+        </article>
+        <article class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs space-y-2">
+          <h3 class="text-sm font-black text-slate-900 dark:text-white">2. Gestão, Negócios e Pessoas</h3>
+          <p class="text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+            Voltado a perfis comunicativos, organizadores e estratégicos, com afinidade por liderança, finanças, atendimento e recursos humanos. Combine seu perfil com cursos de <a href="/cursos-gratis-administracao" class="text-[#00702a] dark:text-emerald-400 font-bold underline">Administração</a> e prepare-se no <a href="/simulador-entrevista" class="text-[#00702a] dark:text-emerald-400 font-bold underline">Simulador de Entrevistas</a>.
+          </p>
+        </article>
+        <article class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs space-y-2">
+          <h3 class="text-sm font-black text-slate-900 dark:text-white">3. Criação, Ensino e Impacto Social</h3>
+          <p class="text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+            Ideal para quem valoriza comunicação, design, saúde, educação ou projetos sociais. Ao identificar sua área predominante, organize suas metas de estudo e monte seu documento profissional no <a href="/curriculo" class="text-[#00702a] dark:text-emerald-400 font-bold underline">Criador de Currículo ATS</a>.
+          </p>
+        </article>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 space-y-4">
+        <h3 class="text-base font-black text-slate-900 dark:text-white">Dicas para Aproveitar Melhor o Resultado</h3>
+        <ul class="list-disc pl-5 space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+          <li><strong>Responda com sinceridade:</strong> não escolha a opção que parece "dar mais dinheiro", mas sim a atividade em que você se imagina trabalhando com constância.</li>
+          <li><strong>Teste cursos introdutórios gratuitos:</strong> antes de investir anos em uma faculdade, faça um curso livre gratuito de 10 a 40 horas na área sugerida para validar na prática se você gosta da rotina.</li>
+          <li><strong>Observe o mercado e habilidades complementares:</strong> idiomas como <a href="/cursos-gratis-ingles" class="text-[#00702a] dark:text-emerald-400 font-bold underline">Inglês</a> e domínio de <a href="/cursos-gratis-informatica" class="text-[#00702a] dark:text-emerald-400 font-bold underline">Informática</a> multiplicam suas chances em praticamente qualquer profissão.</li>
+          <li><strong>Refaça quando mudar de fase:</strong> interesses evoluem conforme ganhamos experiência em estágios, programas de <a href="/vagas-jovem-aprendiz-2026" class="text-[#00702a] dark:text-emerald-400 font-bold underline">Jovem Aprendiz</a> e projetos pessoais.</li>
+        </ul>
+      </div>
+    </section>
 
   </main>
 
@@ -440,9 +452,9 @@
   </footer>
 
   <!-- Scripts -->
-  <script src="./src/data/courses.js?v=4.83.0"></script>
-  <script src="./src/data/career_quiz.js?v=4.83.0"></script>
-  <script src="./src/teste-vocacional.js?v=4.83.0"></script>
+  <script src="./src/data/courses.js?v=5.19.0"></script>
+  <script src="./src/data/career_quiz.js?v=5.31.7"></script>
+  <script src="./src/teste-vocacional.js?v=5.31.7"></script>
   <script>
     if (window.lucide) {
       window.lucide.createIcons();
@@ -454,7 +466,7 @@
       const icon = document.getElementById('dark-mode-icon');
       const html = document.documentElement;
 
-      if (localStorage.getItem('vpt_theme') === 'dark' || localStorage.getItem('theme') === 'dark') {
+      if (localStorage.getItem('vpt_theme') === 'dark') {
         html.classList.add('dark');
         if (icon) icon.setAttribute('data-lucide', 'sun');
       } else {
@@ -467,7 +479,7 @@
         toggle.addEventListener('click', () => {
           html.classList.toggle('dark');
           const isDark = html.classList.contains('dark');
-          localStorage.setItem('theme', isDark ? 'dark' : 'light');
+          localStorage.setItem('vpt_theme', isDark ? 'dark' : 'light');
           if (icon) icon.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
           if (window.lucide) window.lucide.createIcons();
         });
@@ -501,5 +513,7 @@
     </a>
   </aside>
 
+  <!-- VLibras Widget Oficial (Componente Único) -->
+  <script defer src="/src/vlibras.js?v=5.39.6"></script>
 </body>
 </html>

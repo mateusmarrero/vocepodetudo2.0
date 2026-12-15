@@ -1,0 +1,34 @@
+# Você Pode Tudo (vocepodetudo.com)
+
+> Portal brasileiro gratuito de curadoria educacional, qualificação profissional e ferramentas de carreira. Centraliza 538 cursos online gratuitos (527 com certificado gratuito) de 55 instituições públicas e privadas (Fundação Bradesco, EV.G / Gov.br, Microsoft Learn, Oracle ONE, Cisco, Hackers do Bem, USP, FGV), além de 8 trilhas guiadas e ferramentas interativas gratuitas para estudantes e trabalhadores.
+
+## Páginas Principais & Catálogo
+- [Página Inicial & Catálogo de Cursos](https://vocepodetudo.com/): Busca e filtros de 538 cursos gratuitos (527 com certificado gratuito) em 55 instituições.
+- [Blog de Carreira & Empregabilidade](https://vocepodetudo.com/blog): 96 artigos publicados sobre primeiro emprego, currículo ATS, entrevistas, direitos CLT e tecnologia.
+- [Mural de Vagas](https://vocepodetudo.com/vagas): Guia de vagas de emprego, estágio e Jovem Aprendiz.
+- [Vagas Jovem Aprendiz 2026](https://vocepodetudo.com/vagas-jovem-aprendiz-2026): Orientações, direitos e links oficiais para Jovem Aprendiz.
+
+## Trilhas Temáticas de Cursos Gratuitos
+- [Cursos Grátis de Inteligência Artificial](https://vocepodetudo.com/cursos-gratis-ia)
+- [Cursos Grátis de Programação](https://vocepodetudo.com/cursos-gratis-programacao)
+- [Cursos Grátis de Excel](https://vocepodetudo.com/cursos-gratis-excel)
+- [Cursos Grátis de Informática](https://vocepodetudo.com/cursos-gratis-informatica)
+- [Cursos Grátis de Administração](https://vocepodetudo.com/cursos-gratis-administracao)
+- [Cursos Grátis de Inglês](https://vocepodetudo.com/cursos-gratis-ingles)
+
+## Ferramentas Gratuitas de Carreira & Acadêmicas
+- [Criador de Currículo ATS](https://vocepodetudo.com/curriculo): Gerador gratuito de currículo em PDF otimizado para sistemas de RH.
+- [Simulador de Entrevista STAR](https://vocepodetudo.com/simulador-entrevista): Treino interativo com perguntas reais de RH e feedback.
+- [Calculadora Trabalhista CLT](https://vocepodetudo.com/calculadora-trabalhista): Cálculo de rescisão, férias, 13º salário, horas extras e seguro-desemprego.
+- [Teste Vocacional](https://vocepodetudo.com/teste-vocacional): Orientação de carreira gratuita.
+- [Central Acadêmica](https://vocepodetudo.com/central-academica): Ferramentas gratuitas para estudantes universitários e pesquisadores.
+- [Gerador de Referências ABNT](https://vocepodetudo.com/gerador-referencias-abnt): Formatação automática pela norma ABNT NBR 6023:2018.
+- [Assistente de Currículo Lattes](https://vocepodetudo.com/assistente-curriculo-lattes): Guia prático para preenchimento do Lattes CNPq.
+- [Downloads & Modelos Gratuitos](https://vocepodetudo.com/downloads): Planilhas, modelos de currículo, cartas e documentos.
+
+## Transparência, Acessibilidade & Institucional
+- [Política Editorial & Autores](https://vocepodetudo.com/politica-editorial)
+- [Sobre o Você Pode Tudo](https://vocepodetudo.com/sobre)
+- [Projeto Parceiro Já Te Contaram PcD?](https://vocepodetudo.com/ja-te-contaram-pcd)
+- [Sitemap XML Oficial](https://vocepodetudo.com/sitemap.xml)
+- [Feed RSS](https://vocepodetudo.com/rss.xml)

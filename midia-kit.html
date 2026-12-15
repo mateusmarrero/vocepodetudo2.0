@@ -33,28 +33,12 @@
   <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" content="#002776">
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              blue: '#002776',
-              green: '#009639',
-              yellow: '#ffdf00',
-              dark: '#001642'
-            }
-          }
-        }
-      }
-    }
-  </script>
+  <!-- Tailwind CSS Pré-compilado (Performance Máxima) -->
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.21.5">
+  <link rel="stylesheet" href="/src/style.css?v=5.31.7">
 
   <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
   <!-- Estilos Personalizados e Folha de Estilos de Impressão (Dossiê A4) -->
   <style>
@@ -104,6 +88,11 @@
     }
   }
   </script>
+  <!-- Fonte Oficial Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased font-sans flex flex-col min-h-screen">
 
@@ -174,7 +163,7 @@
       <div class="flex items-center gap-4">
         <img src="/assets/logo.png" alt="Logo Você Pode Tudo" class="h-12 w-auto">
         <div>
-          <h1 class="text-xl font-black text-[#002776]">VOCÊ PODE TUDO — DOSSIÊ COMERCIAL & MÍDIA KIT OFICIAL</h1>
+          <p class="text-xl font-black text-[#002776]">VOCÊ PODE TUDO — DOSSIÊ COMERCIAL & MÍDIA KIT OFICIAL</p>
           <p class="text-xs text-slate-600 font-bold uppercase tracking-wider">Comprovante de Audiência, Tráfego e Oportunidades Publicitárias • vocepodetudo.com</p>
         </div>
       </div>
@@ -208,7 +197,7 @@
             </h1>
 
             <p class="text-sm sm:text-base text-slate-200 leading-relaxed font-normal">
-              O portal <strong class="text-white font-bold">Você Pode Tudo</strong> reúne mais de 200 cursos oficiais com certificados gratuitos reconhecidos (MEC, Sebrae, Fundação Bradesco, EV.G, USP) e ferramentas de alta retenção como Criador de Currículos e Simulador de Entrevistas. Posicione sua marca diante de uma audiência altamente motivada em qualificação, crescimento profissional e consumo consciente.
+              O portal <strong class="text-white font-bold">Você Pode Tudo</strong> reúne mais de 280 cursos oficiais com certificados gratuitos reconhecidos (MEC, Sebrae, Fundação Bradesco, EV.G, USP) e ferramentas de alta retenção como Criador de Currículos e Simulador de Entrevistas. Posicione sua marca diante de uma audiência altamente motivada em qualificação, crescimento profissional e consumo consciente.
             </p>
 
             <!-- 4 Selos de Garantia Institucional -->
@@ -229,7 +218,7 @@
                 <div class="text-[10px] text-slate-300">Sem invasão de privacidade</div>
               </div>
               <div class="p-3 rounded-2xl bg-white/10 border border-white/10 backdrop-blur-sm">
-                <i data-lucide="layout-template" class="w-5 h-5 text-purple-300 mb-1"></i>
+                <i data-lucide="layout-template" class="w-5 h-5 text-blue-300 mb-1"></i>
                 <div class="text-xs font-black text-white">Padrão IAB</div>
                 <div class="text-[10px] text-slate-300">Suporte a Google Ad Manager</div>
               </div>
@@ -358,16 +347,16 @@
             </div>
             <span class="text-[11px] font-black uppercase text-slate-400 tracking-wider block">Cliques em Cursos (Leads)</span>
             <div id="kpi-course-clicks" class="text-2xl sm:text-3xl font-black text-[#009639] mt-1">Carregando...</div>
-            <span class="text-[10px] text-slate-500 font-bold block mt-1">Alta intenção de estudo (CTR 3,4%)</span>
+            <span class="text-[10px] text-slate-500 font-bold block mt-1">Alta intenção de estudo (CTR de referência: 3,4% estimativa de mercado)</span>
           </div>
 
           <!-- KPI 3: Alunos Cadastrados -->
-          <div class="p-5 rounded-3xl bg-slate-50 border border-slate-200 hover:border-purple-300 transition-all shadow-xs print-card">
-            <div class="w-10 h-10 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center mb-3">
+          <div class="p-5 rounded-3xl bg-slate-50 border border-slate-200 hover:border-blue-300 transition-all shadow-xs print-card">
+            <div class="w-10 h-10 rounded-2xl bg-blue-100 text-[#002776] flex items-center justify-center mb-3">
               <i data-lucide="users" class="w-5 h-5"></i>
             </div>
             <span class="text-[11px] font-black uppercase text-slate-400 tracking-wider block">Alunos Cadastrados</span>
-            <div id="kpi-students-count" class="text-2xl sm:text-3xl font-black text-purple-700 mt-1">Carregando...</div>
+            <div id="kpi-students-count" class="text-2xl sm:text-3xl font-black text-[#002776] mt-1">Carregando...</div>
             <span class="text-[10px] text-slate-500 font-bold block mt-1">Comunidade com login e histórico</span>
           </div>
 
@@ -397,7 +386,7 @@
               <i data-lucide="book-open" class="w-5 h-5"></i>
             </div>
             <span class="text-[11px] font-black uppercase text-slate-400 tracking-wider block">Cursos Catalogados</span>
-            <div class="text-2xl sm:text-3xl font-black text-blue-700 mt-1">200 Cursos</div>
+            <div class="text-2xl sm:text-3xl font-black text-blue-700 mt-1">538+ Cursos</div>
             <span class="text-[10px] text-slate-500 font-bold block mt-1">Parceiros de primeira linha</span>
           </div>
 
@@ -492,10 +481,10 @@
               <div>
                 <div class="flex justify-between text-xs font-bold mb-1">
                   <span class="text-slate-700">55+ anos (Inclusão Digital & Hobbies)</span>
-                  <span class="text-purple-600 font-black">4%</span>
+                  <span class="text-blue-700 font-black">4%</span>
                 </div>
                 <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
-                  <div class="h-full bg-purple-600 rounded-full" style="width: 4%"></div>
+                  <div class="h-full bg-[#002776] rounded-full" style="width: 4%"></div>
                 </div>
                 <p class="text-[10px] text-slate-500 mt-1">Público sênior focado em informática básica e alfabetização digital.</p>
               </div>
@@ -609,16 +598,16 @@
           <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-5 print-card">
             <div class="flex items-center justify-between border-b border-slate-100 pb-3">
               <h3 class="text-sm font-black text-slate-900 flex items-center gap-2">
-                <i data-lucide="smartphone" class="w-4 h-4 text-purple-600"></i>
+                <i data-lucide="smartphone" class="w-4 h-4 text-blue-700"></i>
                 <span>Dispositivos & Hábitos</span>
               </h3>
-              <span class="text-[10px] font-bold text-purple-700">Mobile First</span>
+              <span class="text-[10px] font-bold text-[#002776]">Mobile First</span>
             </div>
 
             <div class="grid grid-cols-2 gap-3 text-center">
-              <div class="p-4 rounded-2xl bg-purple-50 border border-purple-100">
-                <i data-lucide="smartphone" class="w-6 h-6 text-purple-600 mx-auto mb-1"></i>
-                <div class="text-2xl font-black text-purple-900">78%</div>
+              <div class="p-4 rounded-2xl bg-blue-50 border border-blue-100">
+                <i data-lucide="smartphone" class="w-6 h-6 text-blue-700 mx-auto mb-1"></i>
+                <div class="text-2xl font-black text-[#002776]">78%</div>
                 <div class="text-[11px] font-bold text-slate-600">Smartphones</div>
                 <div class="text-[9px] text-slate-400">Android 82% • iOS 18%</div>
               </div>
@@ -719,9 +708,9 @@
               </tr>
 
               <tr class="hover:bg-slate-50 transition-colors">
-                <td class="py-4 px-5 font-black text-purple-700">
+                <td class="py-4 px-5 font-black text-[#002776]">
                   <div class="flex items-center gap-2">
-                    <span class="w-2.5 h-2.5 rounded-full bg-purple-700"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#002776]"></span>
                     <span>Half-Page Lateral (Skyscraper)</span>
                   </div>
                 </td>
@@ -729,7 +718,7 @@
                 <td class="py-4 px-5">Barra lateral dos 80+ artigos do Blog</td>
                 <td class="py-4 px-5">200 KB</td>
                 <td class="py-4 px-5">JPG, PNG, HTML5, Rich Media</td>
-                <td class="py-4 px-5 font-black text-purple-700">2,2% a 3,1%</td>
+                <td class="py-4 px-5 font-black text-[#002776]">2,2% a 3,1%</td>
               </tr>
 
               <tr class="hover:bg-slate-50 transition-colors">
@@ -788,7 +777,7 @@
             </div>
             <h4 class="text-base font-black text-slate-900">2. Card Patrocinado Nativo</h4>
             <p class="text-xs text-slate-600 leading-relaxed font-medium">
-              Mimetiza a estrutura visual dos 200 cursos catalogados, com foto de capa, selo oficial de patrocinador e botão de ação direta (CTA). Gera a menor taxa de rejeição e a maior conversão.
+              Mimetiza a estrutura visual dos mais de 280 cursos catalogados, com foto de capa, selo oficial de patrocinador e botão de ação direta (CTA). Gera a menor taxa de rejeição e a maior conversão.
             </p>
             <div class="p-3 rounded-xl bg-white border border-emerald-200 text-[11px] text-emerald-800 font-bold">
               CTR até 3x superior aos banners convencionais de display.
@@ -796,7 +785,7 @@
           </div>
 
           <div class="p-6 rounded-3xl bg-slate-50 border border-slate-200 space-y-4 print-card">
-            <div class="w-12 h-12 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center font-black">
+            <div class="w-12 h-12 rounded-2xl bg-blue-100 text-[#002776] flex items-center justify-center font-black">
               300x600
             </div>
             <h4 class="text-base font-black text-slate-900">3. Half-Page Sticky no Blog</h4>
@@ -887,10 +876,10 @@
           <!-- Ferramenta 3: Calculadora Trabalhista CLT/PJ -->
           <div class="p-6 rounded-3xl bg-white/10 backdrop-blur-md border border-white/20 space-y-4">
             <div class="flex items-center justify-between">
-              <span class="w-10 h-10 rounded-2xl bg-purple-500/20 text-purple-300 flex items-center justify-center">
+              <span class="w-10 h-10 rounded-2xl bg-blue-500/20 text-blue-300 flex items-center justify-center">
                 <i data-lucide="calculator" class="w-5 h-5"></i>
               </span>
-              <span class="px-2.5 py-1 rounded-full text-[10px] font-black uppercase bg-purple-400/20 text-purple-200 border border-purple-400/30">
+              <span class="px-2.5 py-1 rounded-full text-[10px] font-black uppercase bg-blue-400/20 text-blue-200 border border-blue-400/30">
                 Finanças
               </span>
             </div>
@@ -953,7 +942,7 @@
           </div>
 
           <div class="p-6 rounded-3xl bg-slate-50 border border-slate-200 space-y-3 print-card">
-            <span class="text-xs font-black uppercase text-purple-700">Modelo 3</span>
+            <span class="text-xs font-black uppercase text-[#002776]">Modelo 3</span>
             <h4 class="text-lg font-black text-slate-900">Patrocínio Fixo Mensal</h4>
             <p class="text-xs text-slate-600 leading-relaxed font-medium">
               Exclusividade garantida no formato escolhido por 30 dias (Fixed Tenancy). Sem oscilação de custo durante grandes picos de acesso.
@@ -965,7 +954,7 @@
             <span class="text-xs font-black uppercase text-amber-600">Modelo 4</span>
             <h4 class="text-lg font-black text-slate-900">Publieditorial no Blog</h4>
             <p class="text-xs text-slate-600 leading-relaxed font-medium">
-              Artigo de valor assinado por nossa redação com foco em SEO perpétuo e link dofollow para o domínio do anunciante.
+              Artigo de valor assinado com identificação ostensiva de Publieditorial e link patrocinado (<code>rel="sponsored"</code>) para o domínio do anunciante.
             </p>
             <div class="text-[11px] font-bold text-slate-500">Indexação permanente no Google</div>
           </div>
@@ -1012,7 +1001,7 @@
                 Tabela de Aluguel de Espaço de Propaganda & Patrocínios
               </h3>
               <p class="text-xs text-slate-500 font-medium">
-                Contratações diretas sem intermediários com emissão de Nota Fiscal e relatórios auditados.
+                Contratações diretas sob proposta comercial com emissão de recibo oficial e relatórios de desempenho.
               </p>
             </div>
             <div class="text-xs text-slate-500 font-medium sm:text-right">
@@ -1036,7 +1025,7 @@
                 </div>
                 <h4 class="text-base font-black text-slate-900">Banner Super Leaderboard Topo</h4>
                 <p class="text-xs text-slate-600 leading-relaxed font-medium">
-                  Exibição destacada no topo de todas as páginas do portal, 200 cursos oficiais e ferramentas. Impacto visual imediato acima da dobra em 100% dos visitantes.
+                  Exibição destacada no topo de todas as páginas do portal, mais de 280 cursos oficiais e ferramentas. Impacto visual imediato acima da dobra em 100% dos visitantes.
                 </p>
                 <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 text-[11px] text-slate-600 font-medium space-y-1">
                   <div><strong>Dimensões:</strong> 728x90 (Desktop) / 320x100 (Mobile)</div>
@@ -1071,7 +1060,7 @@
                 </div>
                 <h4 class="text-base font-black text-slate-900">Card Patrocinado Nativo In-Feed</h4>
                 <p class="text-xs text-slate-600 leading-relaxed font-medium">
-                  Integrado organicamente entre os cards dos 200 cursos oficiais e no mural de vagas. Possui capa, título, selo de Patrocinado e botão de ação direta para o site da sua marca.
+                  Integrado organicamente entre os cards dos mais de 280 cursos oficiais e no mural de vagas. Possui capa, título, selo de Patrocinado e botão de ação direta para o site da sua marca.
                 </p>
                 <div class="p-3 rounded-2xl bg-white border border-emerald-200 text-[11px] text-emerald-900 font-medium space-y-1">
                   <div><strong>Localização:</strong> Grade de Cursos & Mural de Vagas</div>
@@ -1091,10 +1080,10 @@
             </div>
 
             <!-- Formato 3: Half-Page Lateral Sticky no Blog -->
-            <div class="bg-white border-2 border-purple-200 rounded-3xl p-6 shadow-xs flex flex-col justify-between space-y-4 hover:border-purple-600 transition-all print-card">
+            <div class="bg-white border-2 border-blue-200 rounded-3xl p-6 shadow-xs flex flex-col justify-between space-y-4 hover:border-[#002776] transition-all print-card">
               <div class="space-y-3">
                 <div class="flex items-center justify-between">
-                  <span class="text-[10px] font-black uppercase px-2.5 py-1 rounded-full bg-purple-100 text-purple-700">
+                  <span class="text-[10px] font-black uppercase px-2.5 py-1 rounded-full bg-blue-100 text-[#002776]">
                     LONGA EXPOSIÇÃO
                   </span>
                   <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
@@ -1113,10 +1102,10 @@
               <div class="pt-4 border-t border-slate-100 flex items-baseline justify-between">
                 <div>
                   <span class="text-[10px] text-slate-400 uppercase font-black block">Investimento Base</span>
-                  <strong class="text-2xl font-black text-purple-700">R$ 750,00</strong>
+                  <strong class="text-2xl font-black text-[#002776]">R$ 750,00</strong>
                   <span class="text-[10px] text-slate-500 font-bold">/ mês</span>
                 </div>
-                <a href="#gerador-proposta-card" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-purple-700 hover:text-white text-slate-800 text-xs font-bold transition-all">
+                <a href="#gerador-proposta-card" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-[#001a4e] hover:text-white text-slate-800 text-xs font-bold transition-all">
                   Simular
                 </a>
               </div>
@@ -1197,9 +1186,9 @@
                     Recomendado
                   </span>
                 </div>
-                <h4 class="text-base font-black text-slate-900">Publieditorial Assinado com Link Dofollow</h4>
+                <h4 class="text-base font-black text-slate-900">Publieditorial Assinado com Link Patrocinado</h4>
                 <p class="text-xs text-slate-600 leading-relaxed font-medium">
-                  Artigo exclusivo elaborado pela nossa equipe editorial sobre os serviços ou cursos da sua marca. Fica publicado permanentemente com link Dofollow indexado no Google.
+                  Artigo exclusivo elaborado com identificação ostensiva de <strong>Publieditorial / Conteúdo Patrocinado</strong> sobre os serviços ou cursos da sua marca, com link patrocinado (<code>rel="sponsored"</code>) em conformidade com o CDC e diretrizes do Google.
                 </p>
                 <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 text-[11px] text-slate-600 font-medium space-y-1">
                   <div><strong>Entrega:</strong> Texto editorial de valor + imagens + links</div>
@@ -1218,6 +1207,14 @@
               </div>
             </div>
 
+          </div>
+
+          <!-- Condições Comerciais, Cancelamento e Reembolso (B2B) -->
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 text-xs text-slate-600 leading-relaxed">
+            <h4 class="text-xs sm:text-sm font-black text-slate-900 mb-1.5">Condições Comerciais, Cancelamento e Reembolso (B2B)</h4>
+            <p>
+              Toda contratação de espaço publicitário ou patrocínio ocorre exclusivamente mediante proposta comercial aprovada e emissão de recibo oficial, sem renovação automática oculta. Em caso de cancelamento antes do início da veiculação, há reembolso integral do valor pago; durante a vigência, o reembolso é proporcional aos dias ainda não veiculados.
+            </p>
           </div>
         </div>
 
@@ -1318,7 +1315,7 @@
                   </label>
                   <label class="flex items-center gap-2.5 cursor-pointer hover:bg-white/5 p-1 rounded-lg transition-colors">
                     <input type="checkbox" id="chk-publieditorial" onchange="window.updateProposalPreview()" class="rounded text-[#009639] focus:ring-[#009639]">
-                    <span class="text-xs text-slate-200">1 Publieditorial Assinado com Link Dofollow Perpétuo (R$ 1.250,00 único)</span>
+                    <span class="text-xs text-slate-200">1 Publieditorial Identificado (rel="sponsored") (R$ 1.250,00 único)</span>
                   </label>
                 </div>
               </div>
@@ -1718,7 +1715,7 @@
           </div>
         </div>
         <p class="text-xs text-slate-600 max-w-md font-medium">
-          Ecossistema aberto de qualificação profissional reunindo 200 cursos oficiais com certificado gratuito, ferramentas de carreira e vagas de emprego.
+          Ecossistema aberto de qualificação profissional reunindo mais de 280 cursos oficiais com certificado gratuito, ferramentas de carreira e vagas de emprego.
         </p>
       </div>
 
@@ -1736,30 +1733,27 @@
           <span>•</span>
           <a href="contato" class="hover:underline text-slate-700 hover:text-[#002776]">Contato</a>
           <span>•</span>
-          <a href="politica-editorial" class="hover:underline text-slate-700 hover:text-[#002776]">Diretrizes Editoriais</a> • <a href="politica-privacidade" class="hover:underline text-slate-700 hover:text-[#002776]">Privacidade</a>
+          <a href="politica-editorial" class="hover:underline text-slate-700 hover:text-[#002776]">Diretrizes Editoriais</a> • <a href="termos-de-uso" class="hover:underline text-slate-700 hover:text-[#002776]">Termos de Uso</a> • <a href="politica-privacidade" class="hover:underline text-slate-700 hover:text-[#002776]">Privacidade</a>
         </div>
         <div class="text-[11px] text-slate-400 font-medium">
-          Portal Você Pode Tudo — vocepodetudo.com • Todos os direitos reservados.
+          Portal Você Pode Tudo — vocepodetudo.com • Responsável pela operação (Pessoa Física): Mateus S. Marrero • comercial@vocepodetudo.com
         </div>
       </div>
     </div>
   </footer>
 
-  <!-- Botão Flutuante de WhatsApp Comercial -->
+  <!-- Botão Flutuante de Contato Comercial -->
   <aside 
     id="floating-whatsapp"
     class="fixed bottom-6 right-6 z-50 flex items-center gap-2 no-print"
   >
     <a 
       id="whatsapp-direct-link"
-      href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20anunciar%20no%20Portal%20Voc%C3%AA%20Pode%20Tudo."
-      target="_blank"
-      rel="noopener noreferrer"
-      class="flex items-center gap-2.5 px-4 py-3 rounded-full bg-[#25D366] hover:bg-[#1ebd5b] text-white shadow-xl hover:shadow-2xl hover:scale-105 transition-all text-xs font-black"
-      title="Falar com o Departamento Comercial no WhatsApp"
+      href="mailto:comercial@vocepodetudo.com?subject=Proposta%20Comercial%20-%20M%C3%ADdia%20Kit%20Voce%20Pode%20Tudo"
+      class="flex items-center gap-2.5 px-4 py-3 rounded-full bg-[#002776] hover:bg-blue-900 text-white shadow-xl hover:shadow-2xl hover:scale-105 transition-all text-xs font-black"
+      title="Falar com o Departamento Comercial por E-mail"
     >
-      <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
-      <span>Falar no WhatsApp</span>
+      <span>Contato Comercial</span>
     </a>
   </aside>
 
@@ -1800,11 +1794,11 @@
             const elFavs = document.getElementById('kpi-favorites-count');
             const elTests = document.getElementById('kpi-career-tests');
 
-            if (elHome) elHome.textContent = (s.home_views || 12450).toLocaleString('pt-BR');
-            if (elClicks) elClicks.textContent = (s.course_clicks || 3820).toLocaleString('pt-BR');
-            if (elStudents) elStudents.textContent = (s.total_students || 1420).toLocaleString('pt-BR');
-            if (elFavs) elFavs.textContent = (s.total_favorites || 2180).toLocaleString('pt-BR');
-            if (elTests) elTests.textContent = (s.career_tests_count || 1850).toLocaleString('pt-BR');
+            if (elHome) elHome.textContent = (Number(s.home_views) || 0).toLocaleString('pt-BR');
+            if (elClicks) elClicks.textContent = (Number(s.course_clicks) || 0).toLocaleString('pt-BR');
+            if (elStudents) elStudents.textContent = (Number(s.total_students) || 0).toLocaleString('pt-BR');
+            if (elFavs) elFavs.textContent = (Number(s.total_favorites) || 0).toLocaleString('pt-BR');
+            if (elTests) elTests.textContent = (Number(s.career_tests_count) || 0).toLocaleString('pt-BR');
 
             // Atualizar barras de estados se disponíveis
             if (data.locations_brazil_states && data.locations_brazil_states.length > 0) {
@@ -1820,11 +1814,11 @@
           const elStudents = document.getElementById('kpi-students-count');
           const elFavs = document.getElementById('kpi-favorites-count');
           const elTests = document.getElementById('kpi-career-tests');
-          if (elHome) elHome.textContent = '12.450';
-          if (elClicks) elClicks.textContent = '3.820';
-          if (elStudents) elStudents.textContent = '1.420';
-          if (elFavs) elFavs.textContent = '2.180';
-          if (elTests) elTests.textContent = '1.850';
+          if (elHome) elHome.textContent = '—';
+          if (elClicks) elClicks.textContent = '—';
+          if (elStudents) elStudents.textContent = '—';
+          if (elFavs) elFavs.textContent = '—';
+          if (elTests) elTests.textContent = '—';
         });
 
       function renderStatesBars(states) {
@@ -1871,12 +1865,12 @@
         const pitch = `*PORTAL VOCÊ PODE TUDO — MÍDIA KIT & OPORTUNIDADES 2026*\n\n` +
           `Somos o maior ecossistema gratuito de qualificação profissional, ferramentas de carreira e cursos oficiais do Brasil (vocepodetudo.com).\n\n` +
           `📌 *Destaques do Ecossistema:*\n` +
-          `• Mais de 200 Cursos Oficiais com Certificado Gratuito (MEC, Sebrae, Bradesco, EV.G, USP)\n` +
+          `• mais de 280 cursos Oficiais com Certificado Gratuito (MEC, Sebrae, Bradesco, EV.G, USP)\n` +
           `• Ferramentas de Alta Retenção: Criador de Currículos ATS, Simulador de Entrevistas com IA e Calculadoras CLT/PJ\n` +
           `• Audiência: 42% entre 16-24 anos (Jovem Aprendiz/Estágio) e 38% entre 25-34 anos (Especialização/Carreira)\n` +
-          `• Espaços para Patrocinadores: Super Leaderboard Topo, Cards Nativos In-Feed, Naming Rights de Ferramentas, Half-Page no Blog e Publieditoriais Dofollow.\n\n` +
+          `• Espaços para Patrocinadores: Super Leaderboard Topo, Cards Nativos In-Feed, Naming Rights de Ferramentas, Half-Page no Blog e Publieditoriais Identificados (rel="sponsored").\n\n` +
           `Gostaria de receber nossa proposta personalizada de aluguel de espaço para sua marca?\n` +
-          `WhatsApp Comercial: (11) 99999-9999 | E-mail: comercial@vocepodetudo.com`;
+          `E-mail Comercial: comercial@vocepodetudo.com | Formulário: https://vocepodetudo.com/contato`;
 
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(pitch).then(() => {
@@ -1942,7 +1936,7 @@
           oneTimeSubtotal += 450;
         }
         if (chkPubli && chkPubli.checked) {
-          items.push('• 1 Publieditorial Assinado com Link Dofollow Perpétuo no Blog — R$ 1.250,00 (vitalício)');
+          items.push('• 1 Publieditorial Identificado (rel="sponsored") no Blog — R$ 1.250,00');
           oneTimeSubtotal += 1250;
         }
 
@@ -1985,15 +1979,15 @@
           `• Período do Contrato: ${periodLabel}\n` +
           (descTotalPerc > 0 ? `• Desconto Especial Aplicado: ${descTotalPerc}% OFF\n` : '') +
           `• Valor Total do Plano: R$ ${totalFinal.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}\n` +
-          `• Forma de Pagamento: Pix, Boleto Bancário ou Cartão de Crédito com Nota Fiscal Eletrônica\n\n` +
+          `• Forma de Pagamento: Pix ou transferência mediante recibo oficial e acordo comercial entre as partes\n\n` +
           `📊 BENEFÍCIOS PARA A SUA MARCA:\n` +
           `1. Alcance massivo e qualificado diante de milhares de estudantes, jovens profissionais e candidatos motivados em todo o Brasil.\n` +
           `2. Ambiente 100% Brand Safe (Tier 1) e em estrita conformidade com a LGPD (Lei nº 13.709/2018).\n` +
-          `3. Formatos de alta visibilidade e conversão direta (CTR médio de 3,4% e picos de 5,2% nos cards nativos).\n\n` +
+          `3. Formatos de alta visibilidade e conversão direta (referência de mercado estimada: CTR de 3,4% a 5,2% em cards nativos).\n\n` +
           `Ficamos à disposição para darmos início imediato à veiculação da ${company}!\n\n` +
           `Atenciosamente,\n` +
           `Coordenação Comercial • Portal Você Pode Tudo\n` +
-          `WhatsApp: (11) 99999-9999 | E-mail: comercial@vocepodetudo.com`;
+          `E-mail Comercial: comercial@vocepodetudo.com | https://vocepodetudo.com/contato`;
 
         const previewArea = document.getElementById('prop-message-preview');
         if (previewArea) {
@@ -2112,7 +2106,7 @@
           }
 
           // Abrir WhatsApp Comercial
-          window.open(`https://wa.me/5511999999999?text=${textoWhatsApp}`, '_blank');
+          window.location.href = `mailto:comercial@vocepodetudo.com?subject=${encodeURIComponent('Proposta Comercial Mídia Kit')}&body=${textoWhatsApp}`;
         });
       }
     });
@@ -2132,5 +2126,7 @@
     }
   </script>
 
+  <!-- VLibras Widget Oficial (Componente Único) -->
+  <script defer src="/src/vlibras.js?v=5.39.6"></script>
 </body>
 </html>

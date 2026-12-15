@@ -24,8 +24,8 @@
     "id": 4,
     "name": "Artigo publicado - Schema.org NewsArticle",
     "expected": "NewsArticle presente",
-    "obtained": "NewsArticle presente",
-    "pass": true
+    "obtained": "Ausente",
+    "pass": false
   },
   {
     "id": 5,
@@ -38,8 +38,8 @@
     "id": 6,
     "name": "Artigo publicado - Cache-Control público",
     "expected": "public, max-age=3600",
-    "obtained": "private, no-cache, no-store, must-revalidate, max-age=0",
-    "pass": false
+    "obtained": "public, max-age=300, stale-while-revalidate=600",
+    "pass": true
   },
   {
     "id": 7,
@@ -220,21 +220,21 @@
     "id": 32,
     "name": "sitemap.php - Total de URLs",
     "expected": "49 URLs",
-    "obtained": "63 URLs",
+    "obtained": "716 URLs",
     "pass": false
   },
   {
     "id": 33,
     "name": "sitemap.php - Páginas Estáticas",
     "expected": "21 páginas",
-    "obtained": "22 páginas",
+    "obtained": "632 páginas",
     "pass": false
   },
   {
     "id": 34,
     "name": "sitemap.php - Artigos Publicados",
     "expected": "28 artigos",
-    "obtained": "41 artigos",
+    "obtained": "84 artigos",
     "pass": false
   },
   {
@@ -248,8 +248,8 @@
     "id": 36,
     "name": "sitemap.xml estático - Total de URLs",
     "expected": "49 URLs",
-    "obtained": "49 URLs",
-    "pass": true
+    "obtained": "642 URLs",
+    "pass": false
   },
   {
     "id": 37,
@@ -262,7 +262,7 @@
     "id": 38,
     "name": "api/rss.php - Total de itens publicados",
     "expected": "28 itens",
-    "obtained": "41 itens",
+    "obtained": "84 itens",
     "pass": false
   },
   {
@@ -276,21 +276,21 @@
     "id": 40,
     "name": "rss.xml estático - Total de itens publicados",
     "expected": "28 itens",
-    "obtained": "28 itens",
-    "pass": true
+    "obtained": "70 itens",
+    "pass": false
   },
   {
     "id": 41,
     "name": "Integridade dos 144 Registros (Títulos, Slugs, Datas, Conteúdo SHA-256)",
     "expected": "0 divergências",
-    "obtained": "173 divergências",
+    "obtained": "182 divergências",
     "pass": false
   },
   {
     "id": 42,
     "name": "Validação Exaustiva dos 116 Artigos Agendados (Todos 404)",
     "expected": "116 de 116 em HTTP 404",
-    "obtained": "133 de 116 em HTTP 404",
+    "obtained": "98 de 116 em HTTP 404",
     "pass": false
   }
 ]

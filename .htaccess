@@ -24,6 +24,13 @@ ErrorDocument 404 /404.html
   RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /index\.html\ HTTP/ [NC]
   RewriteRule ^index\.html$ https://vocepodetudo.com/ [R=301,L]
 
+  # Rotas Amigáveis para Artigos/Cursos com parâmetros legados (antes do strip de .html para evitar 2 hops de 301)
+  RewriteCond %{QUERY_STRING} (?:^|&)(?:artigo|post)=([a-zA-Z0-9_-]+)(?:&|$)
+  RewriteRule ^blog(?:\.html)?$ https://vocepodetudo.com/artigo/%1? [R=301,L]
+
+  RewriteCond %{QUERY_STRING} (?:^|&)curso=([a-zA-Z0-9_-]+)(?:&|$)
+  RewriteRule ^(?:index\.html)?$ https://vocepodetudo.com/curso/%1? [R=301,L]
+
   # Redirecionamento 301 de URLs com .html para a URL amigável sem extensão
   # Ignora 404.html e arquivos reais que não sejam páginas HTML públicas
   RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /([^.]+)\.html(\?[^\ ]*)?\ HTTP/ [NC]
@@ -43,6 +50,7 @@ ErrorDocument 404 /404.html
   RewriteRule ^cookies/?$ /politica-de-cookies [R=301,L]
   RewriteRule ^privacidade/?$ /politica-privacidade [R=301,L]
   RewriteRule ^termos/?$ /termos-de-uso [R=301,L]
+  RewriteRule ^termos-de-servico/?$ /termos-de-uso [R=301,L]
 
   # Rota e Redirecionamento Oficial: Projeto Parceiro Já Te Contaram PcD?
   RewriteRule ^pcd/?$ /ja-te-contaram-pcd [R=301,L]
@@ -53,19 +61,18 @@ ErrorDocument 404 /404.html
   RewriteRule ^sitemap\.xml$ sitemap.php [L]
   RewriteRule ^rss\.xml$ api/rss.php [L]
 
-  # Rotas Amigáveis para os Artigos do Blog (com redirecionamento canônico de parâmetros legados)
-  RewriteCond %{QUERY_STRING} (?:^|&)artigo=([a-zA-Z0-9_-]+)(?:&|$)
-  RewriteRule ^blog(?:\.html)?$ /artigo/%1? [R=301,L]
-
+  # Rotas Amigáveis para o Blog (SSR PHP) e Artigos Individuais
+  RewriteRule ^blog/?$ blog.php [L,QSA]
+  RewriteRule ^blog/([a-zA-Z0-9_-]+)/?$ https://vocepodetudo.com/artigo/$1 [R=301,L]
+  RewriteRule ^artigo/como-comecar-a-vender-pela-internet-sem-loja-fisica/?$ https://vocepodetudo.com/blog [R=301,L]
   RewriteRule ^artigo/([a-zA-Z0-9_-]+)/?$ artigo.php?slug=$1 [L,QSA]
-  RewriteRule ^blog/([a-zA-Z0-9_-]+)/?$ artigo.php?slug=$1 [L,QSA]
 
-  # Rotas Amigáveis para Páginas Individuais de Cursos (com redirecionamento canônico de parâmetros legados)
-  RewriteCond %{QUERY_STRING} (?:^|&)curso=([a-zA-Z0-9_-]+)(?:&|$)
-  RewriteRule ^(?:index\.html)?$ /curso/%1? [R=301,L]
-
+  # Rotas Amigáveis para Páginas Individuais de Cursos (consolidar /cursos/ -> /curso/ via 301)
   RewriteRule ^curso/([a-zA-Z0-9_-]+)/?$ curso.php?id=$1 [L,QSA]
-  RewriteRule ^cursos/([a-zA-Z0-9_-]+)/?$ curso.php?id=$1 [L,QSA]
+  RewriteRule ^cursos/([a-zA-Z0-9_-]+)/?$ https://vocepodetudo.com/curso/$1 [R=301,L]
+
+  # Rotas Amigáveis para Páginas Individuais de Vagas
+  RewriteRule ^vaga/([a-zA-Z0-9_-]+)/?$ vaga.php?id=$1 [L,QSA]
 
   # Rotas Amigáveis para o Painel Administrativo
   RewriteRule ^painel-gestao/?$ admin.html [L,QSA]
@@ -95,15 +102,18 @@ ErrorDocument 404 /404.html
   # Restrição de APIs sensíveis do navegador (Permissions-Policy Expandida)
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(self), payment=(), usb=(), display-capture=()"
 
-  # Política de Segurança de Conteúdo (Content-Security-Policy - Proteção contra XSS e Injeções e Compatibilidade AdSense)
-  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.google.com https://*.googleadservices.com https://adservice.google.com https://adservice.google.com.br https://cdn.tailwindcss.com https://unpkg.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://vlibras.gov.br; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://vlibras.gov.br; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https: blob: https://*.google.com https://*.googlesyndication.com https://*.doubleclick.net; connect-src 'self' https://api.open-meteo.com https://geocoding-api.open-meteo.com https://nominatim.openstreetmap.org https://api.bigdatacloud.net https://get.geojs.io https://ipwho.is https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.google.com https://*.doubleclick.net https://*.googleadservices.com https://*.adtrafficquality.google https://vlibras.gov.br; frame-src 'self' https://googleads.g.doubleclick.net https://*.googlesyndication.com https://*.google.com https://*.doubleclick.net https://*.googleadservices.com https://vlibras.gov.br; object-src 'none'; base-uri 'self';"
+  # Política de Segurança de Conteúdo (Content-Security-Policy - Proteção contra XSS, Injeções, Google Identity e AdSense)
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.google.com https://*.google.com.br https://accounts.google.com https://*.googleadservices.com https://*.doubleclick.net https://*.adtrafficquality.google https://*.gstatic.com https://adservice.google.com https://adservice.google.com.br https://*.googletagmanager.com https://static.cloudflareinsights.com https://unpkg.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://vlibras.gov.br https://*.vlibras.gov.br; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style https://vlibras.gov.br https://*.vlibras.gov.br; font-src 'self' https://fonts.gstatic.com https://vlibras.gov.br https://*.vlibras.gov.br data:; img-src 'self' data: https: blob: https://*.google.com https://*.google.com.br https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google; connect-src 'self' https://api.open-meteo.com https://geocoding-api.open-meteo.com https://nominatim.openstreetmap.org https://api.bigdatacloud.net https://get.geojs.io https://ipwho.is https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.google.com https://*.google.com.br https://accounts.google.com https://*.doubleclick.net https://*.googleadservices.com https://*.adtrafficquality.google https://*.gstatic.com https://adservice.google.com https://adservice.google.com.br https://*.googletagmanager.com https://static.cloudflareinsights.com https://vlibras.gov.br https://*.vlibras.gov.br; frame-src 'self' https://googleads.g.doubleclick.net https://*.googlesyndication.com https://*.google.com https://*.google.com.br https://accounts.google.com https://*.doubleclick.net https://*.googleadservices.com https://*.adtrafficquality.google https://vlibras.gov.br https://*.vlibras.gov.br; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self';"
+
+  # Bloqueio de políticas cross-domain legadas (Flash/Acrobat)
+  Header always set X-Permitted-Cross-Domain-Policies "none"
 
   # Isolamento de Contexto (Cross-Origin-Opener-Policy)
   Header always set Cross-Origin-Opener-Policy "same-origin-allow-popups"
 </IfModule>
 
-# 3. Bloqueio a Arquivos Sensíveis, Backups e Scripts Desativados
-<FilesMatch "\.(env|sql|zip|7z|tar|gz|log|keystore|jks)$">
+# 3. Bloqueio a Arquivos Sensíveis, Backups, Segredos e Scripts Desativados
+<FilesMatch "\.(env|sql|zip|7z|tar|gz|log|keystore|jks|bak|old|orig|swp|md)$">
   Require all denied
 </FilesMatch>
 
@@ -111,21 +121,27 @@ ErrorDocument 404 /404.html
   Require all denied
 </FilesMatch>
 
+<FilesMatch "^(package(-lock)?\.json|tailwind\.config\.js|deploy_history\.json|secrets(\.example)?\.php)$">
+  Require all denied
+</FilesMatch>
+
 <FilesMatch "^(reset_admin|setup|test_db)\.php$">
   Require all denied
 </FilesMatch>
 
-<FilesMatch "^(config_social|cache_social_history)\.json$">
+<FilesMatch "^(config_social|cache_social_history|cache_students|cache_contacts|cache_ratelimit|cache_auth_ratelimit|cache_generated_resumes|cache_newsletter|cache_push_subscriptions|cache_audit_logs|cache_reviews_list|cache_lgpd_audit)\.json$">
   Require all denied
 </FilesMatch>
 
-# 4. Proteger arquivos de dados e backups
+# 4. Proteger arquivos de dados, backups e diretórios internos de desenvolvimento
 <IfModule mod_rewrite.c>
+  RewriteRule ^(?:\.git|\.agents|\.vscode|scripts|scratch|node_modules)(?:/|$) - [F,L]
   RewriteRule ^backups/ - [F,L]
   RewriteRule ^curadoria_pendente/ - [F,L]
   RewriteRule ^api/.*\.json$ - [F,L]
   RewriteRule ^api/cache_ - [F,L]
   RewriteRule ^api/seed_ - [F,L]
+  RewriteRule ^api/secrets - [F,L]
   
   # (Rotas migradas para a seção principal de mod_rewrite)
 </IfModule>
@@ -136,12 +152,22 @@ ErrorDocument 404 /404.html
   ExpiresDefault "access plus 1 hour"
   ExpiresByType text/html "access plus 0 seconds"
   ExpiresByType application/json "access plus 0 seconds"
-  ExpiresByType text/css "access plus 1 month"
-  ExpiresByType application/javascript "access plus 1 month"
-  ExpiresByType image/png "access plus 1 month"
-  ExpiresByType image/jpeg "access plus 1 month"
-  ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType text/javascript "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType application/x-javascript "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
   ExpiresByType image/x-icon "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(css|js|png|jpg|jpeg|webp|svg|ico|woff|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
 </IfModule>
 
 # Configuração Específica e Amigável para o Arquivo ads.txt (IAB Tech Lab / Google AdSense)

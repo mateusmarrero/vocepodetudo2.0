@@ -724,6 +724,27 @@ html.dark #curriculo-preview-sheet {
   color: #1e293b !important;
 }
 
+html.dark #curriculo-preview-sheet .bg-white {
+  background-color: #ffffff !important;
+  color: #1e293b !important;
+}
+
+html.dark #curriculo-preview-sheet .bg-slate-50 {
+  background-color: #f8fafc !important;
+  color: #1e293b !important;
+}
+
+html.dark #curriculo-preview-sheet .bg-slate-100 {
+  background-color: #f1f5f9 !important;
+  color: #1e293b !important;
+}
+
+html.dark #curriculo-preview-sheet .text-slate-900 { color: #0f172a !important; }
+html.dark #curriculo-preview-sheet .text-slate-800 { color: #1e293b !important; }
+html.dark #curriculo-preview-sheet .text-slate-700 { color: #334155 !important; }
+html.dark #curriculo-preview-sheet .text-slate-600 { color: #475569 !important; }
+html.dark #curriculo-preview-sheet .text-slate-500 { color: #64748b !important; }
+
 html.dark .bg-white {
   background-color: #1e293b !important;
   color: #f1f5f9 !important;
@@ -737,6 +758,31 @@ html.dark .bg-slate-50 {
 html.dark .bg-slate-100 {
   background-color: #1e293b !important;
   color: #f1f5f9 !important;
+}
+
+html.dark .text-slate-900,
+html.dark .text-slate-800 {
+  color: #f8fafc !important;
+}
+
+html.dark .text-slate-700 {
+  color: #e2e8f0 !important;
+}
+
+html.dark .text-slate-600 {
+  color: #cbd5e1 !important;
+}
+
+html.dark .text-slate-500 {
+  color: #94a3b8 !important;
+}
+
+html.dark .text-\[\#002776\] {
+  color: #60a5fa !important;
+}
+
+html.dark #curriculo-preview-sheet .text-\[\#002776\] {
+  color: #002776 !important;
 }
 
 html.dark .border-slate-200,

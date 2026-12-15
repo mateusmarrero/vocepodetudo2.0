@@ -14,28 +14,11 @@
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" type="image/png" href="/assets/logo-icon.png">
   
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              navy: '#002776',
-              green: '#009639',
-              yellow: '#ffcc29',
-              amber: '#d97706',
-              dark: '#0a192f'
-            }
-          }
-        }
-      }
-    }
-  </script>
+  <!-- Tailwind CSS Pré-compilado (Performance Máxima) -->
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.21.5">
 
   <!-- Lucide Icons (Versão Fixada para Integridade e Segurança) -->
-  <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js"></script>
+  <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
   <!-- Google Fonts Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -43,7 +26,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
   <!-- Estilos Globais do Portal Você Pode Tudo -->
-  <link rel="stylesheet" href="./src/style.css?v=4.83.0">
+  <link rel="stylesheet" href="/src/style.css?v=5.31.7">
 
   <style>
     body {
@@ -78,6 +61,32 @@
         page-break-before: always;
       }
     }
+    /* Editor Visual estilo WordPress no Painel Admin */
+    .vpt-wp-editor {
+      min-height: 260px;
+      max-height: 460px;
+      overflow-y: auto;
+      line-height: 1.7;
+      font-size: 0.92rem;
+      color: #0f172a;
+    }
+    .vpt-wp-editor:empty::before {
+      content: attr(data-placeholder);
+      color: #94a3b8;
+      pointer-events: none;
+    }
+    .vpt-wp-editor h2 { font-size: 1.35rem; font-weight: 800; color: #002776; margin: 1.1rem 0 0.5rem; line-height: 1.3; }
+    .vpt-wp-editor h3 { font-size: 1.12rem; font-weight: 800; color: #0f172a; margin: 0.9rem 0 0.4rem; line-height: 1.35; }
+    .vpt-wp-editor h4 { font-size: 1rem; font-weight: 700; color: #334155; margin: 0.75rem 0 0.35rem; }
+    .vpt-wp-editor p { margin: 0.55rem 0; }
+    .vpt-wp-editor ul { list-style-type: disc; padding-left: 1.5rem; margin: 0.6rem 0; }
+    .vpt-wp-editor ol { list-style-type: decimal; padding-left: 1.5rem; margin: 0.6rem 0; }
+    .vpt-wp-editor li { margin: 0.25rem 0; }
+    .vpt-wp-editor blockquote { border-left: 4px solid #009639; background: #f0fdf4; padding: 0.65rem 1rem; margin: 0.75rem 0; border-radius: 0 0.75rem 0.75rem 0; color: #1e293b; font-style: italic; }
+    .vpt-wp-editor a { color: #0284c7; text-decoration: underline; font-weight: 600; }
+    .vpt-wp-editor img { max-width: 100%; height: auto; border-radius: 0.75rem; margin: 0.75rem 0; display: block; }
+    .vpt-wp-editor hr { border: 0; border-top: 2px solid #e2e8f0; margin: 1rem 0; }
+    .vpt-wp-tool.is-active { background-color: #dbeafe; color: #002776; border-color: #93c5fd; }
   </style>
   <script>
     // Limpeza de bloqueio residual na inicialização
@@ -87,7 +96,7 @@
     } catch (e) {}
   </script>
   <!-- Chart.js para Gráficos em Tempo Real -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 </head>
 <body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col antialiased selection:bg-[#009639] selection:text-white">
 
@@ -150,8 +159,10 @@
               placeholder="Digite sua senha de acesso" 
               class="w-full pl-10 pr-10 py-2.5 rounded-xl text-sm bg-slate-50 border-2 border-slate-200 focus:outline-none focus:border-[#002776] focus:bg-white text-slate-900 font-bold transition-all"
             >
-            <button type="button" id="toggle-pass-visibility-btn" aria-label="Alternar exibição da senha" title="Alternar exibição da senha" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600 cursor-pointer">
-              <i data-lucide="eye" class="w-4 h-4"></i>
+            <button type="button" id="toggle-pass-visibility-btn" aria-label="Mostrar senha" aria-pressed="false" title="Mostrar senha" class="absolute inset-y-0 right-0 z-10 px-3.5 flex items-center text-slate-600 hover:text-[#002776] cursor-pointer transition-colors">
+              <span id="toggle-pass-icon-wrap" class="pointer-events-none flex items-center">
+                <i data-lucide="eye" class="w-4 h-4"></i>
+              </span>
             </button>
           </div>
         </div>
@@ -359,7 +370,7 @@
                 onclick="if(window.switchAdminTab){window.switchAdminTab(this.getAttribute('data-target-tab'),this.getAttribute('data-target-section'))}" class="admin-mobile-tab-item w-full flex items-center justify-between p-2.5 rounded-xl text-xs font-bold transition-all text-slate-700 hover:bg-slate-50 cursor-pointer"
               >
                 <div class="flex items-center gap-2.5">
-                  <i data-lucide="image" class="w-4 h-4 text-purple-600"></i>
+                  <i data-lucide="image" class="w-4 h-4 text-blue-700"></i>
                   <span>Banners de Parceiros</span>
                 </div>
                 <i data-lucide="check" class="w-3.5 h-3.5 mobile-tab-check hidden"></i>
@@ -459,11 +470,11 @@
                 onclick="if(window.switchAdminTab){window.switchAdminTab(this.getAttribute('data-target-tab'),this.getAttribute('data-target-section'))}" class="admin-mobile-tab-item w-full flex items-center justify-between p-2.5 rounded-xl text-xs font-bold transition-all text-slate-700 hover:bg-slate-50 cursor-pointer"
               >
                 <div class="flex items-center gap-2.5">
-                  <i data-lucide="users" class="w-4 h-4 text-purple-600"></i>
+                  <i data-lucide="users" class="w-4 h-4 text-blue-700"></i>
                   <span>Base de Alunos</span>
                 </div>
                 <div class="flex items-center gap-2">
-                  <span id="badge-total-students-mobile" class="px-2 py-0.5 rounded-full text-[10px] font-black bg-purple-100 text-purple-800">...</span>
+                  <span id="badge-total-students-mobile" class="px-2 py-0.5 rounded-full text-[10px] font-black bg-blue-100 text-[#002776]">...</span>
                   <i data-lucide="check" class="w-3.5 h-3.5 mobile-tab-check hidden"></i>
                 </div>
               </button>
@@ -597,6 +608,7 @@
                 type="button"
                 data-target-tab="tab-btn-system"
                 data-target-section="section-system"
+                data-perm-module="system"
                 onclick="if(window.switchAdminTab){window.switchAdminTab(this.getAttribute('data-target-tab'),this.getAttribute('data-target-section'))}" class="admin-mobile-tab-item w-full flex items-center justify-between p-2.5 rounded-xl text-xs font-bold transition-all text-slate-700 hover:bg-slate-50 cursor-pointer"
               >
                 <div class="flex items-center gap-2.5">
@@ -604,6 +616,24 @@
                   <span>Segurança & Diagnóstico</span>
                 </div>
                 <i data-lucide="check" class="w-3.5 h-3.5 mobile-tab-check hidden"></i>
+              </button>
+
+              <!-- 14. Usuários & Permissões -->
+              <button 
+                type="button"
+                data-target-tab="tab-btn-users"
+                data-target-section="section-users"
+                data-perm-module="users"
+                onclick="if(window.switchAdminTab){window.switchAdminTab(this.getAttribute('data-target-tab'),this.getAttribute('data-target-section'))}" class="admin-mobile-tab-item w-full flex items-center justify-between p-2.5 rounded-xl text-xs font-bold transition-all text-slate-700 hover:bg-slate-50 cursor-pointer"
+              >
+                <div class="flex items-center gap-2.5">
+                  <i data-lucide="user-cog" class="w-4 h-4 text-[#002776]"></i>
+                  <span>Usuários & Permissões</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span id="badge-total-users-mobile" class="px-2 py-0.5 rounded-full text-[10px] font-black bg-blue-100 text-blue-800">...</span>
+                  <i data-lucide="check" class="w-3.5 h-3.5 mobile-tab-check hidden"></i>
+                </div>
               </button>
             </div>
           </div>
@@ -630,16 +660,16 @@
         </div>
       </div>
 
-      <!-- Barra de Navegação por Abas (Desktop Organizado) -->
+      <!-- Barra de Navegação por Abas (Desktop Organizado sem rolagem horizontal) -->
       <div class="hidden md:block bg-slate-50/95 backdrop-blur-md border-t border-slate-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6">
-          <nav class="flex items-center gap-1.5 overflow-x-auto py-2 custom-scrollbar text-xs font-bold">
+          <nav class="flex flex-wrap items-center gap-x-2 gap-y-1.5 py-2 text-xs font-bold">
             
             <!-- 1. DASHBOARD & MÉTRICAS -->
-            <div class="flex items-center gap-1 flex-shrink-0">
+            <div class="flex flex-wrap items-center gap-1 pr-2 border-r border-slate-200">
               <button 
                 id="tab-btn-overview" 
-                class="tab-nav-btn active px-3 py-1.5 rounded-xl bg-[#002776] text-white shadow-sm flex items-center gap-1.5 flex-shrink-0 cursor-pointer transition-all"
+                class="tab-nav-btn active px-2.5 py-1.5 rounded-xl bg-[#002776] text-white shadow-sm flex items-center gap-1.5 cursor-pointer transition-all"
                 title="Métricas em Tempo Real e Acessos"
               >
                 <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
@@ -647,7 +677,7 @@
               </button>
               <button 
                 id="tab-btn-mediakit" 
-                class="tab-nav-btn px-3 py-1.5 rounded-xl text-slate-700 hover:text-[#002776] hover:bg-white flex items-center gap-1.5 flex-shrink-0 cursor-pointer transition-all"
+                class="tab-nav-btn px-2.5 py-1.5 rounded-xl text-slate-700 hover:text-[#002776] hover:bg-white flex items-center gap-1.5 cursor-pointer transition-all"
                 title="Mídia Kit & Espaços Publicitários"
               >
                 <i data-lucide="file-spreadsheet" class="w-4 h-4 text-emerald-600"></i>
@@ -656,7 +686,7 @@
               </button>
               <button 
                 id="tab-btn-seo" 
-                class="tab-nav-btn px-3 py-1.5 rounded-xl text-slate-700 hover:text-[#002776] hover:bg-white flex items-center gap-1.5 flex-shrink-0 cursor-pointer transition-all"
+                class="tab-nav-btn px-2.5 py-1.5 rounded-xl text-slate-700 hover:text-[#002776] hover:bg-white flex items-center gap-1.5 cursor-pointer transition-all"
                 title="Painel de SEO Técnico & Busca do Google"
               >
                 <i data-lucide="search" class="w-4 h-4 text-blue-600"></i>
@@ -665,23 +695,20 @@
               </button>
               <button 
                 id="tab-btn-banners" 
-                class="tab-nav-btn px-3 py-1.5 rounded-xl text-slate-700 hover:text-[#002776] hover:bg-white flex items-center gap-1.5 flex-shrink-0 cursor-pointer transition-all"
+                class="tab-nav-btn px-2.5 py-1.5 rounded-xl text-slate-700 hover:text-[#002776] hover:bg-white flex items-center gap-1.5 cursor-pointer transition-all"
                 title="Banners de Parceiros & Anunciantes Diretos"
               >
-                <i data-lucide="image" class="w-4 h-4 text-purple-600"></i>
+                <i data-lucide="image" class="w-4 h-4 text-blue-700"></i>
                 <span>Banners Parceiros</span>
               </button>
             </div>
 
-            <!-- Divisor -->
-            <div class="h-5 w-px bg-slate-300 flex-shrink-0 mx-1"></div>
-
             <!-- 2. EDUCAÇÃO & CONTEÚDO -->
-            <div class="flex items-center gap-1 flex-shrink-0">
+            <div class="flex flex-wrap items-center gap-1 pr-2 border-r border-slate-200">
               <span class="text-[9px] font-black uppercase text-slate-400 tracking-wider px-1 hidden lg:inline">Educação:</span>
               <button 
                 id="tab-btn-courses" 
-                class="tab-nav-btn px-3 py-1.5 rounded-xl text-slate-700 hover:text-[#002776] hover:bg-white flex items-center gap-1.5 flex-shrink-0 cursor-pointer transition-all"
+                class="tab-nav-btn px-2.5 py-1.5 rounded-xl text-slate-700 hover:text-[#002776] hover:bg-white flex items-center gap-1.5 cursor-pointer transition-all"
                 title="Gerenciamento de Cursos Oficiais"
               >
                 <i data-lucide="book-open" class="w-4 h-4 text-blue-600"></i>
@@ -690,7 +717,7 @@
               </button>
               <button 
                 id="tab-btn-curation" 
-                class="tab-nav-btn px-3 py-1.5 rounded-xl text-slate-700 hover:text-[#002776] hover:bg-white flex items-center gap-1.5 flex-shrink-0 cursor-pointer transition-all"
+                class="tab-nav-btn px-2.5 py-1.5 rounded-xl text-slate-700 hover:text-[#002776] hover:bg-white flex items-center gap-1.5 cursor-pointer transition-all"
                 onclick="if(window.switchAdminTab){window.switchAdminTab('tab-btn-curation','section-curation')}"
                 title="Aprovação e Curadoria de Novos Cursos"
               >
@@ -700,7 +727,7 @@
               </button>
               <button 
                 id="tab-btn-blog" 
-                class="tab-nav-btn px-3 py-1.5 rounded-xl text-slate-700 hover:text-[#002776] hover:bg-white flex items-center gap-1.5 flex-shrink-0 cursor-pointer transition-all"
+                class="tab-nav-btn px-2.5 py-1.5 rounded-xl text-slate-700 hover:text-[#002776] hover:bg-white flex items-center gap-1.5 cursor-pointer transition-all"
                 title="Artigos e Conteúdo do Blog"
               >
                 <i data-lucide="newspaper" class="w-4 h-4 text-emerald-600"></i>
@@ -709,7 +736,7 @@
               </button>
               <button 
                 id="tab-btn-quiz" 
-                class="tab-nav-btn px-3 py-1.5 rounded-xl text-slate-700 hover:text-[#002776] hover:bg-white flex items-center gap-1.5 flex-shrink-0 cursor-pointer transition-all"
+                class="tab-nav-btn px-2.5 py-1.5 rounded-xl text-slate-700 hover:text-[#002776] hover:bg-white flex items-center gap-1.5 cursor-pointer transition-all"
                 title="Testes Vocacionais Realizados"
               >
                 <i data-lucide="target" class="w-4 h-4 text-amber-600"></i>
@@ -718,24 +745,21 @@
               </button>
             </div>
 
-            <!-- Divisor -->
-            <div class="h-5 w-px bg-slate-300 flex-shrink-0 mx-1"></div>
-
             <!-- 3. EMPREGABILIDADE & ALUNOS -->
-            <div class="flex items-center gap-1 flex-shrink-0">
+            <div class="flex flex-wrap items-center gap-1 pr-2 border-r border-slate-200">
               <span class="text-[9px] font-black uppercase text-slate-400 tracking-wider px-1 hidden lg:inline">Carreiras:</span>
               <button 
                 id="tab-btn-students" 
-                class="tab-nav-btn px-3 py-1.5 rounded-xl text-slate-700 hover:text-[#002776] hover:bg-white flex items-center gap-1.5 flex-shrink-0 cursor-pointer transition-all"
+                class="tab-nav-btn px-2.5 py-1.5 rounded-xl text-slate-700 hover:text-[#002776] hover:bg-white flex items-center gap-1.5 cursor-pointer transition-all"
                 title="Base de Alunos e Cadastros"
               >
-                <i data-lucide="users" class="w-4 h-4 text-purple-600"></i>
+                <i data-lucide="users" class="w-4 h-4 text-blue-700"></i>
                 <span>Alunos</span>
-                <span id="badge-total-students" class="px-1.5 py-0.2 rounded-full text-[10px] font-black bg-purple-100 text-purple-800">...</span>
+                <span id="badge-total-students" class="px-1.5 py-0.2 rounded-full text-[10px] font-black bg-blue-100 text-[#002776]">...</span>
               </button>
               <button 
                 id="tab-btn-jobs" 
-                class="tab-nav-btn px-3 py-1.5 rounded-xl text-slate-700 hover:text-[#002776] hover:bg-white flex items-center gap-1.5 flex-shrink-0 cursor-pointer transition-all"
+                class="tab-nav-btn px-2.5 py-1.5 rounded-xl text-slate-700 hover:text-[#002776] hover:bg-white flex items-center gap-1.5 cursor-pointer transition-all"
                 title="Mural de Vagas e Robô Automático"
               >
                 <i data-lucide="briefcase" class="w-4 h-4 text-blue-600"></i>
@@ -744,7 +768,7 @@
               </button>
               <button 
                 id="tab-btn-resumes" 
-                class="tab-nav-btn px-3 py-1.5 rounded-xl text-slate-700 hover:text-[#002776] hover:bg-white flex items-center gap-1.5 flex-shrink-0 cursor-pointer transition-all"
+                class="tab-nav-btn px-2.5 py-1.5 rounded-xl text-slate-700 hover:text-[#002776] hover:bg-white flex items-center gap-1.5 cursor-pointer transition-all"
                 onclick="if(window.switchAdminTab){window.switchAdminTab('tab-btn-resumes','section-resumes')}"
                 title="Currículos Profissionais Gerados"
               >
@@ -754,15 +778,12 @@
               </button>
             </div>
 
-            <!-- Divisor -->
-            <div class="h-5 w-px bg-slate-300 flex-shrink-0 mx-1"></div>
-
             <!-- 4. COMUNICAÇÃO & SISTEMA -->
-            <div class="flex items-center gap-1 flex-shrink-0">
+            <div class="flex flex-wrap items-center gap-1">
               <span class="text-[9px] font-black uppercase text-slate-400 tracking-wider px-1 hidden lg:inline">Sistema:</span>
               <button 
                 id="tab-btn-announcement" 
-                class="tab-nav-btn px-3 py-1.5 rounded-xl text-slate-700 hover:text-[#002776] hover:bg-white flex items-center gap-1.5 flex-shrink-0 cursor-pointer transition-all"
+                class="tab-nav-btn px-2.5 py-1.5 rounded-xl text-slate-700 hover:text-[#002776] hover:bg-white flex items-center gap-1.5 cursor-pointer transition-all"
                 onclick="if(window.switchAdminTab){window.switchAdminTab('tab-btn-announcement','section-announcement')}"
                 title="Aviso do Topo do Portal"
               >
@@ -772,7 +793,7 @@
               </button>
               <button 
                 id="tab-btn-newsletter" 
-                class="tab-nav-btn px-3 py-1.5 rounded-xl text-slate-700 hover:text-[#002776] hover:bg-white flex items-center gap-1.5 flex-shrink-0 cursor-pointer transition-all"
+                class="tab-nav-btn px-2.5 py-1.5 rounded-xl text-slate-700 hover:text-[#002776] hover:bg-white flex items-center gap-1.5 cursor-pointer transition-all"
                 title="Assinantes da Newsletter"
               >
                 <i data-lucide="mail" class="w-4 h-4 text-emerald-600"></i>
@@ -781,7 +802,7 @@
               </button>
               <button 
                 id="tab-btn-push" 
-                class="tab-nav-btn px-3 py-1.5 rounded-xl text-slate-700 hover:text-[#002776] hover:bg-white flex items-center gap-1.5 flex-shrink-0 cursor-pointer transition-all"
+                class="tab-nav-btn px-2.5 py-1.5 rounded-xl text-slate-700 hover:text-[#002776] hover:bg-white flex items-center gap-1.5 cursor-pointer transition-all"
                 title="Notificações Web Push"
               >
                 <i data-lucide="bell-ring" class="w-4 h-4 text-amber-500"></i>
@@ -790,7 +811,7 @@
               </button>
               <button 
                 id="tab-btn-social" 
-                class="tab-nav-btn px-3 py-1.5 rounded-xl text-slate-700 hover:text-[#002776] hover:bg-white flex items-center gap-1.5 flex-shrink-0 cursor-pointer transition-all"
+                class="tab-nav-btn px-2.5 py-1.5 rounded-xl text-slate-700 hover:text-[#002776] hover:bg-white flex items-center gap-1.5 cursor-pointer transition-all"
                 onclick="if(window.switchAdminTab){window.switchAdminTab('tab-btn-social','section-social')}"
                 title="Autopost LinkedIn, Instagram e Facebook"
               >
@@ -800,11 +821,22 @@
               </button>
               <button 
                 id="tab-btn-system" 
-                class="tab-nav-btn px-3 py-1.5 rounded-xl text-slate-700 hover:text-[#002776] hover:bg-white flex items-center gap-1.5 flex-shrink-0 cursor-pointer transition-all"
+                data-perm-module="system"
+                class="tab-nav-btn px-2.5 py-1.5 rounded-xl text-slate-700 hover:text-[#002776] hover:bg-white flex items-center gap-1.5 cursor-pointer transition-all"
                 title="Segurança, Backups e Diagnóstico"
               >
                 <i data-lucide="shield-check" class="w-4 h-4 text-slate-500"></i>
                 <span>Segurança</span>
+              </button>
+              <button 
+                id="tab-btn-users" 
+                data-perm-module="users"
+                class="tab-nav-btn px-2.5 py-1.5 rounded-xl text-slate-700 hover:text-[#002776] hover:bg-white flex items-center gap-1.5 cursor-pointer transition-all"
+                title="Administração de Usuários e Permissões Granulares"
+              >
+                <i data-lucide="user-cog" class="w-4 h-4 text-[#002776] pointer-events-none"></i>
+                <span class="pointer-events-none">Usuários</span>
+                <span id="badge-total-users" class="px-1.5 py-0.2 rounded-full text-[9px] font-black bg-blue-100 text-blue-800 pointer-events-none">...</span>
               </button>
             </div>
 
@@ -956,11 +988,11 @@
           <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
             <div class="flex items-center justify-between mb-2">
               <span class="text-[11px] font-black uppercase text-slate-400">Alunos</span>
-              <div class="w-7 h-7 rounded-lg bg-purple-50 text-purple-700 flex items-center justify-center">
+              <div class="w-7 h-7 rounded-lg bg-blue-50 text-[#002776] flex items-center justify-center">
                 <i data-lucide="graduation-cap" class="w-4 h-4"></i>
               </div>
             </div>
-            <div id="kpi-students-count" class="text-2xl font-black text-purple-900">0</div>
+            <div id="kpi-students-count" class="text-2xl font-black text-[#002776]">0</div>
             <span class="text-[10px] text-slate-500 font-bold block mt-0.5">Base registrada</span>
           </div>
         </div>
@@ -1063,8 +1095,8 @@
 
             <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
               <span class="text-[10px] uppercase font-bold text-slate-400 block">Origem de Dispositivos</span>
-              <strong class="text-base font-black text-purple-700 block mt-0.5">78% Smartphones</strong>
-              <span class="text-[9px] text-purple-700 font-medium">22% Desktop / Notebooks</span>
+              <strong class="text-base font-black text-[#002776] block mt-0.5">78% Smartphones</strong>
+              <span class="text-[9px] text-[#002776] font-medium">22% Desktop / Notebooks</span>
             </div>
           </div>
 
@@ -1279,7 +1311,7 @@
               <button 
                 type="button" 
                 id="btn-copy-all-emails" 
-                class="px-3 py-1.5 rounded-xl bg-purple-50 text-purple-900 border border-purple-200 text-xs font-bold hover:bg-purple-100 transition-colors cursor-pointer flex items-center gap-1"
+                class="px-3 py-1.5 rounded-xl bg-blue-50 text-[#002776] border border-blue-200 text-xs font-bold hover:bg-blue-100 transition-colors cursor-pointer flex items-center gap-1"
               >
                 <i data-lucide="copy" class="w-3.5 h-3.5"></i>
                 <span>Copiar Todos os E-mails (Cco)</span>
@@ -1576,7 +1608,7 @@
           </div>
           <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-xs">
             <span class="text-[10px] font-black uppercase text-slate-400 block mb-1">Com Foto 3x4</span>
-            <div id="stat-resumes-photo" class="text-xl font-black text-purple-700">0</div>
+            <div id="stat-resumes-photo" class="text-xl font-black text-[#002776]">0</div>
             <span class="text-[10px] text-slate-500 font-medium">Fotos anexadas</span>
           </div>
           <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-xs">
@@ -1705,7 +1737,7 @@
         <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h2 class="text-base font-black text-slate-900 flex items-center gap-2">
-              <i data-lucide="users" class="w-5 h-5 text-purple-600"></i>
+              <i data-lucide="users" class="w-5 h-5 text-blue-700"></i>
               Base de Alunos Registrados no Portal
             </h2>
             <p class="text-xs text-slate-500 font-medium">
@@ -1716,7 +1748,7 @@
           <div class="flex items-center gap-2">
             <button 
               id="export-students-csv-btn" 
-              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-black shadow-sm transition-all cursor-pointer"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#002776] hover:bg-[#001a4e] text-white text-xs font-black shadow-sm transition-all cursor-pointer"
             >
               <i data-lucide="download" class="w-3.5 h-3.5"></i>
               <span>Exportar Alunos (.csv)</span>
@@ -1733,7 +1765,7 @@
             type="text" 
             id="students-search-input" 
             placeholder="Buscar por nome, e-mail ou objetivo..." 
-            class="w-full pl-9 pr-3 py-2 rounded-xl text-xs bg-white border border-slate-300 font-bold text-slate-900 focus:outline-none focus:border-purple-600 shadow-sm"
+            class="w-full pl-9 pr-3 py-2 rounded-xl text-xs bg-white border border-slate-300 font-bold text-slate-900 focus:outline-none focus:border-[#002776] shadow-sm"
           >
         </div>
 
@@ -1992,9 +2024,9 @@
                 <button 
                   type="button" 
                   id="btn-export-blog-json" 
-                  class="w-full text-left px-3.5 py-2 text-xs font-bold text-slate-700 hover:bg-purple-50 hover:text-purple-900 flex items-center gap-3 cursor-pointer transition-all border-b border-slate-100"
+                  class="w-full text-left px-3.5 py-2 text-xs font-bold text-slate-700 hover:bg-blue-50 hover:text-[#002776] flex items-center gap-3 cursor-pointer transition-all border-b border-slate-100"
                 >
-                  <div class="w-8 h-8 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center shrink-0">
+                  <div class="w-8 h-8 rounded-xl bg-blue-100 text-[#002776] flex items-center justify-center shrink-0">
                     <i data-lucide="code" class="w-4 h-4"></i>
                   </div>
                   <div class="min-w-0">
@@ -2090,13 +2122,13 @@
             </div>
           </div>
 
-          <div class="bg-white p-3.5 rounded-2xl border border-purple-200 bg-purple-50/30 shadow-2xs flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-purple-100 flex items-center justify-center text-purple-800">
+          <div class="bg-white p-3.5 rounded-2xl border border-blue-200 bg-blue-50/30 shadow-2xs flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center text-[#002776]">
               <i data-lucide="mouse-pointer-click" class="w-5 h-5"></i>
             </div>
             <div>
-              <div class="text-[11px] font-bold text-purple-700">Total de Cliques</div>
-              <div class="text-lg font-black text-purple-950" id="admin-blog-stat-views">--</div>
+              <div class="text-[11px] font-bold text-[#002776]">Total de Cliques</div>
+              <div class="text-lg font-black text-slate-900" id="admin-blog-stat-views">--</div>
             </div>
           </div>
         </div>
@@ -2162,7 +2194,7 @@
             <!-- Ordenação por Cliques / Data -->
             <select 
               id="admin-blog-filter-order" 
-              class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-purple-50 border border-purple-200 text-purple-900 focus:outline-none cursor-pointer"
+              class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-blue-50 border border-blue-200 text-[#002776] focus:outline-none cursor-pointer"
               title="Ordenar artigos por visualizações ou data"
             >
               <option value="date-desc">📅 Mais Recentes</option>
@@ -2227,13 +2259,13 @@
               <span>Mover p/ Rascunho</span>
             </button>
 
-            <button type="button" id="btn-bulk-push" class="px-2.5 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold flex items-center gap-1 cursor-pointer transition-all shadow-xs" title="Disparar Notificação Push aos Inscritos">
+            <button type="button" id="btn-bulk-push" class="px-2.5 py-1.5 rounded-xl bg-[#002776] hover:bg-[#001a4e] text-white font-bold flex items-center gap-1 cursor-pointer transition-all shadow-xs" title="Disparar Notificação Push aos Inscritos">
               <i data-lucide="bell" class="w-3.5 h-3.5"></i>
               <span>🔔 Disparar Push</span>
             </button>
 
-            <button type="button" id="btn-bulk-reset-views" class="px-2.5 py-1.5 rounded-xl bg-purple-900 hover:bg-purple-800 text-white font-bold flex items-center gap-1 cursor-pointer transition-all shadow-xs" title="Zerar contagem de cliques dos artigos selecionados">
-              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5 text-purple-300"></i>
+            <button type="button" id="btn-bulk-reset-views" class="px-2.5 py-1.5 rounded-xl bg-[#002776] hover:bg-[#001a4e] text-white font-bold flex items-center gap-1 cursor-pointer transition-all shadow-xs" title="Zerar contagem de cliques dos artigos selecionados">
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5 text-blue-300"></i>
               <span>Zerar Cliques</span>
             </button>
 
@@ -2396,7 +2428,7 @@
             <a 
               href="midia-kit" 
               target="_blank"
-              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200 text-xs font-black shadow-xs transition-all cursor-pointer"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-[#002776] border border-blue-200 text-xs font-black shadow-xs transition-all cursor-pointer"
               title="Abrir a página pública do Mídia Kit acessível a anunciantes"
             >
               <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
@@ -2476,7 +2508,7 @@
               </div>
               <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
                 <span class="text-[10px] font-black uppercase text-slate-500 block mb-1">Alunos Cadastrados</span>
-                <span id="mk-students-total" class="text-2xl font-black text-purple-700">0</span>
+                <span id="mk-students-total" class="text-2xl font-black text-[#002776]">0</span>
                 <span class="text-[10px] text-slate-500 block font-bold mt-1">Base fidelizada ativa</span>
               </div>
             </div>
@@ -2485,7 +2517,7 @@
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-3">
               <div class="p-3.5 rounded-2xl bg-slate-50/70 border border-slate-200">
                 <span class="text-[10px] font-bold text-slate-500 block">Cursos Oficiais</span>
-                <strong class="text-lg font-black text-slate-800">200 Cursos</strong>
+                <strong class="text-lg font-black text-slate-800">246+ Cursos</strong>
                 <span class="text-[9px] text-slate-400 block">Com certificado gratuito</span>
               </div>
               <div class="p-3.5 rounded-2xl bg-slate-50/70 border border-slate-200">
@@ -2501,7 +2533,7 @@
               <div class="p-3.5 rounded-2xl bg-slate-50/70 border border-slate-200">
                 <span class="text-[10px] font-bold text-slate-500 block">Acesso via Mobile</span>
                 <strong class="text-lg font-black text-slate-800">78% Mobile</strong>
-                <span class="text-[9px] text-purple-700 font-bold block">22% Desktop</span>
+                <span class="text-[9px] text-[#002776] font-bold block">22% Desktop</span>
               </div>
             </div>
           </div>
@@ -2523,7 +2555,7 @@
               <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
                 <div class="font-black text-slate-900 text-sm">Poder de Consumo & Afinidade</div>
                 <p>Usuários com forte interesse em graduação superior, cursos de idiomas, notebooks, smartphones, conectividade de internet, cartões de crédito e serviços bancários digitais.</p>
-                <div class="text-[11px] text-purple-700 font-bold">Excelente receptividade a marcas de educação e tecnologia.</div>
+                <div class="text-[11px] text-[#002776] font-bold">Excelente receptividade a marcas de educação e tecnologia.</div>
               </div>
             </div>
           </div>
@@ -2551,8 +2583,8 @@
               </div>
 
               <div class="p-4 rounded-2xl border border-slate-200 bg-white shadow-xs space-y-1.5">
-                <div class="font-black text-purple-700 flex items-center gap-1.5">
-                  <span class="w-2 h-2 rounded-full bg-purple-700"></span>
+                <div class="font-black text-[#002776] flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-[#002776]"></span>
                   <span>Half-Page Lateral (300x600)</span>
                 </div>
                 <div class="text-[11px] text-slate-600 font-medium">Barra lateral fixa (sticky) nos mais de 80 artigos do Blog. Longo tempo de exposição por leitor.</div>
@@ -2645,14 +2677,14 @@
                 <span class="font-black text-[#009639]">Card Patrocinado Nativo</span>
                 <span class="text-[10px] font-bold text-white bg-[#009639] px-2 py-0.5 rounded">CTR até 5,2%</span>
               </div>
-              <p class="text-slate-600 text-[11px]">Inserido organicamente entre os 200 cursos oficiais e vagas com selo Patrocinado.</p>
+              <p class="text-slate-600 text-[11px]">Inserido organicamente entre os mais de 240 cursos oficiais e vagas com selo Patrocinado.</p>
               <div class="pt-2 border-t border-emerald-200 font-black text-[#009639] text-sm">R$ 650,00 <span class="text-[10px] text-slate-500 font-normal">/ mês</span></div>
             </div>
 
             <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
               <div class="flex justify-between items-center">
-                <span class="font-black text-purple-700">Half-Page Lateral no Blog</span>
-                <span class="text-[10px] font-bold text-purple-700 bg-purple-100 px-2 py-0.5 rounded">Sticky</span>
+                <span class="font-black text-[#002776]">Half-Page Lateral no Blog</span>
+                <span class="text-[10px] font-bold text-[#002776] bg-blue-100 px-2 py-0.5 rounded">Sticky</span>
               </div>
               <p class="text-slate-600 text-[11px]">300x600 px fixo nas laterais dos 80+ artigos do Blog Você Pode Tudo.</p>
               <div class="pt-2 border-t border-slate-200 font-black text-slate-900 text-sm">R$ 750,00 <span class="text-[10px] text-slate-400 font-normal">/ mês</span></div>
@@ -2864,7 +2896,7 @@
         <div class="no-print bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
           <div class="border-b border-slate-100 pb-3">
             <h3 class="text-sm font-black text-slate-900 uppercase tracking-wider flex items-center gap-2">
-              <i data-lucide="share-2" class="w-4 h-4 text-purple-600"></i>
+              <i data-lucide="share-2" class="w-4 h-4 text-blue-700"></i>
               <span>Kit Oficial de Divulgação & Redes Sociais (Pronto para Copiar)</span>
             </h3>
             <p class="text-xs text-slate-500 font-medium">
@@ -2885,7 +2917,7 @@
                   <span class="text-[10px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">Alto Engajamento</span>
                 </div>
                 <p class="text-xs text-slate-600 line-clamp-3">
-                  🎓 *OPORTUNIDADE 100% GRATUITA NO BRASIL!* Portal Você Pode Tudo reúne mais de 200 cursos oficiais livres de instituições como Fundação Bradesco, Sebrae, Microsoft, Cisco e Gov.br...
+                  🎓 *OPORTUNIDADE 100% GRATUITA NO BRASIL!* Portal Você Pode Tudo reúne mais de 240 cursos oficiais livres de instituições como Fundação Bradesco, Sebrae, Microsoft, Cisco e Gov.br...
                 </p>
               </div>
               <button 
@@ -2909,7 +2941,7 @@
                   <span class="text-[10px] font-bold bg-teal-100 text-teal-800 px-2 py-0.5 rounded-full">Story / Status</span>
                 </div>
                 <p class="text-xs text-slate-600 line-clamp-3">
-                  Galera, dica de ouro para quem quer dar um up no currículo sem gastar nada! Mais de 200 cursos gratuitos com certificado oficial...
+                  Galera, dica de ouro para quem quer dar um up no currículo sem gastar nada! Mais de 240 cursos gratuitos com certificado oficial...
                 </p>
               </div>
               <button 
@@ -2971,14 +3003,14 @@
             </div>
 
             <!-- Card 5: Roteiro Instagram / TikTok -->
-            <div class="p-4 rounded-xl border border-purple-200 bg-purple-50/40 flex flex-col justify-between space-y-3">
+            <div class="p-4 rounded-xl border border-blue-200 bg-blue-50/40 flex flex-col justify-between space-y-3">
               <div>
                 <div class="flex items-center justify-between mb-1.5">
-                  <span class="text-xs font-black text-purple-950 flex items-center gap-1.5">
-                    <i data-lucide="video" class="w-4 h-4 text-purple-700"></i>
+                  <span class="text-xs font-black text-slate-900 flex items-center gap-1.5">
+                    <i data-lucide="video" class="w-4 h-4 text-[#002776]"></i>
                     <span>Roteiro Rápido (Reels / TikTok 30s)</span>
                   </span>
-                  <span class="text-[10px] font-bold bg-purple-100 text-purple-800 px-2 py-0.5 rounded-full">Vídeo Viral</span>
+                  <span class="text-[10px] font-bold bg-blue-100 text-[#002776] px-2 py-0.5 rounded-full">Vídeo Viral</span>
                 </div>
                 <p class="text-xs text-slate-600 line-clamp-3">
                   [Gancho]: Pare de pagar por curso básico de informática ou Excel! [Corpo]: Você sabia que Fundação Bradesco, Sebrae e Cisco oferecem formações completas de graça?...
@@ -2987,7 +3019,7 @@
               <button 
                 type="button" 
                 onclick="window.copyMarketingCopy('video')" 
-                class="w-full py-2 rounded-lg bg-purple-700 hover:bg-purple-800 text-white text-xs font-black transition-colors cursor-pointer flex items-center justify-center gap-1.5"
+                class="w-full py-2 rounded-lg bg-[#002776] hover:bg-[#001a4e] text-white text-xs font-black transition-colors cursor-pointer flex items-center justify-center gap-1.5"
               >
                 <i data-lucide="copy" class="w-3.5 h-3.5"></i>
                 <span>Copiar Roteiro de Vídeo</span>
@@ -3069,7 +3101,7 @@
                 <a id="social-wa-share-link" href="#" target="_blank" rel="noopener" class="px-3 py-2 rounded-xl text-xs font-black bg-emerald-600 hover:bg-emerald-700 text-white transition-all inline-flex items-center gap-1.5">
                   Abrir no WhatsApp
                 </a>
-                <a id="social-reel-download-link" href="#" download class="hidden px-3 py-2 rounded-xl text-xs font-black bg-purple-700 hover:bg-purple-800 text-white transition-all inline-flex items-center gap-1.5">
+                <a id="social-reel-download-link" href="#" download class="hidden px-3 py-2 rounded-xl text-xs font-black bg-[#002776] hover:bg-[#001a4e] text-white transition-all inline-flex items-center gap-1.5">
                   Baixar Vídeo Reel (MP4)
                 </a>
                 <button type="button" id="social-native-share-btn" class="hidden px-3 py-2 rounded-xl text-xs font-black bg-[#002776] hover:bg-blue-900 text-white transition-all cursor-pointer">
@@ -3537,7 +3569,7 @@
             <button 
               type="button"
               id="broadcast-newsletter-btn" 
-              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-black text-white bg-purple-600 hover:bg-purple-700 shadow-sm transition-all cursor-pointer"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-black text-white bg-[#002776] hover:bg-[#001a4e] shadow-sm transition-all cursor-pointer"
               title="Disparar resumo semanal para toda a base de e-mails"
             >
               <i data-lucide="send" class="w-3.5 h-3.5"></i>
@@ -4138,7 +4170,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
           <div>
             <h2 class="text-lg font-black text-slate-900 flex items-center gap-2">
-              <i data-lucide="image" class="w-5 h-5 text-purple-600"></i>
+              <i data-lucide="image" class="w-5 h-5 text-blue-700"></i>
               Banners de Parceiros & Anunciantes Diretos
             </h2>
             <p class="text-xs text-slate-500 font-medium">
@@ -4150,7 +4182,7 @@
             <button 
               type="button" 
               id="btn-new-banner"
-              class="px-4 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-[#002776] text-white text-xs font-black shadow-xs hover:shadow cursor-pointer flex items-center gap-1.5"
+              class="px-4 py-2 rounded-xl bg-gradient-to-r from-[#009639] to-[#002776] text-white text-xs font-black shadow-xs hover:shadow cursor-pointer flex items-center gap-1.5"
             >
               <i data-lucide="plus" class="w-4 h-4"></i>
               <span>Novo Banner Parceiro</span>
@@ -4160,9 +4192,9 @@
 
         <!-- Cards de Métricas de Publicidade Direta -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <div class="bg-white p-4 rounded-2xl border border-purple-200 shadow-sm bg-purple-50/20">
-            <span class="text-[10px] font-black uppercase text-purple-800 block mb-1">Banners Ativos</span>
-            <span id="banner-stat-active" class="text-2xl font-black text-purple-700">0</span>
+          <div class="bg-white p-4 rounded-2xl border border-blue-200 shadow-sm bg-blue-50/20">
+            <span class="text-[10px] font-black uppercase text-[#002776] block mb-1">Banners Ativos</span>
+            <span id="banner-stat-active" class="text-2xl font-black text-[#002776]">0</span>
           </div>
           <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
             <span class="text-[10px] font-black uppercase text-slate-400 block mb-1">Impressões Totais</span>
@@ -4394,13 +4426,13 @@
           <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
             <div class="flex items-center justify-between mb-2">
               <span class="text-[11px] font-black uppercase text-slate-400">Schema.org</span>
-              <div class="w-7 h-7 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center">
+              <div class="w-7 h-7 rounded-lg bg-blue-50 text-blue-700 flex items-center justify-center">
                 <i data-lucide="binary" class="w-4 h-4"></i>
               </div>
             </div>
             <div>
               <div class="text-2xl font-black text-slate-900">5 Schemas</div>
-              <span class="text-[10px] text-purple-600 font-bold block mt-0.5">Course, Job, Org & FAQ</span>
+              <span class="text-[10px] text-blue-700 font-bold block mt-0.5">Course, Job, Org & FAQ</span>
             </div>
           </div>
 
@@ -4509,7 +4541,7 @@
                   id="serp-input-desc" 
                   rows="3" 
                   class="w-full bg-slate-50 border border-slate-300 text-slate-800 rounded-xl px-3 py-2 text-xs font-semibold focus:border-[#002776] focus:outline-none resize-none"
-                >Mais de 155 cursos 100% gratuitos com certificado oficial das maiores instituições: Bradesco, Gov.br, Microsoft, Oracle e Cisco. Qualifique-se grátis!</textarea>
+                >Mais de 240 cursos 100% gratuitos com certificado oficial das maiores instituições: Bradesco, Gov.br, Microsoft, Oracle e Cisco. Qualifique-se grátis!</textarea>
               </div>
             </div>
 
@@ -4547,7 +4579,7 @@
 
                   <!-- Linha 4: Descrição do Snippet -->
                   <p id="serp-preview-desc" class="text-xs sm:text-sm text-[#4d5156] leading-relaxed">
-                    Mais de 155 cursos 100% gratuitos com certificado oficial das maiores instituições: Bradesco, Gov.br, Microsoft, Oracle e Cisco. Qualifique-se grátis!
+                    Mais de 240 cursos 100% gratuitos com certificado oficial das maiores instituições: Bradesco, Gov.br, Microsoft, Oracle e Cisco. Qualifique-se grátis!
                   </p>
                 </div>
               </div>
@@ -4704,11 +4736,222 @@ Sitemap: https://vocepodetudo.com/sitemap.xml</pre>
 
       </section>
 
+      <!-- ======================================================== -->
+      <!-- ABA: ADMINISTRAÇÃO DE USUÁRIOS & PERMISSÕES GRANULARES   -->
+      <!-- ======================================================== -->
+      <section id="section-users" class="admin-tab-section hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <div>
+            <h2 class="text-xl font-black text-slate-900 flex items-center gap-2.5">
+              <i data-lucide="user-cog" class="w-6 h-6 text-[#002776]"></i>
+              <span>Administração de Usuários & Permissões</span>
+            </h2>
+            <p class="text-xs text-slate-500 font-medium mt-0.5">
+              Crie, edite e controle em detalhes o que cada operador pode visualizar, criar, editar, exportar ou excluir no painel.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              id="btn-refresh-users"
+              type="button"
+              class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-all cursor-pointer"
+            >
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+              <span>Atualizar</span>
+            </button>
+            <button
+              id="btn-open-create-user"
+              type="button"
+              data-perm-action="users:create_edit"
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-black text-white bg-[#009639] hover:bg-[#007a2e] shadow-sm transition-all cursor-pointer"
+            >
+              <i data-lucide="user-plus" class="w-4 h-4"></i>
+              <span>Novo Usuário</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- KPIs de Usuários -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+            <div class="text-[11px] font-black uppercase tracking-wider text-slate-400">Total de Contas</div>
+            <div id="users-kpi-total" class="text-2xl font-black text-slate-900 mt-1">0</div>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+            <div class="text-[11px] font-black uppercase tracking-wider text-emerald-600">Contas Ativas</div>
+            <div id="users-kpi-active" class="text-2xl font-black text-emerald-700 mt-1">0</div>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+            <div class="text-[11px] font-black uppercase tracking-wider text-amber-600">Suspensas / Expiradas</div>
+            <div id="users-kpi-inactive" class="text-2xl font-black text-amber-700 mt-1">0</div>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+            <div class="text-[11px] font-black uppercase tracking-wider text-[#002776]">Com 2FA Ativo</div>
+            <div id="users-kpi-2fa" class="text-2xl font-black text-[#002776] mt-1">0</div>
+          </div>
+        </div>
+
+        <!-- Filtros & Tabela -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="p-4 border-b border-slate-100 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-slate-50/50">
+            <div class="relative flex-1 max-w-md">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
+              <input
+                type="text"
+                id="input-search-users"
+                placeholder="Buscar por login, nome ou e-mail..."
+                class="w-full pl-9 pr-3 py-2 rounded-xl text-xs bg-white border border-slate-200 font-medium text-slate-900 focus:outline-none focus:border-[#002776]"
+              >
+            </div>
+            <div class="flex items-center gap-2">
+              <select
+                id="filter-users-status"
+                class="px-3 py-2 rounded-xl text-xs bg-white border border-slate-200 font-bold text-slate-700 focus:outline-none focus:border-[#002776]"
+              >
+                <option value="all">Todos os Status</option>
+                <option value="active">Somente Ativos</option>
+                <option value="inactive">Suspensos / Expirados</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs text-slate-600">
+              <thead class="bg-slate-50 text-[10px] uppercase font-black text-slate-400 tracking-wider border-b border-slate-100">
+                <tr>
+                  <th class="p-3.5">Usuário</th>
+                  <th class="p-3.5">Perfil & Escopo</th>
+                  <th class="p-3.5">Status / Expiração</th>
+                  <th class="p-3.5">Segurança & Último Acesso</th>
+                  <th class="p-3.5 text-right">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="admin-users-table-body" class="divide-y divide-slate-100">
+                <tr>
+                  <td colspan="5" class="p-8 text-center text-slate-400">Carregando usuários...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
       </main>
   </div>
 
   <!-- ======================================================== -->
   
+  <!-- ======================================================== -->
+  <!-- MODAL: CRIAR / EDITAR USUÁRIO E MATRIZ DE PERMISSÕES     -->
+  <!-- ======================================================== -->
+  <div id="admin-user-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="admin-user-modal-title">
+    <div class="bg-white rounded-3xl max-w-4xl w-full p-5 sm:p-7 shadow-2xl border-2 border-slate-200 relative animate-fade-in max-h-[92vh] overflow-y-auto custom-scrollbar flex flex-col">
+      <div class="flex items-center justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <h3 id="admin-user-modal-title" class="text-lg font-black text-slate-900 flex items-center gap-2">
+            <i data-lucide="user-cog" class="w-5 h-5 text-[#002776]"></i>
+            <span>Novo Usuário Administrativo</span>
+          </h3>
+          <p class="text-xs text-slate-500 font-medium mt-0.5">Configure credenciais, status, expiração e controle total de permissões.</p>
+        </div>
+        <button id="btn-close-user-modal" type="button" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <form id="admin-user-form" class="space-y-5 mt-5">
+        <input type="hidden" id="user-form-id" value="">
+
+        <!-- Dados Básicos -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div>
+            <label for="user-form-username" class="block text-[11px] font-black uppercase tracking-wider text-slate-700 mb-1">Login (Usuário) *</label>
+            <input type="text" id="user-form-username" required minlength="3" maxlength="50" placeholder="ex: joao.editor" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-900 focus:outline-none focus:border-[#002776]">
+          </div>
+          <div>
+            <label for="user-form-fullname" class="block text-[11px] font-black uppercase tracking-wider text-slate-700 mb-1">Nome Completo</label>
+            <input type="text" id="user-form-fullname" maxlength="120" placeholder="Ex: João Silva" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-medium text-slate-900 focus:outline-none focus:border-[#002776]">
+          </div>
+          <div>
+            <label for="user-form-email" class="block text-[11px] font-black uppercase tracking-wider text-slate-700 mb-1">E-mail</label>
+            <input type="email" id="user-form-email" maxlength="150" placeholder="joao@vocepodetudo.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-medium text-slate-900 focus:outline-none focus:border-[#002776]">
+          </div>
+        </div>
+
+        <!-- Senha, Status e Expiração -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div>
+            <label for="user-form-password" class="block text-[11px] font-black uppercase tracking-wider text-slate-700 mb-1">
+              <span id="user-form-password-label">Senha Inicial (mín. 8 caracteres) *</span>
+            </label>
+            <input type="password" id="user-form-password" minlength="8" autocomplete="new-password" placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-900 focus:outline-none focus:border-[#002776]">
+          </div>
+          <div>
+            <label for="user-form-expires" class="block text-[11px] font-black uppercase tracking-wider text-slate-700 mb-1">Expiração do Acesso (Opcional)</label>
+            <input type="datetime-local" id="user-form-expires" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-medium text-slate-900 focus:outline-none focus:border-[#002776]">
+          </div>
+          <div>
+            <label for="user-form-role" class="block text-[11px] font-black uppercase tracking-wider text-slate-700 mb-1">Perfil / Preset Rápido</label>
+            <select id="user-form-role" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-900 bg-white focus:outline-none focus:border-[#002776]">
+              <option value="super_admin">Super Admin (Acesso Total)</option>
+              <option value="admin">Administrador Operacional</option>
+              <option value="editor">Editor de Conteúdo</option>
+              <option value="moderator">Moderador / Suporte</option>
+              <option value="viewer">Visualizador (Somente Leitura)</option>
+              <option value="custom">Personalizado (Matriz Livre)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Opções de Governança -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+          <label class="flex items-center gap-2.5 text-xs font-bold text-slate-800 cursor-pointer">
+            <input type="checkbox" id="user-form-active" checked class="w-4 h-4 rounded text-[#009639]">
+            <span>Conta Ativa (pode acessar)</span>
+          </label>
+          <label class="flex items-center gap-2.5 text-xs font-bold text-slate-800 cursor-pointer">
+            <input type="checkbox" id="user-form-must-change" class="w-4 h-4 rounded text-[#002776]">
+            <span>Exigir troca de senha no login</span>
+          </label>
+          <label id="user-form-invalidate-wrap" class="hidden flex items-center gap-2.5 text-xs font-bold text-amber-800 cursor-pointer">
+            <input type="checkbox" id="user-form-invalidate" class="w-4 h-4 rounded text-amber-600">
+            <span>Encerrar sessões ativas ao salvar</span>
+          </label>
+        </div>
+
+        <div>
+          <label for="user-form-notes" class="block text-[11px] font-black uppercase tracking-wider text-slate-700 mb-1">Observações Internas</label>
+          <input type="text" id="user-form-notes" maxlength="500" placeholder="Ex: Responsável pela curadoria de cursos e revisão do blog" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-medium text-slate-900 focus:outline-none focus:border-[#002776]">
+        </div>
+
+        <!-- Matriz Granular de Permissões -->
+        <div class="border border-slate-200 rounded-2xl overflow-hidden">
+          <div class="p-3.5 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h4 class="text-xs font-black uppercase tracking-wider text-slate-800">Controle Total de Permissões (Módulo × Ação)</h4>
+              <p class="text-[11px] text-slate-500">Marque exatamente o que este usuário pode fazer em cada seção do painel.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" id="btn-perm-all" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-100 text-emerald-800 hover:bg-emerald-200 cursor-pointer">Marcar Tudo</button>
+              <button type="button" id="btn-perm-readonly" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-100 text-amber-900 hover:bg-amber-200 cursor-pointer">Só Leitura</button>
+              <button type="button" id="btn-perm-none" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-200 text-slate-700 hover:bg-slate-300 cursor-pointer">Limpar Tudo</button>
+            </div>
+          </div>
+          <div id="user-permissions-matrix-container" class="p-3.5 max-h-72 overflow-y-auto custom-scrollbar space-y-3 bg-white">
+            <!-- Renderizado dinamicamente via src/admin/users.js -->
+          </div>
+        </div>
+
+        <div id="user-form-error" class="hidden text-xs font-bold text-rose-700 bg-rose-50 border border-rose-200 p-3 rounded-xl"></div>
+
+        <div class="flex items-center justify-end gap-2.5 pt-2 border-t border-slate-100">
+          <button type="button" id="btn-cancel-user-modal" class="px-4 py-2.5 rounded-xl text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 cursor-pointer">Cancelar</button>
+          <button type="submit" id="btn-save-user-modal" class="px-5 py-2.5 rounded-xl text-xs font-black text-white bg-[#002776] hover:bg-[#001d59] shadow-sm cursor-pointer">Salvar Usuário</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- ======================================================== -->
   <!-- MODAL: VISUALIZAÇÃO COMPLETA DE CURRÍCULO GERADO         -->
   <!-- ======================================================== -->
@@ -5082,7 +5325,7 @@ Sitemap: https://vocepodetudo.com/sitemap.xml</pre>
         </div>
         <div class="bg-white p-3 rounded-2xl border border-slate-200 shadow-sm">
           <p class="text-[10px] uppercase font-black tracking-wider text-slate-400">Carga Horária Total</p>
-          <p id="inst-kpi-hours" class="text-xl font-black text-purple-700 mt-0.5">0h</p>
+          <p id="inst-kpi-hours" class="text-xl font-black text-[#002776] mt-0.5">0h</p>
         </div>
       </div>
 
@@ -5269,6 +5512,22 @@ Sitemap: https://vocepodetudo.com/sitemap.xml</pre>
           <input type="text" id="admin-blog-title" required placeholder="Ex: Como se preparar para entrevistas comportamentais" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold text-slate-900 focus:outline-none focus:border-emerald-600">
         </div>
 
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label for="admin-blog-slug" class="block font-black text-slate-700">Slug (URL Amigável Permanente)</label>
+            <button type="button" id="btn-generate-blog-slug" class="text-[11px] font-bold text-emerald-700 hover:text-emerald-900 hover:underline cursor-pointer">
+              Gerar do Título
+            </button>
+          </div>
+          <div class="flex items-center rounded-xl border border-slate-300 bg-slate-50 overflow-hidden focus-within:border-emerald-600 focus-within:bg-white">
+            <span class="px-2.5 py-2 text-[11px] font-bold text-slate-500 bg-slate-100 border-r border-slate-200 select-none">/artigo/</span>
+            <input type="text" id="admin-blog-slug" pattern="[a-z0-9\-]+" placeholder="gerado-automaticamente-do-titulo" class="flex-1 px-3 py-2 bg-transparent font-mono text-xs text-slate-900 focus:outline-none">
+          </div>
+          <p id="admin-blog-slug-hint" class="text-[10px] text-slate-500 mt-1">
+            Alterar o slug de um artigo publicado cria redirecionamento 301 automático da URL antiga.
+          </p>
+        </div>
+
         <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
           <div>
             <label for="admin-blog-category" class="block font-black text-slate-700 mb-1">Categoria *</label>
@@ -5302,11 +5561,11 @@ Sitemap: https://vocepodetudo.com/sitemap.xml</pre>
           <div>
             <label for="admin-blog-views" class="block font-black text-slate-700 mb-1 flex items-center justify-between">
               <span>Cliques / Views</span>
-              <span class="text-[9px] text-purple-600 font-bold uppercase tracking-wider">Controle</span>
+              <span class="text-[9px] text-blue-700 font-bold uppercase tracking-wider">Controle</span>
             </label>
             <div class="relative">
-              <input type="number" id="admin-blog-views" value="0" min="0" step="1" class="w-full pl-8 pr-2.5 py-2 rounded-xl border border-purple-300 font-black text-purple-900 bg-purple-50/40 focus:outline-none focus:border-purple-600">
-              <span class="absolute inset-y-0 left-0 pl-2.5 flex items-center text-purple-500 pointer-events-none">
+              <input type="number" id="admin-blog-views" value="0" min="0" step="1" class="w-full pl-8 pr-2.5 py-2 rounded-xl border border-blue-300 font-black text-[#002776] bg-blue-50/40 focus:outline-none focus:border-[#002776]">
+              <span class="absolute inset-y-0 left-0 pl-2.5 flex items-center text-blue-600 pointer-events-none">
                 <i data-lucide="eye" class="w-3.5 h-3.5"></i>
               </span>
             </div>
@@ -5329,8 +5588,19 @@ Sitemap: https://vocepodetudo.com/sitemap.xml</pre>
           </div>
 
           <div>
-            <label for="admin-blog-cover-image" class="block font-black text-slate-700 mb-1">URL Imagem de Capa (Opcional)</label>
-            <input type="url" id="admin-blog-cover-image" placeholder="https://images.unsplash.com/..." class="w-full px-3 py-2 rounded-xl border border-slate-300 font-medium text-slate-900 focus:outline-none">
+            <label for="admin-blog-cover-image" class="block font-black text-slate-700 mb-1">Imagem de Capa (Upload ou URL)</label>
+            <div class="flex items-center gap-2">
+              <input type="text" id="admin-blog-cover-image" placeholder="https://... ou /assets/blog/..." class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-slate-300 font-medium text-slate-900 focus:outline-none">
+              <input type="file" id="admin-blog-cover-file" accept="image/jpeg,image/png,image/webp" class="hidden">
+              <button type="button" id="btn-upload-blog-cover" class="px-3 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 font-black text-[11px] flex items-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer">
+                <i data-lucide="image-plus" class="w-3.5 h-3.5"></i>
+                <span>Enviar Imagem</span>
+              </button>
+            </div>
+            <div id="admin-blog-cover-preview" class="hidden mt-2 flex items-center gap-2 p-2 rounded-xl bg-slate-50 border border-slate-200">
+              <img id="admin-blog-cover-preview-img" src="" alt="Prévia da capa" class="w-16 h-10 object-cover rounded-lg border border-slate-200">
+              <span class="text-[10px] font-bold text-slate-600 truncate flex-1">Prévia da capa selecionada</span>
+            </div>
           </div>
         </div>
 
@@ -5345,8 +5615,76 @@ Sitemap: https://vocepodetudo.com/sitemap.xml</pre>
         </div>
 
         <div>
-          <label for="admin-blog-content" class="block font-black text-slate-700 mb-1">Conteúdo Completo (HTML ou Texto com Parágrafos) *</label>
-          <textarea id="admin-blog-content" rows="8" required placeholder="Escreva o artigo completo com parágrafos, subtítulos (<h2>, <h3>) e listas (<ul>, <ol>)..." class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono text-xs text-slate-900 focus:outline-none focus:border-emerald-600"></textarea>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+            <label for="admin-blog-content" class="block font-black text-slate-700">Conteúdo Completo do Artigo *</label>
+            <div class="flex items-center gap-2">
+              <input type="file" id="admin-blog-content-image-file" accept="image/jpeg,image/png,image/webp" class="hidden">
+              <button type="button" id="btn-upload-blog-content-image" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-black text-[11px] inline-flex items-center gap-1.5 transition-colors cursor-pointer">
+                <i data-lucide="image" class="w-3.5 h-3.5"></i>
+                <span>Inserir Imagem no Artigo</span>
+              </button>
+              <div class="inline-flex rounded-lg border border-slate-300 bg-slate-100 p-0.5 text-[11px] font-black" role="tablist" aria-label="Modo do editor">
+                <button type="button" id="btn-blog-mode-visual" class="px-2.5 py-1 rounded-md bg-white text-[#002776] shadow-2xs cursor-pointer transition-all">Visual</button>
+                <button type="button" id="btn-blog-mode-html" class="px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 cursor-pointer transition-all">HTML</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="admin-blog-wp-wrapper" class="rounded-2xl border border-slate-300 overflow-hidden bg-white focus-within:border-emerald-600 transition-colors">
+            <!-- Barra de Ferramentas estilo WordPress -->
+            <div id="admin-blog-wp-toolbar" class="flex flex-wrap items-center gap-1 p-2 bg-slate-50 border-b border-slate-200 text-slate-700">
+              <select id="wp-format-block" title="Estilo de bloco / Título" class="px-2 py-1 rounded-lg border border-slate-300 bg-white text-[11px] font-bold text-slate-800 focus:outline-none cursor-pointer">
+                <option value="P">Parágrafo</option>
+                <option value="H2">Título 2 (H2)</option>
+                <option value="H3">Título 3 (H3)</option>
+                <option value="H4">Título 4 (H4)</option>
+                <option value="BLOCKQUOTE">Citação</option>
+              </select>
+
+              <span class="w-px h-5 bg-slate-300 mx-0.5"></span>
+
+              <button type="button" data-wp-cmd="bold" title="Negrito (Ctrl+B)" class="vpt-wp-tool px-2 py-1 rounded-lg border border-transparent hover:bg-slate-200/70 font-black text-xs cursor-pointer">B</button>
+              <button type="button" data-wp-cmd="italic" title="Itálico (Ctrl+I)" class="vpt-wp-tool px-2 py-1 rounded-lg border border-transparent hover:bg-slate-200/70 italic font-serif font-bold text-xs cursor-pointer">I</button>
+              <button type="button" data-wp-cmd="underline" title="Sublinhado (Ctrl+U)" class="vpt-wp-tool px-2 py-1 rounded-lg border border-transparent hover:bg-slate-200/70 underline font-bold text-xs cursor-pointer">U</button>
+              <button type="button" data-wp-cmd="strikeThrough" title="Tachado" class="vpt-wp-tool px-2 py-1 rounded-lg border border-transparent hover:bg-slate-200/70 line-through font-bold text-xs cursor-pointer">S</button>
+
+              <label title="Cor do texto" class="vpt-wp-tool px-1.5 py-0.5 rounded-lg border border-transparent hover:bg-slate-200/70 inline-flex items-center gap-1 cursor-pointer">
+                <span class="text-[11px] font-black">A</span>
+                <input type="color" id="wp-text-color" value="#0f172a" class="w-4 h-4 p-0 border-0 bg-transparent cursor-pointer">
+              </label>
+
+              <span class="w-px h-5 bg-slate-300 mx-0.5"></span>
+
+              <button type="button" data-wp-cmd="insertUnorderedList" title="Lista com marcadores" class="vpt-wp-tool p-1.5 rounded-lg border border-transparent hover:bg-slate-200/70 cursor-pointer"><i data-lucide="list" class="w-3.5 h-3.5"></i></button>
+              <button type="button" data-wp-cmd="insertOrderedList" title="Lista numerada" class="vpt-wp-tool p-1.5 rounded-lg border border-transparent hover:bg-slate-200/70 cursor-pointer"><i data-lucide="list-ordered" class="w-3.5 h-3.5"></i></button>
+              <button type="button" id="wp-btn-blockquote" title="Bloco de citação" class="vpt-wp-tool p-1.5 rounded-lg border border-transparent hover:bg-slate-200/70 cursor-pointer"><i data-lucide="quote" class="w-3.5 h-3.5"></i></button>
+              <button type="button" data-wp-cmd="insertHorizontalRule" title="Linha divisória" class="vpt-wp-tool p-1.5 rounded-lg border border-transparent hover:bg-slate-200/70 cursor-pointer"><i data-lucide="minus" class="w-3.5 h-3.5"></i></button>
+
+              <span class="w-px h-5 bg-slate-300 mx-0.5"></span>
+
+              <button type="button" data-wp-cmd="justifyLeft" title="Alinhar à esquerda" class="vpt-wp-tool p-1.5 rounded-lg border border-transparent hover:bg-slate-200/70 cursor-pointer"><i data-lucide="align-left" class="w-3.5 h-3.5"></i></button>
+              <button type="button" data-wp-cmd="justifyCenter" title="Centralizar" class="vpt-wp-tool p-1.5 rounded-lg border border-transparent hover:bg-slate-200/70 cursor-pointer"><i data-lucide="align-center" class="w-3.5 h-3.5"></i></button>
+              <button type="button" data-wp-cmd="justifyRight" title="Alinhar à direita" class="vpt-wp-tool p-1.5 rounded-lg border border-transparent hover:bg-slate-200/70 cursor-pointer"><i data-lucide="align-right" class="w-3.5 h-3.5"></i></button>
+              <button type="button" data-wp-cmd="justifyFull" title="Justificar" class="vpt-wp-tool p-1.5 rounded-lg border border-transparent hover:bg-slate-200/70 cursor-pointer"><i data-lucide="align-justify" class="w-3.5 h-3.5"></i></button>
+
+              <span class="w-px h-5 bg-slate-300 mx-0.5"></span>
+
+              <button type="button" id="wp-btn-link" title="Inserir ou editar link" class="vpt-wp-tool p-1.5 rounded-lg border border-transparent hover:bg-slate-200/70 cursor-pointer"><i data-lucide="link" class="w-3.5 h-3.5"></i></button>
+              <button type="button" data-wp-cmd="unlink" title="Remover link" class="vpt-wp-tool p-1.5 rounded-lg border border-transparent hover:bg-slate-200/70 cursor-pointer"><i data-lucide="unlink" class="w-3.5 h-3.5"></i></button>
+              <button type="button" data-wp-cmd="removeFormat" title="Limpar formatação" class="vpt-wp-tool p-1.5 rounded-lg border border-transparent hover:bg-slate-200/70 cursor-pointer"><i data-lucide="eraser" class="w-3.5 h-3.5"></i></button>
+
+              <span class="w-px h-5 bg-slate-300 mx-0.5"></span>
+
+              <button type="button" data-wp-cmd="undo" title="Desfazer (Ctrl+Z)" class="vpt-wp-tool p-1.5 rounded-lg border border-transparent hover:bg-slate-200/70 cursor-pointer"><i data-lucide="undo-2" class="w-3.5 h-3.5"></i></button>
+              <button type="button" data-wp-cmd="redo" title="Refazer (Ctrl+Y)" class="vpt-wp-tool p-1.5 rounded-lg border border-transparent hover:bg-slate-200/70 cursor-pointer"><i data-lucide="redo-2" class="w-3.5 h-3.5"></i></button>
+            </div>
+
+            <!-- Área de Edição Visual WYSIWYG -->
+            <div id="admin-blog-visual-editor" contenteditable="true" data-placeholder="Escreva seu artigo aqui com formatação visual (negrito, itálico, títulos, listas, citações e imagens)..." class="vpt-wp-editor p-4 focus:outline-none"></div>
+
+            <!-- Área de Código HTML (Modo HTML / Sincronizado para envio) -->
+            <textarea id="admin-blog-content" rows="10" placeholder="Escreva o artigo em HTML com parágrafos (<p>), subtítulos (<h2>, <h3>) e listas (<ul>, <ol>)..." class="hidden w-full p-4 font-mono text-xs text-slate-900 focus:outline-none border-0 resize-y"></textarea>
+          </div>
         </div>
 
         <!-- Card de Score de SEO On-Page em Tempo Real -->
@@ -5385,12 +5723,25 @@ Sitemap: https://vocepodetudo.com/sitemap.xml</pre>
           </div>
         </div>
 
-        <div class="flex items-center gap-2 pt-1">
-          <label class="relative inline-flex items-center cursor-pointer">
-            <input type="checkbox" id="admin-blog-published" checked class="sr-only peer">
-            <div class="w-9 h-5 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#009639]"></div>
-          </label>
-          <span class="font-bold text-slate-700">Artigo Publicado no Portal</span>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+          <div class="flex items-center gap-2">
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" id="admin-blog-published" checked class="sr-only peer">
+              <div class="w-9 h-5 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#009639]"></div>
+            </label>
+            <span class="font-bold text-slate-700">Artigo Publicado no Portal</span>
+          </div>
+
+          <div class="flex items-center gap-2 p-2.5 rounded-xl bg-sky-50/70 border border-sky-200">
+            <label class="relative inline-flex items-center cursor-pointer flex-shrink-0">
+              <input type="checkbox" id="admin-blog-show-pcd" class="sr-only peer">
+              <div class="w-9 h-5 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-sky-600"></div>
+            </label>
+            <div class="leading-tight">
+              <span class="font-black text-sky-900 text-xs block">Exibir no Já Te Contaram PcD?</span>
+              <span class="text-[10px] text-sky-700 font-medium">Mostra o artigo em /ja-te-contaram-pcd</span>
+            </div>
+          </div>
         </div>
 
         <div id="admin-blog-form-msg" class="hidden text-xs font-bold p-3 rounded-xl"></div>
@@ -5629,7 +5980,7 @@ Sitemap: https://vocepodetudo.com/sitemap.xml</pre>
     <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl flex flex-col border border-slate-200 animate-fade-in">
       <div class="p-5 border-b border-slate-100 flex items-center justify-between bg-slate-50 flex-shrink-0">
         <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center">
+          <div class="w-9 h-9 rounded-xl bg-blue-100 text-[#002776] flex items-center justify-center">
             <i data-lucide="mouse-pointer-click" class="w-5 h-5"></i>
           </div>
           <div>
@@ -5659,10 +6010,10 @@ Sitemap: https://vocepodetudo.com/sitemap.xml</pre>
               min="0" 
               step="1" 
               required 
-              class="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 font-black text-slate-900 text-base focus:outline-none focus:border-purple-600 focus:ring-1 focus:ring-purple-600"
+              class="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 font-black text-slate-900 text-base focus:outline-none focus:border-[#002776] focus:ring-1 focus:ring-[#002776]"
             >
             <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400 pointer-events-none">
-              <i data-lucide="eye" class="w-4 h-4 text-purple-600"></i>
+              <i data-lucide="eye" class="w-4 h-4 text-blue-700"></i>
             </span>
           </div>
           <p class="text-[10px] text-slate-400 font-medium mt-1">
@@ -5675,10 +6026,10 @@ Sitemap: https://vocepodetudo.com/sitemap.xml</pre>
           <span class="text-[10px] font-black uppercase text-slate-400 tracking-wider block mb-1.5">Ajustes Rápidos:</span>
           <div class="flex items-center gap-1.5 flex-wrap">
             <button type="button" class="btn-quick-views-preset px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-[11px] transition-all cursor-pointer" data-val="0">Zerar (0)</button>
-            <button type="button" class="btn-quick-views-preset px-2.5 py-1 rounded-lg bg-purple-50 hover:bg-purple-100 text-purple-700 font-bold text-[11px] transition-all cursor-pointer" data-add="10">+10</button>
-            <button type="button" class="btn-quick-views-preset px-2.5 py-1 rounded-lg bg-purple-50 hover:bg-purple-100 text-purple-700 font-bold text-[11px] transition-all cursor-pointer" data-add="50">+50</button>
-            <button type="button" class="btn-quick-views-preset px-2.5 py-1 rounded-lg bg-purple-50 hover:bg-purple-100 text-purple-700 font-bold text-[11px] transition-all cursor-pointer" data-add="100">+100</button>
-            <button type="button" class="btn-quick-views-preset px-2.5 py-1 rounded-lg bg-purple-50 hover:bg-purple-100 text-purple-700 font-bold text-[11px] transition-all cursor-pointer" data-add="500">+500</button>
+            <button type="button" class="btn-quick-views-preset px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-[#002776] font-bold text-[11px] transition-all cursor-pointer" data-add="10">+10</button>
+            <button type="button" class="btn-quick-views-preset px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-[#002776] font-bold text-[11px] transition-all cursor-pointer" data-add="50">+50</button>
+            <button type="button" class="btn-quick-views-preset px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-[#002776] font-bold text-[11px] transition-all cursor-pointer" data-add="100">+100</button>
+            <button type="button" class="btn-quick-views-preset px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-[#002776] font-bold text-[11px] transition-all cursor-pointer" data-add="500">+500</button>
           </div>
         </div>
 
@@ -5688,7 +6039,7 @@ Sitemap: https://vocepodetudo.com/sitemap.xml</pre>
           <button type="button" id="btn-cancel-blog-views" class="px-3.5 py-2 rounded-xl border border-slate-300 font-bold text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer text-xs">
             Cancelar
           </button>
-          <button type="submit" id="btn-save-blog-views" class="px-4 py-2 rounded-xl bg-purple-700 hover:bg-purple-800 font-black text-white transition-all shadow-sm flex items-center gap-1.5 cursor-pointer text-xs">
+          <button type="submit" id="btn-save-blog-views" class="px-4 py-2 rounded-xl bg-[#002776] hover:bg-[#001a4e] font-black text-white transition-all shadow-sm flex items-center gap-1.5 cursor-pointer text-xs">
             <i data-lucide="check" class="w-3.5 h-3.5"></i>
             <span>Salvar Cliques</span>
           </button>
@@ -5700,9 +6051,14 @@ Sitemap: https://vocepodetudo.com/sitemap.xml</pre>
   <!-- Toast Notification Flutuante -->
   <div id="admin-toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none flex items-center gap-2 px-4 py-3 rounded-2xl shadow-2xl text-xs font-black text-white"></div>
 
-  <!-- SCRIPT CENTRAL DA ADMINISTRAÇÃO (com Cache-Busting v=4.38.0) -->
-  <script src="./src/data/courses.js?v=4.83.0"></script>
-  <script src="./src/admin.js?v=5.00.0"></script>
+  <!-- SCRIPT CENTRAL DA ADMINISTRAÇÃO (com Cache-Busting v=5.31.1) -->
+  <script defer src="./src/admin.js?v=5.31.1"></script>
+  <script defer src="./src/admin/blog.js?v=5.30.0"></script>
+  <script defer src="./src/admin/newsletter-push.js?v=5.24.0"></script>
+  <script defer src="./src/admin/operations-marketing.js?v=5.19.6"></script>
+  <script defer src="./src/admin/seo-panel.js?v=5.19.6"></script>
+  <script defer src="./src/admin/social-links.js?v=5.19.6"></script>
+  <script defer src="./src/admin/users.js?v=5.24.0"></script>
   <script>
     // Garantir que a área administrativa não seja afetada por Service Worker
     if ('serviceWorker' in navigator) {
@@ -5751,7 +6107,8 @@ Sitemap: https://vocepodetudo.com/sitemap.xml</pre>
         'tab-btn-quiz': 'section-quiz',
         'tab-btn-mediakit': 'section-mediakit',
         'tab-btn-social': 'section-social',
-        'tab-btn-system': 'section-system'
+        'tab-btn-system': 'section-system',
+        'tab-btn-users': 'section-users'
       };
       var targetId = tabMap[btn.id];
       if (!targetId) return;
@@ -5817,7 +6174,7 @@ Sitemap: https://vocepodetudo.com/sitemap.xml</pre>
     <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 animate-scale-up">
       <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
         <h3 class="text-sm font-black text-slate-900 flex items-center gap-2">
-          <i data-lucide="image" class="w-4 h-4 text-purple-600"></i>
+          <i data-lucide="image" class="w-4 h-4 text-blue-700"></i>
           <span id="modal-banner-title-text">Novo Banner Parceiro</span>
         </h3>
         <button type="button" id="btn-close-banner-modal" class="p-1 rounded-lg text-slate-400 hover:text-slate-600 cursor-pointer">
@@ -5829,24 +6186,24 @@ Sitemap: https://vocepodetudo.com/sitemap.xml</pre>
         <input type="hidden" id="banner-id" value="0">
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Título da Campanha</label>
-          <input type="text" id="banner-title" required placeholder="Ex: Bolsas de Estudo 2026" class="w-full px-3 py-2 rounded-xl text-xs bg-slate-50 border border-slate-300 font-bold text-slate-900 focus:outline-none focus:border-purple-600">
+          <input type="text" id="banner-title" required placeholder="Ex: Bolsas de Estudo 2026" class="w-full px-3 py-2 rounded-xl text-xs bg-slate-50 border border-slate-300 font-bold text-slate-900 focus:outline-none focus:border-[#002776]">
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Nome do Anunciante / Marca</label>
-          <input type="text" id="banner-advertiser" required placeholder="Ex: Faculdade Parceira" class="w-full px-3 py-2 rounded-xl text-xs bg-slate-50 border border-slate-300 font-bold text-slate-900 focus:outline-none focus:border-purple-600">
+          <input type="text" id="banner-advertiser" required placeholder="Ex: Faculdade Parceira" class="w-full px-3 py-2 rounded-xl text-xs bg-slate-50 border border-slate-300 font-bold text-slate-900 focus:outline-none focus:border-[#002776]">
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">URL da Imagem do Banner</label>
-          <input type="url" id="banner-image-url" required placeholder="https://... ou assets/..." class="w-full px-3 py-2 rounded-xl text-xs bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-purple-600">
+          <input type="url" id="banner-image-url" required placeholder="https://... ou assets/..." class="w-full px-3 py-2 rounded-xl text-xs bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-[#002776]">
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Link de Destino ao Clicar</label>
-          <input type="url" id="banner-target-url" required placeholder="https://parceiro.com.br/inscrição" class="w-full px-3 py-2 rounded-xl text-xs bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-purple-600">
+          <input type="url" id="banner-target-url" required placeholder="https://parceiro.com.br/inscrição" class="w-full px-3 py-2 rounded-xl text-xs bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-[#002776]">
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Posição</label>
-            <select id="banner-position" class="w-full px-3 py-2 rounded-xl text-xs bg-slate-50 border border-slate-300 font-bold text-slate-900 focus:outline-none focus:border-purple-600">
+            <select id="banner-position" class="w-full px-3 py-2 rounded-xl text-xs bg-slate-50 border border-slate-300 font-bold text-slate-900 focus:outline-none focus:border-[#002776]">
               <option value="home_top">Topo da Home</option>
               <option value="sidebar">Barra Lateral</option>
               <option value="footer">Rodapé</option>
@@ -5854,7 +6211,7 @@ Sitemap: https://vocepodetudo.com/sitemap.xml</pre>
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Status</label>
-            <select id="banner-status" class="w-full px-3 py-2 rounded-xl text-xs bg-slate-50 border border-slate-300 font-bold text-slate-900 focus:outline-none focus:border-purple-600">
+            <select id="banner-status" class="w-full px-3 py-2 rounded-xl text-xs bg-slate-50 border border-slate-300 font-bold text-slate-900 focus:outline-none focus:border-[#002776]">
               <option value="active">Ativo (Publicado)</option>
               <option value="paused">Pausado (Rascunho)</option>
             </select>
@@ -5873,7 +6230,7 @@ Sitemap: https://vocepodetudo.com/sitemap.xml</pre>
 
         <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
           <button type="button" id="btn-cancel-banner" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100 cursor-pointer">Cancelar</button>
-          <button type="submit" class="px-4 py-2 rounded-xl text-xs font-black bg-purple-700 text-white hover:bg-purple-800 cursor-pointer">Salvar Banner</button>
+          <button type="submit" class="px-4 py-2 rounded-xl text-xs font-black bg-[#002776] text-white hover:bg-[#001a4e] cursor-pointer">Salvar Banner</button>
         </div>
       </form>
     </div>

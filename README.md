@@ -2,7 +2,7 @@
 
 > **"Você Pode Tudo — Conhecimento ao seu alcance"**: O maior portal aberto e inclusivo de cursos online gratuitos e de alto impacto no Brasil.
 
-Integramos toda a base oficial do portal **[www.vocepodetudo.com](https://vocepodetudo.netlify.app)** combinada com os maiores programas de capacitação pública e corporativa do país, totalizando **155 cursos gratuitos**, **8 trilhas de aprendizagem guiadas**, **segurança criptográfica de ponta** e **máxima indexabilidade nos motores de busca**.
+Integramos toda a base oficial do portal **[www.vocepodetudo.com](https://vocepodetudo.netlify.app)** combinada com os maiores programas de capacitação pública e corporativa do país, totalizando **538 cursos gratuitos** (**527 com certificado gratuito**), **55 instituições parceiras**, **8 trilhas de aprendizagem guiadas**, **96 artigos publicados** no blog, **segurança criptográfica de ponta** e **máxima indexabilidade nos motores de busca**.
 
 ---
 
@@ -71,7 +71,7 @@ Para que o portal seja facilmente encontrado no Google, Bing, Yahoo e nas redes 
 4. **🛡️ Cibersegurança & Defesa Digital (120h):** Hackers do Bem, redes Cisco e segurança Microsoft.
 5. **🤖 Inteligência Artificial & Nuvem (60h):** Oracle ONE, IA Generativa Microsoft, AWS e Google Cloud.
 6. **💡 Empreendedorismo & Criação de Negócios (50h):** Modelo Canvas, finanças, MEI e vendas.
-7. **🏛️ Concursos Públicos & Carreiras de Estado (45h):** LGPD, Ética Pública (ENAP), Redação Oficial e Matemática Básica.
+7. **🏛️ Concursos Públicos & Carreiras de Estado (50h):** LGPD, Ética Pública (ENAP), Redação Oficial e Matemática Básica.
 8. **📄 Melhorar Meu Currículo & Imagem Profissional (20h):** Currículo para ATS, LinkedIn campeão, portfólio digital e networking.
 
 ---

@@ -41,27 +41,12 @@
   <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" content="#002776">
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              green: '#009B3A',
-              yellow: '#FFDF00',
-              blue: '#002776'
-            }
-          }
-        }
-      }
-    };
-  </script>
+  <!-- Tailwind CSS Pré-compilado (Performance Máxima) -->
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.21.5">
+  <link rel="stylesheet" href="/src/style.css?v=5.31.7">
 
   <!-- Lucide Icons -->
-  <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js"></script>
+  <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
   <!-- Schema.org WebApplication & HowTo -->
   <script type="application/ld+json">
@@ -107,7 +92,17 @@
   </script>
 
   <!-- Google AdSense Oficial -->
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9421145457118515" crossorigin="anonymous"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function(){var c=null;try{c=localStorage.getItem('vpt_lgpd_consent');}catch(e){}var g=(c==='all')?'granted':'denied';gtag('consent','default',{'ad_storage':g,'ad_user_data':g,'ad_personalization':g,'analytics_storage':g,'wait_for_update':500});})();
+  </script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9421145457118515" crossorigin="anonymous"></script>
+  <!-- Fonte Oficial Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col font-sans">
 
@@ -120,7 +115,7 @@
           <span>Voltar ao Você Pode Tudo</span>
         </a>
         <span class="text-white/40">|</span>
-        <a href="central-academica.html" class="inline-flex items-center gap-1 text-blue-200 hover:text-white font-bold transition-colors">
+        <a href="/central-academica" class="inline-flex items-center gap-1 text-blue-200 hover:text-white font-bold transition-colors">
           <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-[#ffdf00]"></i>
           <span>Central Acadêmica</span>
         </a>
@@ -151,11 +146,11 @@
 
       <!-- Ações do Topo -->
       <div class="flex items-center gap-2 flex-wrap">
-        <a href="assistente-curriculo-lattes.html" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-purple-50 text-purple-900 border border-purple-200 hover:bg-purple-100 transition-colors">
-          <i data-lucide="award" class="w-4 h-4 text-purple-700"></i>
+        <a href="/assistente-curriculo-lattes" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-blue-50 text-[#002776] border border-blue-200 hover:bg-blue-100 transition-colors">
+          <i data-lucide="award" class="w-4 h-4 text-[#002776]"></i>
           <span>Criar Currículo Lattes</span>
         </a>
-        <a href="curriculo.html" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition-colors">
+        <a href="/curriculo" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition-colors">
           <i data-lucide="file-text" class="w-4 h-4 text-[#002776]"></i>
           <span>Currículo Profissional (ATS)</span>
         </a>
@@ -495,7 +490,7 @@
           type="button" 
           onclick="addCurrentToList()"
           id="btn-add-to-list"
-          class="w-full py-2.5 px-4 rounded-xl bg-purple-900 hover:bg-purple-950 text-white font-bold text-xs transition-all flex items-center justify-center gap-2 cursor-pointer shadow-sm"
+          class="w-full py-2.5 px-4 rounded-xl bg-[#002776] hover:bg-[#001a4e] text-white font-bold text-xs transition-all flex items-center justify-center gap-2 cursor-pointer shadow-sm"
         >
           <i data-lucide="plus-circle" class="w-4 h-4 text-[#ffdf00]"></i>
           <span>Adicionar à Lista de Referências do meu Trabalho</span>
@@ -507,10 +502,10 @@
       <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
         <div class="flex items-center justify-between pb-3 border-b border-slate-100">
           <div class="flex items-center gap-2">
-            <i data-lucide="list-checks" class="w-4 h-4 text-purple-700"></i>
+            <i data-lucide="list-checks" class="w-4 h-4 text-[#002776]"></i>
             <h2 class="text-sm font-black text-slate-900">Minha Lista do Trabalho</h2>
           </div>
-          <span id="saved-count-badge" class="text-xs font-bold px-2 py-0.5 rounded-full bg-purple-50 text-purple-900 border border-purple-200">
+          <span id="saved-count-badge" class="text-xs font-bold px-2 py-0.5 rounded-full bg-blue-50 text-[#002776] border border-blue-200">
             0 referências
           </span>
         </div>
@@ -547,14 +542,14 @@
       </div>
 
       <!-- Card Promocional para Cursos de Escrita Científica -->
-      <div class="bg-gradient-to-br from-purple-900 to-[#002776] rounded-3xl p-5 text-white shadow-md">
+      <div class="bg-gradient-to-br from-[#001a4e] to-[#002776] rounded-3xl p-5 text-white shadow-md">
         <div class="flex items-center gap-2 text-xs font-bold text-[#ffdf00] mb-1">
           <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
           <span>Potencialize seu TCC e Artigos</span>
         </div>
         <h3 class="text-base font-black leading-snug mb-1">Cursos Gratuitos de Metodologia e Escrita</h3>
         <p class="text-xs text-blue-100 mb-3">Aprenda a estruturar pesquisas acadêmicas, artigos e monografias com certificados válidos para horas complementares.</p>
-        <a href="index.html#catalogo" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#ffcc29] hover:bg-amber-300 text-slate-950 font-black text-xs transition-all">
+        <a href="/#catalogo" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#ffcc29] hover:bg-amber-300 text-slate-950 font-black text-xs transition-all">
           <span>Ver Cursos Gratuitos com Certificado</span>
           <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
         </a>
@@ -584,9 +579,24 @@
           <p class="text-xs text-slate-600">O título principal do livro ou documento fica em <strong>negrito</strong> (ou itálico). O subtítulo, se houver, permanece sem destaque.</p>
         </div>
         <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs">
-          <div class="w-8 h-8 rounded-xl bg-purple-50 text-purple-900 flex items-center justify-center font-black text-sm mb-3">3</div>
+          <div class="w-8 h-8 rounded-xl bg-blue-50 text-[#002776] flex items-center justify-center font-black text-sm mb-3">3</div>
           <h3 class="font-bold text-sm text-slate-900 mb-1">Ordem Alfabética</h3>
           <p class="text-xs text-slate-600">Ao final do trabalho acadêmico, as referências devem ser alinhadas à esquerda e ordenadas alfabeticamente pelo primeiro sobrenome.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">
+        <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-2.5">
+          <h3 class="font-black text-base text-slate-900">Diferença entre Citação Direta, Indireta e Referência</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Na norma <strong>ABNT NBR 10520</strong>, a citação aparece no corpo do texto do seu TCC, artigo ou monografia, indicando o sobrenome do autor e o ano de publicação (como <code>(SILVA, 2025)</code>). Já a referência completa, padronizada pela <strong>NBR 6023:2018</strong>, vai na lista final do trabalho com todos os dados de edição, editora, cidade ou link de acesso.
+          </p>
+        </div>
+        <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-2.5">
+          <h3 class="font-black text-base text-slate-900">Boas Práticas para Sites, Artigos e PDFs Online</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Ao citar páginas da internet, inclua sempre o endereço eletrônico completo precedido de <code>Disponível em:</code> e a data exata da consulta em <code>Acesso em:</code> (ex.: <code>6 dez. 2026</code>). Para organizar sua trajetória acadêmica, explore também nosso <a href="/assistente-curriculo-lattes" class="text-[#00702a] font-bold underline">Assistente de Currículo Lattes</a> e a <a href="/central-academica" class="text-[#00702a] font-bold underline">Central Acadêmica</a>.
+          </p>
         </div>
       </div>
     </div>
@@ -606,12 +616,12 @@
       </div>
 
       <div class="flex flex-wrap items-center justify-center gap-4 text-[11px] text-slate-400">
-        <a href="central-academica.html" class="hover:text-white transition-colors">Central Acadêmica</a>
-        <a href="assistente-curriculo-lattes.html" class="hover:text-white transition-colors">Currículo Lattes</a>
-        <a href="curriculo.html" class="hover:text-white transition-colors">Gerador de Currículo</a>
-        <a href="politica-privacidade.html" class="hover:text-white transition-colors">Privacidade</a>
-        <a href="termos-de-uso.html" class="hover:text-white transition-colors">Termos de Uso</a>
-        <a href="contato.html" class="hover:text-white transition-colors">Contato</a>
+        <a href="/central-academica" class="hover:text-white transition-colors">Central Acadêmica</a>
+        <a href="/assistente-curriculo-lattes" class="hover:text-white transition-colors">Currículo Lattes</a>
+        <a href="/curriculo" class="hover:text-white transition-colors">Gerador de Currículo</a>
+        <a href="/politica-privacidade" class="hover:text-white transition-colors">Privacidade</a>
+        <a href="/termos-de-uso" class="hover:text-white transition-colors">Termos de Uso</a>
+        <a href="/contato" class="hover:text-white transition-colors">Contato</a>
       </div>
     </div>
     <div class="max-w-7xl mx-auto mt-6 pt-4 border-t border-slate-800/60 text-center text-[10px] text-slate-500">
@@ -1004,17 +1014,9 @@
     generateReference();
   </script>
 
-  <!-- VLibras Widget Oficial -->
-  <div vw class="enabled">
-    <div vw-access-button class="active"></div>
-    <div vw-plugin-wrapper>
-      <div class="vw-plugin-top-wrapper"></div>
-    </div>
-  </div>
-  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
-  <script>
-    new window.VLibras.Widget('https://vlibras.gov.br/app');
-  </script>
+  <!-- VLibras Widget Oficial (Componente Único) -->
+  <script defer src="/src/vlibras.js?v=5.39.6"></script>
 
+  <script src="/src/cookie-banner.js?v=5.21.0"></script>
 </body>
 </html>

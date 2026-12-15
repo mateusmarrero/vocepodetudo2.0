@@ -8,10 +8,10 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/config.php';
 
-// Autenticação Obrigatória de Administrador
-$auth = requireAdmin(true);
-
+// Autenticação Obrigatória com Permissão de Sistema / Backup
 $action = $_GET['action'] ?? 'status';
+$needsBackupPerm = in_array($action, ['dump_mysql', 'dump_json', 'export_json', 'clear_cache'], true);
+$auth = requireAdminPermission('system', $needsBackupPerm ? 'backup' : 'view');
 
 // -------------------------------------------------------------
 // 1. GERAR E BAIXAR DUMP MYSQL (.SQL)
@@ -78,7 +78,8 @@ if ($action === 'dump_mysql') {
                 echo "-- Tabela `$table` está vazia.\n\n";
             }
         } catch (\Throwable $eTable) {
-            echo "-- Erro ao exportar tabela `$table`: " . $eTable->getMessage() . "\n\n";
+            error_log('[backup] Erro ao exportar tabela ' . $table . ': ' . $eTable->getMessage());
+            echo "-- Erro interno ao exportar tabela `$table`.\n\n";
         }
     }
 
@@ -109,18 +110,39 @@ if ($action === 'dump_json') {
                 $check = $pdo->query("SHOW TABLES LIKE '$t'");
                 if ($check && $check->rowCount() > 0) {
                     $stmt = $pdo->query("SELECT * FROM `$t`");
-                    $dump['tables'][$t] = $stmt->fetchAll(PDO::FETCH_ASSOC);
+                    $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
+                    if ($t === 'admin_users' || $t === 'students') {
+                        foreach ($rows as &$sanRow) {
+                            unset($sanRow['password_hash'], $sanRow['totp_secret']);
+                        }
+                        unset($sanRow);
+                    }
+                    $dump['tables'][$t] = $rows;
                 }
             } catch (\Throwable $e) {}
         }
     }
 
-    // Incluir caches JSON no dump
+    // Incluir caches JSON no dump (excluindo arquivos de rate limit e segredos)
     $jsonFiles = glob(__DIR__ . '/cache_*.json') ?: [];
     $dump['json_caches'] = [];
     foreach ($jsonFiles as $jf) {
         $bname = basename($jf);
-        $dump['json_caches'][$bname] = json_decode(@file_get_contents($jf) ?: 'null', true);
+        if (in_array($bname, ['cache_ratelimit.json', 'cache_auth_ratelimit.json'], true)) {
+            continue;
+        }
+        $decodedCache = json_decode(@file_get_contents($jf) ?: 'null', true);
+        if ($bname === 'cache_students.json' && is_array($decodedCache) && isset($decodedCache['students']) && is_array($decodedCache['students'])) {
+            foreach ($decodedCache['students'] as &$stRow) {
+                unset($stRow['password_hash']);
+            }
+            unset($stRow);
+        }
+        $dump['json_caches'][$bname] = $decodedCache;
+    }
+
+    if (function_exists('vptRecordAuditLog')) {
+        vptRecordAuditLog($auth['user'] ?? ($auth['username'] ?? 'admin'), 'backup_dump_json', ['tables' => count($dump['tables'])]);
     }
 
     $filename = 'backup_vocepodetudo_json_' . date('Ymd_His') . '.json';

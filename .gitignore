@@ -31,3 +31,18 @@ android_native_app/
 *.apk
 
 assets/reels/*.mp4
+
+# Segredos, configurações locais e caches com dados sensíveis/PII
+api/secrets.php
+api/config_social.json
+api/cache_social_history.json
+api/cache_students.json
+api/cache_contacts.json
+api/cache_ratelimit.json
+api/cache_auth_ratelimit.json
+api/cache_generated_resumes.json
+api/cache_newsletter.json
+api/cache_push_subscriptions.json
+api/cache_audit_logs.json
+api/cache_reviews_list.json
+api/cache_lgpd_audit.json

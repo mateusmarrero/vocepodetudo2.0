@@ -13,18 +13,7 @@
     SESSION_MAX_AGE_MS: 2 * 60 * 60 * 1000 // 2 horas de inatividade máxima
   };
 
-  // Funções Utilitárias de Segurança (Hashing, Anti-XSS e Sanitização)
-  async function hashPassword(plainText) {
-    if (!window.crypto || !window.crypto.subtle) {
-      return plainText;
-    }
-    const encoder = new TextEncoder();
-    const data = encoder.encode(plainText);
-    const hashBuffer = await crypto.subtle.digest('SHA-256', data);
-    const hashArray = Array.from(new Uint8Array(hashBuffer));
-    return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
-  }
-
+  // Funções Utilitárias de Segurança (Anti-XSS e Sanitização)
   // Prevenção de XSS: Escapa caracteres perigosos antes de injetar no HTML
   function escapeHTML(str) {
     if (str === null || str === undefined) return '';
@@ -310,12 +299,51 @@
         }
       }
 
+      const CATEGORY_ALIASES = {
+        'administracao': 'gestao',
+        'administração': 'gestao',
+        'ti': 'tecnologia',
+        'profissionalização': 'profissionalizacao',
+        'educação': 'educacao',
+        'saúde': 'saude',
+        'finanças': 'financas',
+        'gestão': 'gestao',
+        'agronegócio': 'agro',
+        'negócios': 'negocios'
+      };
+      function normalizeCourseCategorySlug(cat) {
+        const key = String(cat || '').trim().toLowerCase();
+        return CATEGORY_ALIASES[key] || key;
+      }
+      function normalizeCourseRecord(c) {
+        if (!c || typeof c !== 'object') return c;
+        const normCat = normalizeCourseCategorySlug(c.category || 'tecnologia');
+        return normCat === c.category ? c : { ...c, category: normCat };
+      }
+
       const initialData = (window.PORTAL_DATA && window.PORTAL_DATA.courses) || [];
-      state.allCourses = [...customCourses, ...initialData];
+      state.allCourses = [...customCourses, ...initialData].map(normalizeCourseRecord);
     } catch (e) {
       console.error('Erro ao ler LocalStorage:', e);
       state.allCourses = (window.PORTAL_DATA && window.PORTAL_DATA.courses) || [];
     }
+  }
+
+  function normalizeCategoryFilterSlug(catId) {
+    const key = String(catId || 'all').trim().toLowerCase();
+    const aliases = {
+      'administracao': 'gestao',
+      'administração': 'gestao',
+      'ti': 'tecnologia',
+      'profissionalização': 'profissionalizacao',
+      'educação': 'educacao',
+      'saúde': 'saude',
+      'finanças': 'financas',
+      'gestão': 'gestao',
+      'agronegócio': 'agro',
+      'negócios': 'negocios'
+    };
+    return aliases[key] || key || 'all';
   }
 
   // Sincronizar catálogo diretamente com o banco de dados MySQL do servidor
@@ -325,29 +353,39 @@
       if (response.ok) {
         const data = await response.json();
         if (data && data.courses && Array.isArray(data.courses) && data.courses.length > 0) {
-          // Blindagem: Garante que os 155 cursos oficiais nunca sumam da tela
-          if (data.courses.length >= state.allCourses.length) {
-            state.allCourses = data.courses;
-          } else {
-            const serverMap = new Map(data.courses.map(c => [c.id, c]));
-            const merged = state.allCourses.map(c => serverMap.get(c.id) || c);
-            for (const sc of data.courses) {
-              if (!state.allCourses.some(c => c.id === sc.id)) {
-                merged.push(sc);
-              }
-            }
-            state.allCourses = merged;
+          const normalizedServerCourses = data.courses.map(c => {
+            if (!c || typeof c !== 'object') return c;
+            const normCat = normalizeCategoryFilterSlug(c.category || 'tecnologia');
+            return normCat === c.category ? c : { ...c, category: normCat };
+          });
+          // Só re-renderiza se o catálogo do servidor realmente trouxe novidades/alterações
+          const prevSig = state.allCourses.length + ':' + (state.allCourses[0]?.id || '') + ':' + (state.allCourses[state.allCourses.length - 1]?.id || '');
+          const nextCourses = (normalizedServerCourses.length >= state.allCourses.length)
+            ? normalizedServerCourses
+            : (() => {
+                const serverMap = new Map(normalizedServerCourses.map(c => [c.id, c]));
+                const merged = state.allCourses.map(c => serverMap.get(c.id) || c);
+                for (const sc of normalizedServerCourses) {
+                  if (!state.allCourses.some(c => c.id === sc.id)) {
+                    merged.push(sc);
+                  }
+                }
+                return merged;
+              })();
+          const nextSig = nextCourses.length + ':' + (nextCourses[0]?.id || '') + ':' + (nextCourses[nextCourses.length - 1]?.id || '');
+          state.allCourses = nextCourses;
+          if (prevSig !== nextSig) {
+            renderCourses();
+            renderTracksRoadmap();
+            renderCategories();
+            renderProviderOptions();
+            updateHeaderStats();
           }
-          renderCourses();
-          renderTracksRoadmap();
-          renderCategories();
-          renderProviderOptions();
-          updateHeaderStats();
           console.log(`[Você Pode Tudo] Catálogo sincronizado com sucesso: ${state.allCourses.length} cursos ativos.`);
         }
       }
     } catch (err) {
-      // Se a API estiver offline ou em ambiente sem PHP, os 155 cursos locais oficiais permanecem 100% ativos
+      // Se a API estiver offline ou em ambiente sem PHP, os cursos locais oficiais permanecem 100% ativos
       console.info('[Você Pode Tudo] Utilizando catálogo oficial completo de contingência.', err);
     }
   }
@@ -406,7 +444,7 @@
         adminBtn.className = 'inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold text-slate-600 hover:text-[#002776] bg-slate-100 hover:bg-slate-200 border border-slate-200 transition-all cursor-pointer shadow-sm';
         adminBtn.title = 'Abrir Painel de Administração em Janela Separada';
       }
-      if (window.lucide) window.lucide.createIcons();
+      if (window.lucide) window.lucide.createIcons({ root: adminBtn });
     }
   }
 
@@ -450,8 +488,91 @@
     }
   }
 
+  let institutionLookupCache = null;
+  function getInstitutionLookup() {
+    if (institutionLookupCache) return institutionLookupCache;
+    const byId = new Map();
+    const byName = new Map();
+    const instList = (window.PORTAL_DATA && Array.isArray(window.PORTAL_DATA.institutions))
+      ? window.PORTAL_DATA.institutions
+      : [];
+    instList.forEach(inst => {
+      if (!inst || !inst.name) return;
+      if (inst.id) byId.set(String(inst.id), inst.name);
+      byName.set(normalizeSearchText(inst.name).trim(), inst.name);
+      if (Array.isArray(inst.aliases)) {
+        inst.aliases.forEach(al => {
+          const k = normalizeSearchText(al).trim();
+          if (k) byName.set(k, inst.name);
+        });
+      }
+    });
+    if (instList.length > 0) {
+      institutionLookupCache = { byId, byName };
+    }
+    return { byId, byName };
+  }
+
+  function getCanonicalInstitutionName(course) {
+    if (!course) return '';
+    const { byId, byName } = getInstitutionLookup();
+    if (course.institutionId && byId.has(String(course.institutionId))) {
+      return byId.get(String(course.institutionId));
+    }
+    const rawProvider = String(course.provider || '').trim();
+    if (!rawProvider) return '';
+    const mapped = byName.get(normalizeSearchText(rawProvider).trim());
+    return mapped || rawProvider;
+  }
+
+  function normalizeSearchText(str) {
+    return String(str || '')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase();
+  }
+
+  function scoreCourseSearchMatch(course, tokens) {
+    const titleNorm = normalizeSearchText(course.title);
+    const providerNorm = normalizeSearchText(`${course.provider || ''} ${course.providerTag || ''}`);
+    const catNorm = normalizeSearchText(`${course.categoryName || ''} ${course.category || ''}`);
+    const tagsNorm = normalizeSearchText(Array.isArray(course.tags) ? course.tags.join(' ') : (course.tags || ''));
+    const combined = `${titleNorm} ${providerNorm} ${catNorm} ${tagsNorm}`;
+    const words = combined.split(/[^a-z0-9]+/).filter(Boolean);
+
+    let score = 0;
+    for (const tk of tokens) {
+      const inWords = words.some(w => w.startsWith(tk));
+      const inExactLong = tk.length >= 4 && combined.includes(tk);
+      if (!inWords && !inExactLong) {
+        return -1;
+      }
+      if (titleNorm.split(/[^a-z0-9]+/).some(w => w.startsWith(tk))) {
+        score += 10;
+      } else if (providerNorm.split(/[^a-z0-9]+/).some(w => w.startsWith(tk))) {
+        score += 6;
+      } else {
+        score += 3;
+      }
+    }
+    return score;
+  }
+
+  function getCourseCertStatus(course) {
+    if (!course) return 'none';
+    if (course.certificateStatus === 'free' || course.certificateStatus === 'paid_optional' || course.certificateStatus === 'none') {
+      return course.certificateStatus;
+    }
+    if (course.hasFreeCertificate) return 'free';
+    return String(course.certificateNote || '').toLowerCase().includes('opcional') ? 'paid_optional' : 'none';
+  }
+
   // Mecanismo de Busca e Filtros
   function getFilteredCourses() {
+    const queryRaw = state.searchQuery.trim();
+    const searchTokens = queryRaw ? normalizeSearchText(queryRaw).split(/\s+/).filter(Boolean) : [];
+    const scoreMap = new Map();
+
     return state.allCourses.filter(course => {
       if (state.viewMode === 'favorites' && !state.favorites.has(course.id)) {
         return false;
@@ -459,13 +580,17 @@
       if (state.activeCategory !== 'all' && course.category !== state.activeCategory) {
         return false;
       }
-      if (state.selectedProvider !== 'Todos' && course.provider !== state.selectedProvider) {
+      if (state.selectedProvider !== 'Todos' && getCanonicalInstitutionName(course) !== state.selectedProvider) {
         return false;
       }
-      if (state.certificateFilter === 'free-only' && !course.hasFreeCertificate) {
+      const certStatus = getCourseCertStatus(course);
+      if (state.certificateFilter === 'free-only' && certStatus !== 'free') {
         return false;
       }
-      if (state.certificateFilter === 'audited' && course.hasFreeCertificate) {
+      if (state.certificateFilter === 'paid-optional' && certStatus !== 'paid_optional') {
+        return false;
+      }
+      if (state.certificateFilter === 'audited' && certStatus !== 'none') {
         return false;
       }
       if (state.workloadFilter === 'short' && course.workloadHours > 15) return false;
@@ -480,17 +605,18 @@
         }
       }
 
-      if (state.searchQuery.trim() !== '') {
-        const query = state.searchQuery.toLowerCase().trim();
-        const inTitle = (course.title || '').toLowerCase().includes(query);
-        const inDesc = (course.description || '').toLowerCase().includes(query);
-        const inProvider = (course.provider || '').toLowerCase().includes(query);
-        const inTags = course.tags && course.tags.some(t => (t || '').toLowerCase().includes(query));
-        if (!inTitle && !inDesc && !inProvider && !inTags) return false;
+      if (searchTokens.length > 0) {
+        const sc = scoreCourseSearchMatch(course, searchTokens);
+        if (sc < 0) return false;
+        scoreMap.set(course.id, sc);
       }
 
       return true;
     }).sort((a, b) => {
+      if (searchTokens.length > 0) {
+        const diff = (scoreMap.get(b.id) || 0) - (scoreMap.get(a.id) || 0);
+        if (diff !== 0) return diff;
+      }
       if (state.selectedTrack) {
         const track = (window.PORTAL_DATA && window.PORTAL_DATA.tracks || []).find(t => t.id === state.selectedTrack);
         if (track && track.courses) {
@@ -683,7 +809,7 @@
               </div>
               <div class="flex items-center gap-2">
                 <span class="text-xs font-black px-2.5 py-1 rounded-full bg-emerald-100 text-[#00702a] border border-emerald-300 uppercase">
-                  ${escapeHTML(track.badge || 'Trilha Oficial')}
+                  ${escapeHTML(track.badge || 'Trilha Curada')}
                 </span>
                 <span class="text-xs font-black px-2.5 py-1 rounded-full bg-blue-50 text-[#002776] border border-blue-200">
                   ⏱ ${escapeHTML(track.duration || '40h')}
@@ -791,16 +917,35 @@
   // Renderizar Categorias
   function renderCategories() {
     const container = document.getElementById('categories-container');
-    const categoriesList = (window.PORTAL_DATA && Array.isArray(window.PORTAL_DATA.categories)) ? window.PORTAL_DATA.categories : [];
-    if (!container || categoriesList.length === 0) return;
+    const baseCategories = (window.PORTAL_DATA && Array.isArray(window.PORTAL_DATA.categories))
+      ? [...window.PORTAL_DATA.categories]
+      : [{ id: 'all', name: 'Todos os Cursos', icon: 'sparkles' }];
+    if (!container) return;
 
-    container.innerHTML = categoriesList.map(cat => {
+    const knownIds = new Set(baseCategories.map(c => c.id));
+    state.allCourses.forEach(course => {
+      const catId = normalizeCategoryFilterSlug(course && course.category);
+      if (catId && !knownIds.has(catId)) {
+        knownIds.add(catId);
+        baseCategories.push({
+          id: catId,
+          name: (course && course.categoryName) || catId.charAt(0).toUpperCase() + catId.slice(1),
+          icon: 'book-open'
+        });
+      }
+    });
+
+    if (baseCategories.length === 0) return;
+
+    const prevScrollLeft = container.scrollLeft;
+
+    container.innerHTML = baseCategories.map(cat => {
       const isActive = state.activeCategory === cat.id;
       return `
         <button 
           data-category-id="${escapeHTML(cat.id)}"
           aria-pressed="${isActive}"
-          class="category-btn flex items-center gap-2 px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition-all border ${
+          class="category-btn snap-start flex items-center gap-2 px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition-all border ${
             isActive 
               ? 'bg-[#009639] border-[#009639] text-white shadow-md shadow-emerald-700/20' 
               : 'bg-white border-slate-300 text-slate-700 hover:border-[#009639] hover:text-[#009639] hover:bg-emerald-50/50'
@@ -812,14 +957,22 @@
       `;
     }).join('');
 
+    container.scrollLeft = prevScrollLeft;
+
     container.querySelectorAll('.category-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        state.activeCategory = btn.getAttribute('data-category-id');
+        const selectedId = btn.getAttribute('data-category-id');
+        state.activeCategory = selectedId;
         if (state.viewMode !== 'catalog') {
           state.viewMode = 'catalog';
           updateViewModeButtons();
         }
         renderCategories();
+        const activeBtn = container.querySelector(`[data-category-id="${CSS.escape(selectedId)}"]`);
+        if (activeBtn && typeof activeBtn.scrollIntoView === 'function') {
+          const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          activeBtn.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', inline: 'nearest', block: 'nearest' });
+        }
         renderCourses();
       });
     });
@@ -827,21 +980,31 @@
     if (window.lucide) window.lucide.createIcons({ root: container });
   }
 
-  // Renderizar opções de instituições
+  // Renderizar opções de instituições canônicas
   function renderProviderOptions() {
     const select = document.getElementById('provider-select');
-    const providersList = (window.PORTAL_DATA && Array.isArray(window.PORTAL_DATA.providers)) ? window.PORTAL_DATA.providers : ['Todos'];
     if (!select) return;
 
-    select.innerHTML = providersList.map(p => `
+    const dynamicProviders = state.allCourses.length > 0
+      ? [
+          'Todos',
+          ...Array.from(new Set(state.allCourses.map(c => getCanonicalInstitutionName(c)).filter(Boolean)))
+            .sort((a, b) => a.localeCompare(b, 'pt-BR'))
+        ]
+      : ((window.PORTAL_DATA && Array.isArray(window.PORTAL_DATA.providers)) ? window.PORTAL_DATA.providers : ['Todos']);
+
+    select.innerHTML = dynamicProviders.map(p => `
       <option value="${escapeHTML(p)}">${escapeHTML(p)}</option>
     `).join('');
 
-    select.value = state.selectedProvider;
-    select.addEventListener('change', (e) => {
-      state.selectedProvider = e.target.value;
-      renderCourses();
-    });
+    select.value = dynamicProviders.includes(state.selectedProvider) ? state.selectedProvider : 'Todos';
+    if (!select.dataset.bound) {
+      select.dataset.bound = '1';
+      select.addEventListener('change', (e) => {
+        state.selectedProvider = e.target.value;
+        renderCourses();
+      });
+    }
   }
 
   // Espaços publicitários desativados temporariamente conforme solicitação do usuário.
@@ -859,7 +1022,7 @@
     if (providerEl) providerEl.textContent = provider;
     if (inputUrl) inputUrl.value = url;
 
-    const shareText = customShareText || `Olha esse curso 100% gratuito que encontrei no Você Pode Tudo: "${title}" (${provider}). Acesse o link oficial: ${url}`;
+    const shareText = customShareText || `Olha esse curso com aulas gratuitas que encontrei no Você Pode Tudo: "${title}" (${provider}). Acesse: ${url}`;
     const encodedText = encodeURIComponent(shareText);
     const encodedUrl = encodeURIComponent(url);
 
@@ -906,7 +1069,7 @@
   function getCourseIconInfo(course) {
     const iconThemes = {
       'code-2': { bg: 'bg-emerald-50', border: 'border-emerald-200', text: 'text-[#009B3A]' },
-      'brain-circuit': { bg: 'bg-purple-50', border: 'border-purple-200', text: 'text-purple-700' },
+      'brain-circuit': { bg: 'bg-blue-50', border: 'border-blue-200', text: 'text-[#002776]' },
       'trending-up': { bg: 'bg-amber-50', border: 'border-amber-200', text: 'text-amber-700' },
       'heart-pulse': { bg: 'bg-rose-50', border: 'border-rose-200', text: 'text-rose-600' },
       'shield-check': { bg: 'bg-indigo-50', border: 'border-indigo-200', text: 'text-indigo-700' },
@@ -1139,9 +1302,10 @@
   }
 
   // Gerador de HTML de Card de Curso com Tamanho Otimizado e Expansão Dinâmica
-  function createCourseCardHtml(course) {
+  function createCourseCardHtml(course, staggerIndex = 0) {
     const isFav = state.favorites.has(course.id);
     const isExpanded = state.expandedCourses && state.expandedCourses.has(course.id);
+    const clampedStagger = Math.min(Math.max(0, Number(staggerIndex) || 0), 5);
     const iconInfo = getCourseIconInfo(course);
     const safeTitle = escapeHTML(course.title);
     const safeDesc = escapeHTML(course.description);
@@ -1151,15 +1315,21 @@
     const coursePageUrl = `/curso/${encodeURIComponent(course.id)}`;
     const courseCoverImg = escapeHTML(course.imageUrl || 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=600&q=80');
     
-    const certBadge = course.hasFreeCertificate 
+    const certStatus = getCourseCertStatus(course);
+    const certBadge = certStatus === 'free'
       ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-[#00702a] border border-emerald-300">
            <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
-           Certificado 100% Grátis
+           Certificado Gratuito
          </span>`
-      : `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-900 border border-amber-300">
-           <i data-lucide="info" class="w-3.5 h-3.5"></i>
-           ${escapeHTML(course.certificateNote || 'Modo Ouvinte')}
-         </span>`;
+      : certStatus === 'paid_optional'
+        ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-900 border border-amber-300">
+             <i data-lucide="info" class="w-3.5 h-3.5"></i>
+             Aulas Grátis • Cert. Pago
+           </span>`
+        : `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-800 border border-slate-300">
+             <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+             Sem Certificado (Ouvinte)
+           </span>`;
 
     const tagsHtml = (course.tags || []).slice(0, 2).map(tag => `
       <span class="inline-block px-2 py-0.5 rounded-md text-[10px] font-semibold bg-slate-100 text-slate-700 border border-slate-200">
@@ -1168,7 +1338,8 @@
     `).join('');
 
     const deepLinkUrl = `https://vocepodetudo.com/?curso=${encodeURIComponent(course.id)}`;
-    const shareMsg = `Olha esse curso 100% gratuito que encontrei no Você Pode Tudo: "${safeTitle}" (${safeProvider}) com ${course.workloadHours}h de aula e certificado grátis! Acesse: ${deepLinkUrl}`;
+    const shareCertPart = certStatus === 'free' ? ' e certificado grátis' : '';
+    const shareMsg = `Olha esse curso gratuito que encontrei no Você Pode Tudo: "${safeTitle}" (${safeProvider}) com ${course.workloadHours}h${shareCertPart}! Acesse: ${deepLinkUrl}`;
     const directWhatsappUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareMsg)}`;
 
     let expandedDetailsInnerHtml = '';
@@ -1188,7 +1359,8 @@
 
     return `
       <article 
-        class="course-card animate-fade-in-up flex flex-col justify-between bg-white border-2 border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-sm hover:shadow-xl hover:border-[#009639] hover:-translate-y-1 transition-all duration-200 relative group cursor-pointer ${isExpanded ? 'is-expanded' : ''}" 
+        class="course-card animate-fade-in-up flex flex-col justify-between bg-white dark:bg-slate-800/95 border border-slate-200/90 dark:border-slate-700/80 rounded-2xl p-4 sm:p-5 shadow-xs hover:shadow-xl hover:border-[#009639] hover:-translate-y-1 transition-all duration-200 relative group cursor-pointer ${isExpanded ? 'is-expanded' : ''}" 
+        style="--stagger-index: ${clampedStagger};"
         aria-label="${safeTitle}"
         data-course-id="${escapeHTML(course.id)}"
         tabindex="0"
@@ -1204,7 +1376,7 @@
               decoding="async" 
               width="600" 
               height="338" 
-              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" 
+              class="w-full h-full object-cover transition-transform duration-200 group-hover:scale-105" 
               onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=600&q=80';"
             >
             <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity"></div>
@@ -1214,7 +1386,7 @@
               </span>
             </div>
             <div class="absolute bottom-2.5 right-2.5">
-              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-900/80 backdrop-blur-xs text-white shadow-xs">
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-900/80 backdrop-blur-xs text-white shadow-xs tabular-nums">
                 <i data-lucide="clock" class="w-3 h-3 text-emerald-400"></i>
                 ${course.workloadHours}h
               </span>
@@ -1224,7 +1396,7 @@
           <div class="flex items-center justify-between gap-2 mb-2">
             <div class="flex items-center gap-2 min-w-0">
               <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider truncate">
-                ${escapeHTML(course.categoryName || course.category || 'Curso Oficial')}
+                ${escapeHTML(course.categoryName || course.category || 'Curso Gratuito')}
               </span>
             </div>
             
@@ -1234,7 +1406,7 @@
                 data-speak-provider="${safeProvider}"
                 data-speak-workload="${course.workloadHours}"
                 data-speak-desc="${safeDesc}"
-                class="speak-course-btn p-1.5 rounded-lg text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 transition-colors"
+                class="speak-course-btn min-w-[36px] min-h-[36px] inline-flex items-center justify-center p-2 rounded-lg text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 transition-colors"
                 title="Ouvir em voz alta os dados deste curso"
                 aria-label="Ouvir descrição de ${safeTitle} em voz alta"
               >
@@ -1243,7 +1415,7 @@
 
               <button 
                 data-course-id="${escapeHTML(course.id)}"
-                class="fav-btn p-1.5 rounded-lg border transition-colors ${
+                class="fav-btn min-w-[36px] min-h-[36px] inline-flex items-center justify-center p-2 rounded-lg border transition-all active:scale-95 ${
                   isFav 
                     ? 'text-rose-600 bg-rose-50 border-rose-200' 
                     : 'text-slate-400 bg-slate-50 border-slate-200 hover:text-rose-600 hover:bg-rose-50'
@@ -1251,7 +1423,9 @@
                 title="${isFav ? 'Remover dos favoritos' : 'Salvar nos favoritos'}"
                 aria-label="${isFav ? 'Remover dos favoritos' : 'Salvar nos favoritos'}"
               >
-                <i data-lucide="heart" class="w-3.5 h-3.5 ${isFav ? 'fill-current' : ''}"></i>
+                <span class="fav-icon-wrap inline-flex items-center justify-center pointer-events-none">
+                  <i data-lucide="heart" class="w-3.5 h-3.5 ${isFav ? 'fill-current' : ''}"></i>
+                </span>
               </button>
             </div>
           </div>
@@ -1273,7 +1447,7 @@
         </div>
 
         <div>
-          <div class="flex flex-wrap items-center gap-2 mb-3 py-2 border-y border-slate-100 text-xs text-slate-700 font-semibold">
+          <div class="flex flex-wrap items-center gap-2 mb-3 py-2 border-y border-slate-100 text-xs text-slate-700 font-semibold tabular-nums">
             <span class="inline-flex items-center gap-1">
               <i data-lucide="clock" class="w-3.5 h-3.5 text-[#009639]"></i>
               ${course.workloadHours}h
@@ -1284,9 +1458,9 @@
               ${escapeHTML(course.level || 'Iniciante')}
             </span>
             <span class="text-slate-300">•</span>
-            <span class="inline-flex items-center gap-1 font-bold text-amber-700">
-              <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-500"></i>
-              ${course.rating ? course.rating.toFixed(1) : '4.9'}
+            <span class="inline-flex items-center gap-1 font-bold text-[#00702a]">
+              <i data-lucide="shield-check" class="w-3.5 h-3.5 text-[#009639]"></i>
+              ${(course.realReviewsCount && course.realReviewsCount > 0 && course.rating) ? (course.rating.toFixed(1) + ' (' + course.realReviewsCount + ')') : 'Verificado'}
             </span>
           </div>
 
@@ -1304,10 +1478,10 @@
             aria-expanded="${isExpanded ? 'true' : 'false'}"
             aria-controls="course-details-${escapeHTML(course.id)}"
             data-course-id="${escapeHTML(course.id)}"
-            title="Ver ementa completa, pré-requisitos, avaliação e certificação oficial"
+            title="Ver ementa, pré-requisitos e informações de certificação"
           >
             <span class="flex items-center gap-1.5 font-bold pointer-events-none">
-              <span>🔍</span>
+              <span class="inline-flex items-center justify-center"><i data-lucide="list-checks" class="w-3.5 h-3.5 text-[#009639]"></i></span>
               <span class="toggle-btn-label">${isExpanded ? 'Recolher Ementa e Detalhes' : 'Ver Ementa e Detalhes'}</span>
             </span>
             <i data-lucide="chevron-down" class="toggle-chevron w-4 h-4 text-slate-500 group-hover/toggle:text-slate-900 pointer-events-none transition-transform duration-300"></i>
@@ -1374,7 +1548,7 @@
                 data-course-title="${safeTitle}"
                 data-course-provider="${safeProvider}"
                 data-course-category="${escapeHTML(course.category || 'Geral')}"
-                aria-label="Ver página oficial com ementa e acesso ao curso ${safeTitle}"
+                aria-label="Ver página com ementa e acesso ao curso ${safeTitle}"
               >
                 <span>Acessar Página do Curso</span>
                 <i data-lucide="arrow-right" class="w-3 h-3 group-hover/cta:translate-x-0.5 transition-transform"></i>
@@ -1418,15 +1592,41 @@
         e.preventDefault();
         e.stopPropagation();
         const courseId = btn.getAttribute('data-course-id');
-        if (state.favorites.has(courseId)) {
-          state.favorites.delete(courseId);
-          showToast('Curso removido dos seus salvos!', 'info');
-        } else {
+        const nowFav = !state.favorites.has(courseId);
+        if (nowFav) {
           state.favorites.add(courseId);
           showToast('Curso salvo com sucesso nos seus favoritos!', 'success');
+        } else {
+          state.favorites.delete(courseId);
+          showToast('Curso removido dos seus salvos!', 'info');
         }
         saveFavorites();
-        renderCourses(false);
+
+        if (state.viewMode === 'favorites') {
+          renderCourses(false);
+          return;
+        }
+
+        const label = nowFav ? 'Remover dos favoritos' : 'Salvar nos favoritos';
+        btn.setAttribute('title', label);
+        btn.setAttribute('aria-label', label);
+        btn.classList.remove('text-rose-600', 'bg-rose-50', 'border-rose-200', 'text-slate-400', 'bg-slate-50', 'border-slate-200', 'hover:text-rose-600', 'hover:bg-rose-50');
+        if (nowFav) {
+          btn.classList.add('text-rose-600', 'bg-rose-50', 'border-rose-200');
+        } else {
+          btn.classList.add('text-slate-400', 'bg-slate-50', 'border-slate-200', 'hover:text-rose-600', 'hover:bg-rose-50');
+        }
+
+        const iconWrap = btn.querySelector('.fav-icon-wrap');
+        if (iconWrap) {
+          iconWrap.innerHTML = `<i data-lucide="heart" class="w-3.5 h-3.5 ${nowFav ? 'fill-current' : ''}"></i>`;
+          if (window.lucide) window.lucide.createIcons({ root: iconWrap });
+        }
+
+        btn.classList.remove('vpt-fav-pop');
+        void btn.offsetWidth;
+        btn.classList.add('vpt-fav-pop');
+        setTimeout(() => btn.classList.remove('vpt-fav-pop'), 240);
       });
     });
 
@@ -1601,6 +1801,31 @@
   }
 
   // Carregar mais cursos suavemente quando o usuário atinge o final da visualização
+  function createCourseSkeletonHtml(count = 3) {
+    const cardHtml = `
+      <article data-skeleton-card="true" aria-hidden="true" class="flex flex-col justify-between bg-white dark:bg-slate-800/95 border border-slate-200/90 dark:border-slate-700/80 rounded-2xl p-4 sm:p-5 shadow-xs">
+        <div>
+          <div class="w-full aspect-video rounded-xl vpt-skeleton-shimmer mb-3.5"></div>
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <div class="h-3 w-24 rounded vpt-skeleton-shimmer"></div>
+            <div class="flex items-center gap-1.5">
+              <div class="w-9 h-9 rounded-lg vpt-skeleton-shimmer"></div>
+              <div class="w-9 h-9 rounded-lg vpt-skeleton-shimmer"></div>
+            </div>
+          </div>
+          <div class="h-4 w-11/12 rounded vpt-skeleton-shimmer mb-2"></div>
+          <div class="h-4 w-3/4 rounded vpt-skeleton-shimmer mb-3"></div>
+          <div class="h-3 w-1/2 rounded vpt-skeleton-shimmer mb-3.5"></div>
+        </div>
+        <div>
+          <div class="h-8 w-full rounded-lg vpt-skeleton-shimmer mb-3"></div>
+          <div class="h-10 w-full rounded-xl vpt-skeleton-shimmer"></div>
+        </div>
+      </article>
+    `;
+    return cardHtml.repeat(Math.max(1, count));
+  }
+
   function loadMoreCourses() {
     if (state.isLoadingMore) return;
     const filtered = getFilteredCourses();
@@ -1609,6 +1834,12 @@
     if (startIndex >= totalFiltered) return;
 
     state.isLoadingMore = true;
+    const grid = document.getElementById('courses-grid');
+    if (grid) {
+      const skeletonCount = Math.min(3, totalFiltered - startIndex);
+      grid.insertAdjacentHTML('beforeend', createCourseSkeletonHtml(skeletonCount));
+    }
+
     const spinner = document.getElementById('load-more-spinner');
     const box = document.getElementById('load-more-box');
     if (box) {
@@ -1624,11 +1855,13 @@
       const nextBatch = filtered.slice(startIndex, startIndex + state.coursesPerPage);
       state.currentPage++;
 
-      const grid = document.getElementById('courses-grid');
+      if (grid) {
+        grid.querySelectorAll('[data-skeleton-card="true"]').forEach(el => el.remove());
+      }
       if (grid && nextBatch.length > 0) {
         const cardsHtml = [];
-        nextBatch.forEach((course) => {
-          cardsHtml.push(createCourseCardHtml(course));
+        nextBatch.forEach((course, idx) => {
+          cardsHtml.push(createCourseCardHtml(course, idx));
         });
 
         const tempContainer = document.createElement('div');
@@ -1645,13 +1878,9 @@
         }
       }
 
-      // Atualiza o contador de resultados no cabeçalho do catálogo
-      const resultCount = document.getElementById('results-count-text');
-      if (resultCount && !state.selectedTrack) {
-        const currentlyShown = Math.min(state.currentPage * state.coursesPerPage, totalFiltered);
-        const viewLabel = state.viewMode === 'favorites' ? 'curso(s) salvo(s)' : 'cursos gratuitos catalogados';
-        resultCount.innerHTML = `Exibindo <strong class="text-[#009639]">${currentlyShown}</strong> de <strong class="text-slate-800">${totalFiltered}</strong> ${viewLabel}`;
-      }
+      // Atualiza o contador de resultados no cabeçalho do catálogo preservando chips de filtro
+      const currentlyShown = Math.min(state.currentPage * state.coursesPerPage, totalFiltered);
+      renderResultsCountHeader(currentlyShown, totalFiltered, false);
 
       const hasMore = (state.currentPage * state.coursesPerPage) < totalFiltered;
       updateScrollUI(hasMore, totalFiltered);
@@ -1709,10 +1938,95 @@
     `;
   }
 
+  let resultsHighlightTimer = null;
+  function renderResultsCountHeader(visibleCount, totalFiltered, highlightChange = false) {
+    const resultCount = document.getElementById('results-count-text');
+    if (!resultCount) return;
+
+    if (state.selectedTrack) {
+      const track = (window.PORTAL_DATA && window.PORTAL_DATA.tracks || []).find(t => t.id === state.selectedTrack);
+      resultCount.innerHTML = `
+        <div class="inline-flex items-center gap-2 flex-wrap">
+          <span>Trilha Guiada: <strong class="text-[#002776]">${track ? escapeHTML(track.title) : ''}</strong> (${totalFiltered} cursos na sequência de aprendizado)</span>
+          <button id="clear-track-btn" class="inline-flex items-center gap-1 text-xs text-rose-600 hover:text-rose-800 font-bold bg-rose-50 px-2.5 py-1 rounded-lg border border-rose-200">
+            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+            <span>Sair da Trilha</span>
+          </button>
+        </div>
+      `;
+      const clearBtn = document.getElementById('clear-track-btn');
+      if (clearBtn) {
+        clearBtn.addEventListener('click', () => {
+          state.selectedTrack = null;
+          renderTracks();
+          renderCourses(true);
+        });
+      }
+    } else {
+      const viewLabel = state.viewMode === 'favorites' ? 'curso(s) salvo(s)' : 'cursos gratuitos catalogados';
+      const activeSearch = (state.searchQuery || '').trim();
+      const hasSearch = Boolean(activeSearch);
+      const hasCategory = !!(state.activeCategory && state.activeCategory !== 'all');
+      const hasProvider = !!(state.selectedProvider && state.selectedProvider !== 'Todos');
+      const hasFilter = hasSearch || hasCategory || hasProvider;
+
+      let badges = '';
+      if (hasFilter) {
+        badges = `
+          <div class="inline-flex items-center gap-1.5 flex-wrap">
+            ${hasSearch ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-300">Busca: "${escapeHTML(activeSearch)}"</span>` : ''}
+            ${hasCategory ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-100 text-[#00702a] border border-emerald-300">Área: ${escapeHTML(state.activeCategory)}</span>` : ''}
+            ${hasProvider ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-blue-100 text-blue-900 border border-blue-300">${escapeHTML(state.selectedProvider)}</span>` : ''}
+            <button id="clear-all-filters-btn" type="button" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-600 border border-slate-300 hover:border-rose-300 transition-colors cursor-pointer" title="Limpar todos os filtros">
+              <i data-lucide="x" class="w-3 h-3"></i>
+              <span>Limpar busca</span>
+            </button>
+          </div>
+        `;
+      }
+
+      resultCount.innerHTML = `
+        <div class="flex items-center justify-between flex-wrap gap-2 w-full">
+          <div>Exibindo <strong class="text-[#009639]">${visibleCount}</strong> de <strong class="text-slate-800">${totalFiltered}</strong> ${viewLabel}</div>
+          ${badges}
+        </div>
+      `;
+
+      const clearFiltersBtn = document.getElementById('clear-all-filters-btn');
+      if (clearFiltersBtn) {
+        clearFiltersBtn.addEventListener('click', () => {
+          state.searchQuery = '';
+          state.activeCategory = 'all';
+          state.selectedProvider = 'Todos';
+          const s1 = document.getElementById('search-input'); if (s1) s1.value = '';
+          const s2 = document.getElementById('mobile-search-input'); if (s2) s2.value = '';
+          const s3 = document.getElementById('hero-search-input'); if (s3) s3.value = '';
+          const c1 = document.getElementById('clear-search-btn'); if (c1) c1.style.display = 'none';
+          const c2 = document.getElementById('mobile-clear-search-btn'); if (c2) c2.style.display = 'none';
+          const p1 = document.getElementById('provider-select'); if (p1) p1.value = 'Todos';
+          renderCategories();
+          renderCourses(true);
+        });
+      }
+    }
+
+    if (window.lucide) window.lucide.createIcons({ root: resultCount });
+
+    if (highlightChange) {
+      resultCount.classList.remove('vpt-results-updated');
+      void resultCount.offsetWidth;
+      resultCount.classList.add('vpt-results-updated');
+      if (resultsHighlightTimer) clearTimeout(resultsHighlightTimer);
+      resultsHighlightTimer = setTimeout(() => {
+        resultCount.classList.remove('vpt-results-updated');
+        resultsHighlightTimer = null;
+      }, 260);
+    }
+  }
+
 function renderCourses(resetPagination = true) {
     const grid = document.getElementById('courses-grid');
     const emptyState = document.getElementById('empty-state');
-    const resultCount = document.getElementById('results-count-text');
     if (!grid) return;
 
     if (resetPagination) {
@@ -1725,74 +2039,10 @@ function renderCourses(resetPagination = true) {
     const visibleCourses = filtered.slice(0, endIndex);
     const hasMore = endIndex < totalFiltered;
 
-    if (resultCount) {
-      if (state.selectedTrack) {
-        const track = (window.PORTAL_DATA && window.PORTAL_DATA.tracks || []).find(t => t.id === state.selectedTrack);
-        resultCount.innerHTML = `
-          <div class="inline-flex items-center gap-2 flex-wrap">
-            <span>Trilha Guiada: <strong class="text-[#002776]">${track ? escapeHTML(track.title) : ''}</strong> (${totalFiltered} cursos na sequência de aprendizado)</span>
-            <button id="clear-track-btn" class="inline-flex items-center gap-1 text-xs text-rose-600 hover:text-rose-800 font-bold bg-rose-50 px-2.5 py-1 rounded-lg border border-rose-200">
-              <i data-lucide="x" class="w-3.5 h-3.5"></i>
-              <span>Sair da Trilha</span>
-            </button>
-          </div>
-        `;
-        const clearBtn = document.getElementById('clear-track-btn');
-        if (clearBtn) {
-          clearBtn.addEventListener('click', () => {
-            state.selectedTrack = null;
-            renderTracks();
-            renderCourses(true);
-          });
-        }
-      } else {
-        const viewLabel = state.viewMode === 'favorites' ? 'curso(s) salvo(s)' : 'cursos gratuitos catalogados';
-        const hasSearch = !!(state.searchTerm && state.searchTerm.trim());
-        const hasCategory = !!(state.activeCategory && state.activeCategory !== 'all');
-        const hasProvider = !!(state.selectedProvider && state.selectedProvider !== 'Todos');
-        const hasFilter = hasSearch || hasCategory || hasProvider;
-
-        let badges = '';
-        if (hasFilter) {
-          badges = `
-            <div class="inline-flex items-center gap-1.5 flex-wrap">
-              ${hasSearch ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-300">Busca: "${escapeHTML(state.searchTerm)}"</span>` : ''}
-              ${hasCategory ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-100 text-[#00702a] border border-emerald-300">Área: ${escapeHTML(state.activeCategory)}</span>` : ''}
-              ${hasProvider ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-blue-100 text-blue-900 border border-blue-300">${escapeHTML(state.selectedProvider)}</span>` : ''}
-              <button id="clear-all-filters-btn" type="button" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-600 border border-slate-300 hover:border-rose-300 transition-colors cursor-pointer" title="Limpar todos os filtros">
-                <i data-lucide="x" class="w-3 h-3"></i>
-                <span>Limpar busca</span>
-              </button>
-            </div>
-          `;
-        }
-
-        resultCount.innerHTML = `
-          <div class="flex items-center justify-between flex-wrap gap-2 w-full">
-            <div>Exibindo <strong class="text-[#009639]">${visibleCourses.length}</strong> de <strong class="text-slate-800">${totalFiltered}</strong> ${viewLabel}</div>
-            ${badges}
-          </div>
-        `;
-
-        const clearFiltersBtn = document.getElementById('clear-all-filters-btn');
-        if (clearFiltersBtn) {
-          clearFiltersBtn.addEventListener('click', () => {
-            state.searchTerm = '';
-            state.activeCategory = 'all';
-            state.selectedProvider = 'Todos';
-            const s1 = document.getElementById('search-input'); if (s1) s1.value = '';
-            const s2 = document.getElementById('mobile-search-input'); if (s2) s2.value = '';
-            const s3 = document.getElementById('hero-search-input'); if (s3) s3.value = '';
-            const p1 = document.getElementById('provider-select'); if (p1) p1.value = 'Todos';
-            renderCategories();
-            renderCourses(true);
-          });
-        }
-      }
-    }
+    renderResultsCountHeader(visibleCourses.length, totalFiltered, resetPagination);
 
     if (totalFiltered === 0) {
-      grid.innerHTML = '';
+      grid.replaceChildren();
       if (emptyState) emptyState.classList.remove('hidden');
       updateScrollUI(false, 0);
       return;
@@ -1801,26 +2051,12 @@ function renderCourses(resetPagination = true) {
     if (emptyState) emptyState.classList.add('hidden');
 
     const cardsHtml = [];
-    visibleCourses.forEach((course, index) => {
-      cardsHtml.push(createCourseCardHtml(course));
-      // Inserir anúncio AdSense a cada 6 cursos quando não estiver no modo de favoritos
-      if (state.viewMode !== 'favorites' && (index + 1) % 6 === 0 && (index + 1) < visibleCourses.length) {
-        cardsHtml.push(createInFeedCourseAdHtml((index + 1) / 6));
-      }
+    visibleCourses.forEach((course, idx) => {
+      cardsHtml.push(createCourseCardHtml(course, idx));
     });
 
     grid.innerHTML = cardsHtml.join('');
     attachCourseCardListeners(grid);
-
-    try {
-      if (location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
-        const ads = grid.querySelectorAll('.adsbygoogle:not([data-adsbygoogle-status])');
-        ads.forEach(ad => {
-          ad.setAttribute('data-adsbygoogle-status', 'pending');
-          (window.adsbygoogle = window.adsbygoogle || []).push({});
-        });
-      }
-    } catch (_) {}
 
     if (window.lucide) window.lucide.createIcons({ root: grid });
     updateScrollUI(hasMore, totalFiltered);
@@ -1909,21 +2145,86 @@ function renderCourses(resetPagination = true) {
     }
   }
 
+  const numericAnimFrames = new WeakMap();
+  function animateNumericText(el, targetValue, suffix = '', duration = 280) {
+    if (!el) return;
+    const prevRaf = numericAnimFrames.get(el);
+    if (prevRaf) cancelAnimationFrame(prevRaf);
+
+    const parsedCurrent = parseInt(String(el.textContent || '').replace(/[^\d-]/g, ''), 10);
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (Number.isNaN(parsedCurrent) || parsedCurrent === targetValue || reducedMotion) {
+      el.textContent = `${targetValue}${suffix}`;
+      return;
+    }
+
+    const startTime = performance.now();
+    const diff = targetValue - parsedCurrent;
+    function step(now) {
+      const elapsed = now - startTime;
+      const progress = Math.min(1, elapsed / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const val = Math.round(parsedCurrent + diff * eased);
+      el.textContent = `${val}${suffix}`;
+      if (progress < 1) {
+        numericAnimFrames.set(el, requestAnimationFrame(step));
+      } else {
+        numericAnimFrames.delete(el);
+        el.textContent = `${targetValue}${suffix}`;
+      }
+    }
+    numericAnimFrames.set(el, requestAnimationFrame(step));
+  }
+
   function updateHeaderStats() {
     const totalCoursesEl = document.getElementById('stat-total-courses');
     const totalProvidersEl = document.getElementById('stat-total-providers');
     const freeCertsEl = document.getElementById('stat-free-certs');
+    const navSubtitleEl = document.getElementById('nav-catalog-subtitle');
+    const mobileNavCountEl = document.getElementById('mobile-nav-catalog-count');
+    const overallCoursesEl = document.getElementById('overall-courses-count');
+    const overallCertsEl = document.getElementById('overall-certs-count');
+    const resultBackTotalEl = document.getElementById('result-back-total-courses');
 
-    const total = state.allCourses.length || 155;
-    if (totalCoursesEl) totalCoursesEl.textContent = `${total}+`;
-    if (totalProvidersEl) {
-      const uniqueProviders = new Set(state.allCourses.map(c => c.provider));
-      totalProvidersEl.textContent = `${uniqueProviders.size || 50}+`;
-    }
-    if (freeCertsEl) {
-      const freeCount = state.allCourses.filter(c => c.hasFreeCertificate).length || 148;
-      freeCertsEl.textContent = `${freeCount} Cursos`;
-    }
+    const total = state.allCourses.length;
+    const uniqueProviders = new Set(state.allCourses.map(c => getCanonicalInstitutionName(c) || (c && c.institutionId)).filter(Boolean));
+    let freeCount = 0;
+    let paidOptionalCount = 0;
+    let auditedCount = 0;
+    state.allCourses.forEach(c => {
+      const status = getCourseCertStatus(c);
+      if (status === 'free') freeCount += 1;
+      else if (status === 'paid_optional') paidOptionalCount += 1;
+      else auditedCount += 1;
+    });
+
+    if (totalCoursesEl) animateNumericText(totalCoursesEl, total);
+    if (totalProvidersEl) animateNumericText(totalProvidersEl, uniqueProviders.size);
+    if (freeCertsEl) animateNumericText(freeCertsEl, freeCount, ' Cursos');
+    if (navSubtitleEl) navSubtitleEl.textContent = `${total} Cursos`;
+    if (mobileNavCountEl) mobileNavCountEl.textContent = String(total);
+    if (overallCoursesEl) animateNumericText(overallCoursesEl, total);
+    if (overallCertsEl) animateNumericText(overallCertsEl, freeCount);
+    if (resultBackTotalEl) resultBackTotalEl.textContent = String(total);
+
+    document.querySelectorAll('[data-stat="total-courses"]').forEach(el => { el.textContent = String(total); });
+    document.querySelectorAll('[data-stat="free-certs"]').forEach(el => { el.textContent = String(freeCount); });
+    document.querySelectorAll('[data-stat="total-institutions"]').forEach(el => { el.textContent = String(uniqueProviders.size); });
+    document.querySelectorAll('[data-cert-count="all"]').forEach(el => { el.textContent = String(total); });
+    document.querySelectorAll('[data-cert-count="free"]').forEach(el => { el.textContent = String(freeCount); });
+    document.querySelectorAll('[data-cert-count="paid_optional"]').forEach(el => { el.textContent = String(paidOptionalCount); });
+    document.querySelectorAll('[data-cert-count="none"]').forEach(el => { el.textContent = String(auditedCount); });
+
+    const categoryCounts = state.allCourses.reduce((acc, c) => {
+      const cat = normalizeCategoryFilterSlug(c && c.category);
+      if (cat) acc[cat] = (acc[cat] || 0) + 1;
+      return acc;
+    }, {});
+
+    document.querySelectorAll('[data-nav-cat-count]').forEach(el => {
+      const catKey = normalizeCategoryFilterSlug(el.getAttribute('data-nav-cat-count'));
+      el.textContent = catKey === 'all' ? String(total) : String(categoryCounts[catKey] || 0);
+    });
   }
 
   // Alternador de Visualização (Cursos, Trilhas, Salvos, Teste Vocacional, Resultado)
@@ -1975,21 +2276,21 @@ function renderCourses(resetPagination = true) {
 
     if (cursosTrigger) {
       if (state.viewMode === 'catalog') {
-        cursosTrigger.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-black text-[#009639] bg-emerald-50/80 border border-emerald-300 transition-all cursor-pointer group';
+        cursosTrigger.className = 'inline-flex items-center gap-1.5 px-2 xl:px-2.5 py-1.5 rounded-lg text-xs font-black text-[#009639] bg-emerald-50/80 border border-emerald-300 transition-all cursor-pointer group whitespace-nowrap';
       } else if (state.viewMode === 'tracks') {
-        cursosTrigger.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-black text-[#002776] bg-blue-50/80 border border-blue-300 transition-all cursor-pointer group';
+        cursosTrigger.className = 'inline-flex items-center gap-1.5 px-2 xl:px-2.5 py-1.5 rounded-lg text-xs font-black text-[#002776] bg-blue-50/80 border border-blue-300 transition-all cursor-pointer group whitespace-nowrap';
       } else if (state.viewMode === 'career-test' || state.viewMode === 'career-result') {
-        cursosTrigger.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-black text-amber-800 bg-amber-50/80 border border-amber-300 transition-all cursor-pointer group';
+        cursosTrigger.className = 'inline-flex items-center gap-1.5 px-2 xl:px-2.5 py-1.5 rounded-lg text-xs font-black text-amber-800 bg-amber-50/80 border border-amber-300 transition-all cursor-pointer group whitespace-nowrap';
       } else {
-        cursosTrigger.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:text-[#009639] hover:bg-emerald-50/70 border border-transparent hover:border-emerald-200 transition-all cursor-pointer group';
+        cursosTrigger.className = 'inline-flex items-center gap-1.5 px-2 xl:px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:text-[#009639] hover:bg-emerald-50/70 border border-transparent hover:border-emerald-200 transition-all cursor-pointer group whitespace-nowrap';
       }
     }
 
     if (userTrigger) {
       if (state.viewMode === 'favorites') {
-        userTrigger.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-black text-rose-700 bg-rose-50 border border-rose-300 transition-all cursor-pointer shadow-2xs group';
+        userTrigger.className = 'inline-flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-xs font-black text-rose-700 bg-rose-50 border border-rose-300 transition-all cursor-pointer shadow-2xs group whitespace-nowrap';
       } else {
-        userTrigger.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:text-[#002776] bg-slate-100 hover:bg-slate-200/80 border border-slate-200 transition-all cursor-pointer shadow-2xs group';
+        userTrigger.className = 'inline-flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:text-[#002776] bg-slate-100 hover:bg-slate-200/80 border border-slate-200 transition-all cursor-pointer shadow-2xs group whitespace-nowrap';
       }
     }
 
@@ -2888,8 +3189,8 @@ function renderCourses(resetPagination = true) {
           level: level,
           tags: ['Oficial', 'Novo', provider],
           featured: true,
-          rating: 5.0,
-          reviewsCount: 1
+          rating: 0,
+          reviewsCount: 0
         };
 
         try {
@@ -2970,6 +3271,7 @@ function renderCourses(resetPagination = true) {
       });
     }
 
+    let copyResetTimer = null;
     if (copyShareUrlBtn && inputShareUrl) {
       copyShareUrlBtn.addEventListener('click', async () => {
         const url = inputShareUrl.value;
@@ -2982,6 +3284,14 @@ function renderCourses(resetPagination = true) {
             document.execCommand('copy');
             showToast('Link do curso copiado!', 'success');
           }
+          copyShareUrlBtn.innerHTML = `<i data-lucide="check" class="w-3.5 h-3.5"></i><span>Copiado!</span>`;
+          if (window.lucide) window.lucide.createIcons({ root: copyShareUrlBtn });
+          if (copyResetTimer) clearTimeout(copyResetTimer);
+          copyResetTimer = setTimeout(() => {
+            copyShareUrlBtn.innerHTML = `<i data-lucide="copy" class="w-3.5 h-3.5"></i><span>Copiar</span>`;
+            if (window.lucide) window.lucide.createIcons({ root: copyShareUrlBtn });
+            copyResetTimer = null;
+          }, 1600);
         } catch (err) {
           showToast('Link: ' + url, 'info');
         }
@@ -3089,7 +3399,7 @@ function renderCourses(resetPagination = true) {
     if (btnContrast) btnContrast.addEventListener('click', toggleHighContrast);
     if (btnReadPage) {
       btnReadPage.addEventListener('click', () => {
-        const pageSummary = `Você está no portal Você Pode Tudo. Aqui você encontra cursos 100% gratuitos e com certificado oficial da Fundação Bradesco, Governo Federal, Hackers do Bem, Microsoft, Oracle, Cisco, AWS e grandes parceiros. Existem atualmente ${state.allCourses.length} cursos catalogados com busca e filtros disponíveis.`;
+        const pageSummary = `Você está no portal Você Pode Tudo. Aqui você encontra cursos gratuitos de instituições como Fundação Bradesco, Governo Federal, Hackers do Bem, Microsoft, Oracle, Cisco e AWS. Existem atualmente ${state.allCourses.length} cursos catalogados com busca e filtros disponíveis.`;
         speakText(pageSummary);
       });
     }
@@ -3098,8 +3408,9 @@ function renderCourses(resetPagination = true) {
     const clearSearchBtn = document.getElementById('clear-search-btn');
     const mobileSearchInput = document.getElementById('mobile-search-input');
     const mobileClearSearchBtn = document.getElementById('mobile-clear-search-btn');
+    let searchDebounceTimer = null;
 
-    function syncSearchInputs(val) {
+    function syncSearchInputs(val, immediate = false) {
       state.searchQuery = val;
       if (searchInput && searchInput.value !== val) searchInput.value = val;
       const heroInput = document.getElementById("hero-search-input");
@@ -3107,18 +3418,39 @@ function renderCourses(resetPagination = true) {
       if (mobileSearchInput && mobileSearchInput.value !== val) mobileSearchInput.value = val;
 
       const hasText = Boolean(val && val.trim().length > 0);
-      if (clearSearchBtn) clearSearchBtn.style.display = hasText ? 'block' : 'none';
-      if (mobileClearSearchBtn) mobileClearSearchBtn.style.display = hasText ? 'block' : 'none';
+      if (clearSearchBtn) clearSearchBtn.style.display = hasText ? 'inline-flex' : 'none';
+      if (mobileClearSearchBtn) mobileClearSearchBtn.style.display = hasText ? 'inline-flex' : 'none';
 
       if (state.viewMode !== 'catalog') {
         state.viewMode = 'catalog';
         updateViewModeButtons();
       }
-      renderCourses();
+
+      if (searchDebounceTimer) {
+        clearTimeout(searchDebounceTimer);
+        searchDebounceTimer = null;
+      }
+
+      if (immediate) {
+        renderCourses();
+      } else {
+        searchDebounceTimer = setTimeout(() => {
+          searchDebounceTimer = null;
+          renderCourses();
+        }, 160);
+      }
     }
 
     if (searchInput) {
       searchInput.addEventListener('input', (e) => syncSearchInputs(e.target.value));
+      searchInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          syncSearchInputs(searchInput.value, true);
+          const catEl = document.getElementById('courses-grid') || document.getElementById('catalog-view');
+          if (catEl) catEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
     }
     if (mobileSearchInput) {
       mobileSearchInput.addEventListener('input', (e) => syncSearchInputs(e.target.value));
@@ -3126,13 +3458,13 @@ function renderCourses(resetPagination = true) {
 
     if (clearSearchBtn) {
       clearSearchBtn.addEventListener('click', () => {
-        syncSearchInputs('');
+        syncSearchInputs('', true);
         if (searchInput) searchInput.focus();
       });
     }
     if (mobileClearSearchBtn) {
       mobileClearSearchBtn.addEventListener('click', () => {
-        syncSearchInputs('');
+        syncSearchInputs('', true);
         if (mobileSearchInput) mobileSearchInput.focus();
       });
     }
@@ -3143,7 +3475,7 @@ function renderCourses(resetPagination = true) {
       heroSearchForm.addEventListener('submit', (e) => {
         e.preventDefault();
         const val = heroSearchInput.value.trim();
-        syncSearchInputs(val);
+        syncSearchInputs(val, true);
         document.getElementById('catalog-view')?.scrollIntoView({ behavior: 'smooth' });
       });
       heroSearchInput.addEventListener('input', (e) => {
@@ -3162,11 +3494,13 @@ function renderCourses(resetPagination = true) {
 
     const certAllBtn = document.getElementById('filter-cert-all');
     const certFreeBtn = document.getElementById('filter-cert-free');
+    const certPaidBtn = document.getElementById('filter-cert-paid');
     const certAuditedBtn = document.getElementById('filter-cert-audited');
 
     const certButtons = [
       { el: certAllBtn, val: 'all' },
       { el: certFreeBtn, val: 'free-only' },
+      { el: certPaidBtn, val: 'paid-optional' },
       { el: certAuditedBtn, val: 'audited' }
     ];
 
@@ -3177,10 +3511,10 @@ function renderCourses(resetPagination = true) {
         certButtons.forEach(b => {
           if (!b.el) return;
           if (b.val === val) {
-            b.el.className = 'px-3.5 py-2 rounded-xl text-xs font-bold bg-[#009639] text-white shadow-sm transition-all whitespace-nowrap cursor-pointer';
+            b.el.className = 'px-3.5 py-2 rounded-xl text-xs font-bold bg-[#009639] text-white shadow-sm transition-all active:scale-95 whitespace-nowrap cursor-pointer';
             b.el.setAttribute('aria-pressed', 'true');
           } else {
-            b.el.className = 'px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition-all whitespace-nowrap cursor-pointer';
+            b.el.className = 'px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition-all active:scale-95 whitespace-nowrap cursor-pointer';
             b.el.setAttribute('aria-pressed', 'false');
           }
         });
@@ -3266,9 +3600,11 @@ function renderCourses(resetPagination = true) {
         certButtons.forEach(b => {
           if (!b.el) return;
           if (b.val === 'all') {
-            b.el.className = 'px-3.5 py-2 rounded-xl text-xs font-bold bg-[#009639] text-white shadow-sm';
+            b.el.className = 'px-3.5 py-2 rounded-xl text-xs font-bold bg-[#009639] text-white shadow-sm transition-all active:scale-95 whitespace-nowrap cursor-pointer';
+            b.el.setAttribute('aria-pressed', 'true');
           } else {
-            b.el.className = 'px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200';
+            b.el.className = 'px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition-all active:scale-95 whitespace-nowrap cursor-pointer';
+            b.el.setAttribute('aria-pressed', 'false');
           }
         });
 
@@ -3276,6 +3612,22 @@ function renderCourses(resetPagination = true) {
         renderCategories();
         updateViewModeButtons();
         renderCourses();
+      });
+    }
+
+    const emptyOpenTracksBtn = document.getElementById('empty-open-tracks-btn');
+    if (emptyOpenTracksBtn) {
+      emptyOpenTracksBtn.addEventListener('click', () => {
+        state.viewMode = 'tracks';
+        updateViewModeButtons();
+        trackAnalyticsEvent('pageview_tracks');
+      });
+    }
+
+    const emptyOpenCareerTestBtn = document.getElementById('empty-open-career-test-btn');
+    if (emptyOpenCareerTestBtn) {
+      emptyOpenCareerTestBtn.addEventListener('click', () => {
+        startCareerTest();
       });
     }
 
@@ -3401,12 +3753,11 @@ function renderCourses(resetPagination = true) {
   }
 
   // ============================================================
-  // CONTROLE DE MODO ESCURO (DARK MODE) COM PERSISTÊNCIA
+  // CONTROLE DE MODO CLARO / ESCURO COM PERSISTÊNCIA
   // ============================================================
   function initDarkMode() {
     const savedTheme = localStorage.getItem('vpt_theme');
-    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-    const isDark = savedTheme === 'dark' || (!savedTheme && prefersDark);
+    const isDark = savedTheme === 'dark';
 
     applyTheme(isDark);
 
@@ -3425,9 +3776,46 @@ function renderCourses(resetPagination = true) {
         applyTheme(!currentlyDark);
       });
     }
+
+    const lightThemeBtn = document.getElementById('btn-theme-light');
+    if (lightThemeBtn) {
+      lightThemeBtn.addEventListener('click', () => {
+        if (state.isHighContrast) {
+          state.isHighContrast = false;
+          document.documentElement.classList.remove('high-contrast');
+          localStorage.setItem('vocepodetudo_contrast', 'normal');
+          updateVisualAccessibilityUI();
+        }
+        applyTheme(false);
+        showToast('Modo Claro ativado!', 'info');
+      });
+    }
+
+    const darkThemeBtn = document.getElementById('btn-theme-dark');
+    if (darkThemeBtn) {
+      darkThemeBtn.addEventListener('click', () => {
+        if (state.isHighContrast) {
+          state.isHighContrast = false;
+          document.documentElement.classList.remove('high-contrast');
+          localStorage.setItem('vocepodetudo_contrast', 'normal');
+          updateVisualAccessibilityUI();
+        }
+        applyTheme(true);
+        showToast('Modo Escuro ativado!', 'info');
+      });
+    }
   }
 
   function applyTheme(isDark) {
+    document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+    let colorMeta = document.querySelector('meta[name="color-scheme"]');
+    if (!colorMeta) {
+      colorMeta = document.createElement('meta');
+      colorMeta.name = 'color-scheme';
+      document.head.appendChild(colorMeta);
+    }
+    colorMeta.content = isDark ? 'dark' : 'light';
+
     if (isDark) {
       document.documentElement.classList.add('dark');
       document.body.classList.add('dark');
@@ -3441,21 +3829,46 @@ function renderCourses(resetPagination = true) {
     const toggleBtn = document.getElementById('btn-dark-mode-toggle');
     if (toggleBtn) {
       toggleBtn.innerHTML = isDark 
-        ? '<i data-lucide="sun" id="dark-mode-icon" class="w-4 h-4 text-amber-400"></i>' 
-        : '<i data-lucide="moon" id="dark-mode-icon" class="w-4 h-4 text-slate-700"></i>';
+        ? '<i data-lucide="sun" id="dark-mode-icon" class="w-3.5 h-3.5 text-amber-400 flex-shrink-0"></i><span id="dark-mode-label" class="hidden xl:inline text-amber-300 font-bold">Claro</span>' 
+        : '<i data-lucide="moon" id="dark-mode-icon" class="w-3.5 h-3.5 text-slate-700 flex-shrink-0"></i><span id="dark-mode-label" class="hidden xl:inline">Escuro</span>';
       toggleBtn.title = isDark ? 'Alternar para Modo Claro' : 'Alternar para Modo Escuro (Noturno)';
+      toggleBtn.setAttribute('aria-label', isDark ? 'Ativar Modo Claro' : 'Ativar Modo Escuro');
     }
 
     const mobileToggle = document.getElementById('mobile-dark-mode-toggle');
     if (mobileToggle) {
-      const mobileIcon = document.getElementById('mobile-dark-mode-icon');
-      if (mobileIcon) {
-        mobileIcon.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
-        mobileIcon.className = isDark ? 'w-4 h-4 text-amber-400' : 'w-4 h-4 text-slate-600';
+      const mobileWrap = document.getElementById('mobile-dark-mode-icon-wrap');
+      const iconName = isDark ? 'sun' : 'moon';
+      const iconClass = isDark ? 'w-4 h-4 text-amber-400' : 'w-4 h-4 text-slate-600';
+      if (mobileWrap) {
+        mobileWrap.innerHTML = `<i data-lucide="${iconName}" id="mobile-dark-mode-icon" class="${iconClass}"></i>`;
       }
       const mobileText = document.getElementById('mobile-dark-mode-text');
       if (mobileText) {
-        mobileText.textContent = isDark ? 'Modo Claro' : 'Modo Escuro (Noturno)';
+        mobileText.textContent = isDark ? 'Mudar para Modo Claro' : 'Mudar para Modo Escuro';
+      }
+    }
+
+    const themeStatusBadge = document.getElementById('acc-theme-status-badge');
+    if (themeStatusBadge) {
+      if (isDark) {
+        themeStatusBadge.textContent = 'Modo Escuro';
+        themeStatusBadge.className = 'text-[10px] font-black uppercase px-2 py-0.5 rounded bg-slate-800 text-amber-300 border border-slate-600';
+      } else {
+        themeStatusBadge.textContent = 'Modo Claro';
+        themeStatusBadge.className = 'text-[10px] font-black uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300';
+      }
+    }
+
+    const lightThemeBtn = document.getElementById('btn-theme-light');
+    const darkThemeBtn = document.getElementById('btn-theme-dark');
+    if (lightThemeBtn && darkThemeBtn) {
+      if (isDark) {
+        lightThemeBtn.className = 'py-2 px-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-bold text-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer';
+        darkThemeBtn.className = 'py-2 px-2.5 rounded-xl border-2 border-sky-400 bg-slate-900 text-amber-300 font-black text-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer';
+      } else {
+        lightThemeBtn.className = 'py-2 px-2.5 rounded-xl border-2 border-amber-400 bg-amber-50 text-slate-900 font-black text-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer';
+        darkThemeBtn.className = 'py-2 px-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-bold text-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer';
       }
     }
 
@@ -3644,16 +4057,10 @@ function renderCourses(resetPagination = true) {
 
   // Helper com timeout para evitar que chamadas externas travem a interface
   async function fetchWithTimeout(url, timeoutMs = 3500, options = {}) {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), timeoutMs);
-    try {
-      const res = await fetch(url, { ...options, signal: controller.signal });
-      clearTimeout(timer);
-      return res;
-    } catch (err) {
-      clearTimeout(timer);
-      throw err;
-    }
+    const signal = typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function'
+      ? AbortSignal.timeout(timeoutMs)
+      : undefined;
+    return fetch(url, { ...options, ...(signal ? { signal } : {}) });
   }
 
   // Renderizar dados do clima na interface
@@ -4754,11 +5161,11 @@ function renderCourses(resetPagination = true) {
 
     if (mkInterests) {
       if (Array.isArray(data.career_test_areas_ascending) && data.career_test_areas_ascending.length > 0) {
-        const topInterests = [...data.career_test_areas_ascending].reverse().slice(0, 4);
+        const topInterests = data.career_test_areas_ascending.toReversed().slice(0, 4);
         mkInterests.innerHTML = topInterests.map(i => `
           <div class="flex items-center justify-between py-1 border-b border-slate-100 last:border-none">
             <span class="font-bold text-slate-800">${escapeHTML(i.title || i.key)}</span>
-            <span class="font-black text-purple-800">${i.count.toLocaleString('pt-BR')} <span class="text-slate-400 font-normal">(${i.percent}%)</span></span>
+            <span class="font-black text-[#002776]">${i.count.toLocaleString('pt-BR')} <span class="text-slate-400 font-normal">(${i.percent}%)</span></span>
           </div>
         `).join('');
       } else {
@@ -4904,7 +5311,7 @@ function renderCourses(resetPagination = true) {
       if (!Array.isArray(data.career_test_areas_ascending) || data.career_test_areas_ascending.length === 0) {
         quizAreasContainer.innerHTML = `
           <div class="text-xs text-slate-500 py-6 text-center font-medium bg-white rounded-2xl border border-dashed border-slate-200 p-4">
-            <i data-lucide="target" class="w-6 h-6 mx-auto mb-2 text-purple-400"></i>
+            <i data-lucide="target" class="w-6 h-6 mx-auto mb-2 text-blue-400"></i>
             <p class="font-bold text-slate-700">Nenhum teste de perfil concluído ainda.</p>
             <span class="text-[11px] text-slate-400">As áreas aparecerão aqui em ordem ascendente conforme os visitantes finalizarem o teste.</span>
           </div>
@@ -4914,21 +5321,21 @@ function renderCourses(resetPagination = true) {
         const quizHtml = data.career_test_areas_ascending.map((area, idx) => {
           const barWidth = Math.min(100, Math.round((area.count / maxAreaCount) * 100));
           return `
-            <div class="space-y-1.5 p-3 rounded-2xl bg-white border border-slate-200 shadow-2xs hover:border-purple-300 transition-colors">
+            <div class="space-y-1.5 p-3 rounded-2xl bg-white border border-slate-200 shadow-2xs hover:border-blue-300 transition-colors">
               <div class="flex items-center justify-between text-xs font-bold text-slate-800 gap-2 flex-wrap">
                 <span class="flex items-center gap-2">
-                  <span class="w-6 h-6 rounded-lg bg-purple-100 text-purple-800 font-black text-[11px] flex items-center justify-center flex-shrink-0 border border-purple-200">
+                  <span class="w-6 h-6 rounded-lg bg-blue-100 text-[#002776] font-black text-[11px] flex items-center justify-center flex-shrink-0 border border-blue-200">
                     ${idx + 1}º
                   </span>
                   <span class="font-bold text-slate-900">${escapeHTML(area.title || area.key)}</span>
                 </span>
                 <span class="text-slate-600 font-semibold text-[11px]">
-                  <strong class="text-purple-700 font-black text-xs">${area.count.toLocaleString('pt-BR')}</strong> direcionamento${area.count === 1 ? '' : 's'} 
+                  <strong class="text-[#002776] font-black text-xs">${area.count.toLocaleString('pt-BR')}</strong> direcionamento${area.count === 1 ? '' : 's'} 
                   <span class="text-slate-400 font-medium">(${area.percent}%)</span>
                 </span>
               </div>
               <div class="h-2 w-full bg-slate-100 rounded-full overflow-hidden">
-                <div class="h-full bg-gradient-to-r from-purple-500 to-[#002776] rounded-full transition-all duration-500" style="width: ${barWidth}%;"></div>
+                <div class="h-full bg-gradient-to-r from-[#009639] to-[#002776] rounded-full transition-all duration-500" style="width: ${barWidth}%;"></div>
               </div>
             </div>
           `;
@@ -5098,7 +5505,15 @@ function renderCourses(resetPagination = true) {
       resetBtn.addEventListener('click', async () => {
         if (confirm('Tem certeza que deseja reiniciar as estatísticas de teste?')) {
           try {
-            await fetch('api/analytics.php?action=reset');
+            const adminTok = sessionStorage.getItem('vpt_auth_token') || localStorage.getItem('vpt_admin_token') || '';
+            const resReset = await fetch('api/analytics.php?action=reset', {
+              method: 'POST',
+              headers: adminTok ? { 'Authorization': `Bearer ${adminTok}` } : {}
+            });
+            if (!resReset.ok) {
+              showToast('Apenas administradores autenticados podem reiniciar métricas do servidor.', 'warning');
+              return;
+            }
           } catch (e) {}
           localStorage.removeItem('vpt_analytics_local');
           showToast('Estatísticas reiniciadas.', 'info');
@@ -5199,7 +5614,7 @@ function renderCourses(resetPagination = true) {
       if (nameDisplay) nameDisplay.textContent = firstName;
       if (dropdownEmail) {
         if (state.student.phone) {
-          dropdownEmail.innerHTML = `<span>${escapeHTML(state.student.email)}</span><span class="block text-[10px] text-purple-200 font-semibold">${escapeHTML(state.student.phone)}</span>`;
+          dropdownEmail.innerHTML = `<span>${escapeHTML(state.student.email)}</span><span class="block text-[10px] text-blue-200 font-semibold">${escapeHTML(state.student.phone)}</span>`;
         } else {
           dropdownEmail.textContent = state.student.email || '';
         }
@@ -5397,7 +5812,7 @@ function renderCourses(resetPagination = true) {
 
     // Helper global para filtrar por categoria diretamente dos submenus
     window.selectCategoryFilter = function(catId) {
-      state.activeCategory = catId;
+      state.activeCategory = normalizeCategoryFilterSlug(catId);
       state.viewMode = 'catalog';
       updateViewModeButtons();
       renderCourses();
@@ -5464,7 +5879,7 @@ function renderCourses(resetPagination = true) {
       if (alertBox) alertBox.classList.add('hidden');
 
       if (mode === 'register') {
-        if (tabRegisterBtn) tabRegisterBtn.className = 'py-2 text-xs font-black rounded-xl bg-purple-900 text-white shadow-sm transition-all cursor-pointer';
+        if (tabRegisterBtn) tabRegisterBtn.className = 'py-2 text-xs font-black rounded-xl bg-[#002776] text-white shadow-sm transition-all cursor-pointer';
         if (tabLoginBtn) tabLoginBtn.className = 'py-2 text-xs font-bold rounded-xl text-slate-600 hover:text-slate-900 transition-all cursor-pointer';
         if (nameField) nameField.classList.remove('hidden');
         if (phoneField) phoneField.classList.remove('hidden');
@@ -5474,7 +5889,7 @@ function renderCourses(resetPagination = true) {
         if (nameInput) nameInput.required = true;
         if (phoneInput) phoneInput.required = true;
       } else {
-        if (tabLoginBtn) tabLoginBtn.className = 'py-2 text-xs font-black rounded-xl bg-purple-900 text-white shadow-sm transition-all cursor-pointer';
+        if (tabLoginBtn) tabLoginBtn.className = 'py-2 text-xs font-black rounded-xl bg-[#002776] text-white shadow-sm transition-all cursor-pointer';
         if (tabRegisterBtn) tabRegisterBtn.className = 'py-2 text-xs font-bold rounded-xl text-slate-600 hover:text-slate-900 transition-all cursor-pointer';
         if (nameField) nameField.classList.add('hidden');
         if (phoneField) phoneField.classList.add('hidden');
@@ -5777,6 +6192,10 @@ function renderCourses(resetPagination = true) {
       const phoneValEl = document.getElementById('student-dash-phone-val');
       const phoneSepEl = document.getElementById('student-dash-phone-sep');
       const phoneEl = document.getElementById('student-dash-phone');
+      const editNameInput = document.getElementById('student-edit-name');
+      const editPhoneInput = document.getElementById('student-edit-phone');
+      if (editNameInput) editNameInput.value = data.student.name || '';
+      if (editPhoneInput) editPhoneInput.value = data.student.phone || '';
 
       if (data.student.phone) {
         if (phoneValEl) phoneValEl.textContent = data.student.phone;
@@ -5829,7 +6248,7 @@ function renderCourses(resetPagination = true) {
     const viewQuiz = document.getElementById('student-dash-view-quiz');
     const viewCerts = document.getElementById('student-dash-view-certs');
 
-    const activeClass = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-black bg-purple-900 text-white shadow-sm flex items-center gap-2 transition-all cursor-pointer';
+    const activeClass = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-black bg-[#002776] text-white shadow-sm flex items-center gap-2 transition-all cursor-pointer';
     const inactiveClass = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 flex items-center gap-2 transition-all cursor-pointer';
 
     if (viewCourses) viewCourses.classList.toggle('hidden', activeTab !== 'courses');
@@ -5850,16 +6269,16 @@ function renderCourses(resetPagination = true) {
     if (!Array.isArray(courses) || courses.length === 0) {
       container.innerHTML = `
         <div class="text-center py-10 bg-slate-50 rounded-3xl border-2 border-dashed border-slate-200 p-6 space-y-3">
-          <div class="w-12 h-12 rounded-2xl bg-purple-100 text-purple-800 flex items-center justify-center mx-auto shadow-sm">
+          <div class="w-12 h-12 rounded-2xl bg-blue-100 text-[#002776] flex items-center justify-center mx-auto shadow-sm">
             <i data-lucide="book-marked" class="w-6 h-6"></i>
           </div>
           <h5 class="font-black text-slate-800 text-sm">Sua lista de cursos está vazia</h5>
           <p class="text-xs text-slate-500 max-w-md mx-auto">
-            Navegue pelo nosso catálogo de mais de 150 cursos gratuitos ou faça o teste de perfil para adicionar cursos à sua jornada!
+            Navegue pelo nosso catálogo de mais de 280 cursos gratuitos ou faça o teste de perfil para adicionar cursos à sua jornada!
           </p>
           <button 
             onclick="document.getElementById('close-student-dashboard-btn').click();"
-            class="px-4 py-2 rounded-xl text-xs font-black bg-purple-900 text-white hover:bg-purple-950 transition-colors"
+            class="px-4 py-2 rounded-xl text-xs font-black bg-[#002776] text-white hover:bg-[#001a4e] transition-colors"
           >
             Explorar Cursos Gratuitos
           </button>
@@ -5892,7 +6311,7 @@ function renderCourses(resetPagination = true) {
       const isInProgress = c.status === 'in_progress';
 
       return `
-        <div class="p-4 rounded-2xl bg-white border-2 border-slate-200 hover:border-purple-300 transition-all shadow-2xs space-y-3">
+        <div class="p-4 rounded-2xl bg-white border-2 border-slate-200 hover:border-blue-300 transition-all shadow-2xs space-y-3">
           <div class="flex items-start justify-between gap-3 flex-wrap">
             <div class="space-y-1 max-w-lg">
               <div class="flex items-center gap-2 flex-wrap">
@@ -5950,7 +6369,7 @@ function renderCourses(resetPagination = true) {
                       href="${sanitizeUrl(c.certificate_url)}" 
                       target="_blank" 
                       rel="noopener noreferrer"
-                      class="inline-flex items-center gap-1 text-[11px] font-black text-purple-700 hover:underline"
+                      class="inline-flex items-center gap-1 text-[11px] font-black text-[#002776] hover:underline"
                     >
                       <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
                       <span>Ver Certificado Salvo</span>
@@ -5977,7 +6396,7 @@ function renderCourses(resetPagination = true) {
                 rel="noopener noreferrer"
                 class="inline-flex items-center gap-1 text-xs font-black text-[#002776] hover:underline"
               >
-                <span>Acessar Plataforma Oficial</span>
+                <span>Acessar Plataforma da Instituição</span>
                 <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
               </a>
             ` : ''}
@@ -6079,7 +6498,7 @@ function renderCourses(resetPagination = true) {
     if (!Array.isArray(tests) || tests.length === 0) {
       container.innerHTML = `
         <div class="text-center py-8 bg-white rounded-2xl border border-dashed border-slate-200 p-4">
-          <i data-lucide="target" class="w-8 h-8 text-purple-400 mx-auto mb-2"></i>
+          <i data-lucide="target" class="w-8 h-8 text-blue-400 mx-auto mb-2"></i>
           <h5 class="font-black text-slate-800 text-sm">Nenhum teste salvo ainda</h5>
           <p class="text-xs text-slate-500 max-w-sm mx-auto mt-1">
             Faça seu teste de perfil e aptidão para descobrir as áreas que mais combinam com você.
@@ -6116,10 +6535,10 @@ function renderCourses(resetPagination = true) {
       const maxScore = Math.max(...scoresArr.map(s => s.score), 1);
 
       return `
-        <div class="p-5 rounded-2xl bg-white border-2 ${isLatest ? 'border-purple-300 shadow-sm' : 'border-slate-200'} space-y-4">
+        <div class="p-5 rounded-2xl bg-white border-2 ${isLatest ? 'border-blue-300 shadow-sm' : 'border-slate-200'} space-y-4">
           <div class="flex items-center justify-between flex-wrap gap-2">
             <div class="flex items-center gap-2">
-              <span class="w-7 h-7 rounded-lg bg-purple-100 text-purple-900 flex items-center justify-center font-black text-xs">
+              <span class="w-7 h-7 rounded-lg bg-blue-100 text-[#002776] flex items-center justify-center font-black text-xs">
                 #${tests.length - idx}
               </span>
               <div>
@@ -6144,10 +6563,10 @@ function renderCourses(resetPagination = true) {
                   <div class="space-y-1">
                     <div class="flex items-center justify-between text-[11px] font-bold text-slate-700">
                       <span class="truncate">${escapeHTML(s.title)}</span>
-                      <span class="text-purple-700 font-black">${s.score} pts</span>
+                      <span class="text-[#002776] font-black">${s.score} pts</span>
                     </div>
                     <div class="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
-                      <div class="h-full bg-gradient-to-r from-purple-500 to-[#002776] rounded-full" style="width: ${barWidth}%;"></div>
+                      <div class="h-full bg-gradient-to-r from-[#009639] to-[#002776] rounded-full" style="width: ${barWidth}%;"></div>
                     </div>
                   </div>
                 `;
@@ -6197,9 +6616,9 @@ function renderCourses(resetPagination = true) {
               href="${sanitizeUrl(c.certificate_url)}" 
               target="_blank" 
               rel="noopener noreferrer"
-              class="px-3 py-1.5 rounded-xl text-xs font-black bg-purple-100 text-purple-900 hover:bg-purple-200 transition-colors flex items-center gap-1.5"
+              class="px-3 py-1.5 rounded-xl text-xs font-black bg-blue-100 text-[#002776] hover:bg-blue-200 transition-colors flex items-center gap-1.5"
             >
-              <i data-lucide="award" class="w-3.5 h-3.5 text-purple-700"></i>
+              <i data-lucide="award" class="w-3.5 h-3.5 text-[#002776]"></i>
               <span>Acessar Certificado</span>
             </a>
           ` : `
@@ -6224,6 +6643,7 @@ function renderCourses(resetPagination = true) {
     const closeBtn = document.getElementById('close-student-dashboard-btn');
     const printBtn = document.getElementById('student-print-summary-btn');
     const retakeQuizBtn = document.getElementById('student-retake-quiz-btn');
+    const exportStudentDataBtn = document.getElementById('export-student-data-btn');
     const deleteAccountBtn = document.getElementById('student-delete-account-btn');
 
     const tabCoursesBtn = document.getElementById('student-dash-tab-courses-btn');
@@ -6377,6 +6797,78 @@ function renderCourses(resetPagination = true) {
       });
     }
 
+    const saveProfileBtn = document.getElementById('student-save-profile-btn');
+    if (saveProfileBtn) {
+      saveProfileBtn.addEventListener('click', async () => {
+        if (!state.studentToken) {
+          showToast('Faça login para atualizar seus dados.', 'error');
+          return;
+        }
+        const nameVal = (document.getElementById('student-edit-name')?.value || '').trim();
+        const phoneVal = (document.getElementById('student-edit-phone')?.value || '').trim();
+        if (nameVal.length < 2) {
+          showToast('Informe um nome válido (mínimo 2 caracteres).', 'error');
+          return;
+        }
+        try {
+          const res = await fetch('api/student.php?action=update_profile', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${state.studentToken}`
+            },
+            body: JSON.stringify({ name: nameVal, phone: phoneVal })
+          });
+          const data = await res.json();
+          if (!res.ok || !data.success) {
+            throw new Error(data.message || 'Erro ao atualizar perfil');
+          }
+          if (state.student) {
+            state.student.name = data.student?.name || nameVal;
+            state.student.phone = data.student?.phone ?? phoneVal;
+          }
+          const nameEl = document.getElementById('student-dash-name');
+          if (nameEl && state.student) nameEl.textContent = `Olá, ${state.student.name}!`;
+          const phoneValEl = document.getElementById('student-dash-phone-val');
+          if (phoneValEl) phoneValEl.textContent = state.student?.phone || '';
+          updateStudentUI();
+          showToast('Dados cadastrais atualizados com sucesso!', 'success');
+        } catch (err) {
+          showToast(err.message || 'Erro ao atualizar seus dados.', 'error');
+        }
+      });
+    }
+
+    // Portabilidade de Dados (LGPD) - Download JSON autenticado
+    if (exportStudentDataBtn) {
+      exportStudentDataBtn.addEventListener('click', async () => {
+        if (!state.studentToken) {
+          showToast('Faça login para baixar seus dados.', 'error');
+          return;
+        }
+        try {
+          const res = await fetch('api/student.php?action=export_my_data', {
+            method: 'GET',
+            headers: { 'Authorization': `Bearer ${state.studentToken}` }
+          });
+          if (!res.ok) throw new Error('Falha ao exportar');
+          const data = await res.json();
+          const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'meus-dados-vocepodetudo.json';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          showToast('Cópia dos seus dados gerada com sucesso.', 'success');
+        } catch (e) {
+          showToast('Erro ao exportar seus dados.', 'error');
+        }
+      });
+    }
+
     // Excluir Conta (LGPD) - Método POST com Token em Header contra CSRF
     if (deleteAccountBtn) {
       deleteAccountBtn.addEventListener('click', async () => {
@@ -6423,7 +6915,7 @@ function renderCourses(resetPagination = true) {
       document.body.classList.add('overflow-hidden');
       if (statusMsg) {
         statusMsg.classList.add('hidden');
-        statusMsg.innerHTML = '';
+        statusMsg.replaceChildren();
       }
       const nameInput = document.getElementById('takedown-name');
       if (nameInput) setTimeout(() => nameInput.focus(), 50);
@@ -6536,127 +7028,22 @@ function renderCourses(resetPagination = true) {
   }
 
   // ==========================================
-  // Progressive Web App (PWA) Manager
+  // Service Worker Manager (Cache Resiliente)
   // ==========================================
-  let deferredPwaPrompt = null;
-
   function setupPwa() {
-    // 1. Registro do Service Worker
+    // Registro do Service Worker
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=5.02.0')
+        navigator.serviceWorker.register('./sw.js?v=5.09.0')
           .then((registration) => {
             registration.update();
-            console.log('[PWA] Service Worker v5.02.0 registrado com sucesso:', registration.scope);
+            console.log('[PWA] Service Worker v5.09.0 registrado com sucesso:', registration.scope);
           })
           .catch((error) => {
             console.warn('[PWA] Erro ao registrar Service Worker:', error);
           });
       });
     }
-
-    const btnDesktop = document.getElementById('btn-install-pwa-desktop');
-    const btnMobile = document.getElementById('btn-install-pwa-mobile');
-    const banner = document.getElementById('pwa-install-banner');
-    const bannerInstallBtn = document.getElementById('pwa-banner-install-btn');
-    const bannerDismissBtn = document.getElementById('pwa-banner-dismiss-btn');
-    const bannerCloseBtn = document.getElementById('pwa-banner-close');
-
-    // Se já estiver rodando como app standalone (já instalado)
-    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-    if (isStandalone) {
-      console.log('[PWA] Aplicativo rodando em modo Standalone/Instalado.');
-      return;
-    }
-
-    // Captura o evento nativo de instalação do navegador (Chrome, Edge, Samsung Internet)
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredPwaPrompt = e;
-
-      // Revela os botões de instalação
-      if (btnDesktop) {
-        btnDesktop.classList.remove('hidden');
-        if (window.lucide && window.lucide.createIcons) window.lucide.createIcons({ root: btnDesktop });
-      }
-      if (btnDropdown) {
-        btnDropdown.classList.remove('hidden');
-        btnDropdown.onclick = triggerPwaInstall;
-        if (window.lucide && window.lucide.createIcons) window.lucide.createIcons({ root: btnDropdown });
-      }
-      if (btnMobile) {
-        btnMobile.classList.remove('hidden');
-        btnMobile.classList.add('flex');
-        if (window.lucide && window.lucide.createIcons) window.lucide.createIcons({ root: btnMobile });
-      }
-
-      // Mostra o banner flutuante para celular/desktop após 4 segundos se não tiver sido dispensado nas últimas 24h
-      const wasDismissed = localStorage.getItem('vcpd_pwa_dismissed');
-      const now = Date.now();
-      if (!wasDismissed || (now - parseInt(wasDismissed, 10)) > 24 * 60 * 60 * 1000) {
-        setTimeout(() => {
-          if (deferredPwaPrompt && banner) {
-            banner.classList.remove('hidden');
-            if (window.lucide && window.lucide.createIcons) window.lucide.createIcons({ root: banner });
-          }
-        }, 4000);
-      }
-    });
-
-    async function triggerPwaInstall(e) {
-      // Se estiver em dispositivo móvel (Android), prioriza o download direto do Aplicativo Oficial (.APK)
-      const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-      if (isMobile) {
-        trackAnalyticsEvent('app_apk_download_click');
-        showToast('Iniciando download do Aplicativo Oficial Você Pode Tudo (.APK)...', 'success');
-        const link = document.createElement('a');
-        link.href = 'vocepodetudo.apk';
-        link.download = 'vocepodetudo.apk';
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        if (banner) banner.classList.add('hidden');
-        return;
-      }
-
-      // No desktop, se houver prompt do navegador, executa instalação ou direciona para downloads
-      if (deferredPwaPrompt) {
-        trackAnalyticsEvent('pwa_install_click');
-        deferredPwaPrompt.prompt();
-        const choiceResult = await deferredPwaPrompt.userChoice;
-        if (choiceResult && choiceResult.outcome === 'accepted') {
-          trackAnalyticsEvent('pwa_install_accepted');
-          if (banner) banner.classList.add('hidden');
-          if (btnDesktop) btnDesktop.classList.add('hidden');
-          if (btnDropdown) btnDropdown.classList.add('hidden');
-        }
-        deferredPwaPrompt = null;
-      } else {
-        window.location.href = 'downloads.html';
-      }
-    }
-
-    if (btnDesktop) btnDesktop.addEventListener('click', triggerPwaInstall);
-    if (btnMobile) btnMobile.addEventListener('click', triggerPwaInstall);
-    if (bannerInstallBtn) bannerInstallBtn.addEventListener('click', triggerPwaInstall);
-
-    function dismissPwaBanner() {
-      if (banner) banner.classList.add('hidden');
-      localStorage.setItem('vcpd_pwa_dismissed', Date.now().toString());
-    }
-
-    if (bannerDismissBtn) bannerDismissBtn.addEventListener('click', dismissPwaBanner);
-    if (bannerCloseBtn) bannerCloseBtn.addEventListener('click', dismissPwaBanner);
-
-    window.addEventListener('appinstalled', () => {
-      trackAnalyticsEvent('pwa_installed');
-      deferredPwaPrompt = null;
-      if (banner) banner.classList.add('hidden');
-      if (btnDesktop) btnDesktop.classList.add('hidden');
-          if (btnDropdown) btnDropdown.classList.add('hidden');
-      if (btnMobile) btnMobile.classList.add('hidden');
-      showToast('Aplicativo Você Pode Tudo instalado com sucesso na sua tela inicial!', 'success');
-    });
   }
 
   // Tratamento Inteligente de Deep-Linking de Cursos (?curso=...)
@@ -6708,7 +7095,7 @@ function renderCourses(resetPagination = true) {
   function getJobTypeBadgeClass(type) {
     switch (type) {
       case 'estagio': return 'bg-emerald-100 text-emerald-900 border-emerald-300';
-      case 'jovem_aprendiz': return 'bg-purple-100 text-purple-900 border-purple-300';
+      case 'jovem_aprendiz': return 'bg-blue-100 text-[#002776] border-blue-300';
       case 'junior': return 'bg-blue-100 text-blue-900 border-blue-300';
       case 'trainee': return 'bg-amber-100 text-amber-900 border-amber-300';
       default: return 'bg-slate-100 text-slate-800 border-slate-300';
@@ -6774,7 +7161,7 @@ function renderCourses(resetPagination = true) {
     }
 
     modal.classList.remove('hidden');
-    if (window.lucide) window.lucide.createIcons();
+    if (window.lucide) window.lucide.createIcons({ root: modal });
   }
 
   function renderJobsGrid() {
@@ -6878,7 +7265,7 @@ function renderCourses(resetPagination = true) {
       });
     });
 
-    if (window.lucide) window.lucide.createIcons();
+    if (window.lucide) window.lucide.createIcons({ root: grid });
   }
 
   function applyJobsFilters() {
@@ -6999,332 +7386,11 @@ function renderCourses(resetPagination = true) {
     }
   }
 
-  // ==============================================================
-  // MÓDULO DE BLOG & ARTIGOS DE CARREIRA (FASE 3)
-  // ==============================================================
-  let blogData = [];
-  let filteredBlogPosts = [];
-  let currentBlogCategory = 'todos';
-  let currentBlogSearch = '';
-
-  const BLOG_CATEGORY_LABELS = {
-    'todos': 'Todos',
-    'primeiro_emprego': 'Primeiro Emprego',
-    'curriculo_linkedin': 'Currículo & LinkedIn',
-    'entrevistas': 'Entrevistas de Emprego',
-    'tecnologia': 'Carreira em TI',
-    'carreira': 'Desenvolvimento Profissional',
-    'estudos': 'Estudos & Certificações'
-  };
-
-  function renderBlogGrid() {
-    const grid = document.getElementById('blog-grid');
-    const emptyState = document.getElementById('blog-empty-state');
-    const badge = document.getElementById('blog-posts-count-badge');
-    if (!grid) return;
-
-    if (badge) {
-      badge.textContent = `${filteredBlogPosts.length} artigo${filteredBlogPosts.length === 1 ? '' : 's'} disponível${filteredBlogPosts.length === 1 ? '' : 'is'}`;
-    }
-
-    if (filteredBlogPosts.length === 0) {
-      grid.innerHTML = '';
-      if (emptyState) emptyState.classList.remove('hidden');
-      return;
-    }
-
-    if (emptyState) emptyState.classList.add('hidden');
-
-    grid.innerHTML = filteredBlogPosts.map(post => {
-      const catLabel = BLOG_CATEGORY_LABELS[post.category] || 'Carreira';
-      const readTime = post.read_time_minutes ? `${post.read_time_minutes} min de leitura` : '5 min de leitura';
-      const coverHtml = post.cover_image 
-        ? `<div class="h-44 w-full overflow-hidden bg-slate-100 relative">
-             <img src="${escapeHTML(post.cover_image)}" alt="${escapeHTML(post.title)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-             <div class="absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent"></div>
-             <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-white/95 text-slate-900 shadow-sm">
-               ${catLabel}
-             </span>
-             <span class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full text-[10px] font-black bg-purple-950/85 text-purple-100 backdrop-blur-xs flex items-center gap-1 shadow-sm border border-purple-400/30">
-               <i data-lucide="eye" class="w-3 h-3 text-purple-300"></i>
-               ${Number(post.views_count || 0).toLocaleString('pt-BR')} cliques
-             </span>
-             <span class="absolute bottom-3 right-3 px-2 py-0.5 rounded-md text-[10px] font-black bg-slate-900/80 text-white backdrop-blur-xs flex items-center gap-1">
-               <i data-lucide="clock" class="w-3 h-3 text-[#ffdf00]"></i>
-               ${readTime}
-             </span>
-           </div>`
-        : `<div class="h-36 w-full bg-gradient-to-br from-[#005e24] to-[#002776] p-4 flex flex-col justify-between relative">
-             <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-[#ffcc29] text-slate-950 self-start shadow-sm">
-               ${catLabel}
-             </span>
-             <span class="text-[10px] font-black text-emerald-100 flex items-center gap-1 self-end">
-               <i data-lucide="clock" class="w-3 h-3"></i>
-               ${readTime}
-             </span>
-           </div>`;
-
-      return `
-        <article class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl hover:border-emerald-500/50 transition-all flex flex-col justify-between group">
-          <div>
-            ${coverHtml}
-            <div class="p-5 sm:p-6">
-              <h3 class="text-base sm:text-lg font-black text-slate-900 group-hover:text-[#005e24] transition-colors leading-snug mb-2 line-clamp-2">
-                ${escapeHTML(post.title)}
-              </h3>
-              <p class="text-xs text-slate-600 line-clamp-3 leading-relaxed mb-4">
-                ${escapeHTML(post.excerpt)}
-              </p>
-              <div class="flex items-center justify-between text-[11px] text-slate-500 font-semibold pt-3 border-t border-slate-100 gap-2">
-                <span class="flex items-center gap-1.5 min-w-0" title="${escapeHTML(post.author || 'Você Pode Tudo')}">
-                  <i data-lucide="user" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
-                  <span class="truncate">${escapeHTML(post.author || 'Você Pode Tudo')}</span>
-                </span>
-                <span class="inline-flex items-center gap-1 text-[11px] font-bold text-purple-700 bg-purple-50 px-2 py-0.5 rounded-md border border-purple-200 shadow-2xs shrink-0" title="Total de cliques registrados">
-                  <i data-lucide="eye" class="w-3 h-3 text-purple-600"></i>
-                  ${Number(post.views_count || 0).toLocaleString('pt-BR')} cliques
-                </span>
-              </div>
-            </div>
-          </div>
-          <div class="px-5 pb-5">
-            <button 
-              type="button" 
-              class="read-post-btn w-full py-2.5 rounded-xl text-xs font-black text-[#005e24] bg-emerald-50 hover:bg-[#005e24] hover:text-white transition-all cursor-pointer text-center flex items-center justify-center gap-1.5"
-              data-post-id="${post.id}"
-            >
-              <span>Ler Artigo Completo</span>
-              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-            </button>
-          </div>
-        </article>
-      `;
-    }).join('');
-
-    grid.querySelectorAll('.read-post-btn').forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        const id = Number(e.currentTarget.dataset.postId);
-        const post = blogData.find(p => Number(p.id) === id);
-        if (post) openBlogReader(post);
-      });
-    });
-
-    if (window.lucide) window.lucide.createIcons();
-  }
-
-  function applyBlogFilters() {
-    filteredBlogPosts = blogData.filter(post => {
-      if (currentBlogCategory !== 'todos' && post.category !== currentBlogCategory) return false;
-      if (currentBlogSearch) {
-        const q = currentBlogSearch.toLowerCase();
-        const hay = `${post.title} ${post.excerpt} ${post.tags || ''}`.toLowerCase();
-        if (!hay.includes(q)) return false;
-      }
-      return true;
-    });
-    renderBlogGrid();
-  }
-
-  async function openBlogReader(post) {
-    const modal = document.getElementById('blog-reader-modal');
-    if (!modal) return;
-
-    const titleEl = document.getElementById('blog-modal-title');
-    const catBadge = document.getElementById('blog-modal-category-badge');
-    const timeEl = document.getElementById('blog-modal-read-time');
-    const authorEl = document.getElementById('blog-modal-author');
-    const dateEl = document.getElementById('blog-modal-date');
-    const viewsEl = document.getElementById('blog-modal-views');
-    const contentEl = document.getElementById('blog-modal-content');
-    const coverContainer = document.getElementById('blog-modal-cover-container');
-    const coverImg = document.getElementById('blog-modal-cover-img');
-    const shareBtn = document.getElementById('blog-modal-share-btn');
-    const copyLinkBtn = document.getElementById('blog-copy-link-btn');
-
-    if (titleEl) titleEl.textContent = post.title;
-    if (catBadge) catBadge.textContent = BLOG_CATEGORY_LABELS[post.category] || 'Carreira';
-    if (timeEl) {
-      timeEl.innerHTML = `<i data-lucide="clock" class="w-3.5 h-3.5"></i> <span>${post.read_time_minutes || 5} min de leitura</span>`;
-    }
-    if (authorEl) authorEl.textContent = post.author || 'Você Pode Tudo';
-    if (dateEl) dateEl.textContent = post.created_at ? new Date(post.created_at).toLocaleDateString('pt-BR') : 'Publicado recentemente';
-    if (viewsEl) {
-      viewsEl.innerHTML = `<i data-lucide="eye" class="w-3.5 h-3.5 text-purple-600"></i> <span class="font-black text-purple-700">${Number(post.views_count || 0).toLocaleString('pt-BR')} cliques</span>`;
-    }
-
-    if (coverContainer && coverImg) {
-      if (post.cover_image) {
-        coverImg.src = post.cover_image;
-        coverImg.alt = post.title;
-        coverContainer.classList.remove('hidden');
-      } else {
-        coverContainer.classList.add('hidden');
-      }
-    }
-
-    // Configurar compartilhamento
-    const articleUrl = `${window.location.origin}/artigo/${encodeURIComponent(post.slug || post.id)}`;
-    if (shareBtn) {
-      shareBtn.onclick = () => {
-        const text = `Confira este artigo excelente no Você Pode Tudo: "${post.title}" - ${articleUrl}`;
-        window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank');
-      };
-    }
-    if (copyLinkBtn) {
-      copyLinkBtn.onclick = () => {
-        navigator.clipboard.writeText(articleUrl).then(() => {
-          showToast('Link do artigo copiado com sucesso!', 'success');
-        }).catch(() => {
-          prompt('Copie o link do artigo abaixo:', articleUrl);
-        });
-      };
-    }
-
-    // Conteúdo rico com fallback
-    if (contentEl) {
-      if (post.content) {
-        contentEl.innerHTML = post.content;
-      } else {
-        contentEl.innerHTML = `<div class="py-8 text-center text-slate-400 font-bold"><i data-lucide="loader" class="w-6 h-6 animate-spin mx-auto mb-2 text-[#005e24]"></i><span>Carregando texto completo...</span></div>`;
-      }
-    }
-
-    modal.classList.remove('hidden');
-    if (window.lucide) window.lucide.createIcons();
-
-    // Buscar detalhes e registrar view no backend
-    try {
-      const res = await fetch(`api/blog.php?action=get&id=${post.id}`);
-      if (res.ok) {
-        const data = await res.json();
-        if (data.success && data.post) {
-          post.content = data.post.content;
-          post.views_count = data.post.views_count;
-          if (contentEl) contentEl.innerHTML = data.post.content;
-          if (viewsEl) viewsEl.innerHTML = `<i data-lucide="eye" class="w-3.5 h-3.5 text-purple-600"></i> <span class="font-black text-purple-700">${Number(data.post.views_count || 0).toLocaleString('pt-BR')} cliques</span>`;
-          if (window.lucide) window.lucide.createIcons();
-        }
-      }
-    } catch (e) {
-      console.warn('Erro ao carregar detalhes completos do artigo:', e);
-    }
-  }
-
-  async function initBlogModule() {
-    const grid = document.getElementById('blog-grid');
-    if (!grid) return;
-
-    const modal = document.getElementById('blog-reader-modal');
-    const closeBtn = document.getElementById('close-blog-modal-btn');
-    const closeReaderBtn = document.getElementById('btn-close-blog-reader');
-    const resetFiltersBtn = document.getElementById('blog-reset-filters-btn');
-    const searchInput = document.getElementById('blog-search-input');
-    const searchBtn = document.getElementById('blog-search-btn');
-    const goJobsBtn = document.getElementById('blog-modal-go-jobs-btn');
-
-    function closeBlogModal() {
-      if (modal) modal.classList.add('hidden');
-    }
-
-    if (closeBtn) closeBtn.addEventListener('click', closeBlogModal);
-    if (closeReaderBtn) closeReaderBtn.addEventListener('click', closeBlogModal);
-    if (modal) {
-      modal.addEventListener('click', (e) => {
-        if (e.target === modal) closeBlogModal();
-      });
-    }
-
-    if (goJobsBtn) {
-      goJobsBtn.addEventListener('click', () => {
-        closeBlogModal();
-        const sec = document.getElementById('jobs-section');
-        if (sec) sec.scrollIntoView({ behavior: 'smooth' });
-      });
-    }
-
-    // Busca textual
-    if (searchInput) {
-      searchInput.addEventListener('input', () => {
-        currentBlogSearch = searchInput.value.trim();
-        applyBlogFilters();
-      });
-    }
-    if (searchBtn && searchInput) {
-      searchBtn.addEventListener('click', () => {
-        currentBlogSearch = searchInput.value.trim();
-        applyBlogFilters();
-      });
-    }
-
-    // Pílulas de Categoria
-    document.querySelectorAll('.blog-cat-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.blog-cat-btn').forEach(b => {
-          b.classList.remove('bg-[#005e24]', 'text-white', 'shadow-2xs');
-          b.classList.add('bg-white', 'text-slate-700');
-        });
-        btn.classList.add('bg-[#005e24]', 'text-white', 'shadow-2xs');
-        btn.classList.remove('bg-white', 'text-slate-700');
-
-        currentBlogCategory = btn.dataset.category || 'todos';
-        applyBlogFilters();
-      });
-    });
-
-    if (resetFiltersBtn) {
-      resetFiltersBtn.addEventListener('click', () => {
-        currentBlogCategory = 'todos';
-        currentBlogSearch = '';
-        if (searchInput) searchInput.value = '';
-        document.querySelectorAll('.blog-cat-btn').forEach(b => {
-          if (b.dataset.category === 'todos') {
-            b.classList.add('bg-[#005e24]', 'text-white', 'shadow-2xs');
-            b.classList.remove('bg-white', 'text-slate-700');
-          } else {
-            b.classList.remove('bg-[#005e24]', 'text-white', 'shadow-2xs');
-            b.classList.add('bg-white', 'text-slate-700');
-          }
-        });
-        applyBlogFilters();
-      });
-    }
-
-    // Carregar artigos da API
-    try {
-      const res = await fetch('api/blog.php?action=list&limit=12');
-      if (res.ok) {
-        const data = await res.json();
-        if (data && data.success && Array.isArray(data.posts)) {
-          blogData = data.posts;
-          filteredBlogPosts = [...blogData];
-          renderBlogGrid();
-
-          // Verificar parâmetro na URL (?artigo=slug)
-          const params = new URLSearchParams(window.location.search);
-          const artigoSlug = params.get('artigo');
-          if (artigoSlug) {
-            const found = blogData.find(p => p.slug === artigoSlug || String(p.id) === artigoSlug);
-            if (found) {
-              openBlogReader(found);
-            }
-          }
-          return;
-        }
-      }
-    } catch (e) {
-      console.warn('Erro ao carregar artigos do blog:', e);
-    }
-
-    // Fallback gracioso com seed local se offline
-    if (blogData.length === 0) {
-      try {
-        const seedRes = await fetch('api/seed_blog.json');
-        if (seedRes.ok) {
-          blogData = await seedRes.json();
-          filteredBlogPosts = [...blogData];
-          renderBlogGrid();
-        }
-      } catch (err) {}
+  function scheduleIdleTask(fn, fallbackDelay = 16) {
+    if (typeof window.requestIdleCallback === 'function') {
+      window.requestIdleCallback(fn, { timeout: 600 });
+    } else {
+      setTimeout(fn, fallbackDelay);
     }
   }
 
@@ -7334,20 +7400,10 @@ function renderCourses(resetPagination = true) {
     try { initGlobalAnnouncement(); } catch (e) { console.warn('[Announcement] Erro:', e); }
     try { setupPwa(); } catch (e) { console.warn('[PWA] Erro ao iniciar:', e); }
     try { setupLGPD(); } catch (e) { console.warn('[LGPD] Erro ao iniciar:', e); }
-    try { initWeatherWidget(); } catch (e) { console.warn('[Weather] Erro ao iniciar:', e); }
-    try { initNewsTicker(); } catch (e) { console.warn('[News] Erro ao iniciar:', e); }
-    try { setupVisualAccessibilityWidget(); } catch (e) { console.warn('[VisualAcc] Erro ao iniciar:', e); }
-    try { setupAdminAnalytics(); } catch (e) { console.warn('[Analytics] Erro ao iniciar:', e); }
     try { initStudentSession(); } catch (e) { console.warn('[StudentSession] Erro:', e); }
     try { setupCascadingMenus(); } catch (e) { console.warn('[CascadingMenus] Erro:', e); }
     try { setupStudentAuth(); } catch (e) { console.warn('[StudentAuth] Erro:', e); }
     try { setupStudentDashboard(); } catch (e) { console.warn('[StudentDash] Erro:', e); }
-    try { setupTakedownModal(); } catch (e) { console.warn('[Takedown] Erro:', e); }
-    try { initJobsModule(); } catch (e) { console.warn('[Jobs] Erro:', e); }
-    try { initBlogModule(); } catch (e) { console.warn('[Blog] Erro:', e); }
-
-    // Rastreamento inicial de visualização da Home
-    trackAnalyticsEvent('pageview_home');
 
     // 2. Catálogo e preferências persistidas
     loadPersistedData();
@@ -7380,8 +7436,20 @@ function renderCourses(resetPagination = true) {
       renderCareerResult();
     }
 
-    // 3. Sincronizar catálogo diretamente com o MySQL do servidor
-    syncCoursesWithMySQL();
+    // 3. Quebrar tarefas secundárias para reduzir TBT (Total Blocking Time) na main thread
+    scheduleIdleTask(() => {
+      try { trackAnalyticsEvent('pageview_home'); } catch (e) {}
+      try { initWeatherWidget(); } catch (e) { console.warn('[Weather] Erro ao iniciar:', e); }
+      try { initNewsTicker(); } catch (e) { console.warn('[News] Erro ao iniciar:', e); }
+      try { setupVisualAccessibilityWidget(); } catch (e) { console.warn('[VisualAcc] Erro ao iniciar:', e); }
+      try { setupAdminAnalytics(); } catch (e) { console.warn('[Analytics] Erro ao iniciar:', e); }
+      try { setupTakedownModal(); } catch (e) { console.warn('[Takedown] Erro:', e); }
+    }, 20);
+
+    scheduleIdleTask(() => {
+      try { initJobsModule(); } catch (e) { console.warn('[Jobs] Erro ao iniciar:', e); }
+      syncCoursesWithMySQL();
+    }, 80);
   }
 
   if (document.readyState === 'loading') {
@@ -7456,7 +7524,7 @@ function renderCourses(resetPagination = true) {
     const modal = document.getElementById('study-schedule-modal');
     if (!modal) return;
     modal.classList.remove('hidden');
-    if (window.lucide) window.lucide.createIcons();
+    if (window.lucide) window.lucide.createIcons({ root: modal });
 
     // Carregar progresso anterior se existir
     const saved = localStorage.getItem('vpt_study_plan_data');
@@ -7574,7 +7642,7 @@ function renderCourses(resetPagination = true) {
       document.getElementById('btn-reconfigure-schedule')?.classList.remove('hidden');
       document.getElementById('btn-print-schedule')?.classList.remove('hidden');
       updateScheduleProgress();
-      if (window.lucide) window.lucide.createIcons();
+      if (window.lucide) window.lucide.createIcons({ root: adminBtn });
     });
 
     document.getElementById('btn-reconfigure-schedule')?.addEventListener('click', () => {

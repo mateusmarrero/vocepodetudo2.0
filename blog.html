@@ -50,30 +50,14 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Você Pode Tudo">
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              green: '#009B3A',
-              yellow: '#FFDF00',
-              blue: '#002776'
-            }
-          }
-        }
-      }
-    };
-  </script>
+  <!-- Tailwind CSS Pré-compilado (Performance Máxima) -->
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.21.5">
 
   <!-- Lucide Icons -->
-  <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js"></script>
+  <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
   <!-- Estilos Globais -->
-  <link rel="stylesheet" href="./src/style.css?v=4.83.0">
+  <link rel="stylesheet" href="/src/style.css?v=5.31.7">
 
   <style>
     /* Estilos Ricos de Leitura para o Conteúdo do Artigo */
@@ -213,10 +197,21 @@
   }
   </script>
   <!-- Google AdSense Oficial -->
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9421145457118515"
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function(){var c=null;try{c=localStorage.getItem('vpt_lgpd_consent');}catch(e){}var g=(c==='all')?'granted':'denied';gtag('consent','default',{'ad_storage':g,'ad_user_data':g,'ad_personalization':g,'analytics_storage':g,'wait_for_update':500});})();
+  </script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9421145457118515"
      crossorigin="anonymous"></script>
+  <!-- Fonte Oficial Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
 </head>
-<body class="bg-slate-100 text-slate-800 antialiased min-h-screen flex flex-col font-sans transition-colors duration-200">
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col font-sans transition-colors duration-200">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#ffcc29] focus:text-slate-950 focus:font-black focus:rounded-xl focus:shadow-2xl focus:outline-none focus:ring-4 focus:ring-blue-600">Ir para o conteúdo principal</a>
 
   <!-- Barra de Utilidades do Topo -->
   <aside class="bg-gradient-to-r from-[#005e24] via-[#008031] to-[#005e24] text-white border-b-2 border-[#ffcc29] text-xs py-1.5 px-3 select-none relative z-30">
@@ -236,7 +231,7 @@
           <span>Mural de Vagas Abertas</span>
         </a>
         <span class="text-white/40">|</span>
-        <a href="central-academica.html" class="hover:text-emerald-300 font-bold transition-colors flex items-center gap-1"><i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-[#ffdf00]"></i><span>Central Acadêmica</span></a>
+        <a href="/central-academica" class="hover:text-emerald-300 font-bold transition-colors flex items-center gap-1"><i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-[#ffdf00]"></i><span>Central Acadêmica</span></a>
         <span>•</span>
         <a href="downloads" class="hover:text-blue-600 transition-colors flex items-center gap-1"><i data-lucide="download" class="w-3.5 h-3.5 text-blue-500"></i><span>Downloads</span></a>
         <a href="sobre" class="hover:text-emerald-400 transition-colors">Quem Somos</a>
@@ -287,10 +282,10 @@
         <!-- Botão Simulador de Entrevistas -->
         <a 
           href="simulador-entrevista" 
-          class="hidden xl:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-black text-purple-900 dark:text-purple-200 bg-purple-50 dark:bg-purple-950/60 hover:bg-purple-100 border border-purple-200 dark:border-purple-800 transition-all cursor-pointer shadow-2xs"
+          class="hidden xl:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-black text-[#002776] dark:text-blue-200 bg-blue-50 dark:bg-blue-950/60 hover:bg-blue-100 border border-blue-200 dark:border-blue-800 transition-all cursor-pointer shadow-2xs"
           title="Treinar para entrevistas de emprego com perguntas reais de RH"
         >
-          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-purple-600"></i>
+          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-blue-700"></i>
           <span>Simulador</span>
         </a>
 
@@ -370,7 +365,7 @@
             <img src="/assets/logo-icon.png" alt="Logo Você Pode Tudo" class="h-7 w-auto">
             <span class="text-sm font-black text-slate-900 dark:text-white">Você Pode Tudo</span>
           </div>
-          <button type="button" id="btn-close-mobile-drawer" class="p-1 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white cursor-pointer">
+          <button type="button" id="btn-close-mobile-drawer" aria-label="Fechar menu" class="p-1 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white cursor-pointer">
             <i data-lucide="x" class="w-5 h-5"></i>
           </button>
         </div>
@@ -421,7 +416,7 @@
   </aside>
 
   <!-- Conteúdo Principal -->
-  <main class="max-w-7xl mx-auto px-3 sm:px-6 py-6 sm:py-8 flex-1 w-full">
+  <main id="main-content" tabindex="-1" class="max-w-7xl mx-auto px-3 sm:px-6 py-6 sm:py-8 flex-1 w-full">
 
     <!-- Hero Banner do Blog Editorial -->
     <section class="bg-gradient-to-br from-[#005e24] via-[#00471b] to-[#091a42] rounded-3xl p-6 sm:p-10 text-white shadow-xl border-4 border-[#ffcc29] relative overflow-hidden mb-8">
@@ -451,6 +446,7 @@
             <input 
               type="text" 
               id="blog-search-input" 
+              aria-label="Buscar artigos do blog"
               placeholder="Buscar artigo por tema (ex.: currículo, entrevista, LinkedIn, jovem aprendiz)..." 
               class="w-full pl-10 pr-4 py-2.5 rounded-xl text-xs sm:text-sm bg-white/95 dark:bg-slate-900/90 text-slate-900 dark:text-white font-medium placeholder-slate-400 border border-white/20 shadow-inner focus:outline-none focus:ring-2 focus:ring-[#ffcc29]"
             >
@@ -509,13 +505,13 @@
         </button>
 
         <!-- Tema 3: Entrevistas de Emprego -->
-        <button type="button" class="theme-summary-card p-3 rounded-2xl bg-purple-50/70 dark:bg-purple-950/40 hover:bg-purple-100/80 dark:hover:bg-purple-900/50 border border-purple-200/80 dark:border-purple-800/60 text-left transition-all hover:scale-[1.02] cursor-pointer group flex flex-col justify-between" data-target-category="entrevistas">
-          <div class="w-7 h-7 rounded-lg bg-purple-600 text-white flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
+        <button type="button" class="theme-summary-card p-3 rounded-2xl bg-blue-50/70 dark:bg-blue-950/40 hover:bg-blue-100/80 dark:hover:bg-blue-900/50 border border-blue-200/80 dark:border-blue-800/60 text-left transition-all hover:scale-[1.02] cursor-pointer group flex flex-col justify-between" data-target-category="entrevistas">
+          <div class="w-7 h-7 rounded-lg bg-[#002776] text-white flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
             <i data-lucide="message-square" class="w-4 h-4"></i>
           </div>
           <div>
-            <span class="block text-xs font-black text-purple-950 dark:text-purple-200 leading-snug">Entrevistas & RH</span>
-            <span class="text-[10px] text-purple-700 dark:text-purple-400 font-medium">Método STAR & Testes</span>
+            <span class="block text-xs font-black text-slate-900 dark:text-blue-200 leading-snug">Entrevistas & RH</span>
+            <span class="text-[10px] text-[#002776] dark:text-blue-300 font-medium">Método STAR & Testes</span>
           </div>
         </button>
 
@@ -578,11 +574,17 @@
         <button type="button" class="blog-cat-btn px-3.5 py-1.5 rounded-full text-xs font-black transition-all cursor-pointer bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700" data-category="carreira">
           Desenvolvimento
         </button>
-        <button type="button" class="blog-cat-btn px-3.5 py-1.5 rounded-full text-xs font-black transition-all cursor-pointer bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700" data-category="estudos">
+        <button type="button" class="blog-cat-btn px-3.5 py-1.5 rounded-full text-xs font-black transition-all cursor-pointer whitespace-nowrap bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700" data-category="estudos">
           Estudos & Cursos
         </button>
-        <button type="button" class="blog-cat-btn px-3.5 py-1.5 rounded-full text-xs font-black transition-all cursor-pointer bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700" data-category="direitos">
+        <button type="button" class="blog-cat-btn px-3.5 py-1.5 rounded-full text-xs font-black transition-all cursor-pointer whitespace-nowrap bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700" data-category="estudos_e_ferramentas">
+          Estudos & Ferramentas
+        </button>
+        <button type="button" class="blog-cat-btn px-3.5 py-1.5 rounded-full text-xs font-black transition-all cursor-pointer whitespace-nowrap bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700" data-category="direitos">
           Direitos CLT
+        </button>
+        <button type="button" class="blog-cat-btn px-3.5 py-1.5 rounded-full text-xs font-black transition-all cursor-pointer whitespace-nowrap bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700" data-category="dicas">
+          Dicas Práticas
         </button>
         <button type="button" class="blog-cat-btn px-3.5 py-1.5 rounded-full text-xs font-black transition-all cursor-pointer bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700" data-category="cidadania_digital">
           Cidadania Digital
@@ -620,6 +622,9 @@
         Ver Todos os Artigos
       </button>
     </div>
+
+    <!-- Paginação Incremental de Artigos -->
+    <div id="blog-pagination" class="mt-8 flex justify-center"></div>
 
     <!-- Banner de Chamada para Ação da Plataforma -->
     <section class="mt-12 bg-gradient-to-r from-[#002776] via-[#091a42] to-[#005e24] rounded-3xl p-6 sm:p-10 text-white relative overflow-hidden shadow-xl border-4 border-[#ffcc29]">
@@ -696,9 +701,9 @@
         </div>
 
         <div>
-          <h1 id="blog-modal-title" class="text-xl sm:text-3xl font-black text-slate-900 dark:text-white leading-tight mb-3">
+          <h2 id="blog-modal-title" class="text-xl sm:text-3xl font-black text-slate-900 dark:text-white leading-tight mb-3">
             Título do Artigo
-          </h1>
+          </h2>
 
           <!-- Metadados de Autor e Data -->
           <div class="flex items-center justify-between gap-3 py-3 border-y border-slate-100 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400 font-medium flex-wrap">
@@ -714,9 +719,7 @@
               <span id="blog-modal-date" class="text-[11px] text-slate-400">Publicado recentemente</span>
             </div>
             <div class="flex items-center gap-3">
-              <span id="blog-modal-views" class="inline-flex items-center gap-1.5 text-xs font-black text-purple-700 bg-purple-50 dark:bg-purple-950/60 dark:text-purple-300 border border-purple-200 dark:border-purple-800 px-3 py-1 rounded-full shadow-2xs">
-                <i data-lucide="eye" class="w-3.5 h-3.5 text-purple-600"></i>
-                <span>0 cliques</span>
+              <span id="blog-modal-views" class="hidden inline-flex items-center gap-1.5 text-xs font-black text-[#002776] bg-blue-50 dark:bg-blue-950/60 dark:text-blue-300 border border-blue-200 dark:border-blue-800 px-3 py-1 rounded-full shadow-2xs">
               </span>
             </div>
           </div>
@@ -821,6 +824,7 @@
             <input 
               type="email" 
               id="blog-newsletter-email" 
+              aria-label="E-mail para assinar a newsletter"
               required 
               placeholder="Digite seu melhor e-mail..." 
               class="w-full pl-10 pr-4 py-3 rounded-xl text-sm bg-white text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#ffcc29] font-medium border-2 border-white/20 shadow-inner"
@@ -836,6 +840,9 @@
             <span>Assinar Newsletter</span>
           </button>
         </form>
+        <p class="mt-2.5 text-[11px] text-emerald-100/90 max-w-xl mx-auto">
+          Ao assinar, você concorda em receber nossos boletins por e-mail conforme nossa <a href="/politica-privacidade" class="underline font-bold text-white hover:text-[#ffcc29]">Política de Privacidade</a>. Você pode cancelar com 1 clique a qualquer momento.
+        </p>
 
         <div id="blog-newsletter-feedback" class="hidden mt-3 text-xs font-bold p-2.5 rounded-xl transition-all"></div>
 
@@ -853,7 +860,7 @@
   <footer class="bg-slate-900 text-slate-300 border-t border-slate-800 pt-12 pb-8 mt-14 transition-colors">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-slate-800">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-10 border-b border-slate-800">
         
         <!-- Coluna 1: Sobre o Projeto -->
         <div class="space-y-3">
@@ -865,7 +872,7 @@
             </div>
           </div>
           <p class="text-xs text-slate-400 leading-relaxed font-normal">
-            Mais de 140 artigos práticos sobre mercado de trabalho, preparação para entrevistas, primeiros passos em TI e direitos trabalhistas.
+            <span id="blog-footer-articles-count">Artigos práticos</span> sobre mercado de trabalho, preparação para entrevistas, primeiros passos em TI e direitos trabalhistas.
           </p>
           <div class="pt-1">
             <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[10px] font-bold bg-slate-800 text-emerald-400 border border-slate-700">
@@ -875,22 +882,7 @@
           </div>
         </div>
 
-        <!-- Coluna 2: Produto -->
-        <div class="space-y-3">
-          <h4 class="text-xs font-black uppercase tracking-wider text-[#ffcc29] flex items-center gap-1.5">
-            <i data-lucide="layers" class="w-3.5 h-3.5"></i>
-            <span>Produto</span>
-          </h4>
-          <ul class="space-y-2 text-xs font-medium">
-            <li><a href="funcionalidades" class="hover:text-white transition-colors">Funcionalidades</a></li>
-            <li><a href="planos" class="hover:text-white transition-colors">Planos e Preços</a></li>
-            <li><a href="como-funciona" class="hover:text-white transition-colors">Como Funciona</a></li>
-            <li><a href="parcerias" class="hover:text-white transition-colors">Parcerias</a></li>
-            <li><a href="ja-te-contaram-pcd" class="hover:text-white transition-colors text-sky-400 font-bold flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>Já Te Contaram PcD?</a></li>
-          </ul>
-        </div>
-
-        <!-- Coluna 3: Recursos -->
+        <!-- Coluna 2: Recursos -->
         <div class="space-y-3">
           <h4 class="text-xs font-black uppercase tracking-wider text-[#ffcc29] flex items-center gap-1.5">
             <i data-lucide="folder" class="w-3.5 h-3.5"></i>
@@ -901,6 +893,7 @@
             <li><a href="blog" class="hover:text-white transition-colors">Blog</a></li>
             <li><a href="central-de-ajuda" class="hover:text-white transition-colors">Central de Ajuda</a></li>
             <li><a href="downloads" class="hover:text-white transition-colors">Downloads Gratuitos</a></li>
+            <li><a href="ja-te-contaram-pcd" class="hover:text-white transition-colors text-sky-400 font-bold flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>Já Te Contaram PcD?</a></li>
           </ul>
         </div>
 
@@ -972,7 +965,7 @@
         <i data-lucide="download" class="w-5 h-5"></i>
         <span class="text-[10px] font-bold mt-0.5 leading-none">Downloads</span>
       </a>
-      <a href="/#student-auth" class="flex flex-col items-center justify-center py-1 rounded-xl text-purple-700 dark:text-purple-400 hover:text-purple-900 transition-colors">
+      <a href="/#student-auth" class="flex flex-col items-center justify-center py-1 rounded-xl text-[#002776] dark:text-blue-300 hover:text-[#002776] transition-colors">
         <i data-lucide="user" class="w-5 h-5"></i>
         <span class="text-[10px] font-bold mt-0.5 leading-none">Aluno</span>
       </a>
@@ -980,12 +973,12 @@
   </nav>
 
   <!-- Script da Página do Blog com Cache Busting Ativo -->
-  <script src="./src/blog.js?v=5.04.0"></script>
-  <script src="./src/cookie-banner.js?v=5.02.0"></script>
+  <script src="./src/blog.js?v=5.21.1"></script>
+  <script src="./src/cookie-banner.js?v=5.14.0"></script>
   <script>
     // Registro e auto-atualização do Service Worker para expurgar cache de versões legadas
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('./sw.js?v=5.02.0')
+      navigator.serviceWorker.register('./sw.js?v=5.14.0')
         .then(function(reg) {
           reg.update();
         })
@@ -1029,7 +1022,7 @@
           const targetPill = document.querySelector(`#blog-category-pills [data-category="${targetCat}"]`);
           if (targetPill) {
             targetPill.click();
-            const grid = document.getElementById('blog-posts-grid') || document.getElementById('blog-category-pills');
+            const grid = document.getElementById('blog-grid') || document.getElementById('blog-category-pills');
             if (grid) {
               grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }
@@ -1043,5 +1036,7 @@
       initThemeSummaryCards();
     }
   </script>
+  <!-- VLibras Widget Oficial (Componente Único) -->
+  <script defer src="/src/vlibras.js?v=5.39.6"></script>
 </body>
 </html>

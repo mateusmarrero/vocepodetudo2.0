@@ -27,34 +27,36 @@
   <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" content="#009639">
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              green: '#009B3A',
-              yellow: '#FFDF00',
-              blue: '#002776'
-            }
-          }
-        }
-      }
-    };
-  </script>
+  <!-- Tailwind CSS Pré-compilado (Performance Máxima) -->
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.21.5">
 
   <!-- Lucide Icons -->
-  <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js"></script>
-  <link rel="stylesheet" href="./src/style.css?v=4.86.0">
-
-  <!-- Google AdSense Oficial -->
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9421145457118515" crossorigin="anonymous"></script>
+  <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <link rel="stylesheet" href="/src/style.css?v=5.31.7">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Planos e Preços — Você Pode Tudo é 100% Gratuito">
   <meta name="twitter:image" content="https://vocepodetudo.com/assets/og-banner.jpg">
+  <!-- Dados Estruturados Schema.org -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Planos e Preços — Você Pode Tudo é 100% Gratuito",
+  "description": "No Você Pode Tudo, o acesso a cursos, certificados, mural de vagas e ferramentas de currículo é 100% gratuito para estudantes e trabalhadores. Conheça nossos modelos.",
+  "url": "https://vocepodetudo.com/planos",
+  "inLanguage": "pt-BR",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Você Pode Tudo",
+    "url": "https://vocepodetudo.com/"
+  }
+}
+  </script>
+  <!-- Fonte Oficial Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col font-sans transition-colors duration-200">
 
@@ -157,7 +159,7 @@
             <ul class="space-y-3 text-xs sm:text-sm font-semibold text-slate-700 mb-8">
               <li class="flex items-start gap-2.5">
                 <i data-lucide="check" class="w-4 h-4 text-emerald-600 flex-shrink-0 mt-0.5"></i>
-                <span>Acesso a todos os 155 cursos gratuitos</span>
+                <span>Acesso a todos os 246+ cursos gratuitos</span>
               </li>
               <li class="flex items-start gap-2.5">
                 <i data-lucide="check" class="w-4 h-4 text-emerald-600 flex-shrink-0 mt-0.5"></i>
@@ -241,9 +243,9 @@
             <h2 class="text-2xl font-black text-slate-900 mb-2">Patrocinadores & Marcas</h2>
             <p class="text-xs text-slate-500 mb-6">Associe sua marca à maior iniciativa de inclusão profissional do Brasil.</p>
             
-            <div class="mb-6 flex items-baseline gap-1">
+            <div class="mb-6 flex items-baseline gap-1.5 flex-wrap">
               <span class="text-4xl font-black text-slate-900">Mídia Kit</span>
-              <span class="text-xs font-bold text-slate-400">Sob consulta</span>
+              <span class="text-xs font-bold text-slate-400">Consulte formatos e valores no Mídia Kit</span>
             </div>
 
             <ul class="space-y-3 text-xs sm:text-sm font-semibold text-slate-700 mb-8">
@@ -298,7 +300,7 @@
         <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
           <h3 class="font-bold text-sm text-slate-900 mb-1">Algum curso ou certificado pode ser cobrado futuramente?</h3>
           <p class="text-xs text-slate-600 leading-relaxed">
-            Não. Todos os cursos listados no Você Pode Tudo são rigorosamente filtrados para garantir que tanto o conteúdo quanto a emissão do certificado oficial permaneçam 100% gratuitos diretamente nas instituições parceiras.
+            Os cursos catalogados oferecem acesso gratuito às aulas nas instituições parceiras. A grande maioria inclui certificado 100% gratuito; alguns cursos de universidades/plataformas internacionais operam em <em>Modo Ouvinte Gratuito</em> (aulas grátis, com certificado opcional emitido pela instituição de origem).
           </p>
         </div>
       </div>
@@ -382,5 +384,7 @@
       }
     });
   </script>
+  <!-- VLibras Widget Oficial (Componente Único) -->
+  <script defer src="/src/vlibras.js?v=5.39.6"></script>
 </body>
 </html>

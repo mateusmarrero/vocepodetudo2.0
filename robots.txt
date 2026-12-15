@@ -12,6 +12,22 @@ Allow: /
 Allow: /src/
 Allow: /assets/
 
+# Motores de Busca por IA (GEO / AI Overviews / ChatGPT / Perplexity / Claude)
+User-agent: Google-Extended
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
 User-agent: *
 Allow: /
 Allow: /src/

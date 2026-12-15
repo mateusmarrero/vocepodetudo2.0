@@ -1,5 +1,5 @@
 /* EstudeGrátis Brasil — Estilos, Tema Brasil & Acessibilidade */
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap');
+/* Fonte Plus Jakarta Sans carregada via <link> no HTML para evitar bloqueio por @import */
 
 :root {
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -11,6 +11,40 @@
   --br-blue: #002776;
   --br-blue-dark: #001a4e;
   --br-blue-light: #e0f2fe;
+}
+
+/* Tipografia Editorial e Números Tabulares */
+h1, h2, h3 {
+  text-wrap: balance;
+  letter-spacing: -0.02em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Superfície Editorial para Hero com Textura Sutil */
+.vpt-hero-surface {
+  background-color: #ffffff;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 12% 0%, rgba(0, 150, 57, 0.08), transparent 60%),
+    radial-gradient(ellipse 70% 55% at 92% 10%, rgba(0, 39, 118, 0.06), transparent 55%),
+    radial-gradient(rgba(0, 150, 57, 0.07) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 24px 24px;
+}
+
+html.dark .vpt-hero-surface {
+  background-color: #0f172a;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 12% 0%, rgba(16, 185, 129, 0.12), transparent 60%),
+    radial-gradient(ellipse 70% 55% at 92% 10%, rgba(59, 130, 246, 0.10), transparent 55%),
+    radial-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 24px 24px;
+}
+
+html.high-contrast .vpt-hero-surface {
+  background-color: #000000 !important;
+  background-image: none !important;
 }
 
 /* Base de Foco para Acessibilidade Total (Teclado) */
@@ -98,14 +132,15 @@ html.high-contrast textarea {
 
 .course-card {
   align-self: start;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.02);
   transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease;
   will-change: transform, box-shadow;
   position: relative;
 }
 
 .course-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 16px 32px -8px rgba(0, 39, 118, 0.08), 0 8px 16px -6px rgba(0, 150, 57, 0.06);
+  transform: translateY(-3px);
+  box-shadow: 0 18px 36px -10px rgba(0, 39, 118, 0.10), 0 8px 16px -6px rgba(0, 150, 57, 0.06);
 }
 
 /* Espaçamento inferior mobile para a Barra de Navegação Inferior */
@@ -130,7 +165,7 @@ html.high-contrast textarea {
 @keyframes fadeInUp {
   from {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(14px);
   }
   to {
     opacity: 1;
@@ -139,11 +174,12 @@ html.high-contrast textarea {
 }
 
 .animate-fade-in {
-  animation: fadeInSlide 0.25s ease-out forwards;
+  animation: fadeInSlide 0.22s ease-out forwards;
 }
 
 .animate-fade-in-up {
-  animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: fadeInUp 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--stagger-index, 0) * 35ms);
 }
 
 /* ==============================================================
@@ -191,7 +227,8 @@ html.high-contrast textarea {
   #visual-accessibility-widget {
     right: 0 !important;
     left: auto !important;
-    top: calc(50vh + 35px) !important;
+    top: auto !important;
+    bottom: 5.75rem !important;
     transform: none !important;
   }
 
@@ -248,7 +285,7 @@ html, body {
   a.course-access-link, 
   select, 
   input {
-    min-height: 42px;
+    min-height: 44px;
   }
 
   /* Melhor aproveitamento da grade de cursos em smartphones */
@@ -259,6 +296,25 @@ html, body {
 
   .course-card {
     padding: 1rem;
+  }
+}
+
+/* Alvos de toque >= 44x44px em dispositivos com ponteiro impreciso (toque) */
+@media (pointer: coarse) {
+  .fav-btn,
+  .speak-course-btn,
+  #clear-search-btn,
+  #mobile-clear-search-btn,
+  #close-admin-course-modal-btn,
+  #close-report-modal-btn,
+  #close-share-modal-btn,
+  #close-lgpd-modal-btn,
+  #close-takedown-modal-btn {
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
 }
 
@@ -279,15 +335,19 @@ html, body {
   position: relative;
 }
 
-/* Nível 2: Dropdown principal */
+/* Nível 2: Dropdown principal (#5 Noção de origem + #9 Efeito elástico + #10 Movimento interrompível) */
 .nav-cascata-menu {
-  display: none;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-4px) scale(0.97);
+  transform-origin: top left;
+  transition: opacity 0.18s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.18s ease;
   position: absolute;
   top: 100%;
   left: 0;
   margin-top: 0.35rem;
   z-index: 50;
-  animation: fadeInDown 0.15s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* Ponte invisível para evitar perda de foco/hover entre o botão e o dropdown */
@@ -303,6 +363,7 @@ html, body {
 .nav-cascata-menu.nav-cascata-right {
   left: auto;
   right: 0;
+  transform-origin: top right;
 }
 
 /* Exibição controlada estritamente por classe .is-open para permitir recolhimento perfeito */
@@ -310,7 +371,10 @@ html, body {
 /* Suporte a Hover no Desktop via CSS puro (Garante funcionamento imediato e instantâneo) */
 @media (hover: hover) and (min-width: 1024px) {
   .nav-cascata:hover > .nav-cascata-menu {
-    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transform: translateY(0) scale(1) !important;
   }
   .nav-cascata:hover > button .nav-cascata-arrow,
   .nav-cascata:hover > div > button .nav-cascata-arrow {
@@ -319,7 +383,10 @@ html, body {
 }
 
 .nav-cascata.is-open > .nav-cascata-menu {
-  display: block;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
 }
 
 .nav-cascata.is-open > button .nav-cascata-arrow,
@@ -605,8 +672,8 @@ html.dark #mobile-nav-drawer {
   top: 0;
   left: 0;
   right: 0;
-  height: 3px;
-  background: linear-gradient(90deg, #009639 0%, #ffcc29 50%, #002776 100%);
+  height: 2.5px;
+  background: linear-gradient(90deg, #009639 0%, #0ea5e9 50%, #002776 100%);
   opacity: 0;
   transition: opacity 0.25s ease;
   z-index: 15;
@@ -682,17 +749,15 @@ html.dark .toggle-course-details-btn[aria-expanded="true"] {
   border-color: #059669 !important;
 }
 
-/* Contêiner Expansível com Transição Suave */
+/* Contêiner Expansível com Transição Suave (sem corte de conteúdo por max-height) */
 .course-expanded-details {
   display: grid;
   grid-template-rows: 0fr;
   opacity: 0;
-  max-height: 0;
   overflow: hidden;
-  transition: grid-template-rows 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-              max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-              opacity 0.25s ease;
-  will-change: grid-template-rows, max-height, opacity;
+  transition: grid-template-rows 0.26s cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 0.2s ease;
+  will-change: grid-template-rows, opacity;
 }
 
 .course-expanded-details > .course-expanded-inner {
@@ -704,7 +769,6 @@ html.dark .toggle-course-details-btn[aria-expanded="true"] {
 .course-card.is-expanded .course-expanded-details,
 .course-expanded-details.is-open {
   grid-template-rows: 1fr;
-  max-height: 420px;
   opacity: 1;
 }
 
@@ -811,5 +875,134 @@ html.high-contrast .course-expanded-details a:hover,
 html.high-contrast .course-expanded-details button:hover {
   background-color: #ffff00 !important;
   color: #000000 !important;
+}
+
+/* ============================================================ */
+/* SKELETON SCREENS (#15 — Tela esqueleto)                      */
+/* ============================================================ */
+@keyframes vptSkeletonShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.vpt-skeleton-shimmer {
+  background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+  background-size: 200% 100%;
+  animation: vptSkeletonShimmer 1.4s ease-in-out infinite;
+}
+
+html.dark .vpt-skeleton-shimmer {
+  background: linear-gradient(90deg, #1e293b 25%, #334155 50%, #1e293b 75%);
+  background-size: 200% 100%;
+}
+
+/* ============================================================ */
+/* MODAIS (#5 Noção de origem + #9 Efeito elástico)             */
+/* ============================================================ */
+@keyframes vptModalBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes vptModalPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+[role="dialog"]:not(.hidden) {
+  animation: vptModalBackdropIn 0.18s ease-out forwards;
+}
+
+[role="dialog"]:not(.hidden) > div {
+  animation: vptModalPanelIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ============================================================ */
+/* REALCE DE ATUALIZAÇÃO (#18 — Cegueira à mudança)             */
+/* ============================================================ */
+@keyframes vptResultsPulse {
+  0% {
+    background-color: rgba(0, 150, 57, 0.14);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+.vpt-results-updated {
+  border-radius: 0.5rem;
+  animation: vptResultsPulse 0.24s ease-out;
+}
+
+/* ============================================================ */
+/* MICRO-RESPOSTA TÁTIL (#8 — Esmagar e esticar)                */
+/* ============================================================ */
+@keyframes vptFavPop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.22);
+  }
+  75% {
+    transform: scale(0.95);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.vpt-fav-pop {
+  animation: vptFavPop 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ============================================================ */
+/* GUARDRAIL #1: MOVIMENTO REDUZIDO (prefers-reduced-motion)    */
+/* ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  html,
+  html.scroll-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .course-card:hover,
+  .job-card:hover,
+  .admin-card-hover:hover,
+  .course-card.is-expanded,
+  .course-card.is-expanded:hover {
+    transform: none !important;
+  }
+
+  .vpt-skeleton-shimmer {
+    animation: none !important;
+    background: #e2e8f0;
+  }
+
+  html.dark .vpt-skeleton-shimmer {
+    background: #1e293b;
+  }
 }
 

@@ -41,27 +41,12 @@
   <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" content="#002776">
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              green: '#009B3A',
-              yellow: '#FFDF00',
-              blue: '#002776'
-            }
-          }
-        }
-      }
-    };
-  </script>
+  <!-- Tailwind CSS Pré-compilado (Performance Máxima) -->
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.21.5">
+  <link rel="stylesheet" href="/src/style.css?v=5.31.7">
 
   <!-- Lucide Icons -->
-  <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js"></script>
+  <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
   <!-- Schema.org WebApplication & HowTo -->
   <script type="application/ld+json">
@@ -107,7 +92,17 @@
   </script>
 
   <!-- Google AdSense Oficial -->
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9421145457118515" crossorigin="anonymous"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function(){var c=null;try{c=localStorage.getItem('vpt_lgpd_consent');}catch(e){}var g=(c==='all')?'granted':'denied';gtag('consent','default',{'ad_storage':g,'ad_user_data':g,'ad_personalization':g,'analytics_storage':g,'wait_for_update':500});})();
+  </script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9421145457118515" crossorigin="anonymous"></script>
+  <!-- Fonte Oficial Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col font-sans">
 
@@ -120,12 +115,12 @@
           <span>Voltar ao Você Pode Tudo</span>
         </a>
         <span class="text-white/40">|</span>
-        <a href="central-academica.html" class="inline-flex items-center gap-1 text-blue-200 hover:text-white font-bold transition-colors">
+        <a href="/central-academica" class="inline-flex items-center gap-1 text-blue-200 hover:text-white font-bold transition-colors">
           <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-[#ffdf00]"></i>
           <span>Central Acadêmica</span>
         </a>
         <span class="text-white/40">|</span>
-        <a href="gerador-referencias-abnt.html" class="inline-flex items-center gap-1 text-blue-200 hover:text-white font-bold transition-colors">
+        <a href="/gerador-referencias-abnt" class="inline-flex items-center gap-1 text-blue-200 hover:text-white font-bold transition-colors">
           <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
           <span>Gerador ABNT NBR 6023</span>
         </a>
@@ -570,7 +565,7 @@
                 <label class="text-xs font-black text-slate-800 uppercase tracking-wide">Produções, Artigos e Eventos (Opcional)</label>
                 <p class="text-[11px] text-slate-400">Trabalhos em anais de congressos, artigos de revista ou resumos apresentados.</p>
               </div>
-              <a href="gerador-referencias-abnt.html" target="_blank" class="text-xs font-bold text-blue-700 hover:underline inline-flex items-center gap-1">
+              <a href="/gerador-referencias-abnt" target="_blank" class="text-xs font-bold text-blue-700 hover:underline inline-flex items-center gap-1">
                 <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
                 <span>Formatar com Gerador ABNT</span>
               </a>
@@ -696,7 +691,7 @@
           <div class="border border-slate-200 rounded-2xl p-3 bg-slate-50/50 hover:bg-slate-50 transition-colors">
             <div class="flex items-center justify-between mb-1.5">
               <div class="text-xs font-black text-slate-800 flex items-center gap-1.5">
-                <span class="w-2 h-2 rounded-full bg-purple-500"></span>
+                <span class="w-2 h-2 rounded-full bg-blue-600"></span>
                 <span>Menu: Formação > Formação Complementar</span>
               </div>
               <button type="button" onclick="copyModule('cursos')" class="text-[11px] font-bold text-[#002776] hover:underline inline-flex items-center gap-1">
@@ -820,9 +815,9 @@
       <div>
         <h4 class="text-white font-bold text-xs uppercase tracking-wider mb-3">Central Acadêmica</h4>
         <ul class="space-y-2 text-[11px]">
-          <li><a href="central-academica.html" class="hover:text-white transition-colors">Hub Central Acadêmica</a></li>
-          <li><a href="gerador-referencias-abnt.html" class="hover:text-white transition-colors">Gerador de Referências ABNT</a></li>
-          <li><a href="assistente-curriculo-lattes.html" class="text-white font-bold">Assistente de Currículo Lattes</a></li>
+          <li><a href="/central-academica" class="hover:text-white transition-colors">Hub Central Acadêmica</a></li>
+          <li><a href="/gerador-referencias-abnt" class="hover:text-white transition-colors">Gerador de Referências ABNT</a></li>
+          <li><a href="/assistente-curriculo-lattes" class="text-white font-bold">Assistente de Currículo Lattes</a></li>
           <li><a href="artigo/como-criar-curriculo-lattes-guia-iniciantes-passo-a-passo" class="hover:text-white transition-colors">Como Criar o Lattes (Artigo)</a></li>
         </ul>
       </div>
@@ -830,10 +825,10 @@
       <div>
         <h4 class="text-white font-bold text-xs uppercase tracking-wider mb-3">Ferramentas de Carreira</h4>
         <ul class="space-y-2 text-[11px]">
-          <li><a href="curriculo.html" class="hover:text-white transition-colors">Gerador de Currículo Profissional (ATS)</a></li>
-          <li><a href="calculadora-trabalhista.html" class="hover:text-white transition-colors">Calculadora Trabalhista</a></li>
-          <li><a href="teste-vocacional.html" class="hover:text-white transition-colors">Teste Vocacional Grátis</a></li>
-          <li><a href="simulador-entrevista.html" class="hover:text-white transition-colors">Simulador de Entrevista</a></li>
+          <li><a href="/curriculo" class="hover:text-white transition-colors">Gerador de Currículo Profissional (ATS)</a></li>
+          <li><a href="/calculadora-trabalhista" class="hover:text-white transition-colors">Calculadora Trabalhista</a></li>
+          <li><a href="/teste-vocacional" class="hover:text-white transition-colors">Teste Vocacional Grátis</a></li>
+          <li><a href="/simulador-entrevista" class="hover:text-white transition-colors">Simulador de Entrevista</a></li>
         </ul>
       </div>
 
@@ -1481,17 +1476,9 @@ do sistema oficial para que seu currículo seja publicado na internet.
     }
   </script>
 
-  <!-- VLibras Widget Oficial -->
-  <div vw class="enabled">
-    <div vw-access-button class="active"></div>
-    <div vw-plugin-wrapper>
-      <div class="vw-plugin-top-wrapper"></div>
-    </div>
-  </div>
-  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
-  <script>
-    new window.VLibras.Widget('https://vlibras.gov.br/app');
-  </script>
+  <!-- VLibras Widget Oficial (Componente Único) -->
+  <script defer src="/src/vlibras.js?v=5.39.6"></script>
 
+  <script src="/src/cookie-banner.js?v=5.21.0"></script>
 </body>
 </html>

@@ -12,26 +12,165 @@ ini_set('display_errors', 0);
 ini_set('log_errors', 1);
 error_reporting(E_ALL);
 
-// Cabeçalhos CORS Universais (permite requisições de qualquer origem, www e preflight)
-header('Access-Control-Allow-Origin: *');
-header('Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS');
-header('Access-Control-Allow-Headers: Content-Type, Authorization, X-Requested-With, Origin, Accept');
+/**
+ * Carrega segredos a partir de variáveis de ambiente ou api/secrets.php (não versionado)
+ */
+function vptSecret(string $key, string $default = ''): string {
+    static $secrets = null;
+    if ($secrets === null) {
+        $secretsFile = __DIR__ . '/secrets.php';
+        $loaded = is_file($secretsFile) ? @include $secretsFile : null;
+        $secrets = is_array($loaded) ? $loaded : [];
+    }
+    $envVal = getenv($key);
+    if ($envVal !== false && $envVal !== '') {
+        return (string) $envVal;
+    }
+    if (!empty($_ENV[$key])) {
+        return (string) $_ENV[$key];
+    }
+    if (isset($secrets[$key]) && $secrets[$key] !== '') {
+        return (string) $secrets[$key];
+    }
+    return $default;
+}
+
+/**
+ * Aplica política CORS estrita baseada em allowlist (elimina Access-Control-Allow-Origin: *)
+ */
+function vptApplyCors(): void {
+    $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
+    $allowedOrigins = [
+        'https://vocepodetudo.com',
+        'https://www.vocepodetudo.com'
+    ];
+    $serverName = strtolower((string)($_SERVER['SERVER_NAME'] ?? ''));
+    if ($serverName === 'localhost' || $serverName === '127.0.0.1' || getenv('VPT_ENV') === 'local') {
+        $allowedOrigins = array_merge($allowedOrigins, [
+            'http://localhost:3000',
+            'http://localhost:3333',
+            'http://localhost:3456',
+            'http://127.0.0.1:8998',
+            'http://127.0.0.1:8999'
+        ]);
+    }
+    if (!headers_sent()) {
+        if ($origin !== '' && in_array($origin, $allowedOrigins, true)) {
+            header("Access-Control-Allow-Origin: $origin");
+            header('Access-Control-Allow-Credentials: true');
+            header('Vary: Origin');
+        } elseif ($origin !== '') {
+            header('Vary: Origin');
+        }
+        header('Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS');
+        header('Access-Control-Allow-Headers: Content-Type, Authorization, X-Requested-With, X-Cron-Key, Origin, Accept');
+    }
+}
+
+/**
+ * Obtém o IP real da conexão direta sem confiar em headers forjáveis para Rate Limit
+ */
+function vptGetClientIp(): string {
+    $remoteAddr = $_SERVER['REMOTE_ADDR'] ?? '127.0.0.1';
+    return filter_var($remoteAddr, FILTER_VALIDATE_IP) ? $remoteAddr : '127.0.0.1';
+}
+
+/**
+ * Rate Limiter leve persistido com hash SHA-256 para proteção contra força bruta e spam
+ */
+function vptEnforceRateLimit(string $scope, string $identifier, int $maxHits = 10, int $windowSeconds = 300): void {
+    $file = __DIR__ . '/cache_ratelimit.json';
+    $now = time();
+    $key = hash('sha256', $scope . '|' . $identifier);
+
+    $fp = @fopen($file, 'c+');
+    $store = [];
+    if ($fp) {
+        @flock($fp, LOCK_EX);
+        $raw = stream_get_contents($fp);
+        $decoded = $raw ? json_decode($raw, true) : null;
+        if (is_array($decoded)) {
+            $store = $decoded;
+        }
+        // Limpar janelas antigas para evitar crescimento indefinido
+        foreach ($store as $k => $timestamps) {
+            if (!is_array($timestamps)) {
+                unset($store[$k]);
+                continue;
+            }
+            $fresh = array_values(array_filter($timestamps, function ($ts) use ($now, $windowSeconds) {
+                return is_int($ts) && ($now - $ts) < $windowSeconds;
+            }));
+            if (empty($fresh)) {
+                unset($store[$k]);
+            } else {
+                $store[$k] = $fresh;
+            }
+        }
+        if (count($store) > 2000) {
+            $store = array_slice($store, -1000, null, true);
+        }
+
+        $hits = $store[$key] ?? [];
+        if (count($hits) >= $maxHits) {
+            @flock($fp, LOCK_UN);
+            @fclose($fp);
+            $retryAfter = max(1, $windowSeconds - ($now - min($hits)));
+            if (!headers_sent()) {
+                header('Retry-After: ' . $retryAfter);
+            }
+            jsonResponse([
+                'error' => true,
+                'message' => 'Muitas requisições em pouco tempo. Aguarde alguns minutos e tente novamente.'
+            ], 429);
+        }
+
+        $hits[] = $now;
+        $store[$key] = $hits;
+        ftruncate($fp, 0);
+        rewind($fp);
+        fwrite($fp, json_encode($store));
+        @flock($fp, LOCK_UN);
+        @fclose($fp);
+    }
+}
+
+/**
+ * Valida chave de Cron em tempo constante (suporta Header X-Cron-Key ou parâmetro)
+ */
+function vptVerifyCronKey(string $expectedSecret): bool {
+    if ($expectedSecret === '') {
+        return false;
+    }
+    $provided = (string)($_SERVER['HTTP_X_CRON_KEY'] ?? $_GET['cron_key'] ?? $_POST['cron_key'] ?? '');
+    if ($provided === '') {
+        return false;
+    }
+    return hash_equals($expectedSecret, $provided);
+}
+
+// Aplicar CORS restrito por origem permitida
+vptApplyCors();
 
 if (isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     http_response_code(200);
     exit;
 }
 
-// Configurações do Banco de Dados MySQL na ServerByte / StackCP (obtidas do painel)
-define('DB_HOST', 'sdb-73.hosting.stackcp.net');
-define('DB_NAME', 'voce_podetudo-35303633ebd7');
-define('DB_USER', 'voce_podetudo');
-define('DB_PASS', '#$1*vocepodetudoPTDOfV'); // Senha do banco MySQL na ServerByte
+// Configurações do Banco de Dados MySQL na ServerByte / StackCP (carregadas de api/secrets.php ou ambiente)
+define('DB_HOST', vptSecret('DB_HOST'));
+define('DB_NAME', vptSecret('DB_NAME'));
+define('DB_USER', vptSecret('DB_USER'));
+define('DB_PASS', vptSecret('DB_PASS'));
 define('DB_CHARSET', 'utf8mb4');
 
-// Chaves Secretas para Assinatura de Tokens de Acesso (HMAC-SHA256) - Segregação Estrita de Roles
-define('JWT_SECRET', 'vpt_secret_serverbyte_2026_super_secure_key_brasilll!');
-define('JWT_STUDENT_SECRET', 'vpt_student_secret_serverbyte_2026_isolated_student_key!');
+// Chaves Secretas para Assinatura de Tokens (HMAC-SHA256) e Cron - Carregadas fora do código-fonte
+define('JWT_SECRET', vptSecret('JWT_SECRET'));
+define('JWT_STUDENT_SECRET', vptSecret('JWT_STUDENT_SECRET'));
+define('CRON_SECRET_JOBS', vptSecret('CRON_SECRET_JOBS'));
+define('CRON_SECRET_COURSES', vptSecret('CRON_SECRET_COURSES'));
+define('CRON_SECRET_LINKS', vptSecret('CRON_SECRET_LINKS'));
+define('CRON_SECRET_SOCIAL', vptSecret('CRON_SECRET_SOCIAL'));
 define('TOKEN_EXPIRATION_SECONDS', 86400 * 7); // 7 dias de validade do token
 
 /**
@@ -103,9 +242,7 @@ function jsonResponse($data, $statusCode = 200) {
     header('Cache-Control: private, no-cache, no-store, must-revalidate, max-age=0');
     header('Pragma: no-cache');
     header('Expires: 0');
-    header('Access-Control-Allow-Origin: *');
-    header('Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS');
-    header('Access-Control-Allow-Headers: Content-Type, Authorization, X-Requested-With, Origin, Accept');
+    vptApplyCors();
     header('X-Content-Type-Options: nosniff');
     header('X-Frame-Options: SAMEORIGIN');
     header('Strict-Transport-Security: max-age=63072000; includeSubDomains; preload');
@@ -115,17 +252,26 @@ function jsonResponse($data, $statusCode = 200) {
     exit;
 }
 
+// Definição central de módulos, presets e permissões granulares
+require_once __DIR__ . '/permissions.php';
+
 /**
  * Gera Token Criptográfico Seguro de Administrador (HMAC-SHA256)
- * Suporta role 'admin' (pleno) e 'viewer' (somente leitura)
+ * Suporta múltiplos perfis ('super_admin', 'admin', 'editor', 'moderator', 'viewer', 'custom') e token_version
  */
-function generateToken($userId, $username, $role = 'admin') {
-    $validRole = ($role === 'viewer') ? 'viewer' : 'admin';
+function generateToken($userId, $username, $role = 'viewer', $tokenVersion = 1) {
+    if (!is_string(JWT_SECRET) || strlen(JWT_SECRET) < 16) {
+        error_log('[Auth] JWT_SECRET ausente ou curto demais.');
+        jsonResponse(['error' => true, 'message' => 'Configuração de segurança do servidor indisponível.'], 500);
+    }
+    $allowedRoles = ['super_admin', 'admin', 'editor', 'moderator', 'viewer', 'custom'];
+    $validRole = in_array((string)$role, $allowedRoles, true) ? (string)$role : 'custom';
     $header = base64_encode(json_encode(['typ' => 'JWT', 'alg' => 'HS256']));
     $payload = base64_encode(json_encode([
-        'uid' => $userId,
+        'uid' => (int)$userId,
         'user' => $username,
         'role' => $validRole,
+        'tv' => max(1, (int)$tokenVersion),
         'exp' => time() + TOKEN_EXPIRATION_SECONDS,
         'iat' => time()
     ]));
@@ -137,6 +283,9 @@ function generateToken($userId, $username, $role = 'admin') {
  * Valida Token Criptográfico com segredo configurável
  */
 function verifyToken($token, $secret = JWT_SECRET) {
+    if (!is_string($secret) || strlen($secret) < 16) {
+        return false;
+    }
     if (!$token || substr_count($token, '.') !== 2) {
         return false;
     }
@@ -156,21 +305,22 @@ function verifyToken($token, $secret = JWT_SECRET) {
 }
 
 /**
- * Proteção de Rota: Exige autenticação e autorização explícita de Administrador (Role Enforcement)
- * Se $allowViewer for true, usuários com role 'viewer' (somente leitura) também são autorizados.
- * Se $allowViewer for false (padrão), apenas administradores plenos ('admin') têm acesso a mutações.
+ * Proteção de Rota: Exige autenticação e autorização explícita de Administrador (Role + Permissões em Tempo Real)
+ * Valida status ativo, expiração e token_version diretamente no banco de dados.
  */
-function requireAdmin($allowViewer = false) {
+function requireAdmin($allowViewer = false, $module = null, $action = null) {
     $headers = function_exists('getallheaders') ? getallheaders() : [];
     $authHeader = $headers['Authorization'] ?? $headers['authorization'] ?? $_SERVER['HTTP_AUTHORIZATION'] ?? $_SERVER['REDIRECT_HTTP_AUTHORIZATION'] ?? '';
 
     $token = '';
+    $reqMethod = strtoupper($_SERVER['REQUEST_METHOD'] ?? 'GET');
+    $csrfHeader = (string)($headers['X-CSRF-Token'] ?? $headers['x-csrf-token'] ?? $_SERVER['HTTP_X_CSRF_TOKEN'] ?? '');
+    $csrfCookie = (string)($_COOKIE['vpt_csrf_token'] ?? '');
+    $hasValidCsrf = ($csrfHeader !== '' && $csrfCookie !== '' && hash_equals($csrfCookie, $csrfHeader));
     if (preg_match('/Bearer\s(\S+)/', $authHeader, $matches)) {
         $token = $matches[1];
-    } elseif (isset($_COOKIE['vpt_auth_token'])) {
+    } elseif (isset($_COOKIE['vpt_auth_token']) && (in_array($reqMethod, ['GET', 'HEAD'], true) || $hasValidCsrf)) {
         $token = $_COOKIE['vpt_auth_token'];
-    } elseif (!empty($_POST['token'])) {
-        $token = trim($_POST['token']);
     }
 
     if (empty($token)) {
@@ -192,7 +342,8 @@ function requireAdmin($allowViewer = false) {
     // 2. Verificação Estrita de Role (Mitigação P0 contra Escalada de Privilégios: Sem papel implícito)
     $isStudent = (isset($userData['role']) && $userData['role'] === 'student') || isset($userData['sub']);
     $role = (string)($userData['role'] ?? '');
-    $isStaff = (!empty($userData['user']) && ($role === 'admin' || $role === 'viewer'));
+    $allowedRoles = ['super_admin', 'admin', 'editor', 'moderator', 'viewer', 'custom'];
+    $isStaff = (!empty($userData['user']) && in_array($role, $allowedRoles, true));
 
     if ($isStudent || !$isStaff) {
         jsonResponse([
@@ -201,7 +352,69 @@ function requireAdmin($allowViewer = false) {
         ], 403);
     }
 
-    // 3. Se a rota exigir permissão de escrita/modificação e o usuário for apenas visualizador, bloqueia!
+    // 3. Validação em Tempo Real no Banco de Dados (Status, Expiração, Revogação de Sessão e Permissões)
+    $pdo = function_exists('tryGetDBConnection') ? tryGetDBConnection() : null;
+    if ($pdo instanceof PDO) {
+        ensureAdminUsersSchema($pdo);
+        $stmt = $pdo->prepare("SELECT id, username, full_name, email, role, permissions, is_active, expires_at, must_change_password, token_version, totp_enabled FROM admin_users WHERE id = ? LIMIT 1");
+        $stmt->execute([(int)($userData['uid'] ?? 0)]);
+        $dbUser = $stmt->fetch();
+
+        if (!$dbUser) {
+            jsonResponse([
+                'error' => true,
+                'message' => 'Usuário administrativo não encontrado ou removido. Faça login novamente.'
+            ], 401);
+        }
+
+        if (empty($dbUser['is_active'])) {
+            jsonResponse([
+                'error' => true,
+                'message' => 'Sua conta administrativa foi suspensa. Contate o Super Administrador.'
+            ], 403);
+        }
+
+        if (!empty($dbUser['expires_at']) && strtotime((string)$dbUser['expires_at']) <= time()) {
+            jsonResponse([
+                'error' => true,
+                'message' => 'O acesso temporário desta conta expirou. Contate o Super Administrador.'
+            ], 403);
+        }
+
+        $tokenVersion = (int)($userData['tv'] ?? 1);
+        $dbTokenVersion = (int)($dbUser['token_version'] ?? 1);
+        if ($tokenVersion !== $dbTokenVersion) {
+            jsonResponse([
+                'error' => true,
+                'message' => 'Sessão encerrada pelo administrador. Faça login novamente.'
+            ], 401);
+        }
+
+        $role = !empty($dbUser['role']) ? (string)$dbUser['role'] : $role;
+        $userData['role'] = $role;
+        $userData['user'] = $dbUser['username'];
+        $userData['full_name'] = $dbUser['full_name'] ?? $dbUser['username'];
+        $userData['must_change_password'] = !empty($dbUser['must_change_password']);
+        $userData['permissions'] = resolveUserPermissions($dbUser);
+    } else {
+        jsonResponse([
+            'error' => true,
+            'message' => 'Serviço de validação administrativa temporariamente indisponível.'
+        ], 503);
+    }
+
+    // 4. Verificação Granular de Módulo e Ação (quando especificada pela rota)
+    if ($module !== null && $action !== null) {
+        if (!hasAdminPermission($userData, (string)$module, (string)$action)) {
+            jsonResponse([
+                'error' => true,
+                'message' => 'Acesso negado: você não possui permissão para esta ação (' . $module . ':' . $action . ').'
+            ], 403);
+        }
+        return $userData;
+    }
+
+    // 5. Fallback para rotas legadas sem módulo explícito
     if (!$allowViewer && $role === 'viewer') {
         jsonResponse([
             'error' => true,
@@ -210,6 +423,14 @@ function requireAdmin($allowViewer = false) {
     }
 
     return $userData;
+}
+
+/**
+ * Helper explícito para exigir permissão granular em um módulo e ação
+ */
+function requireAdminPermission(string $module, string $action = 'view'): array {
+    $allowViewer = ($action === 'view');
+    return requireAdmin($allowViewer, $module, $action);
 }
 
 /**
@@ -243,9 +464,13 @@ function checkAdminSession(): ?array {
     $authHeader = $headers['Authorization'] ?? $headers['authorization'] ?? $_SERVER['HTTP_AUTHORIZATION'] ?? $_SERVER['REDIRECT_HTTP_AUTHORIZATION'] ?? '';
 
     $token = '';
+    $reqMethod = strtoupper($_SERVER['REQUEST_METHOD'] ?? 'GET');
+    $csrfHeader = (string)($headers['X-CSRF-Token'] ?? $headers['x-csrf-token'] ?? $_SERVER['HTTP_X_CSRF_TOKEN'] ?? '');
+    $csrfCookie = (string)($_COOKIE['vpt_csrf_token'] ?? '');
+    $hasValidCsrf = ($csrfHeader !== '' && $csrfCookie !== '' && hash_equals($csrfCookie, $csrfHeader));
     if (preg_match('/Bearer\s(\S+)/', $authHeader, $matches)) {
         $token = $matches[1];
-    } elseif (isset($_COOKIE['vpt_auth_token'])) {
+    } elseif (isset($_COOKIE['vpt_auth_token']) && (in_array($reqMethod, ['GET', 'HEAD'], true) || $hasValidCsrf)) {
         $token = $_COOKIE['vpt_auth_token'];
     }
 
@@ -258,13 +483,40 @@ function checkAdminSession(): ?array {
         return null;
     }
 
-    // Verificação Estrita de Role: Sem papel administrativo implícito (exige explicitamente 'admin' ou 'viewer')
+    // Verificação Estrita de Role: Sem papel administrativo implícito
     $isStudent = (isset($userData['role']) && $userData['role'] === 'student') || isset($userData['sub']);
     $role = (string)($userData['role'] ?? '');
-    $isStaff = (!empty($userData['user']) && ($role === 'admin' || $role === 'viewer'));
+    $allowedRoles = ['super_admin', 'admin', 'editor', 'moderator', 'viewer', 'custom'];
+    $isStaff = (!empty($userData['user']) && in_array($role, $allowedRoles, true));
 
     if ($isStudent || !$isStaff) {
         return null;
+    }
+
+    // Quando o token possui uid e MySQL está ativo, valida status/expiração/token_version em tempo real
+    if (!empty($userData['uid'])) {
+        $pdo = function_exists('tryGetDBConnection') ? tryGetDBConnection() : null;
+        if ($pdo instanceof PDO) {
+            try {
+                ensureAdminUsersSchema($pdo);
+                $stmt = $pdo->prepare("SELECT id, username, role, is_active, expires_at, token_version FROM admin_users WHERE id = ? LIMIT 1");
+                $stmt->execute([(int)$userData['uid']]);
+                $dbUser = $stmt->fetch();
+                if (!$dbUser || empty($dbUser['is_active'])) {
+                    return null;
+                }
+                if (!empty($dbUser['expires_at']) && strtotime((string)$dbUser['expires_at']) <= time()) {
+                    return null;
+                }
+                if ((int)($userData['tv'] ?? 1) !== (int)($dbUser['token_version'] ?? 1)) {
+                    return null;
+                }
+                $userData['role'] = !empty($dbUser['role']) ? (string)$dbUser['role'] : $role;
+                $userData['user'] = $dbUser['username'];
+            } catch (Throwable $e) {
+                return null;
+            }
+        }
     }
 
     return $userData;
@@ -295,12 +547,14 @@ function requireStudentAuth() {
     $authHeader = $headers['Authorization'] ?? $headers['authorization'] ?? ($_SERVER['HTTP_AUTHORIZATION'] ?? '');
 
     $token = '';
+    $reqMethod = strtoupper($_SERVER['REQUEST_METHOD'] ?? 'GET');
+    $csrfHeader = (string)($headers['X-CSRF-Token'] ?? $headers['x-csrf-token'] ?? $_SERVER['HTTP_X_CSRF_TOKEN'] ?? '');
+    $csrfCookie = (string)($_COOKIE['vpt_csrf_token'] ?? '');
+    $hasValidCsrf = ($csrfHeader !== '' && $csrfCookie !== '' && hash_equals($csrfCookie, $csrfHeader));
     if (preg_match('/Bearer\s(\S+)/', $authHeader, $matches)) {
         $token = $matches[1];
-    } elseif (isset($_COOKIE['vpt_student_token'])) {
+    } elseif (isset($_COOKIE['vpt_student_token']) && (in_array($reqMethod, ['GET', 'HEAD'], true) || $hasValidCsrf)) {
         $token = $_COOKIE['vpt_student_token'];
-    } elseif (!empty($_POST['token'])) {
-        $token = trim($_POST['token']);
     }
 
     if (empty($token)) {
@@ -310,15 +564,10 @@ function requireStudentAuth() {
         ], 401);
     }
 
-    // 1. Tentar validar com a chave isolada de alunos (novo padrão)
+    // 1. Validar exclusivamente com a chave isolada de alunos
     $tokenData = verifyToken($token, JWT_STUDENT_SECRET);
-    
-    // 2. Se falhar, tenta com a chave anterior para manter sessões existentes de alunos ativas sem logout forçado
-    if (!$tokenData) {
-        $tokenData = verifyToken($token, JWT_SECRET);
-    }
 
-    // 3. Garantir que a role seja estritamente 'student' e possua 'sub'
+    // 2. Garantir que a role seja estritamente 'student' e possua 'sub'
     if (!$tokenData || ($tokenData['role'] ?? '') !== 'student' || empty($tokenData['sub'])) {
         jsonResponse([
             'error' => true,
@@ -398,4 +647,161 @@ function isSafePublicUrl(string $url, ?string &$resolvedIp = null): bool {
     }
 
     return true;
+}
+
+/**
+ * Registra uma ação de auditoria de forma centralizada (MySQL com fallback para JSON).
+ * Nunca grava senhas, tokens ou segredos.
+ */
+function vptRecordAuditLog(string $username, string $action, $details = ''): bool {
+    $detailsStr = is_array($details)
+        ? (json_encode($details, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?: '')
+        : (string)$details;
+    $username = mb_substr(trim($username) !== '' ? trim($username) : 'system', 0, 100);
+    $action = mb_substr(trim($action) !== '' ? trim($action) : 'unknown', 0, 100);
+    $ip = vptGetClientIp();
+    $ua = substr((string)($_SERVER['HTTP_USER_AGENT'] ?? ''), 0, 255);
+
+    $pdo = function_exists('tryGetDBConnection') ? tryGetDBConnection() : null;
+    if ($pdo instanceof PDO) {
+        try {
+            $pdo->exec("CREATE TABLE IF NOT EXISTS `admin_audit_logs` (
+                `id` INT AUTO_INCREMENT PRIMARY KEY,
+                `admin_username` VARCHAR(100) NOT NULL,
+                `action` VARCHAR(100) NOT NULL,
+                `details` TEXT NULL,
+                `ip_address` VARCHAR(45) NULL,
+                `user_agent` VARCHAR(255) NULL,
+                `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                INDEX `idx_admin_username` (`admin_username`),
+                INDEX `idx_action` (`action`),
+                INDEX `idx_created_at` (`created_at`)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;");
+            $stmt = $pdo->prepare("INSERT INTO `admin_audit_logs` (`admin_username`, `action`, `details`, `ip_address`, `user_agent`)
+                                   VALUES (?, ?, ?, ?, ?)");
+            $stmt->execute([$username, $action, $detailsStr, $ip, $ua]);
+            return true;
+        } catch (\Throwable $t) {
+            error_log("[Audit Log SQL Error] " . $t->getMessage());
+        }
+    }
+
+    $cacheAuditFile = __DIR__ . '/cache_audit_logs.json';
+    $logs = [];
+    if (file_exists($cacheAuditFile)) {
+        $raw = @file_get_contents($cacheAuditFile);
+        if ($raw) {
+            $logs = json_decode($raw, true) ?: [];
+        }
+    }
+
+    $entry = [
+        'id' => uniqid('log_'),
+        'admin_username' => htmlspecialchars($username, ENT_QUOTES, 'UTF-8'),
+        'action' => htmlspecialchars($action, ENT_QUOTES, 'UTF-8'),
+        'details' => htmlspecialchars($detailsStr, ENT_QUOTES, 'UTF-8'),
+        'ip_address' => $ip,
+        'user_agent' => htmlspecialchars($ua, ENT_QUOTES, 'UTF-8'),
+        'created_at' => date('Y-m-d H:i:s')
+    ];
+
+    array_unshift($logs, $entry);
+    if (count($logs) > 1000) {
+        $logs = array_slice($logs, 0, 1000);
+    }
+
+    @file_put_contents($cacheAuditFile, json_encode($logs, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE), LOCK_EX);
+    return true;
+}
+
+/**
+ * Criptografia autenticada em repouso (AES-256-GCM) para segredos TOTP e tokens OAuth.
+ */
+function vptGetEncryptionKey(): string {
+    $fallback = defined('JWT_SECRET') ? (string)JWT_SECRET : '';
+    $raw = vptSecret('DATA_ENCRYPTION_KEY', $fallback);
+    return hash('sha256', $raw !== '' ? $raw : (__DIR__ . '|vpt'), true);
+}
+
+function vptEncryptSecret(string $plain): string {
+    if ($plain === '' || strpos($plain, 'enc:v1:') === 0 || !function_exists('openssl_encrypt')) {
+        return $plain;
+    }
+    try {
+        $iv = random_bytes(12);
+        $tag = '';
+        $cipher = openssl_encrypt($plain, 'aes-256-gcm', vptGetEncryptionKey(), OPENSSL_RAW_DATA, $iv, $tag, '', 16);
+        if ($cipher === false || strlen($tag) !== 16) {
+            return $plain;
+        }
+        return 'enc:v1:' . base64_encode($iv . $tag . $cipher);
+    } catch (\Throwable $t) {
+        return $plain;
+    }
+}
+
+function vptDecryptSecret(string $value): string {
+    if ($value === '' || strpos($value, 'enc:v1:') !== 0 || !function_exists('openssl_decrypt')) {
+        return $value;
+    }
+    $decoded = base64_decode(substr($value, 7), true);
+    if ($decoded === false || strlen($decoded) <= 28) {
+        return '';
+    }
+    $iv = substr($decoded, 0, 12);
+    $tag = substr($decoded, 12, 16);
+    $cipher = substr($decoded, 28);
+    $plain = openssl_decrypt($cipher, 'aes-256-gcm', vptGetEncryptionKey(), OPENSSL_RAW_DATA, $iv, $tag, '');
+    return $plain === false ? '' : $plain;
+}
+
+/**
+ * Emite cookies HttpOnly para autenticação e cookie CSRF pareado (Double Submit).
+ */
+function vptSetAuthCookies(string $cookieName, string $token, int $ttlSeconds = 43200): void {
+    if (headers_sent() || php_sapi_name() === 'cli') {
+        return;
+    }
+    $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+        || ((int)($_SERVER['SERVER_PORT'] ?? 0) === 443)
+        || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
+    $expires = time() + max(60, $ttlSeconds);
+    setcookie($cookieName, $token, [
+        'expires' => $expires,
+        'path' => '/',
+        'secure' => $isHttps,
+        'httponly' => true,
+        'samesite' => 'Lax'
+    ]);
+    try {
+        $csrfToken = bin2hex(random_bytes(24));
+    } catch (\Throwable $t) {
+        $csrfToken = hash('sha256', uniqid('', true));
+    }
+    setcookie('vpt_csrf_token', $csrfToken, [
+        'expires' => $expires,
+        'path' => '/',
+        'secure' => $isHttps,
+        'httponly' => false,
+        'samesite' => 'Lax'
+    ]);
+}
+
+function vptClearAuthCookies(string $cookieName): void {
+    if (headers_sent() || php_sapi_name() === 'cli') {
+        return;
+    }
+    $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+        || ((int)($_SERVER['SERVER_PORT'] ?? 0) === 443)
+        || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
+    $expired = time() - 3600;
+    foreach ([$cookieName, 'vpt_csrf_token'] as $name) {
+        setcookie($name, '', [
+            'expires' => $expired,
+            'path' => '/',
+            'secure' => $isHttps,
+            'httponly' => ($name === $cookieName),
+            'samesite' => 'Lax'
+        ]);
+    }
 }

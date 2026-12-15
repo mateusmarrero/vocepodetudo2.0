@@ -35,8 +35,9 @@ $authHeader = $headers['Authorization'] ?? $headers['authorization'] ?? '';
 $isAdminReq = !empty($authHeader) && stripos($authHeader, 'Bearer ') === 0;
 
 if ($isAdminReq || isset($_GET['admin'])) {
-    $auth = requireAdmin(false); // Exige admin autenticado
     $action = $_GET['action'] ?? 'list';
+    $contactPerm = ($action === 'delete') ? 'delete' : (($action === 'list') ? 'view' : 'create_edit');
+    $auth = requireAdminPermission('messages', $contactPerm);
     $contacts = loadContactsCache($cacheFile);
 
     // 1. LISTAR MENSAGENS COM FILTRO E BUSCA
@@ -146,10 +147,12 @@ if ($isAdminReq || isset($_GET['admin'])) {
         saveContactsCache($cacheFile, $contacts);
 
         // Tentativa de envio real por e-mail se mail() habilitado
-        $destEmail = $targetMsg['email'] ?? '';
+        $destEmail = str_replace(["\r", "\n", "\0"], '', (string)($targetMsg['email'] ?? ''));
         if (filter_var($destEmail, FILTER_VALIDATE_EMAIL)) {
-            $subj = "Re: " . ($targetMsg['assunto'] ?? 'Contato') . " — Você Pode Tudo";
-            $body = "Olá, " . ($targetMsg['nome'] ?? 'Visitante') . "!\n\n" .
+            $safeSubj = str_replace(["\r", "\n", "\0"], ' ', (string)($targetMsg['assunto'] ?? 'Contato'));
+            $safeNome = str_replace(["\r", "\n", "\0"], ' ', (string)($targetMsg['nome'] ?? 'Visitante'));
+            $subj = "Re: " . $safeSubj . " — Você Pode Tudo";
+            $body = "Olá, " . $safeNome . "!\n\n" .
                     "Recebemos sua mensagem enviada pelo Portal Você Pode Tudo e estamos respondendo:\n\n" .
                     $replyText . "\n\n" .
                     "---\nEquipe Você Pode Tudo\nhttps://vocepodetudo.com";
@@ -177,12 +180,14 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
+vptEnforceRateLimit('contact_submit', vptGetClientIp(), 5, 600);
+
 $input = json_decode(file_get_contents('php://input'), true);
 
-$nome = trim((string) ($input['nome'] ?? ''));
-$email = trim((string) ($input['email'] ?? ''));
-$assunto = trim((string) ($input['assunto'] ?? 'Contato Geral'));
-$mensagem = trim((string) ($input['mensagem'] ?? ''));
+$nome = mb_substr(trim(str_replace(["\r", "\n", "\0"], ' ', (string) ($input['nome'] ?? ''))), 0, 120);
+$email = trim(str_replace(["\r", "\n", "\0"], '', (string) ($input['email'] ?? '')));
+$assunto = mb_substr(trim(str_replace(["\r", "\n", "\0"], ' ', (string) ($input['assunto'] ?? 'Contato Geral'))), 0, 150);
+$mensagem = mb_substr(trim(str_replace("\0", '', (string) ($input['mensagem'] ?? ''))), 0, 4000);
 
 if (empty($nome) || empty($email) || empty($mensagem)) {
     http_response_code(400);
@@ -201,7 +206,7 @@ $contacts = loadContactsCache($cacheFile);
 $novaMensagem = [
     'id' => uniqid('msg_'),
     'data' => date('Y-m-d H:i:s'),
-    'ip' => $_SERVER['REMOTE_ADDR'] ?? '127.0.0.1',
+    'ip' => vptGetClientIp(),
     'nome' => htmlspecialchars($nome, ENT_QUOTES, 'UTF-8'),
     'email' => htmlspecialchars($email, ENT_QUOTES, 'UTF-8'),
     'assunto' => htmlspecialchars($assunto, ENT_QUOTES, 'UTF-8'),
@@ -218,8 +223,8 @@ if (count($contacts) > 500) {
 
 saveContactsCache($cacheFile, $contacts);
 
-// Notificar administrador por e-mail se configurado
-@mail('contato@vocepodetudo.com', "[Você Pode Tudo] Nova mensagem de $nome: $assunto", "Mensagem de: $nome ($email)\n\n$mensagem");
+// Notificar administrador por e-mail se configurado (cabeçalhos sanitizados contra CRLF injection)
+@mail('contato@vocepodetudo.com', "[Você Pode Tudo] Nova mensagem de $nome: $assunto", "Mensagem de: $nome ($email)\n\n$mensagem", "From: contato@vocepodetudo.com\r\nReply-To: $email");
 
 echo json_encode([
     'success' => true,

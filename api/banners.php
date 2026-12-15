@@ -81,7 +81,11 @@ if ($action === 'click') {
     unset($b);
     saveBannersCache($cacheBannersFile, $banners);
 
-    header("Location: $targetUrl", true, 302);
+    $safeTarget = str_replace(["\r", "\n", "\0"], '', (string)$targetUrl);
+    if (!preg_match('#^https?://#i', $safeTarget) || !filter_var($safeTarget, FILTER_VALIDATE_URL)) {
+        $safeTarget = 'https://vocepodetudo.com';
+    }
+    header("Location: $safeTarget", true, 302);
     exit;
 }
 
@@ -108,9 +112,10 @@ if ($action === 'active') {
 }
 
 // -------------------------------------------------------------
-// ÁREA ADMINISTRATIVA (Exige Token de Admin)
+// ÁREA ADMINISTRATIVA (Exige Permissão Granular de Banners)
 // -------------------------------------------------------------
-$auth = requireAdmin(false);
+$bannerPerm = ($action === 'delete') ? 'delete' : (($action === 'list') ? 'view' : 'create_edit');
+$auth = requireAdminPermission('banners', $bannerPerm);
 
 // 1. LISTAR TODOS OS BANNERS PARA O ADMIN
 if ($action === 'list') {
@@ -152,6 +157,12 @@ if ($action === 'save' && $_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (empty($title) || empty($imageUrl) || empty($targetUrl)) {
         jsonResponse(['success' => false, 'error' => 'Título, URL da imagem e link de destino são obrigatórios.'], 400);
+    }
+    if (!preg_match('#^https?://#i', $targetUrl) || !filter_var($targetUrl, FILTER_VALIDATE_URL)) {
+        jsonResponse(['success' => false, 'error' => 'Link de destino inválido: deve iniciar com https:// ou http://.'], 400);
+    }
+    if (!preg_match('#^https?://#i', $imageUrl) && !str_starts_with($imageUrl, '/')) {
+        jsonResponse(['success' => false, 'error' => 'URL da imagem inválida.'], 400);
     }
 
     $pdo = function_exists('tryGetDBConnection') ? tryGetDBConnection() : null;

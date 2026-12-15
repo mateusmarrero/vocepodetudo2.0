@@ -11,7 +11,8 @@ const BASE_URL = `http://${HOST}:${PORT}`;
 
 // Helper para gerar token JWT de admin válido
 function generateAdminJwt() {
-  const secret = 'vpt_secret_serverbyte_2026_super_secure_key_brasilll!';
+  const secret = process.env.VPT_JWT_SECRET || '';
+  if (!secret) throw new Error('Defina VPT_JWT_SECRET no ambiente para rodar este teste.');
   const header = Buffer.from(JSON.stringify({ typ: 'JWT', alg: 'HS256' })).toString('base64');
   const payload = Buffer.from(JSON.stringify({
     user: 'admin_test',

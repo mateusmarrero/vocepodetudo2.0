@@ -7,27 +7,24 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/config.php';
-
-$origin = $_SERVER['HTTP_ORIGIN'] ?? '';
-$allowedOrigins = ['https://vocepodetudo.com', 'https://www.vocepodetudo.com', 'http://localhost:3000', 'http://localhost:3333', 'http://localhost:3456'];
-if (in_array($origin, $allowedOrigins, true)) {
-    header("Access-Control-Allow-Origin: $origin");
-} else {
-    header("Access-Control-Allow-Origin: https://vocepodetudo.com");
-}
-header('Access-Control-Allow-Methods: GET, POST, OPTIONS');
-header('Access-Control-Allow-Headers: Content-Type, Authorization, X-Requested-With');
-header('Access-Control-Allow-Credentials: true');
+vptApplyCors();
 
 if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     http_response_code(200);
     exit;
 }
 
-// Autenticação Obrigatória de Administrador (Leitura permitida para viewer)
-$auth = requireAdmin(true);
-
 $action = $_GET['action'] ?? 'list';
+// Autenticação com Permissão Granular no módulo Alunos
+$studentPerm = 'view';
+if ($action === 'export_csv') {
+    $studentPerm = 'export';
+} elseif (in_array($action, ['delete', 'delete_student'], true)) {
+    $studentPerm = 'delete';
+} elseif (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
+    $studentPerm = 'create_edit';
+}
+$auth = requireAdminPermission('students', $studentPerm);
 $pdo = function_exists('tryGetDBConnection') ? tryGetDBConnection() : null;
 
 // Garante coluna is_active na tabela students se MySQL conectado
@@ -206,12 +203,16 @@ if ($pdo) {
     }
 }
 
-// Se não houver banco ou lista vazia, checa arquivo de contingência
+// Se não houver banco ou lista vazia, checa arquivo de contingência (sem expor password_hash)
 if (empty($students) && file_exists(__DIR__ . '/cache_students.json')) {
     $data = json_decode(file_get_contents(__DIR__ . '/cache_students.json'), true);
     if (!empty($data['students'])) {
         $totalCount = count($data['students']);
-        $students = array_slice($data['students'], $offset, $limit);
+        $sliced = array_slice($data['students'], $offset, $limit);
+        $students = array_map(function($st) {
+            unset($st['password_hash']);
+            return $st;
+        }, $sliced);
     }
 }
 

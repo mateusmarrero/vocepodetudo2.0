@@ -43,7 +43,26 @@
     });
   }
 
-  // Se já consentiu ou se estiver na página inicial (onde já existe banner nativo), não duplicar
+  // Expor função global para reabrir preferências de cookies a qualquer momento
+  window.vptOpenCookiePreferences = function () {
+    const existing = document.getElementById('vcpd-cookie-banner');
+    if (existing && existing.parentNode) existing.parentNode.removeChild(existing);
+    const native = document.getElementById('lgpd-consent-banner');
+    if (native) {
+      native.classList.remove('hidden', 'translate-y-full', 'opacity-0');
+      return;
+    }
+    createBanner();
+  };
+
+  document.addEventListener('click', function (e) {
+    if (e.target && e.target.closest && e.target.closest('.vpt-manage-cookies')) {
+      e.preventDefault();
+      window.vptOpenCookiePreferences();
+    }
+  });
+
+  // Se já consentiu ou se estiver na página inicial (onde já existe banner nativo), não exibir automaticamente
   if (currentConsent || document.getElementById('lgpd-consent-banner')) {
     return;
   }
@@ -55,18 +74,19 @@
     banner.id = 'vcpd-cookie-banner';
     banner.className = 'fixed bottom-0 inset-x-0 z-50 p-3 sm:p-4 transition-all duration-300 transform translate-y-0';
     banner.innerHTML = `
-      <div class="max-w-5xl mx-auto bg-white/98 text-slate-800 border-2 border-[#009639] rounded-2xl p-4 sm:p-5 shadow-2xl shadow-emerald-950/20 backdrop-blur-md flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div class="max-w-5xl mx-auto bg-white/98 text-slate-800 border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-2xl shadow-slate-900/15 backdrop-blur-md flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div class="space-y-1.5 flex-1 pr-2">
           <div class="flex items-center gap-2">
-            <span class="inline-flex items-center justify-center w-7 h-7 rounded-xl bg-emerald-100 text-[#00702a] text-sm font-black shadow-xs">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-xl bg-emerald-50 text-[#00702a] border border-emerald-200/80 text-sm font-black shadow-2xs">
               🍪
             </span>
             <h3 class="text-sm font-black text-slate-900">Privacidade & Cookies no Você Pode Tudo</h3>
           </div>
           <p class="text-xs text-slate-600 leading-relaxed font-medium">
             Utilizamos cookies essenciais e tecnologias de parceiros confiáveis como o <strong>Google AdSense</strong> para manter nossa plataforma, cursos e ferramentas 100% gratuitos e exibir conteúdos relevantes. Consulte nossa 
-            <a href="politica-privacidade" class="text-[#00702a] hover:text-[#005e24] underline font-bold transition-colors">Política de Privacidade</a> e 
-            <a href="termos-de-uso" class="text-[#00702a] hover:text-[#005e24] underline font-bold transition-colors">Termos de Uso</a>.
+            <a href="/politica-privacidade" class="text-[#00702a] hover:text-[#005e24] underline font-bold transition-colors">Política de Privacidade</a>, 
+            <a href="/politica-de-cookies" class="text-[#00702a] hover:text-[#005e24] underline font-bold transition-colors">Política de Cookies</a> e 
+            <a href="/termos-de-uso" class="text-[#00702a] hover:text-[#005e24] underline font-bold transition-colors">Termos de Uso</a>.
           </p>
         </div>
         <div class="flex items-center gap-2.5 w-full md:w-auto flex-wrap sm:flex-nowrap flex-shrink-0">
@@ -94,6 +114,7 @@
     document.getElementById('vcpd-cookie-accept').addEventListener('click', function () {
       try {
         localStorage.setItem(STORAGE_KEY, 'all');
+        localStorage.setItem('vpt_lgpd_consent_at', new Date().toISOString());
       } catch (e) {}
       gtag('consent', 'update', {
         'ad_storage': 'granted',
@@ -107,6 +128,7 @@
     document.getElementById('vcpd-cookie-essential').addEventListener('click', function () {
       try {
         localStorage.setItem(STORAGE_KEY, 'essential');
+        localStorage.setItem('vpt_lgpd_consent_at', new Date().toISOString());
       } catch (e) {}
       gtag('consent', 'update', {
         'ad_storage': 'denied',

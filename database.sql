@@ -10,15 +10,28 @@ SET FOREIGN_KEY_CHECKS = 0;
 CREATE TABLE IF NOT EXISTS `admin_users` (
   `id` INT AUTO_INCREMENT PRIMARY KEY,
   `username` VARCHAR(50) NOT NULL UNIQUE,
+  `full_name` VARCHAR(120) NULL,
+  `email` VARCHAR(150) NULL,
   `password_hash` VARCHAR(255) NOT NULL,
-  `role` VARCHAR(20) NOT NULL DEFAULT 'admin', -- 'admin' (pleno) ou 'viewer' (somente leitura)
-  `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+  `role` VARCHAR(32) NOT NULL DEFAULT 'viewer', -- 'super_admin', 'admin', 'editor', 'moderator', 'viewer', 'custom'
+  `permissions` LONGTEXT NULL, -- JSON com matriz granular de permissões por módulo e ação
+  `is_active` TINYINT(1) NOT NULL DEFAULT 1,
+  `expires_at` DATETIME NULL,
+  `must_change_password` TINYINT(1) NOT NULL DEFAULT 0,
+  `token_version` INT NOT NULL DEFAULT 1,
+  `notes` TEXT NULL,
+  `totp_secret` VARCHAR(64) NULL,
+  `totp_enabled` TINYINT(1) NOT NULL DEFAULT 0,
+  `last_login_at` DATETIME NULL,
+  `last_login_ip` VARCHAR(45) NULL,
+  `created_by` VARCHAR(50) NULL,
+  `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- 2. Inserção do Usuário Administrador Oficial (Hash BCRYPT)
-INSERT INTO `admin_users` (`id`, `username`, `password_hash`, `role`) 
-VALUES (1, 'admin', '$2b$10$X.fiIOTfTyCr1XsA7Na5A.Uqi.EfRRIfiqCNLfuexDCmxN9DNsoDG', 'admin')
-ON DUPLICATE KEY UPDATE `password_hash` = VALUES(`password_hash`), `role` = 'admin';
+-- 2. Inserção inicial do Usuário Administrador (substitua o placeholder em setup)
+INSERT IGNORE INTO `admin_users` (`id`, `username`, `password_hash`, `role`) 
+VALUES (1, 'admin', '$2y$10$REPLACE_WITH_BCRYPT_HASH_GENERATED_IN_SETUP', 'admin');
 
 -- 3. Tabela de Cursos Oficiais
 CREATE TABLE IF NOT EXISTS `courses` (
@@ -338,7 +351,7 @@ CREATE TABLE IF NOT EXISTS `blog_posts` (
   `id` INT AUTO_INCREMENT PRIMARY KEY,
   `slug` VARCHAR(255) NOT NULL UNIQUE,
   `title` VARCHAR(255) NOT NULL,
-  `category` ENUM('carreira', 'primeiro_emprego', 'curriculo_linkedin', 'entrevistas', 'tecnologia', 'estudos') NOT NULL DEFAULT 'carreira',
+  `category` VARCHAR(50) NOT NULL DEFAULT 'carreira',
   `excerpt` TEXT NOT NULL,
   `content` MEDIUMTEXT NOT NULL,
   `author` VARCHAR(100) NOT NULL DEFAULT 'Equipe Você Pode Tudo',
@@ -353,6 +366,16 @@ CREATE TABLE IF NOT EXISTS `blog_posts` (
   INDEX `idx_blog_published` (`is_published`),
   INDEX `idx_blog_created` (`created_at`),
   INDEX `idx_blog_views` (`views_count`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- 11. Histórico de Slugs dos Artigos para Redirecionamento Permanente 301
+CREATE TABLE IF NOT EXISTS `blog_slug_history` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `post_id` INT NOT NULL,
+  `old_slug` VARCHAR(255) NOT NULL UNIQUE,
+  `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  INDEX `idx_slug_hist_post` (`post_id`),
+  CONSTRAINT `fk_slug_hist_post` FOREIGN KEY (`post_id`) REFERENCES `blog_posts`(`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 SET FOREIGN_KEY_CHECKS = 1;

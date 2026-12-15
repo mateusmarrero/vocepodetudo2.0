@@ -31,7 +31,8 @@ function makeHttpsRequest(urlPath, options = {}) {
   });
 }
 
-function createTestToken(payloadObj, secret = 'vpt_secret_serverbyte_2026_super_secure_key_brasilll!') {
+function createTestToken(payloadObj, secret = process.env.VPT_JWT_SECRET || '') {
+  if (!secret) throw new Error('Defina VPT_JWT_SECRET no ambiente para rodar este teste.');
   const header = Buffer.from(JSON.stringify({ typ: 'JWT', alg: 'HS256' })).toString('base64');
   const payload = Buffer.from(JSON.stringify(payloadObj)).toString('base64');
   const signature = crypto.createHmac('sha256', secret).update(`${header}.${payload}`).digest('hex');

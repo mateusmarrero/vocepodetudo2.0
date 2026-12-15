@@ -6,7 +6,7 @@
  * Modos de Execução:
  * 1. CLI: php api/jobs_sync.php
  * 2. Painel Admin: POST /api/jobs_sync.php (Header Authorization: Bearer <ADMIN_TOKEN>)
- * 3. Cron Job cPanel: GET /api/jobs_sync.php?cron_key=vpt_jobs_cron_2026_secure
+ * 3. Cron Job cPanel: GET /api/jobs_sync.php?cron_key=<CRON_SECRET_JOBS> (ou Header X-Cron-Key)
  */
 
 declare(strict_types=1);
@@ -17,54 +17,16 @@ header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
 header('X-Frame-Options: SAMEORIGIN');
 
-$origin = $_SERVER['HTTP_ORIGIN'] ?? '';
-$allowedOrigins = ['https://vocepodetudo.com', 'https://www.vocepodetudo.com', 'http://localhost:3000', 'http://localhost:3333', 'http://localhost:3456'];
-if (in_array($origin, $allowedOrigins, true)) {
-    header("Access-Control-Allow-Origin: $origin");
-} else {
-    header("Access-Control-Allow-Origin: https://vocepodetudo.com");
-}
-header('Access-Control-Allow-Methods: GET, POST, OPTIONS');
-header('Access-Control-Allow-Headers: Content-Type, Authorization, X-Requested-With');
-header('Access-Control-Allow-Credentials: true');
-
-if (($_SERVER['REQUEST_METHOD'] ?? '') === 'OPTIONS') {
-    http_response_code(200);
-    exit;
-}
-
 require_once __DIR__ . '/config.php';
+vptApplyCors();
 
 $isCli = (php_sapi_name() === 'cli' || empty($_SERVER['REMOTE_ADDR']));
-$cronKeyParam = $_GET['cron_key'] ?? $_POST['cron_key'] ?? '';
-$CRON_SECRET = 'vpt_jobs_cron_2026_secure';
 
 // Verificação de Autorização
-$isAuthorized = false;
-if ($isCli) {
-    $isAuthorized = true;
-} elseif ($cronKeyParam === $CRON_SECRET) {
-    $isAuthorized = true;
+if ($isCli || vptVerifyCronKey(CRON_SECRET_JOBS)) {
+    // Execução autorizada via CLI ou Cron Key
 } else {
-    // Verificar autenticação do Admin via Bearer token
-    $authHeader = $_SERVER['HTTP_AUTHORIZATION'] ?? '';
-    if (preg_match('/Bearer\s+(\S+)/i', $authHeader, $matches)) {
-        $token = $matches[1];
-        if (function_exists('validateToken') && validateToken($token)) {
-            $isAuthorized = true;
-        }
-    }
-}
-
-if (!$isAuthorized) {
-    if (ob_get_length()) ob_clean();
-    http_response_code(401);
-    echo json_encode([
-        'success' => false,
-        'error' => 'Acesso não autorizado para sincronização de vagas.',
-        'hint' => 'Forneça o Bearer Token do administrador ou utilize o parâmetro cron_key.'
-    ], JSON_UNESCAPED_UNICODE);
-    exit;
+    requireAdminPermission('jobs', 'create_edit');
 }
 
 $cacheFile = __DIR__ . '/cache_jobs.json';

@@ -111,16 +111,23 @@ function generateFaqs(course, details) {
   ];
 }
 
+const existingCache = fs.existsSync(outputPath) ? JSON.parse(fs.readFileSync(outputPath, 'utf8')) : {};
 const detailedMap = {};
 
 courses.forEach(course => {
   try {
+    const prev = existingCache[course.id];
+    if (prev && prev.hasVerifiedSyllabus && Array.isArray(prev.syllabus) && prev.syllabus.length > 0) {
+      detailedMap[course.id] = prev;
+      return;
+    }
     const details = cd.getCourseExpandedDetails(course);
     const provProfile = getProviderProfile(course.provider);
     const faqs = generateFaqs(course, details);
 
     detailedMap[course.id] = {
-      syllabus: details.syllabus || [],
+      hasVerifiedSyllabus: Boolean(details.hasVerifiedSyllabus),
+      syllabus: details.hasVerifiedSyllabus ? (details.syllabus || []) : [],
       learningOutcomes: details.learningOutcomes || [
         `Compreender os fundamentos essenciais de ${course.title}`,
         'Aplicar técnicas e ferramentas profissionais alinhadas ao mercado de trabalho',

@@ -48,33 +48,18 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Você Pode Tudo">
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              green: '#009B3A',
-              yellow: '#FFDF00',
-              blue: '#002776'
-            }
-          }
-        }
-      }
-    };
-  </script>
+  <!-- Tailwind CSS Pré-compilado (Performance Máxima) -->
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.21.5">
+  <link rel="stylesheet" href="/src/style.css?v=5.31.7">
 
   <!-- Lucide Icons (Versão Fixada para Integridade e Segurança) -->
-  <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js"></script>
+  <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
   <!-- html2pdf.js para Exportação Real em PDF (Licença MIT) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
 
   <!-- Estilos Dedicados do Criador de Currículos -->
-  <link rel="stylesheet" href="./src/curriculo.css?v=4.83.0">
+  <link rel="stylesheet" href="./src/curriculo.css?v=5.31.4">
 
   <!-- Dados Estruturados Schema.org -->
   <script type="application/ld+json">
@@ -84,7 +69,7 @@
       {
         "@type": "WebApplication",
         "name": "Criador de Currículos Profissional Você Pode Tudo",
-        "url": "https://vocepodetudo.com/criar-currículo",
+        "url": "https://vocepodetudo.com/curriculo",
         "description": "Ferramenta gratuita e aberta para elaboração de currículos profissionais com 12 modelos e exportação para PDF sem cobrança e sem marca-d'água.",
         "applicationCategory": "BusinessApplication",
         "operatingSystem": "All",
@@ -119,10 +104,21 @@
   }
   </script>
   <!-- Google AdSense Oficial -->
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9421145457118515"
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function(){var c=null;try{c=localStorage.getItem('vpt_lgpd_consent');}catch(e){}var g=(c==='all')?'granted':'denied';gtag('consent','default',{'ad_storage':g,'ad_user_data':g,'ad_personalization':g,'analytics_storage':g,'wait_for_update':500});})();
+  </script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9421145457118515"
      crossorigin="anonymous"></script>
+  <!-- Fonte Oficial Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
 </head>
-<body class="bg-slate-100 text-slate-800 antialiased min-h-screen flex flex-col font-sans">
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col font-sans">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#ffcc29] focus:text-slate-950 focus:font-black focus:rounded-xl focus:shadow-2xl focus:outline-none focus:ring-4 focus:ring-blue-600">Ir para o conteúdo principal</a>
 
   <!-- Barra de Utilidades do Topo -->
   <aside class="bg-gradient-to-r from-[#005e24] via-[#008031] to-[#005e24] text-white border-b-2 border-[#ffcc29] text-xs py-1.5 px-3 select-none relative z-30 max-w-full overflow-hidden">
@@ -133,7 +129,7 @@
           <span>Voltar<span class="hidden sm:inline"> ao Você Pode Tudo</span></span>
         </a>
         <span class="text-white/40">|</span>
-        <a href="central-academica.html" class="inline-flex items-center gap-1 text-emerald-100 hover:text-white font-bold transition-colors">
+        <a href="/central-academica" class="inline-flex items-center gap-1 text-emerald-100 hover:text-white font-bold transition-colors">
           <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-[#ffdf00]"></i>
           <span class="hidden sm:inline">Central Acadêmica (Lattes & ABNT)</span>
           <span class="sm:hidden">Acadêmico</span>
@@ -192,7 +188,7 @@
         >
           <span class="hidden sm:inline">Carregar </span>Restaurar
         </button>
-        <input type="file" id="import-json-input" class="hidden" accept=".json" onchange="if(this.files[0]) window.cvApp.importFromJson(this.files[0])">
+        <input type="file" id="import-json-input" aria-label="Importar currículo salvo em arquivo JSON" class="hidden" accept=".json" onchange="if(this.files[0]) window.cvApp.importFromJson(this.files[0])">
         <span class="text-white/40">|</span>
         <!-- Botão Limpar Dados -->
         <button 
@@ -232,10 +228,10 @@
         <!-- Botão Simulador de Entrevistas -->
         <a 
           href="simulador-entrevista" 
-          class="hidden xl:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-black text-purple-900 bg-purple-50 hover:bg-purple-100 border border-purple-200 transition-all cursor-pointer shadow-2xs"
+          class="hidden xl:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-black text-[#002776] bg-blue-50 hover:bg-blue-100 border border-blue-200 transition-all cursor-pointer shadow-2xs"
           title="Treinar para entrevistas de emprego com perguntas reais e método STAR"
         >
-          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-purple-600"></i>
+          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-blue-700"></i>
           <span>Simulador</span>
         </a>
 
@@ -349,7 +345,7 @@
   </header>
 
   <!-- Container Principal Dividido em Duas Áreas (Edição + Pré-visualização ao vivo) -->
-  <main class="flex-1 max-w-7xl mx-auto w-full px-2 sm:px-4 py-4 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+  <main id="main-content" tabindex="-1" class="flex-1 max-w-7xl mx-auto w-full px-2 sm:px-4 py-4 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
     
     <!-- COLUNA DA ESQUERDA: PAINEL DE EDIÇÃO (lg:col-span-6 xl:col-span-5) -->
     <section id="editor-column" class="w-full max-w-full min-w-0 lg:col-span-6 xl:col-span-5 space-y-4">
@@ -360,7 +356,7 @@
           <i data-lucide="graduation-cap" class="w-4 h-4 text-[#002776] flex-shrink-0"></i>
           <span>Precisa de um currículo acadêmico para bolsas ou pós?</span>
         </div>
-        <a href="assistente-curriculo-lattes.html" class="px-2.5 py-1 rounded-lg text-[11px] font-black bg-[#002776] text-white hover:bg-blue-900 transition-colors whitespace-nowrap shadow-2xs">
+        <a href="/assistente-curriculo-lattes" class="px-2.5 py-1 rounded-lg text-[11px] font-black bg-[#002776] text-white hover:bg-blue-900 transition-colors whitespace-nowrap shadow-2xs">
           Assistente Lattes
         </a>
       </div>
@@ -581,7 +577,7 @@
             <p class="text-xs text-slate-500 font-semibold">Gerada automaticamente com base no seu currículo</p>
           </div>
         </div>
-        <button type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200 transition-colors cursor-pointer" onclick="window.cvApp.closeCoverLetterModal()">
+        <button type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200 transition-colors cursor-pointer" onclick="window.cvApp.closeCoverLetterModal()" aria-label="Fechar carta de apresentação">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -610,6 +606,7 @@
         </div>
         <textarea 
           id="cover-letter-text" 
+          aria-label="Texto da carta de apresentação (editável)"
           rows="14" 
           class="w-full p-4 rounded-xl border border-slate-300 focus:border-[#009639] focus:ring-2 focus:ring-emerald-200 font-sans text-xs sm:text-sm text-slate-800 leading-relaxed outline-none resize-none bg-slate-50/50"
         ></textarea>
@@ -665,14 +662,14 @@
   <!-- SEÇÃO INFORMATIVA DE SEO E ORIENTAÇÕES PROFISSIONAIS -->
   <section class="max-w-7xl mx-auto px-4 py-10 mt-6 border-t border-slate-200 text-slate-700 space-y-6">
     <div class="text-center max-w-3xl mx-auto">
-      <h2 class="text-xl sm:text-2xl font-black text-[#002776]">Como Criar um Currículo Profissional de Destaque</h2>
+      <h1 class="text-xl sm:text-2xl font-black text-[#002776]">Como Criar um Currículo Profissional de Destaque</h1>
       <p class="text-xs sm:text-sm text-slate-600 mt-1">Dicas práticas desenvolvidas pela equipe do Você Pode Tudo para ajudar você a conquistar sua próxima vaga.</p>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4">
       <div class="p-5 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-2">
         <div class="w-8 h-8 rounded-lg bg-emerald-100 text-[#00702a] flex items-center justify-center font-black">1</div>
-        <h3 class="text-sm font-bold text-slate-900">Seja Objetivo e Direto</h3>
+        <h2 class="text-sm font-bold text-slate-900">Seja Objetivo e Direto</h2>
         <p class="text-xs text-slate-600 leading-relaxed">
           Recrutadores passam em média 6 a 10 segundos na primeira triagem de um currículo. Destaque logo no topo seu objetivo profissional e suas principais competências.
         </p>
@@ -694,12 +691,33 @@
         </p>
       </div>
     </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+      <div class="p-6 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-3">
+        <h2 class="text-base font-black text-slate-900">Como Passar nos Sistemas ATS (Triagem Automática)</h2>
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+          Grandes e médias empresas utilizam softwares de recrutamento chamados <strong>ATS (Applicant Tracking System)</strong> para ler currículos em PDF antes mesmo de um recrutador humano abrir o arquivo. Tabelas complexas, colunas quebradas e ícones em excesso podem impedir que o robô leia seus dados corretamente.
+        </p>
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+          Nosso gerador organiza as seções em hierarquia limpa, usando palavras-chave da sua área e exportando um PDF leve e legível por qualquer plataforma de vagas, como Gupy, LinkedIn, Kenoby e Vagas.com.
+        </p>
+      </div>
+      <div class="p-6 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-3">
+        <h2 class="text-base font-black text-slate-900">O que Colocar se Você Ainda Não Tem Experiência</h2>
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+          Para vagas de <strong>Jovem Aprendiz, Estágio ou Primeiro Emprego</strong>, valorize sua formação escolar, projetos acadêmicos, trabalho voluntário e cursos livres com certificado. Um perfil bem preenchido mostra iniciativa e disposição para aprender.
+        </p>
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+          Após gerar seu currículo, pratique suas respostas no <a href="/simulador-entrevista" class="text-[#00702a] font-bold underline">Simulador de Entrevista STAR</a> e confira guias completos no nosso <a href="/blog" class="text-[#00702a] font-bold underline">Blog de Carreira</a>.
+        </p>
+      </div>
+    </div>
   </section>
 
   <footer class="bg-slate-900 text-slate-300 border-t border-slate-800 pt-12 pb-8 mt-14 transition-colors">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-slate-800">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-10 border-b border-slate-800">
         
         <!-- Coluna 1: Sobre o Projeto -->
         <div class="space-y-3">
@@ -721,21 +739,7 @@
           </div>
         </div>
 
-        <!-- Coluna 2: Produto -->
-        <div class="space-y-3">
-          <h4 class="text-xs font-black uppercase tracking-wider text-[#ffcc29] flex items-center gap-1.5">
-            <i data-lucide="layers" class="w-3.5 h-3.5"></i>
-            <span>Produto</span>
-          </h4>
-          <ul class="space-y-2 text-xs font-medium">
-            <li><a href="funcionalidades" class="hover:text-white transition-colors">Funcionalidades</a></li>
-            <li><a href="planos" class="hover:text-white transition-colors">Planos e Preços</a></li>
-            <li><a href="como-funciona" class="hover:text-white transition-colors">Como Funciona</a></li>
-            <li><a href="parcerias" class="hover:text-white transition-colors">Parcerias</a></li>
-          </ul>
-        </div>
-
-        <!-- Coluna 3: Recursos -->
+        <!-- Coluna 2: Recursos -->
         <div class="space-y-3">
           <h4 class="text-xs font-black uppercase tracking-wider text-[#ffcc29] flex items-center gap-1.5">
             <i data-lucide="folder" class="w-3.5 h-3.5"></i>
@@ -790,7 +794,7 @@
         <i data-lucide="briefcase" class="w-5 h-5"></i>
         <span class="text-[10px] font-bold mt-0.5 leading-none">Vagas</span>
       </a>
-      <a href="currículo" class="flex flex-col items-center justify-center py-1 rounded-xl text-emerald-700 dark:text-emerald-400 font-black">
+      <a href="curriculo" class="flex flex-col items-center justify-center py-1 rounded-xl text-emerald-700 dark:text-emerald-400 font-black">
         <i data-lucide="file-text" class="w-5 h-5"></i>
         <span class="text-[10px] font-bold mt-0.5 leading-none">Currículo</span>
       </a>
@@ -798,7 +802,7 @@
         <i data-lucide="download" class="w-5 h-5"></i>
         <span class="text-[10px] font-bold mt-0.5 leading-none">Downloads</span>
       </a>
-      <a href="/#student-auth" class="flex flex-col items-center justify-center py-1 rounded-xl text-purple-700 dark:text-purple-400 hover:text-purple-900 transition-colors">
+      <a href="/#student-auth" class="flex flex-col items-center justify-center py-1 rounded-xl text-[#002776] dark:text-blue-300 hover:text-[#002776] transition-colors">
         <i data-lucide="user" class="w-5 h-5"></i>
         <span class="text-[10px] font-bold mt-0.5 leading-none">Aluno</span>
       </a>
@@ -806,9 +810,9 @@
   </nav>
 
   <!-- Scripts da Aplicação -->
-  <script src="./src/data/courses.js?v=4.83.0"></script>
-  <script src="./src/curriculo.js?v=4.83.0"></script>
-  <script src="./src/cookie-banner.js?v=4.83.0"></script>
+  <script src="./src/data/courses.js?v=5.19.0"></script>
+  <script src="./src/curriculo.js?v=5.32.0"></script>
+  <script src="./src/cookie-banner.js?v=5.09.0"></script>
 
   <!-- Botão Flutuante Oficial do WhatsApp (Apenas Ícone Circular na Lateral) -->
   <aside 
@@ -835,5 +839,7 @@
     </a>
   </aside>
 
+  <!-- VLibras Widget Oficial (Componente Único) -->
+  <script defer src="/src/vlibras.js?v=5.39.6"></script>
 </body>
 </html>

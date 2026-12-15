@@ -14,16 +14,9 @@
  */
 
 header('Content-Type: application/json; charset=UTF-8');
-header('Access-Control-Allow-Origin: *');
-header('Access-Control-Allow-Methods: GET, POST, DELETE, OPTIONS');
-header('Access-Control-Allow-Headers: Content-Type, Authorization, X-Requested-With');
-
-if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
-    http_response_code(200);
-    exit;
-}
 
 require_once __DIR__ . '/config.php';
+vptApplyCors();
 
 $action = $_GET['action'] ?? 'list';
 $method = $_SERVER['REQUEST_METHOD'];
@@ -88,15 +81,7 @@ if ($pdo) {
 
 // Obter IP do cliente de forma segura
 function getClientIpAddress() {
-    $ip = $_SERVER['HTTP_CF_CONNECTING_IP'] 
-       ?? $_SERVER['HTTP_X_FORWARDED_FOR'] 
-       ?? $_SERVER['REMOTE_ADDR'] 
-       ?? '0.0.0.0';
-    if (strpos($ip, ',') !== false) {
-        $parts = explode(',', $ip);
-        $ip = trim($parts[0]);
-    }
-    return substr(strip_tags($ip), 0, 45);
+    return function_exists('vptGetClientIp') ? vptGetClientIp() : ($_SERVER['REMOTE_ADDR'] ?? '0.0.0.0');
 }
 
 // ==============================================================================
@@ -111,6 +96,20 @@ switch ($action) {
     case 'save':
         if ($method !== 'POST') {
             jsonResponse(['error' => true, 'message' => 'Método inválido. Utilize POST.'], 405);
+        }
+
+        if (strlen($inputRaw) > 524288) {
+            jsonResponse(['error' => true, 'message' => 'Currículo excede o tamanho máximo permitido (512 KB).'], 413);
+        }
+
+        vptEnforceRateLimit('resume_save', getClientIpAddress(), 15, 300);
+
+        $consentJobMatching = !empty($input['consent_job_matching']);
+        if (!$consentJobMatching) {
+            jsonResponse([
+                'error' => true,
+                'message' => 'É necessária autorização explícita do titular para armazenar o currículo no banco de vagas.'
+            ], 400);
         }
 
         $curriculo = $input['curriculo'] ?? null;
@@ -131,9 +130,12 @@ switch ($action) {
         $templateId     = trim(strip_tags($input['templateId'] ?? ($input['activeTemplate'] ?? 'moderno')));
         
         $hasPhoto = 0;
-        if (!empty($curriculo['foto']) && is_string($curriculo['foto'])) {
-            if (strpos($curriculo['foto'], 'data:image/') === 0 || mb_strlen($curriculo['foto']) > 100) {
+        if (!empty($curriculo['foto'])) {
+            if (is_string($curriculo['foto']) && preg_match('/^data:image\/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+\/=\s]+$/i', $curriculo['foto'])) {
                 $hasPhoto = 1;
+            } else {
+                // Rejeita formatos potencialmente inseguros (ex: SVG/data URI arbitrária)
+                $curriculo['foto'] = '';
             }
         }
 
@@ -143,19 +145,24 @@ switch ($action) {
         $authHeader = $headers['Authorization'] ?? $headers['authorization'] ?? ($_SERVER['HTTP_AUTHORIZATION'] ?? '');
         if (preg_match('/Bearer\s(\S+)/', $authHeader, $matches)) {
             $studentTokenData = verifyToken($matches[1], JWT_STUDENT_SECRET);
-            if (!$studentTokenData) {
-                $studentTokenData = verifyToken($matches[1], JWT_SECRET);
-            }
             if ($studentTokenData && isset($studentTokenData['sub'])) {
                 $studentId = (int)$studentTokenData['sub'];
             }
         }
 
         $clientIp = getClientIpAddress();
+        $consentVersion = trim(strip_tags((string)($input['consent_version'] ?? '2026-12-13')));
+        $consentTimestamp = trim(strip_tags((string)($input['consent_timestamp'] ?? date('c'))));
         $resumePayload = [
             'templateId' => $templateId,
             'primaryColor' => $input['primaryColor'] ?? '#002776',
             'fontScale' => $input['fontScale'] ?? 1,
+            'consent' => [
+                'job_matching' => true,
+                'version' => $consentVersion,
+                'timestamp' => $consentTimestamp,
+                'ip' => $clientIp
+            ],
             'curriculo' => $curriculo,
             'savedAt' => date('Y-m-d H:i:s')
         ];
@@ -166,17 +173,20 @@ switch ($action) {
         // Persistência em MySQL
         if ($pdo) {
             try {
-                // Verifica se existe um currículo idêntico salvo nas últimas 2 horas (mesmo nome e email/telefone)
-                $existingStmt = $pdo->prepare("
-                    SELECT id, downloads_count 
-                    FROM generated_resumes 
-                    WHERE candidate_name = ? 
-                      AND (candidate_email = ? OR (candidate_phone = ? AND candidate_phone != ''))
-                      AND created_at >= NOW() - INTERVAL 2 HOUR 
-                    ORDER BY id DESC LIMIT 1
-                ");
-                $existingStmt->execute([$candidateName, $candidateEmail, $candidatePhone]);
-                $existing = $existingStmt->fetch(PDO::FETCH_ASSOC);
+                $existing = false;
+                if ($studentId !== null) {
+                    // Somente atualiza registro prévio quando autenticado como mesmo titular (ownership)
+                    $existingStmt = $pdo->prepare("
+                        SELECT id, downloads_count 
+                        FROM generated_resumes 
+                        WHERE student_id = ? 
+                          AND candidate_name = ? 
+                          AND created_at >= NOW() - INTERVAL 2 HOUR 
+                        ORDER BY id DESC LIMIT 1
+                    ");
+                    $existingStmt->execute([$studentId, $candidateName]);
+                    $existing = $existingStmt->fetch(PDO::FETCH_ASSOC);
+                }
 
                 if ($existing) {
                     $insertedId = (int)$existing['id'];
@@ -290,7 +300,7 @@ switch ($action) {
     // 2. LISTAR CURRÍCULOS GERADOS (Exclusivo Administrador / Visualizador)
     // --------------------------------------------------------------------------
     case 'list':
-        $admin = requireAdmin(true);
+        $admin = requireAdminPermission('resumes', 'view');
 
         $search = trim($input['search'] ?? '');
         $templateFilter = trim($input['template'] ?? 'all');
@@ -405,7 +415,7 @@ switch ($action) {
     // 3. OBTER CURRÍCULO COMPLETO PARA VISUALIZAÇÃO/IMPRESSÃO (Exclusivo Administrador)
     // --------------------------------------------------------------------------
     case 'get':
-        $admin = requireAdmin(true);
+        $admin = requireAdminPermission('resumes', 'view');
         $id = (int)($input['id'] ?? 0);
         if ($id <= 0) {
             jsonResponse(['error' => true, 'message' => 'ID do currículo inválido.'], 400);
@@ -454,7 +464,10 @@ switch ($action) {
     // 4. EXCLUIR CURRÍCULO (Exclusivo Administrador)
     // --------------------------------------------------------------------------
     case 'delete':
-        $admin = requireAdmin();
+        if ($method !== 'POST' && $method !== 'DELETE') {
+            jsonResponse(['error' => true, 'message' => 'Método não permitido. Utilize POST ou DELETE.'], 405);
+        }
+        $admin = requireAdminPermission('resumes', 'delete');
         $id = (int)($input['id'] ?? 0);
         if ($id <= 0) {
             jsonResponse(['error' => true, 'message' => 'ID do currículo inválido.'], 400);
@@ -484,10 +497,74 @@ switch ($action) {
         break;
 
     // --------------------------------------------------------------------------
+    // 4.1 EXCLUSÃO PELO PRÓPRIO TITULAR AUTENTICADO (LGPD)
+    // --------------------------------------------------------------------------
+    case 'delete_mine':
+        if ($method !== 'POST' && $method !== 'DELETE') {
+            jsonResponse(['error' => true, 'message' => 'Método não permitido. Utilize POST ou DELETE.'], 405);
+        }
+        $studentAuth = requireStudentAuth();
+        $studentEmail = strtolower(trim((string)($studentAuth['email'] ?? '')));
+        $studentId = (int)($studentAuth['sub'] ?? 0);
+        if ($studentEmail === '' && $studentId <= 0) {
+            jsonResponse(['error' => true, 'message' => 'Titular não identificado.'], 401);
+        }
+
+        $deletedCount = 0;
+        if ($pdo) {
+            try {
+                if ($studentEmail !== '' && $studentId > 0) {
+                    $stmt = $pdo->prepare("DELETE FROM generated_resumes WHERE LOWER(candidate_email) = ? OR student_id = ?");
+                    $stmt->execute([$studentEmail, $studentId]);
+                } elseif ($studentEmail !== '') {
+                    $stmt = $pdo->prepare("DELETE FROM generated_resumes WHERE LOWER(candidate_email) = ?");
+                    $stmt->execute([$studentEmail]);
+                } else {
+                    $stmt = $pdo->prepare("DELETE FROM generated_resumes WHERE student_id = ?");
+                    $stmt->execute([$studentId]);
+                }
+                $deletedCount = $stmt->rowCount();
+            } catch (Throwable $e) {
+                error_log("[Resumes API] Falha em delete_mine MySQL: " . $e->getMessage());
+            }
+        }
+
+        try {
+            $all = loadResumesFileData($cacheFile);
+            $before = count($all);
+            $filtered = array_values(array_filter($all, function ($item) use ($studentEmail, $studentId) {
+                $itemEmail = strtolower(trim((string)($item['candidate_email'] ?? '')));
+                $itemSid = (int)($item['student_id'] ?? 0);
+                if ($studentEmail !== '' && $itemEmail === $studentEmail) return false;
+                if ($studentId > 0 && $itemSid === $studentId) return false;
+                return true;
+            }));
+            $cacheRemoved = $before - count($filtered);
+            if ($cacheRemoved > 0) {
+                saveResumesFileData($cacheFile, $filtered);
+            }
+            $deletedCount = max($deletedCount, $cacheRemoved);
+        } catch (Throwable $e) {}
+
+        if (function_exists('vptRecordAuditLog')) {
+            vptRecordAuditLog('student_self', 'lgpd_resume_delete_mine', [
+                'email_hash' => substr(hash('sha256', $studentEmail ?: (string)$studentId), 0, 12),
+                'removed' => $deletedCount
+            ]);
+        }
+
+        jsonResponse([
+            'success' => true,
+            'removed' => $deletedCount,
+            'message' => 'Seus currículos armazenados foram removidos com sucesso.'
+        ]);
+        break;
+
+    // --------------------------------------------------------------------------
     // 5. ESTATÍSTICAS PARA O DASHBOARD ADMINISTRATIVO (Exclusivo Administrador)
     // --------------------------------------------------------------------------
     case 'stats':
-        $admin = requireAdmin(true);
+        $admin = requireAdminPermission('resumes', 'view');
 
         $stats = [
             'total_resumes' => 0,
@@ -554,7 +631,7 @@ switch ($action) {
     // 6. EXPORTAÇÃO CSV DE CURRÍCULOS (Exclusivo Administrador)
     // --------------------------------------------------------------------------
     case 'export_csv':
-        $admin = requireAdmin(true);
+        $admin = requireAdminPermission('resumes', 'export');
 
         $rows = [];
         if ($pdo) {

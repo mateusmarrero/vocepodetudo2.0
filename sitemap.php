@@ -19,13 +19,16 @@ header('X-Robots-Tag: noindex');
 header('Cache-Control: public, max-age=3600');
 
 $staticPages = [
-    ['loc' => 'https://vocepodetudo.com/',                        'priority' => '1.0',  'changefreq' => 'daily',   'lastmod' => '2026-11-14'],
+    ['loc' => 'https://vocepodetudo.com/',                        'priority' => '1.0',  'changefreq' => 'daily',   'lastmod' => '2026-12-03'],
     ['loc' => 'https://vocepodetudo.com/vagas',                   'priority' => '0.95', 'changefreq' => 'daily',   'lastmod' => '2026-11-14'],
-    ['loc' => 'https://vocepodetudo.com/blog',                    'priority' => '0.9',  'changefreq' => 'weekly',  'lastmod' => '2026-11-14'],
+    ['loc' => 'https://vocepodetudo.com/blog',                    'priority' => '0.9',  'changefreq' => 'daily',   'lastmod' => '2026-12-03'],
     ['loc' => 'https://vocepodetudo.com/curriculo',               'priority' => '0.95', 'changefreq' => 'weekly',  'lastmod' => '2026-11-14'],
     ['loc' => 'https://vocepodetudo.com/simulador-entrevista',    'priority' => '0.95', 'changefreq' => 'weekly',  'lastmod' => '2026-11-14'],
     ['loc' => 'https://vocepodetudo.com/calculadora-trabalhista', 'priority' => '0.9',  'changefreq' => 'monthly', 'lastmod' => '2026-11-14'],
     ['loc' => 'https://vocepodetudo.com/teste-vocacional',        'priority' => '0.9',  'changefreq' => 'monthly', 'lastmod' => '2026-11-14'],
+    ['loc' => 'https://vocepodetudo.com/central-academica',       'priority' => '0.9',  'changefreq' => 'weekly',  'lastmod' => '2026-12-03'],
+    ['loc' => 'https://vocepodetudo.com/gerador-referencias-abnt', 'priority' => '0.85', 'changefreq' => 'monthly', 'lastmod' => '2026-12-03'],
+    ['loc' => 'https://vocepodetudo.com/assistente-curriculo-lattes', 'priority' => '0.85', 'changefreq' => 'monthly', 'lastmod' => '2026-12-03'],
     ['loc' => 'https://vocepodetudo.com/downloads',               'priority' => '0.9',  'changefreq' => 'weekly',  'lastmod' => '2026-11-14'],
     ['loc' => 'https://vocepodetudo.com/midia-kit',               'priority' => '0.85', 'changefreq' => 'weekly',  'lastmod' => '2026-11-14'],
     ['loc' => 'https://vocepodetudo.com/sobre',                   'priority' => '0.8',  'changefreq' => 'monthly', 'lastmod' => '2026-11-14'],
@@ -38,6 +41,7 @@ $staticPages = [
     ['loc' => 'https://vocepodetudo.com/planos',                  'priority' => '0.85', 'changefreq' => 'monthly', 'lastmod' => '2026-11-22'],
     ['loc' => 'https://vocepodetudo.com/como-funciona',           'priority' => '0.85', 'changefreq' => 'monthly', 'lastmod' => '2026-11-22'],
     ['loc' => 'https://vocepodetudo.com/parcerias',               'priority' => '0.8',  'changefreq' => 'monthly', 'lastmod' => '2026-11-22'],
+    ['loc' => 'https://vocepodetudo.com/ja-te-contaram-pcd',     'priority' => '0.9',  'changefreq' => 'weekly',  'lastmod' => '2026-12-02'],
     ['loc' => 'https://vocepodetudo.com/recursos',                'priority' => '0.9',  'changefreq' => 'weekly',  'lastmod' => '2026-11-22'],
     ['loc' => 'https://vocepodetudo.com/central-de-ajuda',        'priority' => '0.85', 'changefreq' => 'monthly', 'lastmod' => '2026-11-22'],
     ['loc' => 'https://vocepodetudo.com/politica-de-cookies',     'priority' => '0.5',  'changefreq' => 'yearly',  'lastmod' => '2026-11-22'],
@@ -56,7 +60,7 @@ $articles = [];
 $pdo = function_exists('tryGetDBConnection') ? tryGetDBConnection() : null;
 if ($pdo) {
     try {
-        $stmt = $pdo->query("SELECT `slug`, `created_at` FROM `blog_posts` WHERE `is_published` = 1 AND `created_at` <= NOW() ORDER BY `created_at` DESC");
+        $stmt = $pdo->query("SELECT `slug`, `created_at`, GREATEST(COALESCE(`updated_at`, `created_at`), `created_at`) AS `lastmod_at` FROM `blog_posts` WHERE `is_published` = 1 AND `created_at` <= NOW() ORDER BY `created_at` DESC");
         $articles = $stmt->fetchAll(PDO::FETCH_ASSOC);
     } catch (Throwable $e) {
         error_log("Erro sitemap MySQL: " . $e->getMessage());
@@ -83,7 +87,8 @@ if (empty($articles)) {
         if ($isPub && $date <= $now && !empty($p['slug'])) {
             $articles[] = [
                 'slug' => $p['slug'],
-                'created_at' => $date
+                'created_at' => $date,
+                'lastmod_at' => !empty($p['updated_at']) ? $p['updated_at'] : $date
             ];
         }
     }
@@ -118,6 +123,34 @@ if (empty($coursesList)) {
     }
 }
 
+$jobsList = [];
+if ($pdo) {
+    try {
+        $jStmt = $pdo->query("SELECT `id`, `created_at`, `updated_at` FROM `job_vacancies` WHERE `is_active` = 1 ORDER BY `id` DESC");
+        if ($jStmt) $jobsList = $jStmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
+    } catch (Throwable $e) {}
+}
+if (empty($jobsList)) {
+    $jobCacheFile = __DIR__ . '/api/cache_jobs.json';
+    $jobSeedFile  = __DIR__ . '/api/seed_jobs.json';
+    $rawJ = [];
+    if (file_exists($jobCacheFile)) {
+        $rawJ = @json_decode(@file_get_contents($jobCacheFile), true) ?: [];
+    }
+    if (empty($rawJ) && file_exists($jobSeedFile)) {
+        $rawJ = @json_decode(@file_get_contents($jobSeedFile), true) ?: [];
+    }
+    foreach ($rawJ as $rj) {
+        if (!empty($rj['id']) && !empty($rj['is_active'])) {
+            $jobsList[] = [
+                'id' => $rj['id'],
+                'created_at' => $rj['created_at'] ?? '2026-11-10',
+                'updated_at' => $rj['updated_at'] ?? ($rj['created_at'] ?? '2026-11-10')
+            ];
+        }
+    }
+}
+
 echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
 ?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
@@ -138,7 +171,8 @@ echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
   <!-- Artigos do Blog Efetivamente Publicados (Data/Hora alcançada) -->
 <?php foreach ($articles as $art): 
     $slugClean = htmlspecialchars((string)$art['slug'], ENT_XML1, 'UTF-8');
-    $lastmod = !empty($art['created_at']) ? date('Y-m-d', strtotime((string)$art['created_at'])) : date('Y-m-d');
+    $rawLastmod = $art['lastmod_at'] ?? $art['created_at'] ?? '';
+    $lastmod = !empty($rawLastmod) ? date('Y-m-d', strtotime((string)$rawLastmod)) : date('Y-m-d');
 ?>
   <url>
     <loc>https://vocepodetudo.com/artigo/<?= $slugClean ?></loc>
@@ -158,6 +192,20 @@ echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
     <lastmod><?= $lastmodC ?></lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
+  </url>
+<?php endforeach; ?>
+
+  <!-- Páginas Individuais Oficiais de Vagas Abertas -->
+<?php foreach ($jobsList as $jb):
+    $jobIdClean = htmlspecialchars((string)$jb['id'], ENT_XML1, 'UTF-8');
+    $rawLastmodJ = $jb['updated_at'] ?? $jb['created_at'] ?? '';
+    $lastmodJ = !empty($rawLastmodJ) ? date('Y-m-d', strtotime((string)$rawLastmodJ)) : date('Y-m-d');
+?>
+  <url>
+    <loc>https://vocepodetudo.com/vaga/<?= $jobIdClean ?></loc>
+    <lastmod><?= $lastmodJ ?></lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
   </url>
 <?php endforeach; ?>
 </urlset>

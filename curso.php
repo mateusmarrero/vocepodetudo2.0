@@ -28,6 +28,21 @@ if (empty($rawId)) {
 
 $courseId = preg_replace('/[^a-zA-Z0-9_-]/', '', $rawId);
 
+$legacyCourseRedirects = [
+    'usp-coursera-ciencia-computacao-python' => 'usp-python',
+    'ev-comunicacao-escrita-redacao'         => 'fb-comunicacao-escrita',
+    'como-fazer-curriculo'                   => 'curriculo-ats',
+    'python-basico'                          => 'cv-python3',
+    'ia-microsoft'                           => 'ms-ia-generativa',
+    'dio-bootcamp'                           => 'dio-bootcamps',
+    'evg-lgpd-privacidade-conformidade'      => 'evg-lgpd',
+];
+if (isset($legacyCourseRedirects[$courseId])) {
+    header('Location: https://vocepodetudo.com/curso/' . rawurlencode($legacyCourseRedirects[$courseId]), true, 301);
+    header('Cache-Control: public, max-age=3600');
+    exit;
+}
+
 // 2. Carregar o curso do Banco de Dados MySQL ou Cache/Seed JSON
 require_once __DIR__ . '/api/config.php';
 
@@ -67,8 +82,8 @@ if ($pdo && !empty($courseId)) {
         if ($row) {
             $row['hasFreeCertificate'] = (bool)$row['hasFreeCertificate'];
             $row['featured'] = (bool)$row['featured'];
-            $row['rating'] = (float)($row['rating'] ?? 4.9);
-            $row['reviewsCount'] = (int)($row['reviewsCount'] ?? 1420);
+            $row['rating'] = isset($row['rating']) ? (float)$row['rating'] : 0.0;
+            $row['reviewsCount'] = isset($row['reviewsCount']) ? (int)$row['reviewsCount'] : 0;
             $row['workloadHours'] = (int)($row['workloadHours'] ?? 20);
             if (!empty($row['tags']) && is_string($row['tags'])) {
                 $decTags = json_decode($row['tags'], true);
@@ -143,10 +158,12 @@ if (!$course) {
       <title>Curso Não Encontrado — Você Pode Tudo</title>
       <meta name="robots" content="noindex, follow">
       <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-icon.png">
-      <script src="https://cdn.tailwindcss.com"></script>
-      <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js"></script>
+  <!-- Tailwind CSS Pré-compilado (Performance Máxima) -->
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.21.5">
+      <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     </head>
     <body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col justify-between">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#ffcc29] focus:text-slate-950 focus:font-black focus:rounded-xl focus:shadow-2xl focus:outline-none focus:ring-4 focus:ring-blue-600">Ir para o conteúdo principal</a>
       <header class="bg-white border-b border-slate-200 py-4 px-6 shadow-xs">
         <div class="max-w-7xl mx-auto flex items-center justify-between">
           <a href="/" class="flex items-center gap-2.5">
@@ -162,13 +179,13 @@ if (!$course) {
         </div>
       </header>
 
-      <main class="max-w-2xl mx-auto px-4 py-16 text-center flex-1 flex flex-col items-center justify-center">
+      <main id="main-content" tabindex="-1" class="max-w-2xl mx-auto px-4 py-16 text-center flex-1 flex flex-col items-center justify-center">
         <div class="w-20 h-20 rounded-full bg-emerald-100 text-[#00702a] flex items-center justify-center mb-6 shadow-inner">
           <i data-lucide="book-x" class="w-10 h-10"></i>
         </div>
         <h1 class="text-3xl font-black text-slate-900 mb-3">Curso Não Encontrado</h1>
         <p class="text-slate-600 text-sm max-w-md mx-auto mb-8 leading-relaxed">
-          O curso que você buscou pode ter sido atualizado ou o link está incorreto. Mas não se preocupe: temos mais de 200 cursos 100% gratuitos esperando por você!
+          O curso que você buscou pode ter sido atualizado ou o link está incorreto. Mas não se preocupe: temos mais de 240 cursos 100% gratuitos esperando por você!
         </p>
         <div class="flex flex-wrap items-center justify-center gap-3">
           <a href="/" class="px-5 py-2.5 rounded-xl font-bold text-sm bg-[#009639] hover:bg-emerald-700 text-white shadow-md transition-all flex items-center gap-2">
@@ -186,7 +203,9 @@ if (!$course) {
         <p>© <?= date('Y') ?> Você Pode Tudo. Todos os direitos reservados.</p>
       </footer>
       <script>lucide.createIcons();</script>
-    </body>
+      <!-- VLibras Widget Oficial (Componente Único) -->
+  <script defer src="/src/vlibras.js?v=5.39.6"></script>
+</body>
     </html>
     <?php
     exit;
@@ -201,59 +220,84 @@ $category = htmlspecialchars((string)($course['categoryName'] ?? $course['catego
 $description = htmlspecialchars((string)$course['description'], ENT_QUOTES, 'UTF-8');
 $workload = (int)($course['workloadHours'] ?? 20);
 $level = htmlspecialchars((string)($course['level'] ?? 'Iniciante'), ENT_QUOTES, 'UTF-8');
-$hasCert = (bool)($course['hasFreeCertificate'] ?? false);
-$certNote = htmlspecialchars((string)($course['certificateNote'] ?? ($hasCert ? 'Certificado 100% Gratuito' : 'Modo Ouvinte Gratuito')), ENT_QUOTES, 'UTF-8');
-$rating = number_format((float)($course['rating'] ?? 4.9), 1);
-$reviews = (int)($course['reviewsCount'] ?? 1420);
+$rawCertStatus = (string)($course['certificateStatus'] ?? '');
+if (in_array($rawCertStatus, ['free', 'paid_optional', 'none'], true)) {
+    $certStatus = $rawCertStatus;
+} elseif (!empty($course['hasFreeCertificate'])) {
+    $certStatus = 'free';
+} else {
+    $noteLower = mb_strtolower((string)($course['certificateNote'] ?? ''), 'UTF-8');
+    $certStatus = (strpos($noteLower, 'opcional') !== false || strpos($noteLower, 'pago') !== false) ? 'paid_optional' : 'none';
+}
+$hasCert = ($certStatus === 'free');
+$defaultCertNote = $certStatus === 'free'
+    ? 'Certificado gratuito incluso'
+    : ($certStatus === 'paid_optional'
+        ? 'Aulas gratuitas • Certificado opcional pago na plataforma'
+        : 'Sem certificado (modo ouvinte gratuito)');
+$certNote = htmlspecialchars((string)($course['certificateNote'] ?? $defaultCertNote), ENT_QUOTES, 'UTF-8');
+$realRatingEntry = null;
+$ratingsCacheFile = __DIR__ . '/api/cache_ratings.json';
+if (file_exists($ratingsCacheFile)) {
+    $ratingsMap = json_decode((string)@file_get_contents($ratingsCacheFile), true);
+    if (is_array($ratingsMap) && isset($ratingsMap[$course['id']]) && is_array($ratingsMap[$course['id']])) {
+        $realRatingEntry = $ratingsMap[$course['id']];
+    }
+}
+if ($realRatingEntry === null && $pdo instanceof PDO) {
+    try {
+        $rStmt = $pdo->prepare("SELECT AVG(rating) AS avg_rating, COUNT(*) AS total_count FROM course_ratings WHERE course_id = ? AND is_approved = 1");
+        $rStmt->execute([$course['id']]);
+        $rRow = $rStmt->fetch(PDO::FETCH_ASSOC);
+        if ($rRow && (int)($rRow['total_count'] ?? 0) > 0) {
+            $realRatingEntry = ['avg' => (float)$rRow['avg_rating'], 'count' => (int)$rRow['total_count']];
+        }
+    } catch (Throwable $eIgnore) {}
+}
+$hasRealRating = is_array($realRatingEntry) && (int)($realRatingEntry['count'] ?? 0) > 0 && (float)($realRatingEntry['avg'] ?? 0) > 0;
+$rating = $hasRealRating ? number_format((float)$realRatingEntry['avg'], 1) : '0.0';
+$reviews = $hasRealRating ? (int)$realRatingEntry['count'] : 0;
 $courseUrl = htmlspecialchars((string)$course['url'], ENT_QUOTES, 'UTF-8');
 $canonicalUrl = 'https://vocepodetudo.com/curso/' . htmlspecialchars((string)$course['id'], ENT_QUOTES, 'UTF-8');
-$shareMessage = "Olha esse curso gratuito com certificado que encontrei no Você Pode Tudo: \"{$course['title']}\" ({$course['provider']}) com {$workload}h de aula! Veja a ementa completa: {$canonicalUrl}";
+$shareCertText = $certStatus === 'free'
+    ? 'curso gratuito com certificado'
+    : ($certStatus === 'paid_optional' ? 'curso gratuito (certificado opcional pago)' : 'curso gratuito');
+$shareMessage = "Olha esse {$shareCertText} que encontrei no Você Pode Tudo: \"{$course['title']}\" ({$course['provider']}) com {$workload}h de conteúdo! Veja os detalhes: {$canonicalUrl}";
 $whatsappShareUrl = 'https://api.whatsapp.com/send?text=' . urlencode($shareMessage);
 $telegramShareUrl = 'https://t.me/share/url?url=' . urlencode($canonicalUrl) . '&text=' . urlencode($shareMessage);
 
 // Tags do curso
 $tags = is_array($course['tags'] ?? null) ? $course['tags'] : [];
 
-// Obter detalhes profundos do cache enriquecido
+// Obter detalhes do cache enriquecido (sem inventar ementa de modelo)
 $d = $allDetails[$course['id']] ?? [];
-$syllabus = !empty($d['syllabus']) ? $d['syllabus'] : [
-    [
-        'number' => 1,
-        'title' => 'Módulo 1: Fundamentos e Visão Geral',
-        'description' => "Introdução completa aos conceitos centrais de {$course['title']}, ambientação com a metodologia e primeiras aplicações práticas.",
-        'topics' => ['Conceitos fundamentais e histórico', 'Panorama do mercado e tendências', 'Configuração inicial e primeiros passos']
-    ],
-    [
-        'number' => 2,
-        'title' => 'Módulo 2: Desenvolvimento de Competências Práticas',
-        'description' => "Aprofundamento técnico e exercícios aplicados orientados às exigências reais de empresas e processos seletivos.",
-        'topics' => ['Técnicas essenciais e ferramentas', 'Estudos de caso reais', 'Boas práticas profissionais']
-    ],
-    [
-        'number' => 3,
-        'title' => 'Módulo 3: Projeto Aplicado e Validação de Aprendizagem',
-        'description' => "Consolidação dos conhecimentos adquiridos, elaboração de projeto prático e preparação para validação de competências.",
-        'topics' => ['Revisão integrada de tópicos', 'Projeto final / Avaliação prática', 'Como destacar no currículo e LinkedIn']
-    ]
-];
+$hasVerifiedSyllabus = !empty($d['hasVerifiedSyllabus']) && !empty($d['syllabus']) && is_array($d['syllabus']);
+$syllabus = $hasVerifiedSyllabus ? $d['syllabus'] : [];
 
-$learningOutcomes = !empty($d['learningOutcomes']) ? $d['learningOutcomes'] : [
-    "Dominar os conceitos teóricos e aplicações práticas essenciais de {$course['title']}",
-    "Desenvolver autonomia com ferramentas e metodologias utilizadas no mercado profissional",
-    "Resolver desafios práticos reais exigidos em entrevistas de emprego e seleções",
-    "Obter certificação emitida por instituição de renome para impulsionar o currículo"
-];
+$learningOutcomes = ($hasVerifiedSyllabus && !empty($d['learningOutcomes']) && is_array($d['learningOutcomes']))
+    ? array_values(array_filter($d['learningOutcomes'], function ($item) {
+        return trim((string)$item) !== '';
+    }))
+    : [];
+if ($certStatus !== 'free' && !empty($learningOutcomes)) {
+    $learningOutcomes = array_values(array_filter($learningOutcomes, function ($item) {
+        return stripos((string)$item, 'certifica') === false;
+    }));
+}
 
-$passingScore = htmlspecialchars((string)($d['passingScore'] ?? ($hasCert ? '60%' : '70%')), ENT_QUOTES, 'UTF-8');
+$passingScore = htmlspecialchars((string)($d['passingScore'] ?? '60%'), ENT_QUOTES, 'UTF-8');
 $minEducation = htmlspecialchars((string)($d['minEducation'] ?? 'Ensino Fundamental II ou Médio em andamento'), ENT_QUOTES, 'UTF-8');
 $targetAudience = htmlspecialchars((string)($d['targetAudience'] ?? 'Estudantes, profissionais em busca de qualificação e pessoas interessadas em adquirir novas competências.'), ENT_QUOTES, 'UTF-8');
 $providerProfile = $d['providerProfile'] ?? [
     'name' => $course['provider'],
-    'description' => "{$course['provider']} é uma das principais instituições do país comprometidas com a formação de qualidade e democratização do conhecimento gratuito.",
-    'badge' => 'Instituição Oficial Parceira',
+    'description' => "{$course['provider']} é uma instituição que disponibiliza conteúdos educacionais gratuitos online.",
+    'badge' => 'Instituição Ofertante',
     'website' => $course['url']
 ];
-$faqs = !empty($d['faqs']) ? $d['faqs'] : [];
+if (stripos((string)($providerProfile['badge'] ?? ''), 'oficial') !== false) {
+    $providerProfile['badge'] = 'Instituição Ofertante';
+}
+$faqs = !empty($d['faqs']) ? $d['faqs'] : (!empty($d['faq']) ? $d['faq'] : []);
 
 // Cursos Relacionados da mesma categoria
 $relatedCourses = [];
@@ -296,9 +340,9 @@ foreach ($faqs as $faqItem) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   
   <!-- SEO & Meta Tags Oficiais do Google -->
-  <title><?= $title ?> Gratuito com Certificado | <?= $provider ?> — Você Pode Tudo</title>
-  <meta name="description" content="Curso gratuito <?= $title ?> com <?= $workload ?>h de aulas oficiais ministradas por <?= $provider ?>. Veja a ementa completa, pré-requisitos, certificação e inscreva-se online sem pagar nada!">
-  <meta name="keywords" content="<?= $title ?>, curso gratis <?= $provider ?>, ementa <?= $title ?>, certificado <?= $title ?>, vocepodetudo">
+  <title><?= $title ?> Grátis | <?= $providerTag ?> — Você Pode Tudo</title>
+  <meta name="description" content="Curso gratuito <?= $title ?> com <?= $workload ?>h de conteúdo ministrado por <?= $provider ?>. Veja pré-requisitos, condições de certificação e acesse a plataforma da instituição.">
+  <meta name="keywords" content="<?= $title ?>, curso gratis <?= $provider ?>, ementa <?= $title ?>, <?= $hasCert ? 'certificado ' . $title . ', ' : '' ?>vocepodetudo">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="<?= $canonicalUrl ?>">
 
@@ -308,7 +352,7 @@ foreach ($faqs as $faqItem) {
   <meta property="og:locale" content="pt_BR">
   <meta property="og:url" content="<?= $canonicalUrl ?>">
   <meta property="og:title" content="<?= $title ?> — Curso Gratuito Online | <?= $provider ?>">
-  <meta property="og:description" content="<?= $description ?> Carga horária: <?= $workload ?>h. 100% gratuito e com certificado oficial!">
+  <meta property="og:description" content="<?= $description ?> Carga horária: <?= $workload ?>h. <?= $certNote ?>.">
   <meta property="og:image" content="<?= htmlspecialchars($coverImage, ENT_QUOTES, 'UTF-8') ?>">
   <meta property="og:image:secure_url" content="<?= htmlspecialchars($coverImage, ENT_QUOTES, 'UTF-8') ?>">
   <meta property="og:image:width" content="1200">
@@ -329,17 +373,29 @@ foreach ($faqs as $faqItem) {
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#005e24">
 
-  <!-- Pré-conexão de Alta Performance para Celular (Core Web Vitals) -->
+  <!-- Pré-conexão & Fonte Oficial Plus Jakarta Sans -->
   <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
-  <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
   <link rel="preconnect" href="https://unpkg.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
 
-  <!-- Tailwind CSS & Lucide Icons -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js"></script>
+  <!-- Tailwind CSS Pré-compilado (Performance Máxima) -->
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.21.5">
+  <link rel="stylesheet" href="/src/style.css?v=5.31.7">
+  <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+  <!-- Consent Mode v2 & Banner LGPD -->
+  <script src="/src/cookie-banner.js?v=5.21.0"></script>
 
   <!-- Google AdSense Oficial -->
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9421145457118515" crossorigin="anonymous"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function(){var c=null;try{c=localStorage.getItem('vpt_lgpd_consent');}catch(e){}var g=(c==='all')?'granted':'denied';gtag('consent','default',{'ad_storage':g,'ad_user_data':g,'ad_personalization':g,'analytics_storage':g,'wait_for_update':500});})();
+  </script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9421145457118515" crossorigin="anonymous"></script>
 
   <!-- Dados Estruturados Schema.org para o Google (Course, BreadcrumbList e FAQPage) -->
   <script type="application/ld+json">
@@ -370,14 +426,14 @@ foreach ($faqs as $faqItem) {
           "@type": "CourseInstance",
           "courseMode": "Online",
           "courseWorkload": "PT<?= $workload ?>H"
-        },
+        }<?php if ($hasRealRating): ?>,
         "aggregateRating": {
           "@type": "AggregateRating",
           "ratingValue": <?= $rating ?>,
           "reviewCount": <?= $reviews ?>,
           "bestRating": 5,
           "worstRating": 1
-        }
+        }<?php endif; ?>
       },
       {
         "@type": "BreadcrumbList",
@@ -398,7 +454,21 @@ foreach ($faqs as $faqItem) {
             "@type": "ListItem",
             "position": 3,
             "name": <?= json_encode($category, JSON_UNESCAPED_UNICODE) ?>,
-            "item": "https://vocepodetudo.com/?categoria=<?= urlencode((string)$course['category']) ?>"
+            "item": <?php
+              $catSlugMap = [
+                'informatica' => '/cursos-gratis-informatica',
+                'excel' => '/cursos-gratis-excel',
+                'programacao' => '/cursos-gratis-programacao',
+                'ia' => '/cursos-gratis-ia',
+                'administracao' => '/cursos-gratis-administracao',
+                'ingles' => '/cursos-gratis-ingles',
+              ];
+              $catKeyNorm = strtolower(trim((string)($course['category'] ?? '')));
+              $catBreadcrumbUrl = isset($catSlugMap[$catKeyNorm])
+                ? 'https://vocepodetudo.com' . $catSlugMap[$catKeyNorm]
+                : 'https://vocepodetudo.com/?categoria=' . urlencode((string)$course['category']);
+              echo json_encode($catBreadcrumbUrl, JSON_UNESCAPED_UNICODE);
+            ?>
           },
           {
             "@type": "ListItem",
@@ -430,24 +500,24 @@ foreach ($faqs as $faqItem) {
 <body class="bg-slate-50 text-slate-900 font-sans antialiased min-h-screen flex flex-col selection:bg-[#009639] selection:text-white">
 
   <!-- Top Utility Bar Nacional -->
-  <div class="bg-gradient-to-r from-[#005e24] via-[#008031] to-[#005e24] text-white py-1.5 px-4 text-xs font-semibold border-b-2 border-[#ffcc29]">
+  <div class="bg-[#003819] text-emerald-50 py-1.5 px-4 text-xs font-semibold border-b border-emerald-900/60">
     <div class="max-w-7xl mx-auto flex items-center justify-between">
       <div class="flex items-center gap-2">
         <span class="inline-flex items-center justify-center w-2 h-2 rounded-full bg-[#ffcc29] animate-pulse"></span>
-        <span>Guia Oficial do Conhecimento Gratuito no Brasil</span>
+        <span>Guia de Cursos Gratuitos no Brasil</span>
       </div>
       <div class="flex items-center gap-4 text-[11px]">
-        <span class="hidden sm:inline text-emerald-100">100% Cursos Livres & Oficiais</span>
+        <span class="hidden sm:inline text-emerald-100">Curadoria Independente de Cursos Livres</span>
         <a href="/curriculo" class="text-[#ffcc29] hover:underline font-bold">Criar Currículo Grátis</a>
       </div>
     </div>
   </div>
 
   <!-- Header Principal com Navegação Global -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b-2 border-slate-200 shadow-xs transition-colors">
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-2xs transition-colors">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
       
-      <!-- Logotipo Oficial -->
+      <!-- Logotipo -->
       <a href="/" class="flex items-center gap-3 group focus:outline-none" aria-label="Você Pode Tudo - Página Inicial">
         <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-[#009639] via-[#007a2e] to-[#002776] p-0.5 shadow-md group-hover:scale-105 transition-transform">
           <div class="w-full h-full bg-white rounded-[14px] flex items-center justify-center overflow-hidden">
@@ -459,7 +529,7 @@ foreach ($faqs as $faqItem) {
             Você<span class="text-[#009639]">Pode</span><span class="text-[#ffcc29]">Tudo</span>
           </span>
           <span class="text-[9px] sm:text-[10px] font-bold text-slate-500 uppercase tracking-widest mt-0.5">
-            Cursos Oficiais
+            Cursos Gratuitos
           </span>
         </div>
       </a>
@@ -485,7 +555,7 @@ foreach ($faqs as $faqItem) {
   </header>
 
   <!-- Miolo Principal da Página -->
-  <main class="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+  <main id="main-content" tabindex="-1" class="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
     
     <!-- Breadcrumbs de Navegação e Indexação -->
     <nav class="flex items-center gap-2 text-xs font-semibold text-slate-500 mb-6 flex-wrap" aria-label="Navegação Estrutural">
@@ -516,35 +586,47 @@ foreach ($faqs as $faqItem) {
               <i data-lucide="tag" class="w-3.5 h-3.5 text-slate-400"></i>
               <?= $category ?>
             </span>
-            <?php if ($hasCert): ?>
+            <?php if ($certStatus === 'free'): ?>
               <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold bg-emerald-50 text-[#00702a] border border-emerald-300">
                 <i data-lucide="award" class="w-3.5 h-3.5 text-[#009639]"></i>
-                Certificado Gratuito
+                Certificado Gratuito Incluso
               </span>
-            <?php else: ?>
+            <?php elseif ($certStatus === 'paid_optional'): ?>
               <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold bg-amber-50 text-amber-900 border border-amber-300">
                 <i data-lucide="info" class="w-3.5 h-3.5 text-amber-600"></i>
-                <?= $certNote ?>
+                Aulas Gratuitas • Certificado Opcional Pago
+              </span>
+            <?php else: ?>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-800 border border-slate-300">
+                <i data-lucide="book-open" class="w-3.5 h-3.5 text-slate-600"></i>
+                Sem Certificado (Modo Ouvinte)
               </span>
             <?php endif; ?>
           </div>
 
-          <!-- Título Oficial do Curso -->
+          <!-- Título do Curso -->
           <h1 class="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 leading-tight mb-4 tracking-tight">
             <?= $title ?>
           </h1>
 
           <!-- Resumo de Avaliações e Carga Horária -->
-          <div class="flex flex-wrap items-center gap-4 text-xs sm:text-sm text-slate-600 font-semibold pb-6 border-b border-slate-100">
+          <div class="flex flex-wrap items-center gap-4 text-xs sm:text-sm text-slate-600 font-semibold pb-6 border-b border-slate-100 tabular-nums">
+            <?php if ($hasRealRating): ?>
             <div class="flex items-center gap-1 text-amber-700">
               <i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-500"></i>
               <strong class="font-black text-slate-900"><?= $rating ?></strong>
               <span class="text-slate-500">(<?= number_format($reviews, 0, ',', '.') ?> avaliações de alunos)</span>
             </div>
+            <?php else: ?>
+            <div class="flex items-center gap-1.5 text-[#00702a]">
+              <i data-lucide="shield-check" class="w-4 h-4 text-[#009639]"></i>
+              <strong class="font-bold">Curadoria Independente Verificada</strong>
+            </div>
+            <?php endif; ?>
             <span class="text-slate-300">•</span>
             <div class="flex items-center gap-1.5">
               <i data-lucide="clock" class="w-4 h-4 text-[#009639]"></i>
-              <span><strong><?= $workload ?> horas</strong> oficiais</span>
+              <span><strong><?= $workload ?> horas</strong> estimadas</span>
             </div>
             <span class="text-slate-300">•</span>
             <div class="flex items-center gap-1.5">
@@ -571,9 +653,9 @@ foreach ($faqs as $faqItem) {
           <!-- 6 Cards de Destaques Rápidos -->
           <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 my-6">
             <div class="p-3 bg-emerald-50/60 rounded-2xl border border-emerald-200">
-              <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-800 block">Investimento</span>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-800 block"><?= $certStatus === 'paid_optional' ? 'Acesso às Aulas' : 'Investimento' ?></span>
               <strong class="text-[#00702a] text-sm font-black flex items-center gap-1 mt-0.5">
-                <i data-lucide="check" class="w-4 h-4"></i> 100% Gratuito
+                <i data-lucide="check" class="w-4 h-4"></i> <?= $certStatus === 'paid_optional' ? 'Aulas gratuitas' : ($certStatus === 'none' ? 'Aulas gratuitas' : '100% Gratuito') ?>
               </strong>
             </div>
             <div class="p-3 bg-blue-50/60 rounded-2xl border border-blue-200">
@@ -582,16 +664,16 @@ foreach ($faqs as $faqItem) {
                 <i data-lucide="monitor" class="w-4 h-4"></i> Online (EAD)
               </strong>
             </div>
-            <div class="p-3 bg-purple-50/60 rounded-2xl border border-purple-200">
-              <span class="text-[10px] font-bold uppercase tracking-wider text-purple-800 block">Carga Horária</span>
-              <strong class="text-purple-900 text-sm font-black flex items-center gap-1 mt-0.5">
-                <i data-lucide="clock" class="w-4 h-4"></i> <?= $workload ?>h Certificadas
+            <div class="p-3 bg-slate-50 rounded-2xl border border-slate-200">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-slate-600 block">Carga Horária</span>
+              <strong class="text-slate-900 text-sm font-black flex items-center gap-1 mt-0.5">
+                <i data-lucide="clock" class="w-4 h-4 text-[#009639]"></i> <?= $workload ?>h <?= $hasCert ? 'de curso' : 'de conteúdo' ?>
               </strong>
             </div>
             <div class="p-3 bg-amber-50/60 rounded-2xl border border-amber-200">
               <span class="text-[10px] font-bold uppercase tracking-wider text-amber-800 block">Avaliação</span>
               <strong class="text-amber-950 text-sm font-black flex items-center gap-1 mt-0.5">
-                <i data-lucide="check-circle" class="w-4 h-4"></i> Mínimo <?= $passingScore ?>
+                <i data-lucide="check-circle" class="w-4 h-4"></i> <?= $certStatus === 'none' ? 'Estudo Livre' : ($certStatus === 'paid_optional' ? 'Opcional' : 'Mínimo ' . $passingScore) ?>
               </strong>
             </div>
             <div class="p-3 bg-slate-50 rounded-2xl border border-slate-200">
@@ -603,7 +685,7 @@ foreach ($faqs as $faqItem) {
             <div class="p-3 bg-slate-50 rounded-2xl border border-slate-200">
               <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">Certificação</span>
               <strong class="text-slate-800 text-xs font-bold block truncate mt-0.5">
-                <?= $hasCert ? 'PDF com Código' : 'Ouvinte Grátis' ?>
+                <?= $certStatus === 'free' ? 'Gratuita inclusa' : ($certStatus === 'paid_optional' ? 'Opcional (paga)' : 'Sem certificado') ?>
               </strong>
             </div>
           </div>
@@ -616,29 +698,29 @@ foreach ($faqs as $faqItem) {
             </h2>
             <p class="mb-4 text-justify"><?= $description ?></p>
             <p class="text-slate-600">
-              Ministrado oficialmente por <strong><?= $provider ?></strong>, este programa foi desenvolvido sob os mais altos critérios pedagógicos, com linguagem didática e ritmo autoinstrucional. O conteúdo permanece disponível 24 horas por dia para que você avance conforme sua rotina, seja pelo smartphone, tablet ou computador.
+              Oferecido por <strong><?= $provider ?></strong>, este programa possui acesso online sem cobrança de mensalidade. O conteúdo fica disponível na plataforma da instituição para estudo pelo smartphone, tablet ou computador.
             </p>
 
-            <!-- Tabela Semântica de Ficha Técnica (Otimização GEO / IA & Google Search Central) -->
+            <!-- Tabela Semântica de Ficha Técnica -->
             <div class="mt-6 overflow-hidden rounded-2xl border border-slate-200">
               <table class="w-full text-left text-xs border-collapse">
                 <thead class="bg-slate-100 text-slate-700 font-black">
                   <tr>
-                    <th scope="col" class="py-3 px-4 border-b border-slate-200">Especificação Oficial</th>
+                    <th scope="col" class="py-3 px-4 border-b border-slate-200">Especificação</th>
                     <th scope="col" class="py-3 px-4 border-b border-slate-200">Detalhe e Condições</th>
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100 text-slate-700">
                   <tr class="hover:bg-slate-50/50">
-                    <td class="py-2.5 px-4 font-bold text-slate-900">Instituição Ministrante</td>
+                    <td class="py-2.5 px-4 font-bold text-slate-900">Instituição Ofertante</td>
                     <td class="py-2.5 px-4"><?= $provider ?></td>
                   </tr>
                   <tr class="hover:bg-slate-50/50">
-                    <td class="py-2.5 px-4 font-bold text-slate-900">Investimento / Mensalidade</td>
-                    <td class="py-2.5 px-4 text-[#00702a] font-black">R$ 0,00 (Totalmente Gratuito)</td>
+                    <td class="py-2.5 px-4 font-bold text-slate-900">Acesso às Aulas</td>
+                    <td class="py-2.5 px-4 text-[#00702a] font-black">R$ 0,00 (Aulas gratuitas)</td>
                   </tr>
                   <tr class="hover:bg-slate-50/50">
-                    <td class="py-2.5 px-4 font-bold text-slate-900">Carga Horária Certificada</td>
+                    <td class="py-2.5 px-4 font-bold text-slate-900">Carga Horária Estimada</td>
                     <td class="py-2.5 px-4"><?= $workload ?> horas</td>
                   </tr>
                   <tr class="hover:bg-slate-50/50">
@@ -646,15 +728,17 @@ foreach ($faqs as $faqItem) {
                     <td class="py-2.5 px-4">100% Online (EAD Autoinstrucional)</td>
                   </tr>
                   <tr class="hover:bg-slate-50/50">
-                    <td class="py-2.5 px-4 font-bold text-slate-900">Certificado Oficial Incluso</td>
-                    <td class="py-2.5 px-4"><?= $hasCert ? 'Sim (PDF autenticável com código de registro)' : 'Modo Ouvinte Gratuito' ?></td>
+                    <td class="py-2.5 px-4 font-bold text-slate-900">Certificado</td>
+                    <td class="py-2.5 px-4"><?= $certStatus === 'free' ? 'Gratuito incluso na plataforma da instituição' : ($certStatus === 'paid_optional' ? 'Opcional e pago na plataforma da instituição (aulas gratuitas)' : 'Não emite certificado (modo ouvinte gratuito)') ?></td>
                   </tr>
+                  <?php if ($certStatus === 'free'): ?>
                   <tr class="hover:bg-slate-50/50">
                     <td class="py-2.5 px-4 font-bold text-slate-900">Critério de Aprovação</td>
-                    <td class="py-2.5 px-4">Nota mínima <?= $passingScore ?> nas avaliações</td>
+                    <td class="py-2.5 px-4">Nota mínima <?= $passingScore ?> nas avaliações da plataforma</td>
                   </tr>
+                  <?php endif; ?>
                   <tr class="hover:bg-slate-50/50">
-                    <td class="py-2.5 px-4 font-bold text-slate-900">Fundamentação Jurídica</td>
+                    <td class="py-2.5 px-4 font-bold text-slate-900">Enquadramento</td>
                     <td class="py-2.5 px-4">Cursos Livres — Lei Federal nº 9.394/96 (LDB) e Decreto nº 5.154/04</td>
                   </tr>
                 </tbody>
@@ -664,13 +748,14 @@ foreach ($faqs as $faqItem) {
 
         </div>
 
-        <!-- O Que Você Vai Aprender (Resultados de Aprendizagem) -->
+        <!-- O Que Você Vai Aprender (Apenas quando houver tópicos reais verificados) -->
+        <?php if (!empty($learningOutcomes)): ?>
         <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xs">
           <h2 class="text-xl sm:text-2xl font-black text-slate-900 mb-2 flex items-center gap-2">
             <i data-lucide="target" class="w-5 h-5 text-[#009639]"></i>
             <span>O Que Você Vai Aprender na Prática</span>
           </h2>
-          <p class="text-xs sm:text-sm text-slate-500 mb-6">Competências e habilidades desenvolvidas durante o programa de estudos:</p>
+          <p class="text-xs sm:text-sm text-slate-500 mb-6">Competências e habilidades conferidas para este programa:</p>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <?php foreach ($learningOutcomes as $outcome): ?>
@@ -685,22 +770,28 @@ foreach ($faqs as $faqItem) {
             <?php endforeach; ?>
           </div>
         </div>
+        <?php endif; ?>
 
         <!-- Ementa Completa e Módulos Estruturados -->
         <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xs">
-          <div class="flex items-center justify-between mb-6">
+          <div class="flex items-center justify-between mb-6 gap-3 flex-wrap">
             <div>
               <h2 class="text-xl sm:text-2xl font-black text-slate-900 flex items-center gap-2">
                 <i data-lucide="layers" class="w-5 h-5 text-[#009639]"></i>
-                <span>Ementa Curricular Completa</span>
+                <span>Ementa do Curso</span>
               </h2>
-              <p class="text-xs sm:text-sm text-slate-500 mt-1">Conheça a sequência didática e todos os tópicos das aulas:</p>
+              <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                <?= !empty($syllabus) ? 'Conteúdo programático conferido para esta formação:' : 'Consulte a grade curricular atualizada diretamente na plataforma ofertante:' ?>
+              </p>
             </div>
+            <?php if (!empty($syllabus)): ?>
             <span class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-50 text-[#00702a] border border-emerald-200">
-              <?= count($syllabus) ?> Módulos Estruturados
+              <?= count($syllabus) ?> Módulos
             </span>
+            <?php endif; ?>
           </div>
 
+          <?php if (!empty($syllabus)): ?>
           <div class="space-y-4">
             <?php foreach ($syllabus as $idx => $mod): ?>
               <div class="border border-slate-200 rounded-2xl p-5 hover:border-emerald-300 transition-colors bg-slate-50/50">
@@ -730,9 +821,21 @@ foreach ($faqs as $faqItem) {
               </div>
             <?php endforeach; ?>
           </div>
+          <?php else: ?>
+          <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <p class="text-sm font-bold text-slate-900">Ementa completa no site da instituição</p>
+              <p class="text-xs text-slate-600">Os módulos e aulas atualizados deste curso ficam disponíveis diretamente na página da instituição ofertante (<?= $provider ?>).</p>
+            </div>
+            <a href="<?= $courseUrl ?>" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-black bg-[#002776] hover:bg-blue-900 text-white transition-colors shrink-0">
+              <span>Ver ementa no site da instituição</span>
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+          <?php endif; ?>
         </div>
 
-        <!-- Metodologia e Avaliação & Validade Legal -->
+        <!-- Metodologia e Certificação -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           
           <!-- Metodologia -->
@@ -740,51 +843,75 @@ foreach ($faqs as $faqItem) {
             <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-800 flex items-center justify-center mb-4">
               <i data-lucide="clipboard-check" class="w-5 h-5"></i>
             </div>
-            <h3 class="text-base font-black text-slate-900 mb-2">Metodologia & Avaliação</h3>
+            <h3 class="text-base font-black text-slate-900 mb-2">Metodologia & Acesso</h3>
             <ul class="text-xs text-slate-600 space-y-2 leading-relaxed">
               <li class="flex items-start gap-2">
                 <i data-lucide="check" class="w-4 h-4 text-[#009639] flex-shrink-0 mt-0.5"></i>
-                <span><strong>Autoinstrucional:</strong> Inicie no seu ritmo, sem prazos de encerramento de turma.</span>
+                <span><strong>Autoinstrucional:</strong> estude no seu ritmo pela plataforma de <?= $provider ?>.</span>
               </li>
               <li class="flex items-start gap-2">
                 <i data-lucide="check" class="w-4 h-4 text-[#009639] flex-shrink-0 mt-0.5"></i>
-                <span><strong>Exercícios de Fixação:</strong> Questionários práticos a cada unidade estudada.</span>
+                <span><strong>Acesso online:</strong> compatível com celular, tablet ou computador.</span>
               </li>
+              <?php if ($certStatus === 'free'): ?>
               <li class="flex items-start gap-2">
                 <i data-lucide="check" class="w-4 h-4 text-[#009639] flex-shrink-0 mt-0.5"></i>
-                <span><strong>Aprovação:</strong> Alcance nota mínima de <strong><?= $passingScore ?></strong> para liberação imediata.</span>
+                <span><strong>Aprovação:</strong> atinja os critérios da plataforma (referência de <strong><?= $passingScore ?></strong>) para emitir o certificado.</span>
               </li>
+              <?php elseif ($certStatus === 'paid_optional'): ?>
               <li class="flex items-start gap-2">
-                <i data-lucide="check" class="w-4 h-4 text-[#009639] flex-shrink-0 mt-0.5"></i>
-                <span><strong>Tentativas Livres:</strong> Se não atingir na primeira tentativa, você pode revisar e refazer.</span>
+                <i data-lucide="info" class="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5"></i>
+                <span><strong>Modo ouvinte gratuito:</strong> você assiste às aulas gratuitamente; atividades avaliativas para certificado exigem opção paga na plataforma.</span>
               </li>
+              <?php else: ?>
+              <li class="flex items-start gap-2">
+                <i data-lucide="info" class="w-4 h-4 text-slate-500 flex-shrink-0 mt-0.5"></i>
+                <span><strong>Estudo livre:</strong> curso aberto em modo ouvinte para aprendizado prático, sem exigência de prova para certificação.</span>
+              </li>
+              <?php endif; ?>
             </ul>
           </div>
 
-          <!-- Validade Legal -->
+          <!-- Condições do Certificado -->
           <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-xs">
-            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-[#00702a] flex items-center justify-center mb-4">
-              <i data-lucide="shield-check" class="w-5 h-5"></i>
+            <div class="w-10 h-10 rounded-xl <?= $certStatus === 'free' ? 'bg-emerald-100 text-[#00702a]' : 'bg-amber-100 text-amber-800' ?> flex items-center justify-center mb-4">
+              <i data-lucide="<?= $certStatus === 'free' ? 'shield-check' : 'info' ?>" class="w-5 h-5"></i>
             </div>
-            <h3 class="text-base font-black text-slate-900 mb-2">Validade Legal do Certificado</h3>
+            <h3 class="text-base font-black text-slate-900 mb-2">Condições do Certificado</h3>
+            <?php if ($certStatus === 'free'): ?>
             <ul class="text-xs text-slate-600 space-y-2 leading-relaxed">
               <li class="flex items-start gap-2">
                 <i data-lucide="check" class="w-4 h-4 text-[#009639] flex-shrink-0 mt-0.5"></i>
-                <span><strong>Amparo na LDB:</strong> Válido em todo o Brasil (Lei Federal nº 9.394/96 e Dec. 5.154/04).</span>
+                <span><strong>Emissão gratuita:</strong> emitido diretamente por <?= $provider ?> após conclusão, sem custo.</span>
               </li>
               <li class="flex items-start gap-2">
                 <i data-lucide="check" class="w-4 h-4 text-[#009639] flex-shrink-0 mt-0.5"></i>
-                <span><strong>Horas Complementares:</strong> Aceito em faculdades para cumprimento de AACCs do MEC.</span>
+                <span><strong>Horas complementares:</strong> pode ser aceito como horas complementares (cursos livres, Lei nº 9.394/96); confirme previamente com sua instituição de ensino.</span>
               </li>
               <li class="flex items-start gap-2">
                 <i data-lucide="check" class="w-4 h-4 text-[#009639] flex-shrink-0 mt-0.5"></i>
-                <span><strong>Concursos Públicos:</strong> Pontuação em prova de títulos (conforme exigência do edital).</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <i data-lucide="check" class="w-4 h-4 text-[#009639] flex-shrink-0 mt-0.5"></i>
-                <span><strong>Autenticidade:</strong> Código verificador e QR Code para checagem online por recrutadores.</span>
+                <span><strong>Concursos e seleções:</strong> eventual aceitação depende das regras de cada edital ou recrutador.</span>
               </li>
             </ul>
+            <?php elseif ($certStatus === 'paid_optional'): ?>
+            <ul class="text-xs text-slate-600 space-y-2 leading-relaxed">
+              <li class="flex items-start gap-2">
+                <i data-lucide="info" class="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5"></i>
+                <span><strong>Certificado opcional pago:</strong> as aulas são gratuitas no modo ouvinte, mas a emissão de certificado pela plataforma ofertante (<?= $provider ?>) possui taxa opcional.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <i data-lucide="info" class="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5"></i>
+                <span><strong>Consulta prévia:</strong> se precisar de horas complementares na faculdade, confirme com sua coordenação e verifique o valor vigente diretamente no site da plataforma antes de contratar.</span>
+              </li>
+            </ul>
+            <?php else: ?>
+            <ul class="text-xs text-slate-600 space-y-2 leading-relaxed">
+              <li class="flex items-start gap-2">
+                <i data-lucide="info" class="w-4 h-4 text-slate-500 flex-shrink-0 mt-0.5"></i>
+                <span><strong>Sem emissão de certificado:</strong> este curso funciona em modo ouvinte gratuito apenas para estudo, não emitindo certificado nem comprovante para horas complementares.</span>
+              </li>
+            </ul>
+            <?php endif; ?>
           </div>
 
         </div>
@@ -843,11 +970,11 @@ foreach ($faqs as $faqItem) {
           </div>
         </div>
 
-        <!-- Sobre a Instituição Certificadora -->
+        <!-- Sobre a Instituição Ofertante -->
         <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xs">
           <div class="flex items-center gap-2 text-xs font-bold text-emerald-700 uppercase tracking-wider mb-2">
             <i data-lucide="building" class="w-4 h-4"></i>
-            <span>Instituição Certificadora</span>
+            <span>Instituição Ofertante</span>
           </div>
           <h2 class="text-xl font-black text-slate-900 mb-3"><?= htmlspecialchars($providerProfile['name'] ?? $provider, ENT_QUOTES, 'UTF-8') ?></h2>
           <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
@@ -855,7 +982,7 @@ foreach ($faqs as $faqItem) {
           </p>
           <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200">
             <i data-lucide="award" class="w-4 h-4 text-[#009639]"></i>
-            <span><?= htmlspecialchars($providerProfile['badge'] ?? 'Instituição Parceira Oficial', ENT_QUOTES, 'UTF-8') ?></span>
+            <span><?= htmlspecialchars($providerProfile['badge'] ?? 'Instituição Ofertante', ENT_QUOTES, 'UTF-8') ?></span>
           </div>
         </div>
 
@@ -873,7 +1000,7 @@ foreach ($faqs as $faqItem) {
             'name' => 'Mateus S. Marrero',
             'role' => 'Fundador & Responsável Editorial',
             'badge' => 'Fundador • Tecnologia & Curadoria Editorial',
-            'bio' => 'Profissional de TI e Segurança da Informação, idealizador do Você Pode Tudo. Responsável pela checagem de gratuidade oficial, links oficiais e integridade dos cursos do portal.',
+            'bio' => 'Profissional de TI e Segurança da Informação, idealizador do Você Pode Tudo. Responsável pela checagem de gratuidade, links das instituições e integridade do catálogo.',
             'avatar' => 'https://vocepodetudo.com/assets/mateus-marrero.jpg',
             'linkedin' => 'https://www.linkedin.com/in/mateus-marrero-68466820/'
           ];
@@ -881,7 +1008,7 @@ foreach ($faqs as $faqItem) {
         <div class="bg-gradient-to-br from-slate-50 via-emerald-50/20 to-slate-50 rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-xs">
           <div class="flex items-center gap-2 text-xs font-bold text-emerald-700 uppercase tracking-wider mb-3">
             <i data-lucide="check-circle" class="w-4 h-4 text-[#009639]"></i>
-            <span>Curadoria Oficial do Portal</span>
+            <span>Curadoria Independente do Portal</span>
           </div>
           <div class="flex flex-col sm:flex-row items-center sm:items-start gap-4">
             <img src="<?= htmlspecialchars($curatorProfile['avatar'], ENT_QUOTES, 'UTF-8') ?>" 
@@ -969,29 +1096,32 @@ foreach ($faqs as $faqItem) {
               Inscrições Abertas
             </span>
             <div class="flex items-baseline gap-2">
-              <span class="text-3xl sm:text-4xl font-black text-[#009639]">Grátis</span>
-              <span class="text-sm line-through text-slate-400">R$ 297,00</span>
+              <span class="text-2xl sm:text-3xl font-black text-[#009639]">
+                <?= $certStatus === 'free' ? 'Grátis' : 'Aulas Grátis' ?>
+              </span>
             </div>
-            <p class="text-xs text-slate-500 mt-1">Acesso livre oficial, sem mensalidade ou taxa de matrícula.</p>
+            <p class="text-xs text-slate-600 font-medium mt-1">
+              <?= $certStatus === 'free' ? 'Aulas e certificado gratuitos na plataforma ofertante.' : ($certStatus === 'paid_optional' ? 'Aulas: 100% gratuitas • Certificado: opcional pago na plataforma.' : 'Aulas: 100% gratuitas em modo ouvinte (sem certificado).') ?>
+            </p>
           </div>
 
-          <!-- BOTÃO EXCLUSIVO DE ACESSO OFICIAL AO CURSO -->
+          <!-- BOTÃO DE ACESSO AO SITE DA INSTITUIÇÃO -->
           <a 
             href="<?= $courseUrl ?>" 
             target="_blank" 
             rel="noopener noreferrer" 
             class="touch-target w-full py-4 px-6 rounded-2xl font-black text-sm text-center bg-gradient-to-r from-[#009639] via-[#008031] to-[#005e24] hover:from-[#008031] hover:to-[#00471b] text-white shadow-lg shadow-emerald-700/30 active:scale-95 transition-all flex items-center justify-center gap-2.5 mb-3 cursor-pointer group"
           >
-            <span>Acessar Curso no Site Oficial</span>
+            <span>Acessar no site da instituição</span>
             <i data-lucide="external-link" class="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform"></i>
           </a>
 
           <!-- Instruções de Acesso -->
           <div class="bg-slate-50 rounded-xl p-3 border border-slate-200 text-[11px] text-slate-600 mb-5 space-y-1">
             <p class="font-bold text-slate-800">Passo a Passo para Iniciar:</p>
-            <p>1. Clique no botão acima para abrir a plataforma oficial;</p>
+            <p>1. Clique no botão acima para abrir o site da instituição;</p>
             <p>2. Crie ou acesse seu cadastro gratuito em <strong><?= $provider ?></strong>;</p>
-            <p>3. Inicie suas aulas imediatamente pelo celular ou computador!</p>
+            <p>3. Inicie suas aulas pelo celular ou computador.</p>
           </div>
 
           <!-- Itens Inclusos -->
@@ -1002,16 +1132,28 @@ foreach ($faqs as $faqItem) {
             </div>
             <div class="flex items-center gap-2">
               <i data-lucide="check-circle-2" class="w-4 h-4 text-[#009639] flex-shrink-0"></i>
-              <span>Sem exigência de vestibular ou taxa</span>
+              <span><?= $certStatus === 'free' ? 'Sem mensalidade ou taxa de matrícula' : 'Acesso gratuito às aulas, sem mensalidade' ?></span>
             </div>
             <div class="flex items-center gap-2">
               <i data-lucide="check-circle-2" class="w-4 h-4 text-[#009639] flex-shrink-0"></i>
-              <span>Carga horária comprovada (<?= $workload ?>h)</span>
+              <span>Carga horária estimada: <?= $workload ?>h</span>
             </div>
+            <?php if ($certStatus === 'free'): ?>
             <div class="flex items-center gap-2">
               <i data-lucide="check-circle-2" class="w-4 h-4 text-[#009639] flex-shrink-0"></i>
-              <span>Válido para horas complementares na faculdade</span>
+              <span>Pode contar para horas complementares (confirme com sua faculdade)</span>
             </div>
+            <?php elseif ($certStatus === 'paid_optional'): ?>
+            <div class="flex items-center gap-2">
+              <i data-lucide="info" class="w-4 h-4 text-amber-600 flex-shrink-0"></i>
+              <span>Certificado opcional pago diretamente na plataforma</span>
+            </div>
+            <?php else: ?>
+            <div class="flex items-center gap-2">
+              <i data-lucide="info" class="w-4 h-4 text-slate-500 flex-shrink-0"></i>
+              <span>Modo ouvinte livre (sem emissão de certificado)</span>
+            </div>
+            <?php endif; ?>
           </div>
         </div>
 
@@ -1087,7 +1229,7 @@ foreach ($faqs as $faqItem) {
   <!-- Sticky Bottom Bar Especial para Dispositivos Móveis (O LINK ESTÁ DENTRO DA PÁGINA!) -->
   <div class="lg:hidden sticky bottom-0 z-40 bg-white/95 backdrop-blur-md border-t-2 border-slate-200 p-3 shadow-2xl flex items-center justify-between gap-3">
     <div class="min-w-0 flex-1">
-      <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">Curso Oficial <?= $providerTag ?></span>
+      <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">Curso de <?= $providerTag ?></span>
       <strong class="text-xs font-black text-slate-900 truncate block"><?= $title ?></strong>
     </div>
     <a 
@@ -1111,10 +1253,10 @@ foreach ($faqs as $faqItem) {
             <span class="text-lg font-black text-white">Você<span class="text-[#009639]">Pode</span><span class="text-[#ffcc29]">Tudo</span></span>
           </div>
           <p class="text-slate-400 text-xs leading-relaxed max-w-sm">
-            Portal brasileiro independente de capacitação profissional e empregabilidade. Democratizando o acesso à educação com curadoria rigorosa de cursos oficiais gratuitos.
+            Portal brasileiro independente de capacitação profissional e empregabilidade. Curadoria gratuita de cursos oferecidos por instituições públicas e privadas.
           </p>
           <p class="text-slate-400 text-xs">
-            Contato oficial: <a href="mailto:contato@vocepodetudo.com" class="text-emerald-400 hover:underline">contato@vocepodetudo.com</a>
+            Contato: <a href="mailto:contato@vocepodetudo.com" class="text-emerald-400 hover:underline">contato@vocepodetudo.com</a>
           </p>
         </div>
         <div>
@@ -1124,7 +1266,7 @@ foreach ($faqs as $faqItem) {
             <li><a href="/vagas" class="hover:text-white transition-colors">Mural de Vagas</a></li>
             <li><a href="/curriculo" class="hover:text-white transition-colors">Gerador de Currículo</a></li>
             <li><a href="/simulador-entrevista" class="hover:text-white transition-colors">Simulador de Entrevista</a></li>
-            <li><a href="/blog" class="hover:text-white transition-colors">Blog Oficial</a></li>
+            <li><a href="/blog" class="hover:text-white transition-colors">Blog</a></li>
           </ul>
         </div>
         <div>
@@ -1302,5 +1444,7 @@ foreach ($faqs as $faqItem) {
       });
     });
   </script>
+  <!-- VLibras Widget Oficial (Componente Único) -->
+  <script defer src="/src/vlibras.js?v=5.39.6"></script>
 </body>
 </html>

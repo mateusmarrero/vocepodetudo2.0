@@ -11,9 +11,10 @@ require_once __DIR__ . '/config.php';
 $method = $_SERVER['REQUEST_METHOD'];
 $action = $_GET['action'] ?? ($method === 'POST' ? 'approve' : 'pending');
 
-// Permite visualizadores consultarem as listas; mutações exigem admin pleno
+// Permissões granulares no módulo Curadoria
 $isWriteAction = in_array($action, ['approve', 'reject', 'update_draft'], true);
-$adminUser = requireAdmin(!$isWriteAction);
+$curationPerm = $action === 'reject' ? 'delete' : ($isWriteAction ? 'create_edit' : 'view');
+$adminUser = requireAdminPermission('curation', $curationPerm);
 
 $pendingFile = dirname(__DIR__) . '/curadoria_pendente/cursos_pendentes.json';
 $approvedFile = dirname(__DIR__) . '/curadoria_pendente/historico_aprovados.json';
@@ -45,6 +46,46 @@ function saveJsonArrayFile($filePath, $data) {
         @mkdir($dir, 0755, true);
     }
     @file_put_contents($filePath, json_encode($data, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+}
+
+function normalizeCurationCategory($category) {
+    $key = mb_strtolower(trim((string) $category), 'UTF-8');
+    $aliases = [
+        'administracao' => 'gestao',
+        'administração' => 'gestao',
+        'ti' => 'tecnologia',
+        'profissionalização' => 'profissionalizacao',
+        'educação' => 'educacao',
+        'saúde' => 'saude',
+        'finanças' => 'financas',
+        'gestão' => 'gestao',
+        'agronegócio' => 'agro',
+        'negócios' => 'negocios'
+    ];
+    return $aliases[$key] ?? ($key ?: 'tecnologia');
+}
+
+function getCurationCategoryName($category) {
+    $names = [
+        'tecnologia' => 'Tecnologia',
+        'ia' => 'Inteligência Artificial',
+        'nuvem' => 'Computação em Nuvem',
+        'profissionalizacao' => 'Profissionalização',
+        'gestao' => 'Gestão',
+        'negocios' => 'Negócios',
+        'empreendedorismo' => 'Empreendedorismo',
+        'financas' => 'Finanças',
+        'produtividade' => 'Produtividade',
+        'saude' => 'Saúde',
+        'educacao' => 'Educação',
+        'acessibilidade' => 'Acessibilidade',
+        'artes' => 'Artes & Design',
+        'idiomas' => 'Idiomas',
+        'concursos' => 'Concursos & Setor Público',
+        'agro' => 'Agronegócio',
+        'outros' => 'Geral'
+    ];
+    return $names[$category] ?? ucfirst($category);
 }
 
 function writeCurationAuditLog($logFile, $adminUsername, $actionType, $details) {
@@ -144,10 +185,16 @@ switch ($action) {
         // Permite ao administrador sobrescrever campos durante a aprovação
         $title = trim($inputData['title'] ?? $courseData['title']);
         $provider = trim($inputData['provider'] ?? $courseData['provider']);
-        $category = trim($inputData['category'] ?? $courseData['category']);
+        $category = normalizeCurationCategory($inputData['category'] ?? ($courseData['category'] ?? 'tecnologia'));
+        $categoryName = getCurationCategoryName($category);
         $url = trim($inputData['url'] ?? $courseData['url']);
-        $workloadHours = (int) ($inputData['workloadHours'] ?? $courseData['workloadHours'] ?? 20);
-        $hasFreeCert = isset($inputData['hasFreeCertificate']) ? (bool) $inputData['hasFreeCertificate'] : !empty($courseData['hasFreeCertificate']);
+        $parsedWorkload = (int) preg_replace('/\D+/', '', (string)($courseData['workload'] ?? ''));
+        $workloadHours = (int) ($inputData['workloadHours'] ?? ($courseData['workloadHours'] ?? ($parsedWorkload > 0 ? $parsedWorkload : 20)));
+        if (isset($inputData['hasFreeCertificate'])) {
+            $hasFreeCert = (bool) $inputData['hasFreeCertificate'];
+        } else {
+            $hasFreeCert = !empty($courseData['hasFreeCertificate']) || !empty($courseData['certificate']);
+        }
         $certNote = trim($inputData['certificateNote'] ?? ($hasFreeCert ? 'Certificado Oficial Gratuito' : 'Modo Ouvinte Gratuito'));
         $level = trim($inputData['level'] ?? $courseData['level'] ?? 'Iniciante');
         $desc = trim($inputData['description'] ?? $courseData['description'] ?? '');
@@ -157,8 +204,8 @@ switch ($action) {
             jsonResponse(['error' => true, 'message' => 'Título, instituição e URL são obrigatórios para publicação.'], 400);
         }
 
-        if (!filter_var($url, FILTER_VALIDATE_URL)) {
-            jsonResponse(['error' => true, 'message' => 'A URL informada é inválida.'], 400);
+        if (!filter_var($url, FILTER_VALIDATE_URL) || !preg_match('#^https?://#i', $url)) {
+            jsonResponse(['error' => true, 'message' => 'A URL informada deve iniciar com http:// ou https://.'], 400);
         }
 
         $providerTag = mb_substr($provider, 0, 15);
@@ -233,7 +280,7 @@ switch ($action) {
             'providerTag' => $providerTag,
             'providerColor' => $providerColor,
             'category' => $category,
-            'categoryName' => $category,
+            'categoryName' => $categoryName,
             'description' => $desc,
             'url' => $url,
             'workloadHours' => $workloadHours,
@@ -374,7 +421,13 @@ switch ($action) {
                 if (isset($inputData['title'])) $c['title'] = trim($inputData['title']);
                 if (isset($inputData['provider'])) $c['provider'] = trim($inputData['provider']);
                 if (isset($inputData['category'])) $c['category'] = trim($inputData['category']);
-                if (isset($inputData['url'])) $c['url'] = trim($inputData['url']);
+                if (isset($inputData['url'])) {
+                    $draftUrl = trim((string)$inputData['url']);
+                    if ($draftUrl !== '' && (!filter_var($draftUrl, FILTER_VALIDATE_URL) || !preg_match('#^https?://#i', $draftUrl))) {
+                        jsonResponse(['error' => true, 'message' => 'A URL informada deve iniciar com http:// ou https://.'], 400);
+                    }
+                    $c['url'] = $draftUrl;
+                }
                 if (isset($inputData['workloadHours'])) $c['workloadHours'] = (int) $inputData['workloadHours'];
                 if (isset($inputData['hasFreeCertificate'])) $c['hasFreeCertificate'] = (bool) $inputData['hasFreeCertificate'];
                 if (isset($inputData['certificateNote'])) $c['certificateNote'] = trim($inputData['certificateNote']);

@@ -26,36 +26,41 @@
   <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" content="#005e24">
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              green: '#009B3A',
-              yellow: '#FFDF00',
-              blue: '#002776'
-            }
-          }
-        }
-      }
-    };
-  </script>
+  <!-- Tailwind CSS Pré-compilado (Performance Máxima) -->
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.21.5">
 
   <!-- Lucide Icons -->
-  <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js"></script>
-  <link rel="stylesheet" href="./src/style.css?v=4.83.0">
+  <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <link rel="stylesheet" href="/src/style.css?v=5.31.7">
 
   <!-- Google AdSense Oficial -->
   <!-- AdSense explicitamente desativado em página jurídica (conformidade Google) -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Política de Privacidade & Cookies — Você Pode Tudo">
   <meta name="twitter:image" content="https://vocepodetudo.com/assets/og-banner.jpg">
+  <!-- Dados Estruturados Schema.org -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Política de Privacidade & Cookies — Você Pode Tudo",
+  "description": "Conheça a Política de Privacidade e Cookies do portal Você Pode Tudo. Informações transparentes sobre a LGPD, cookies do Google AdSense e segurança de dados.",
+  "url": "https://vocepodetudo.com/politica-privacidade",
+  "inLanguage": "pt-BR",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Você Pode Tudo",
+    "url": "https://vocepodetudo.com/"
+  }
+}
+  </script>
+  <!-- Fonte Oficial Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
 </head>
-<body class="bg-slate-100 text-slate-800 antialiased min-h-screen flex flex-col font-sans transition-colors duration-200">
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col font-sans transition-colors duration-200">
 
   <!-- Topo -->
   <aside class="bg-gradient-to-r from-[#005e24] via-[#008031] to-[#005e24] text-white border-b-2 border-[#ffcc29] text-xs py-1.5 px-3 select-none relative z-30">
@@ -74,8 +79,9 @@
       <div class="flex items-center gap-3 font-semibold text-[11px]">
         <a href="midia-kit" class="hover:text-emerald-700 font-bold transition-colors">Mídia Kit</a>
         <span>•</span>
-        <a href="politica-editorial" class="hover:text-white transition-colors flex items-center gap-1.5"><i data-lucide="book-open-check" class="w-3.5 h-3.5 text-slate-400"></i><span>Diretrizes Editoriais</span></a></li>
-            <li><a href="termos-de-uso" class="text-emerald-100 hover:text-white transition-colors">Termos de Uso</a>
+        <a href="politica-editorial" class="hover:text-white transition-colors flex items-center gap-1.5"><i data-lucide="book-open-check" class="w-3.5 h-3.5 text-slate-400"></i><span>Diretrizes Editoriais</span></a>
+        <span class="text-white/40">•</span>
+        <a href="termos-de-uso" class="text-emerald-100 hover:text-white transition-colors">Termos de Uso</a>
         <span class="text-white/40">•</span>
         <a href="blog" class="text-emerald-100 hover:text-white transition-colors">Blog</a>
       </div>
@@ -250,7 +256,7 @@
         </h2>
         <ul class="list-disc list-inside space-y-2 pl-2">
           <li>
-            <strong>Criador de Currículos e Calculadoras:</strong> Todas as informações digitadas no gerador de currículos e nas calculadoras trabalhistas são processadas <em>exclusivamente na memória local do seu navegador</em>. Nenhum dado do seu currículo ou valor salarial é gravado em nossos servidores para preservação da sua confidencialidade.
+            <strong>Criador de Currículos e Banco de Vagas (Opt-in):</strong> As informações preenchidas no Criador de Currículos ficam salvas localmente como rascunho no seu navegador (<em>localStorage</em>) por padrão. O envio e armazenamento do currículo em nosso banco de dados ocorre <em>exclusivamente se você marcar a opção explícita de autorização</em> no formulário, com a finalidade de possibilitar a indicação de vagas de emprego compatíveis com o seu perfil. Nas calculadoras trabalhistas, o processamento continua 100% local no navegador. Você pode revogar essa autorização e solicitar a exclusão a qualquer momento em <a href="/exclusao-de-dados" class="underline font-bold text-[#002776]">Exclusão de Dados</a>.
           </li>
           <li>
             <strong>Inscrição na Newsletter:</strong> Caso você opte por receber novas oportunidades, coletamos apenas o seu endereço de e-mail. Esse dado é utilizado estritamente para o envio de boletins informativos e pode ser cancelado a qualquer momento com um clique.
@@ -259,6 +265,74 @@
             <strong>Registros de Acesso (Logs):</strong> Conforme exigido pelo Marco Civil da Internet (Lei nº 12.965/2014), coletamos automaticamente dados técnicos como endereço IP, data, hora e navegador para fins de segurança e prevenção contra fraudes.
           </li>
         </ul>
+
+        <div class="pt-3 space-y-2">
+          <h3 class="text-sm sm:text-base font-black text-slate-900 dark:text-white">
+            Bases Legais de Tratamento (LGPD, Art. 7º)
+          </h3>
+          <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead class="bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">
+                <tr>
+                  <th class="p-2.5 font-bold">Operação / Dado</th>
+                  <th class="p-2.5 font-bold">Finalidade</th>
+                  <th class="p-2.5 font-bold">Base Legal (Art. 7º)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+                <tr>
+                  <td class="p-2.5 font-semibold">Criador de Currículos (envio ao servidor)</td>
+                  <td class="p-2.5">Indicação de vagas compatíveis</td>
+                  <td class="p-2.5">Consentimento explícito (Art. 7º, I)</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 font-semibold">Newsletter e alertas de oportunidades</td>
+                  <td class="p-2.5">Envio de boletins solicitados</td>
+                  <td class="p-2.5">Consentimento (Art. 7º, I)</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 font-semibold">Conta gratuita de aluno</td>
+                  <td class="p-2.5">Acesso à área do aluno e progresso</td>
+                  <td class="p-2.5">Execução de contrato / serviços (Art. 7º, V)</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 font-semibold">Formulário de contato e suporte</td>
+                  <td class="p-2.5">Atendimento ao titular e empresas</td>
+                  <td class="p-2.5">Legítimo interesse / atendimento (Art. 7º, IX)</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 font-semibold">Registros de acesso (IP, data e hora)</td>
+                  <td class="p-2.5">Segurança, prevenção a fraudes e guarda legal</td>
+                  <td class="p-2.5">Cumprimento de obrigação legal (Art. 7º, II; Marco Civil, art. 15)</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 font-semibold">Cookies analíticos e de publicidade</td>
+                  <td class="p-2.5">Métricas de audiência e anúncios</td>
+                  <td class="p-2.5">Consentimento via banner (Art. 7º, I)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="pt-3 space-y-2">
+          <h3 class="text-sm sm:text-base font-black text-slate-900 dark:text-white">
+            Operadores e Infraestrutura (Terceiros)
+          </h3>
+          <p>Para manter o portal no ar com segurança e gratuidade, podemos utilizar operadores especializados sob obrigações contratuais de confidencialidade e proteção de dados: hospedagem e banco de dados (infraestrutura web), rede de entrega e proteção contra ataques (CDN/WAF), autenticação/analytics/publicidade (Google Identity, Analytics e AdSense, conforme seu consentimento) e serviço de envio de e-mails transacionais.</p>
+        </div>
+
+        <div class="pt-3 space-y-2">
+          <h3 class="text-sm sm:text-base font-black text-slate-900 dark:text-white">
+            Prazos de Retenção e Descarte
+          </h3>
+          <ul class="list-disc list-inside space-y-1.5 pl-2">
+            <li><strong>Logs técnicos de acesso:</strong> retidos por 6 meses, em conformidade com o art. 15 do Marco Civil da Internet (Lei nº 12.965/2014).</li>
+            <li><strong>Mensagens de contato:</strong> mantidas por até 12 meses para histórico de atendimento e suporte.</li>
+            <li><strong>Currículos autorizados no banco de vagas:</strong> armazenados enquanto ativa a finalidade de indicação de vagas ou até solicitação de exclusão pelo titular.</li>
+            <li><strong>Contas de alunos e newsletter:</strong> mantidas até revogação do consentimento ou solicitação de exclusão pelo titular.</li>
+          </ul>
+        </div>
       </section>
 
       <!-- 4. Seus Direitos como Titular (LGPD Art. 18) -->
@@ -270,10 +344,11 @@
         <p>Você possui o direito de confirmar a existência de tratamento dos seus dados, solicitar a exclusão de seu e-mail de nossas listas a qualquer momento, revogar consentimentos e obter esclarecimentos diretos com nosso Encarregado de Proteção de Dados.</p>
       </section>
 
-      <!-- 5. Canal de Contato do DPO -->
-      <section class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-1">
-        <strong class="text-slate-900 dark:text-white font-black block">Canal de Contato do Encarregado de Privacidade (DPO):</strong>
-        <p>Para dúvidas sobre esta política, exercício de direitos da LGPD ou questões de segurança, entre em contato através do e-mail:</p>
+      <!-- 5. Identificação do Controlador e DPO -->
+      <section class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-1.5">
+        <strong class="text-slate-900 dark:text-white font-black block">Controlador e Encarregado de Privacidade (DPO):</strong>
+        <p><strong>Responsável pela operação (Pessoa Física):</strong> Mateus S. Marrero — Portal Você Pode Tudo (<code>vocepodetudo.com</code>).</p>
+        <p>Para dúvidas sobre esta política, exercício de direitos da LGPD (acesso, correção, portabilidade, revogação ou exclusão) ou questões de segurança, entre em contato pelo canal oficial:</p>
         <p><a href="mailto:contato@vocepodetudo.com" class="text-[#002776] dark:text-emerald-400 font-bold underline">contato@vocepodetudo.com</a></p>
       </section>
 
@@ -328,5 +403,7 @@
     if (window.lucide) window.lucide.createIcons();
   </script>
   <script src="./src/cookie-banner.js?v=4.83.0"></script>
+  <!-- VLibras Widget Oficial (Componente Único) -->
+  <script defer src="/src/vlibras.js?v=5.39.6"></script>
 </body>
 </html>

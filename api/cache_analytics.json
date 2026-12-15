@@ -1,0 +1,32 @@
+{
+    "summary": {
+        "total_visits": 3,
+        "home_views": 2,
+        "tracks_views": 0,
+        "course_clicks": 0,
+        "total_favorites": 0,
+        "career_tests_count": 0
+    },
+    "locations_brazil_states": {
+        "SP": 2
+    },
+    "locations_brazil_cities": {
+        "São Paulo": 2
+    },
+    "locations_world": {
+        "Brasil": 3
+    },
+    "top_courses": [],
+    "career_test_areas": [],
+    "traffic_sources": {
+        "Acesso Direto": 3
+    },
+    "click_traffic_sources": [],
+    "click_origins_pages": [],
+    "device_types": {
+        "Computador (Desktop)": 3
+    },
+    "utm_campaigns": [],
+    "recent_clicks": [],
+    "last_updated": "2026-12-02T19:57:15-03:00"
+}

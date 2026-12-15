@@ -5,13 +5,325 @@
     <link>https://vocepodetudo.com/blog</link>
     <description>Dicas de currículo, entrevistas de emprego, mercado de trabalho e cursos gratuitos com certificado.</description>
     <language>pt-BR</language>
-    <lastBuildDate>Sun, 22 Nov 2026 16:14:35 -0300</lastBuildDate>
-    <atom:link href="https://www.vocepodetudo.com/api/rss.php" rel="self" type="application/rss+xml"/>
+    <lastBuildDate>Tue, 01 Dec 2026 16:28:26 -0300</lastBuildDate>
+    <atom:link href="https://vocepodetudo.com/rss.xml" rel="self" type="application/rss+xml"/>
     <image>
-      <url>https://www.vocepodetudo.com/assets/logo-icon.png</url>
+      <url>https://vocepodetudo.com/assets/logo-icon.png</url>
       <title>Você Pode Tudo</title>
       <link>https://vocepodetudo.com/blog</link>
     </image>
+        <item>
+      <title>Flashcards Físicos vs Digitais: Qual Método Escolher para o Seu Perfil de Aprendizado?</title>
+      <link>https://vocepodetudo.com/artigo/flashcards-fisicos-vs-digitais-qual-escolher-metodo-leitner</link>
+      <guid isPermaLink="true">https://vocepodetudo.com/artigo/flashcards-fisicos-vs-digitais-qual-escolher-metodo-leitner</guid>
+      <description>Compare as vantagens reais dos cartões de papel pautado contra aplicativos no celular e descubra como aplicar o Sistema Leitner de caixas para maximizar sua retenção.</description>
+      <category>estudos_e_ferramentas</category>
+      <author>contato@vocepodetudo.com (Mateus S. Marrero — Fundador e Responsável Editorial)</author>
+      <pubDate>Tue, 01 Dec 2026 14:00:00 -0300</pubDate>
+            <enclosure url="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" type="image/jpeg" length="120000" />
+      <media:thumbnail url="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" />
+      <media:content url="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" medium="image" />
+          </item>
+        <item>
+      <title>Série Do Zero ao Mercado de Trabalho #1: Não Tenho Experiência, Por Onde Começar?</title>
+      <link>https://vocepodetudo.com/artigo/do-zero-ao-mercado-de-trabalho-por-onde-comecar-sem-experiencia</link>
+      <guid isPermaLink="true">https://vocepodetudo.com/artigo/do-zero-ao-mercado-de-trabalho-por-onde-comecar-sem-experiencia</guid>
+      <description>O guia definitivo para quem nunca trabalhou: aprenda a mapear suas habilidades, organizar suas primeiras metas e dar o pontapé inicial rumo à independência financeira.</description>
+      <category>primeiro_emprego</category>
+      <author>contato@vocepodetudo.com (Mateus S. Marrero — Fundador e Responsável Editorial)</author>
+      <pubDate>Tue, 01 Dec 2026 08:00:00 -0300</pubDate>
+            <enclosure url="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" type="image/jpeg" length="120000" />
+      <media:thumbnail url="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" />
+      <media:content url="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" medium="image" />
+          </item>
+        <item>
+      <title>Obsidian para Estudantes: Crie seu Segundo Cérebro com Anotações Interligadas e Totalmente Offline</title>
+      <link>https://vocepodetudo.com/artigo/obsidian-para-estudantes-guia-segundo-cerebro-anotacoes-offline</link>
+      <guid isPermaLink="true">https://vocepodetudo.com/artigo/obsidian-para-estudantes-guia-segundo-cerebro-anotacoes-offline</guid>
+      <description>Aprenda a instalar e estruturar o Obsidian, software gratuito de notas em Markdown que conecta seus resumos em uma rede de conhecimento pessoal sem depender da nuvem.</description>
+      <category>estudos_e_ferramentas</category>
+      <author>contato@vocepodetudo.com (Mateus S. Marrero — Fundador e Responsável Editorial)</author>
+      <pubDate>Mon, 30 Nov 2026 14:00:00 -0300</pubDate>
+            <enclosure url="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" type="image/jpeg" length="120000" />
+      <media:thumbnail url="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" />
+      <media:content url="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" medium="image" />
+          </item>
+        <item>
+      <title>Nunca É Tarde para Aprender: Como Voltar a Estudar e se Qualificar em Qualquer Idade</title>
+      <link>https://vocepodetudo.com/artigo/nunca-e-tarde-para-aprender-como-voltar-a-estudar-em-qualquer-idade</link>
+      <guid isPermaLink="true">https://vocepodetudo.com/artigo/nunca-e-tarde-para-aprender-como-voltar-a-estudar-em-qualquer-idade</guid>
+      <description>Passou anos longe das salas de aula ou sente vergonha de recomeçar? Descubra o poder da neuroplasticidade e conheça histórias inspiradoras de quem transformou a vida depois dos 40, 50 ou 60 anos.</description>
+      <category>estudos</category>
+      <author>contato@vocepodetudo.com (Mateus S. Marrero — Fundador e Responsável Editorial)</author>
+      <pubDate>Mon, 30 Nov 2026 08:00:00 -0300</pubDate>
+            <enclosure url="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" type="image/jpeg" length="120000" />
+      <media:thumbnail url="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" />
+      <media:content url="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" medium="image" />
+          </item>
+        <item>
+      <title>Trabalhador com Deficiência Tem Direito a Horário Especial ou Jornada Reduzida? Entenda a Legislação</title>
+      <link>https://vocepodetudo.com/artigo/trabalhador-com-deficiencia-horario-especial-jornada-reduzida</link>
+      <guid isPermaLink="true">https://vocepodetudo.com/artigo/trabalhador-com-deficiencia-horario-especial-jornada-reduzida</guid>
+      <description>Descubra o que a legislação prevê sobre jornada reduzida e horário especial para pessoas com deficiência na iniciativa privada (CLT) e no serviço público (Lei nº 8.112/1990).</description>
+      <category>acessibilidade</category>
+      <author>contato@vocepodetudo.com (Moises Souza — Especialista em Empregabilidade &amp; Inclusão | CEO Já Te Contaram PcD?)</author>
+      <pubDate>Sun, 29 Nov 2026 14:15:00 -0300</pubDate>
+            <enclosure url="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" type="image/jpeg" length="120000" />
+      <media:thumbnail url="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" />
+      <media:content url="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" medium="image" />
+          </item>
+        <item>
+      <title>Palácio da Memória e Recursos Visuais: Como Memorizar Leis, Fórmulas e Listas Extensas</title>
+      <link>https://vocepodetudo.com/artigo/palacio-da-memoria-tecnicas-visuais-memorizacao-formulas-leis</link>
+      <guid isPermaLink="true">https://vocepodetudo.com/artigo/palacio-da-memoria-tecnicas-visuais-memorizacao-formulas-leis</guid>
+      <description>Domine o milenar Método dos Loci (Palácio da Memória) para fixar artigos de lei, tabelas e sequências complexas na mente utilizando referências espaciais e humor visual.</description>
+      <category>estudos_e_ferramentas</category>
+      <author>contato@vocepodetudo.com (Mateus S. Marrero — Fundador e Responsável Editorial)</author>
+      <pubDate>Sun, 29 Nov 2026 14:00:00 -0300</pubDate>
+            <enclosure url="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" type="image/jpeg" length="120000" />
+      <media:thumbnail url="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" />
+      <media:content url="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" medium="image" />
+          </item>
+        <item>
+      <title>Concurso Público para PcD: Reserva de Vagas, Provas Adaptadas e Direitos dos Candidatos</title>
+      <link>https://vocepodetudo.com/artigo/concurso-publico-para-pcd-reserva-vagas-provas-adaptadas-direitos</link>
+      <guid isPermaLink="true">https://vocepodetudo.com/artigo/concurso-publico-para-pcd-reserva-vagas-provas-adaptadas-direitos</guid>
+      <description>Entenda as regras de reserva mínima de 5% de vagas em concursos federais (Decreto nº 9.508/2018), solicitação de provas adaptadas, tempo adicional e documentos exigidos na inscrição.</description>
+      <category>acessibilidade</category>
+      <author>contato@vocepodetudo.com (Moises Souza — Especialista em Empregabilidade &amp; Inclusão | CEO Já Te Contaram PcD?)</author>
+      <pubDate>Sun, 29 Nov 2026 14:00:00 -0300</pubDate>
+            <enclosure url="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" type="image/jpeg" length="120000" />
+      <media:thumbnail url="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" />
+      <media:content url="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" medium="image" />
+          </item>
+        <item>
+      <title>Trabalho Remoto para Pessoas com Deficiência: Direitos, Adaptações e Responsabilidades das Empresas</title>
+      <link>https://vocepodetudo.com/artigo/trabalho-remoto-para-pessoas-com-deficiencia-direitos-adaptacoes</link>
+      <guid isPermaLink="true">https://vocepodetudo.com/artigo/trabalho-remoto-para-pessoas-com-deficiencia-direitos-adaptacoes</guid>
+      <description>O trabalho remoto pode ser exigido por trabalhadores PcD? Saiba como a Lei Brasileira de Inclusão e a CLT tratam as adaptações razoáveis no home office e teletrabalho.</description>
+      <category>acessibilidade</category>
+      <author>contato@vocepodetudo.com (Moises Souza — Especialista em Empregabilidade &amp; Inclusão | CEO Já Te Contaram PcD?)</author>
+      <pubDate>Sun, 29 Nov 2026 13:45:00 -0300</pubDate>
+            <enclosure url="https://images.unsplash.com/photo-1593062096033-9a26b09da705?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" type="image/jpeg" length="120000" />
+      <media:thumbnail url="https://images.unsplash.com/photo-1593062096033-9a26b09da705?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" />
+      <media:content url="https://images.unsplash.com/photo-1593062096033-9a26b09da705?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" medium="image" />
+          </item>
+        <item>
+      <title>Pessoa com Deficiência Pode Ser Demitida? Entenda a Lei de Cotas e Seus Direitos</title>
+      <link>https://vocepodetudo.com/artigo/pessoa-com-deficiencia-pode-ser-demitida-lei-de-cotas-direitos</link>
+      <guid isPermaLink="true">https://vocepodetudo.com/artigo/pessoa-com-deficiencia-pode-ser-demitida-lei-de-cotas-direitos</guid>
+      <description>Uma empresa pode demitir um funcionário PcD? Conheça as regras específicas do artigo 93 da Lei nº 8.213/1991, a exigência de contratação de substituto e os direitos rescisórios.</description>
+      <category>acessibilidade</category>
+      <author>contato@vocepodetudo.com (Moises Souza — Especialista em Empregabilidade &amp; Inclusão | CEO Já Te Contaram PcD?)</author>
+      <pubDate>Sun, 29 Nov 2026 13:30:00 -0300</pubDate>
+            <enclosure url="https://images.unsplash.com/photo-1450133064473-71024230f91b?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" type="image/jpeg" length="120000" />
+      <media:thumbnail url="https://images.unsplash.com/photo-1450133064473-71024230f91b?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" />
+      <media:content url="https://images.unsplash.com/photo-1450133064473-71024230f91b?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" medium="image" />
+          </item>
+        <item>
+      <title>Como Fazer um Currículo para Vagas PCD: Laudo Médico, Direitos e Dicas de Inclusão</title>
+      <link>https://vocepodetudo.com/artigo/como-fazer-curriculo-vagas-pcd-laudo-medico-direitos-inclusao</link>
+      <guid isPermaLink="true">https://vocepodetudo.com/artigo/como-fazer-curriculo-vagas-pcd-laudo-medico-direitos-inclusao</guid>
+      <description>Guia prático para profissionais com deficiência: como mencionar a condição no currículo, requisitos do laudo médico, regras da Lei de Cotas e como não perder o BPC.</description>
+      <category>acessibilidade</category>
+      <author>contato@vocepodetudo.com (Moises Souza — Especialista em Empregabilidade &amp; Inclusão | CEO Já Te Contaram PcD?)</author>
+      <pubDate>Sun, 29 Nov 2026 13:00:00 -0300</pubDate>
+            <enclosure url="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" type="image/jpeg" length="120000" />
+      <media:thumbnail url="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" />
+      <media:content url="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" medium="image" />
+          </item>
+        <item>
+      <title>As Melhores Plataformas de Cursos Gratuitos com Certificado no Brasil e no Mundo: Guia Definitivo 2026</title>
+      <link>https://vocepodetudo.com/artigo/melhores-plataformas-cursos-gratuitos-com-certificado-guia-definitivo</link>
+      <guid isPermaLink="true">https://vocepodetudo.com/artigo/melhores-plataformas-cursos-gratuitos-com-certificado-guia-definitivo</guid>
+      <description>Guia completo com as 14 plataformas oficiais mais confiáveis para se qualificar de graça: Einstein, FGV, Bradesco, Santander, Kultivi, Harvard e mais. Saiba como emitir certificados válidos.</description>
+      <category>estudos</category>
+      <author>contato@vocepodetudo.com (Mateus S. Marrero — Fundador e Responsável Editorial)</author>
+      <pubDate>Sun, 29 Nov 2026 11:30:00 -0300</pubDate>
+            <enclosure url="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" type="image/jpeg" length="120000" />
+      <media:thumbnail url="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" />
+      <media:content url="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" medium="image" />
+          </item>
+        <item>
+      <title>Cursos Gratuitos para a Área Financeira e Investimentos: Guia Completo para Iniciantes e Profissionais</title>
+      <link>https://vocepodetudo.com/artigo/cursos-gratuitos-area-financeira-investimentos-guia-completo</link>
+      <guid isPermaLink="true">https://vocepodetudo.com/artigo/cursos-gratuitos-area-financeira-investimentos-guia-completo</guid>
+      <description>Descubra as melhores capacitações gratuitas com certificado em finanças corporativas, contas a pagar, controladoria e investimentos em instituições como FGV, Sicoob, Unova e B3.</description>
+      <category>carreira</category>
+      <author>contato@vocepodetudo.com (Mateus S. Marrero — Fundador e Responsável Editorial)</author>
+      <pubDate>Sun, 29 Nov 2026 10:00:00 -0300</pubDate>
+            <enclosure url="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" type="image/jpeg" length="120000" />
+      <media:thumbnail url="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" />
+      <media:content url="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" medium="image" />
+          </item>
+        <item>
+      <title>Como Montar um Plano de Estudos Eficiente e Não Desistir no Meio do Caminho</title>
+      <link>https://vocepodetudo.com/artigo/como-montar-um-plano-de-estudos-e-nao-desistir-no-caminho</link>
+      <guid isPermaLink="true">https://vocepodetudo.com/artigo/como-montar-um-plano-de-estudos-e-nao-desistir-no-caminho</guid>
+      <description>Começar um curso é fácil; o difícil é chegar até o certificado. Aprenda como definir metas realistas, criar um cronograma semanal visual e manter a motivação em alta.</description>
+      <category>estudos</category>
+      <author>contato@vocepodetudo.com (Mateus S. Marrero — Fundador e Responsável Editorial)</author>
+      <pubDate>Sun, 29 Nov 2026 08:00:00 -0300</pubDate>
+            <enclosure url="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" type="image/jpeg" length="120000" />
+      <media:thumbnail url="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" />
+      <media:content url="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" medium="image" />
+          </item>
+        <item>
+      <title>Como Grifar e Anotar PDFs de Forma Produtiva Sem Transformar a Apostila em um Livro de Colorir</title>
+      <link>https://vocepodetudo.com/artigo/como-grifar-anotar-pdf-estudos-produtividade-guia-pratico</link>
+      <guid isPermaLink="true">https://vocepodetudo.com/artigo/como-grifar-anotar-pdf-estudos-produtividade-guia-pratico</guid>
+      <description>Descubra como adotar um código de cores funcional e usar leitores de PDF gratuitos para destacar apenas o que é essencial, evitando a armadilha de pintar páginas inteiras.</description>
+      <category>estudos_e_ferramentas</category>
+      <author>contato@vocepodetudo.com (Mateus S. Marrero — Fundador e Responsável Editorial)</author>
+      <pubDate>Sat, 28 Nov 2026 14:00:00 -0300</pubDate>
+            <enclosure url="https://images.unsplash.com/photo-1517842645767-c639042777db?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" type="image/jpeg" length="120000" />
+      <media:thumbnail url="https://images.unsplash.com/photo-1517842645767-c639042777db?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" />
+      <media:content url="https://images.unsplash.com/photo-1517842645767-c639042777db?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" medium="image" />
+          </item>
+        <item>
+      <title>Como se Comportar no Primeiro Dia de Trabalho: Dicas para Começar com o P Direito</title>
+      <link>https://vocepodetudo.com/artigo/como-se-comportar-no-primeiro-dia-de-trabalho-dicas-praticas</link>
+      <guid isPermaLink="true">https://vocepodetudo.com/artigo/como-se-comportar-no-primeiro-dia-de-trabalho-dicas-praticas</guid>
+      <description>Passou no processo seletivo e o primeiro dia chegou? Veja um checklist com dicas de vestimenta, pontualidade, postura e como absorver a cultura da empresa sem ansiedade.</description>
+      <category>carreira</category>
+      <author>contato@vocepodetudo.com (Mateus S. Marrero — Fundador e Responsável Editorial)</author>
+      <pubDate>Sat, 28 Nov 2026 08:00:00 -0300</pubDate>
+            <enclosure url="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" type="image/jpeg" length="120000" />
+      <media:thumbnail url="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" />
+      <media:content url="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" medium="image" />
+          </item>
+        <item>
+      <title>Como Criar um Currículo Lattes: Guia Completo para Iniciantes (Passo a Passo)</title>
+      <link>https://vocepodetudo.com/artigo/como-criar-curriculo-lattes-guia-iniciantes-passo-a-passo</link>
+      <guid isPermaLink="true">https://vocepodetudo.com/artigo/como-criar-curriculo-lattes-guia-iniciantes-passo-a-passo</guid>
+      <description>Aprenda como criar seu primeiro Currículo Lattes do zero no CNPq, passo a passo, mesmo sem experiência acadêmica ou publicações científicas. Guia completo para estudantes e formados.</description>
+      <category>academico</category>
+      <author>contato@vocepodetudo.com (Mateus S. Marrero — Fundador e Responsável Editorial)</author>
+      <pubDate>Fri, 27 Nov 2026 21:15:00 -0300</pubDate>
+            <enclosure url="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" type="image/jpeg" length="120000" />
+      <media:thumbnail url="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" />
+      <media:content url="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" medium="image" />
+          </item>
+        <item>
+      <title>Melhores Aplicativos Gratuitos de Mapas Mentais para Organizar Ideias e Matérias Complexas</title>
+      <link>https://vocepodetudo.com/artigo/melhores-aplicativos-gratuitos-mapas-mentais-estudantes-2026</link>
+      <guid isPermaLink="true">https://vocepodetudo.com/artigo/melhores-aplicativos-gratuitos-mapas-mentais-estudantes-2026</guid>
+      <description>Conheça os melhores softwares e sites gratuitos para criar mapas conceituais e mentais, simplificando matérias extensas com cores, ramos e hierarquias visuais fáceis de memorizar.</description>
+      <category>estudos_e_ferramentas</category>
+      <author>contato@vocepodetudo.com (Mateus S. Marrero — Fundador e Responsável Editorial)</author>
+      <pubDate>Fri, 27 Nov 2026 14:00:00 -0300</pubDate>
+            <enclosure url="https://images.unsplash.com/photo-1531403009284-440f080d1e12?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" type="image/jpeg" length="120000" />
+      <media:thumbnail url="https://images.unsplash.com/photo-1531403009284-440f080d1e12?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" />
+      <media:content url="https://images.unsplash.com/photo-1531403009284-440f080d1e12?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" medium="image" />
+          </item>
+        <item>
+      <title>Computação em Nuvem (Cloud): O Que É e Por Que Todo Profissional Deveria Entender?</title>
+      <link>https://vocepodetudo.com/artigo/computacao-em-nuvem-o-que-e-e-por-que-aprender-cloud</link>
+      <guid isPermaLink="true">https://vocepodetudo.com/artigo/computacao-em-nuvem-o-que-e-e-por-que-aprender-cloud</guid>
+      <description>De fotos no Google Fotos a bancos de dados de multinacionais, quase tudo roda em servidores de nuvem. Entenda o que é cloud computing e as oportunidades de carreira que ela oferece.</description>
+      <category>tecnologia</category>
+      <author>contato@vocepodetudo.com (Mateus S. Marrero — Fundador e Responsável Editorial)</author>
+      <pubDate>Fri, 27 Nov 2026 08:00:00 -0300</pubDate>
+            <enclosure url="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" type="image/jpeg" length="120000" />
+      <media:thumbnail url="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" />
+      <media:content url="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" medium="image" />
+          </item>
+        <item>
+      <title>Método Cornell de Anotações: Como Organizar seu Caderno para Reter 3x Mais Conteúdo</title>
+      <link>https://vocepodetudo.com/artigo/metodo-cornell-anotacoes-como-organizar-estudos-reter-conteudo</link>
+      <guid isPermaLink="true">https://vocepodetudo.com/artigo/metodo-cornell-anotacoes-como-organizar-estudos-reter-conteudo</guid>
+      <description>Descubra como estruturar suas folhas de anotação com o Método Cornell para transformar anotações passivas de aulas em roteiros práticos de revisão ativa e memorização profunda.</description>
+      <category>estudos_e_ferramentas</category>
+      <author>contato@vocepodetudo.com (Mateus S. Marrero — Fundador e Responsável Editorial)</author>
+      <pubDate>Thu, 26 Nov 2026 14:00:00 -0300</pubDate>
+            <enclosure url="https://images.unsplash.com/photo-1517842645767-c639042777db?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" type="image/jpeg" length="120000" />
+      <media:thumbnail url="https://images.unsplash.com/photo-1517842645767-c639042777db?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" />
+      <media:content url="https://images.unsplash.com/photo-1517842645767-c639042777db?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" medium="image" />
+          </item>
+        <item>
+      <title>Como Identificar Vagas de Emprego Falsas e se Proteger de Golpes na Internet</title>
+      <link>https://vocepodetudo.com/artigo/como-identificar-vagas-de-emprego-falsas-e-evitar-golpes</link>
+      <guid isPermaLink="true">https://vocepodetudo.com/artigo/como-identificar-vagas-de-emprego-falsas-e-evitar-golpes</guid>
+      <description>Golpistas se aproveitam da necessidade de quem busca emprego para cobrar taxas indevidas ou roubar dados bancrios. Aprenda a reconhecer os sinais de alerta de uma vaga falsa.</description>
+      <category>carreira</category>
+      <author>contato@vocepodetudo.com (Moises Souza — Especialista em Empregabilidade &amp; Inclusão | CEO Já Te Contaram PcD?)</author>
+      <pubDate>Thu, 26 Nov 2026 08:00:00 -0300</pubDate>
+            <enclosure url="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" type="image/jpeg" length="120000" />
+      <media:thumbnail url="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" />
+      <media:content url="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" medium="image" />
+          </item>
+        <item>
+      <title>Anki do Zero para Estudantes: O Guia Definitivo de Flashcards e Repetição Espaçada</title>
+      <link>https://vocepodetudo.com/artigo/anki-como-usar-flashcards-repeticao-espacada-guia-completo</link>
+      <guid isPermaLink="true">https://vocepodetudo.com/artigo/anki-como-usar-flashcards-repeticao-espacada-guia-completo</guid>
+      <description>Aprenda a dominar o Anki passo a passo para memorizar fórmulas, termos técnicos e matérias difíceis usando o método da repetição espaçada sem sobrecarregar sua rotina.</description>
+      <category>estudos_e_ferramentas</category>
+      <author>contato@vocepodetudo.com (Mateus S. Marrero — Fundador e Responsável Editorial)</author>
+      <pubDate>Wed, 25 Nov 2026 14:00:00 -0300</pubDate>
+            <enclosure url="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" type="image/jpeg" length="120000" />
+      <media:thumbnail url="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" />
+      <media:content url="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" medium="image" />
+          </item>
+        <item>
+      <title>Networking Descomplicado: Como Criar uma Rede de Contatos no LinkedIn</title>
+      <link>https://vocepodetudo.com/artigo/networking-descomplicado-como-criar-rede-de-contatos-linkedin</link>
+      <guid isPermaLink="true">https://vocepodetudo.com/artigo/networking-descomplicado-como-criar-rede-de-contatos-linkedin</guid>
+      <description>Networking não é puxar saco ou pedir emprego de forma inconveniente. Aprenda a se conectar com profissionais da sua área, compartilhar aprendizados e atrair a atenção de recrutadores.</description>
+      <category>curriculo_linkedin</category>
+      <author>contato@vocepodetudo.com (Mateus S. Marrero — Fundador e Responsável Editorial)</author>
+      <pubDate>Wed, 25 Nov 2026 08:00:00 -0300</pubDate>
+            <enclosure url="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" type="image/jpeg" length="120000" />
+      <media:thumbnail url="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" />
+      <media:content url="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" medium="image" />
+          </item>
+        <item>
+      <title>Como Digitalizar Apostilas e Converter Anotações Manuscritas em Texto Digital com OCR Gratuito</title>
+      <link>https://vocepodetudo.com/artigo/digitalizar-apostilas-converter-manuscrito-texto-ocr-gratis</link>
+      <guid isPermaLink="true">https://vocepodetudo.com/artigo/digitalizar-apostilas-converter-manuscrito-texto-ocr-gratis</guid>
+      <description>Aprenda a transformar fotos de lousa, folhas manuscritas e páginas de apostilas em texto digital editável no Word ou Google Docs usando ferramentas gratuitas de OCR.</description>
+      <category>estudos_e_ferramentas</category>
+      <author>contato@vocepodetudo.com (Mateus S. Marrero — Fundador e Responsável Editorial)</author>
+      <pubDate>Tue, 24 Nov 2026 14:00:00 -0300</pubDate>
+            <enclosure url="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" type="image/jpeg" length="120000" />
+      <media:thumbnail url="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" />
+      <media:content url="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" medium="image" />
+          </item>
+        <item>
+      <title>Cursos Gratuitos de Inglês: Onde Estudar do Básico à Conversação Sem Gastar Nada</title>
+      <link>https://vocepodetudo.com/artigo/cursos-gratuitos-de-ingles-onde-estudar-sem-gastar-nada</link>
+      <guid isPermaLink="true">https://vocepodetudo.com/artigo/cursos-gratuitos-de-ingles-onde-estudar-sem-gastar-nada</guid>
+      <description>Falar inglês básico pode aumentar seu salário em até 30%. Conheça os melhores aplicativos, canais educativos e plataformas públicas gratuitas para aprender o idioma no seu ritmo.</description>
+      <category>estudos</category>
+      <author>contato@vocepodetudo.com (Mateus S. Marrero — Fundador e Responsável Editorial)</author>
+      <pubDate>Tue, 24 Nov 2026 08:00:00 -0300</pubDate>
+            <enclosure url="https://images.unsplash.com/photo-1546410531-bb4caa6b424d?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" type="image/jpeg" length="120000" />
+      <media:thumbnail url="https://images.unsplash.com/photo-1546410531-bb4caa6b424d?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" />
+      <media:content url="https://images.unsplash.com/photo-1546410531-bb4caa6b424d?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" medium="image" />
+          </item>
+        <item>
+      <title>Trello para Estudantes: Como Organizar Disciplinas, Entregas e Prazos com o Método Kanban</title>
+      <link>https://vocepodetudo.com/artigo/trello-para-estudantes-organizar-semestre-kanban</link>
+      <guid isPermaLink="true">https://vocepodetudo.com/artigo/trello-para-estudantes-organizar-semestre-kanban</guid>
+      <description>Aprenda a aplicar o consagrado método visual Kanban no Trello para controlar matérias, trabalhos em grupo e prazos de provas de maneira intuitiva e 100% gratuita.</description>
+      <category>estudos_e_ferramentas</category>
+      <author>contato@vocepodetudo.com (Mateus S. Marrero — Fundador e Responsável Editorial)</author>
+      <pubDate>Mon, 23 Nov 2026 14:00:00 -0300</pubDate>
+            <enclosure url="https://images.unsplash.com/photo-1507925921958-8a62f3d1a50d?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" type="image/jpeg" length="120000" />
+      <media:thumbnail url="https://images.unsplash.com/photo-1507925921958-8a62f3d1a50d?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" />
+      <media:content url="https://images.unsplash.com/photo-1507925921958-8a62f3d1a50d?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" medium="image" />
+          </item>
+        <item>
+      <title>Trabalho Remoto: Como Conseguir Sua Primeira Vaga Home Office no Brasil</title>
+      <link>https://vocepodetudo.com/artigo/trabalho-remoto-como-conseguir-sua-primeira-vaga-home-office</link>
+      <guid isPermaLink="true">https://vocepodetudo.com/artigo/trabalho-remoto-como-conseguir-sua-primeira-vaga-home-office</guid>
+      <description>Trabalhar de casa com horários flexíveis e sem perder horas no trânsito é o sonho de milhões. Saiba quais áreas contratam para home office e como preparar seu ambiente e perfil.</description>
+      <category>carreira</category>
+      <author>contato@vocepodetudo.com (Moises Souza — Especialista em Empregabilidade &amp; Inclusão | CEO Já Te Contaram PcD?)</author>
+      <pubDate>Mon, 23 Nov 2026 08:00:00 -0300</pubDate>
+            <enclosure url="https://images.unsplash.com/photo-1584438784894-089d6a62b8fa?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" type="image/jpeg" length="120000" />
+      <media:thumbnail url="https://images.unsplash.com/photo-1584438784894-089d6a62b8fa?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" />
+      <media:content url="https://images.unsplash.com/photo-1584438784894-089d6a62b8fa?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" medium="image" />
+          </item>
         <item>
       <title>TickTick para Estudantes: Como Unir Lista de Tarefas, Calendário e Hábitos Sem Pagar Nada</title>
       <link>https://vocepodetudo.com/artigo/ticktick-estudantes-tarefas-calendario-habitos</link>
@@ -20,9 +332,9 @@
       <category>estudos_e_ferramentas</category>
       <author>contato@vocepodetudo.com (Mateus S. Marrero — Fundador e Responsável Editorial)</author>
       <pubDate>Sun, 22 Nov 2026 14:00:00 -0300</pubDate>
-            <enclosure url="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" type="image/jpeg" length="120000" />
-      <media:thumbnail url="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" />
-      <media:content url="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" medium="image" />
+            <enclosure url="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" type="image/jpeg" length="120000" />
+      <media:thumbnail url="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" />
+      <media:content url="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" medium="image" />
           </item>
         <item>
       <title>Hackers do Bem: Como Começar uma Carreira em Segurança Cibernética</title>
@@ -44,9 +356,9 @@
       <category>estudos_e_ferramentas</category>
       <author>contato@vocepodetudo.com (Mateus S. Marrero — Fundador e Responsável Editorial)</author>
       <pubDate>Sat, 21 Nov 2026 14:00:00 -0300</pubDate>
-            <enclosure url="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" type="image/jpeg" length="120000" />
-      <media:thumbnail url="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" />
-      <media:content url="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" medium="image" />
+            <enclosure url="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" type="image/jpeg" length="120000" />
+      <media:thumbnail url="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" />
+      <media:content url="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" medium="image" />
           </item>
         <item>
       <title>Lógica de Programação: O Primeiro Passo para Entrar na Tecnologia</title>
@@ -68,9 +380,9 @@
       <category>estudos_e_ferramentas</category>
       <author>contato@vocepodetudo.com (Mateus S. Marrero — Fundador e Responsável Editorial)</author>
       <pubDate>Fri, 20 Nov 2026 14:00:00 -0300</pubDate>
-            <enclosure url="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" type="image/jpeg" length="120000" />
-      <media:thumbnail url="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" />
-      <media:content url="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" medium="image" />
+            <enclosure url="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" type="image/jpeg" length="120000" />
+      <media:thumbnail url="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" />
+      <media:content url="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" medium="image" />
           </item>
         <item>
       <title>Inclusão no Mercado de Trabalho: Direitos e Oportunidades para Pessoas com Deficiência (PcD)</title>
@@ -78,7 +390,7 @@
       <guid isPermaLink="true">https://vocepodetudo.com/artigo/inclusao-mercado-trabalho-direitos-oportunidades-pcd</guid>
       <description>Tudo sobre a Lei de Cotas (Lei 8.213), os direitos trabalhistas das pessoas com deficiência, acessibilidade corporativa e como encontrar vagas afirmativas seguras.</description>
       <category>primeiro_emprego</category>
-      <author>contato@vocepodetudo.com (Mateus S. Marrero — Fundador e Responsável Editorial)</author>
+      <author>contato@vocepodetudo.com (Moises Souza — Especialista em Empregabilidade &amp; Inclusão | CEO Já Te Contaram PcD?)</author>
       <pubDate>Fri, 20 Nov 2026 08:00:00 -0300</pubDate>
             <enclosure url="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" type="image/jpeg" length="120000" />
       <media:thumbnail url="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" />
@@ -92,9 +404,9 @@
       <category>estudos_e_ferramentas</category>
       <author>contato@vocepodetudo.com (Mateus S. Marrero — Fundador e Responsável Editorial)</author>
       <pubDate>Thu, 19 Nov 2026 14:00:00 -0300</pubDate>
-            <enclosure url="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" type="image/jpeg" length="120000" />
-      <media:thumbnail url="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" />
-      <media:content url="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" medium="image" />
+            <enclosure url="https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" type="image/jpeg" length="120000" />
+      <media:thumbnail url="https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" />
+      <media:content url="https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" medium="image" />
           </item>
         <item>
       <title>Como Falar Bem em Público e Perder o Medo de Apresentações e Entrevistas</title>
@@ -116,9 +428,9 @@
       <category>estudos_e_ferramentas</category>
       <author>contato@vocepodetudo.com (Mateus S. Marrero — Fundador e Responsável Editorial)</author>
       <pubDate>Wed, 18 Nov 2026 14:00:00 -0300</pubDate>
-            <enclosure url="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" type="image/jpeg" length="120000" />
-      <media:thumbnail url="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" />
-      <media:content url="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" medium="image" />
+            <enclosure url="https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" type="image/jpeg" length="120000" />
+      <media:thumbnail url="https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" />
+      <media:content url="https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" medium="image" />
           </item>
         <item>
       <title>Cisco Networking Academy: Cursos Gratuitos para Entrar na Tecnologia e Redes</title>
@@ -140,9 +452,9 @@
       <category>estudos_e_ferramentas</category>
       <author>contato@vocepodetudo.com (Mateus S. Marrero — Fundador e Responsável Editorial)</author>
       <pubDate>Tue, 17 Nov 2026 14:00:00 -0300</pubDate>
-            <enclosure url="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" type="image/jpeg" length="120000" />
-      <media:thumbnail url="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" />
-      <media:content url="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" medium="image" />
+            <enclosure url="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" type="image/jpeg" length="120000" />
+      <media:thumbnail url="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" />
+      <media:content url="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" medium="image" />
           </item>
         <item>
       <title>O Que os Recrutadores Realmente Procuram em um Candidato em 2026?</title>
@@ -164,9 +476,9 @@
       <category>estudos_e_ferramentas</category>
       <author>contato@vocepodetudo.com (Mateus S. Marrero — Fundador e Responsável Editorial)</author>
       <pubDate>Mon, 16 Nov 2026 14:00:00 -0300</pubDate>
-            <enclosure url="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" type="image/jpeg" length="120000" />
-      <media:thumbnail url="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" />
-      <media:content url="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" medium="image" />
+            <enclosure url="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" type="image/jpeg" length="120000" />
+      <media:thumbnail url="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" />
+      <media:content url="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" medium="image" />
           </item>
         <item>
       <title>Microsoft Learn: Como Estudar Tecnologia e Nuvem Gratuitamente com a Microsoft</title>
@@ -188,9 +500,9 @@
       <category>estudos_e_ferramentas</category>
       <author>contato@vocepodetudo.com (Mateus S. Marrero — Fundador e Responsável Editorial)</author>
       <pubDate>Sun, 15 Nov 2026 14:00:00 -0300</pubDate>
-            <enclosure url="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" type="image/jpeg" length="120000" />
-      <media:thumbnail url="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" />
-      <media:content url="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" medium="image" />
+            <enclosure url="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" type="image/jpeg" length="120000" />
+      <media:thumbnail url="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" />
+      <media:content url="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" medium="image" />
           </item>
         <item>
       <title>Programação para Iniciantes: Como Começar Mesmo Sem Saber Nada de Código</title>
@@ -308,9 +620,9 @@
       <category>estudos</category>
       <author>contato@vocepodetudo.com (Mateus S. Marrero — Fundador e Responsável Editorial)</author>
       <pubDate>Mon, 09 Nov 2026 08:00:00 -0300</pubDate>
-            <enclosure url="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" type="image/jpeg" length="120000" />
-      <media:thumbnail url="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" />
-      <media:content url="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" medium="image" />
+            <enclosure url="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" type="image/jpeg" length="120000" />
+      <media:thumbnail url="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" />
+      <media:content url="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=1200&amp;h=630&amp;auto=format&amp;fit=crop&amp;q=85" medium="image" />
           </item>
         <item>
       <title>Profissões de Tecnologia que Não Exigem Faculdade para Começar</title>
@@ -470,8 +782,8 @@
           </item>
         <item>
       <title>Como Passar no Processo Seletivo de Jovem Aprendiz 2026: Provas, Dinâmicas e Entrevistas</title>
-      <link>https://vocepodetudo.com/artigo/soft-skills-vs-hard-skills-mercado-de-trabalho</link>
-      <guid isPermaLink="true">https://vocepodetudo.com/artigo/soft-skills-vs-hard-skills-mercado-de-trabalho</guid>
+      <link>https://vocepodetudo.com/artigo/como-passar-em-processos-seletivos-de-jovem-aprendiz-passo-a-passo</link>
+      <guid isPermaLink="true">https://vocepodetudo.com/artigo/como-passar-em-processos-seletivos-de-jovem-aprendiz-passo-a-passo</guid>
       <description>Guia completo e atualizado para ser aprovado nas etapas de seleção de Jovem Aprendiz em 2026: saiba o que cai nas provas, como se destacar nas dinâmicas de grupo e como brilhar na entrevista.</description>
       <category>primeiro_emprego</category>
       <author>contato@vocepodetudo.com (Moises Souza — Especialista em Empregabilidade &amp; Inclusão | CEO Já Te Contaram PcD?)</author>
@@ -482,8 +794,8 @@
           </item>
         <item>
       <title>Os 10 Cursos Gratuitos com Certificado Oficial Mais Valorizados pelas Empresas em 2026</title>
-      <link>https://vocepodetudo.com/artigo/transicao-de-carreira-tecnologia-gratuita</link>
-      <guid isPermaLink="true">https://vocepodetudo.com/artigo/transicao-de-carreira-tecnologia-gratuita</guid>
+      <link>https://vocepodetudo.com/artigo/os-10-melhores-cursos-gratuitos-com-certificado-oficial-2026</link>
+      <guid isPermaLink="true">https://vocepodetudo.com/artigo/os-10-melhores-cursos-gratuitos-com-certificado-oficial-2026</guid>
       <description>Conheça os 10 cursos 100% gratuitos com certificado oficial mais disputados e reconhecidos pelos recrutadores em 2026: computação em nuvem, inteligência artificial, Python, Excel avançado, gestão de projetos e cibersegurança.</description>
       <category>carreira</category>
       <author>contato@vocepodetudo.com (Mateus S. Marrero — Fundador e Responsável Editorial)</author>

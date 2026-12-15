@@ -1,38 +1,40 @@
 /**
- * Service Worker - Você Pode Tudo PWA (v5.02.0)
+ * Service Worker - Você Pode Tudo PWA (v5.39.8)
  * Resiliente, seguro e com expurgo ativo de cache.
  */
 
-const CACHE_NAME = 'vocepodetudo-pwa-v5.04.0';
+const CACHE_NAME = 'vocepodetudo-pwa-v5.39.8';
 
 const PRECACHE_ASSETS = [
   '/',
   '/curso.php',
-  '/index.html',
-  '/curriculo.html',
-  '/vagas.html',
-  '/blog.html',
-  '/calculadora-trabalhista.html',
-  '/materiais-gratuitos.html',
-  '/downloads.html',
-  '/midia-kit.html',
+  '/curriculo',
+  '/vagas',
+  '/blog',
+  '/calculadora-trabalhista',
+  '/downloads',
+  '/parcerias',
+  '/ja-te-contaram-pcd',
+  '/ja-te-contaram-pcd-empresas',
   '/midia-kit',
   '/404.html',
-  '/sobre.html',
-  '/contato.html',
+  '/sobre',
+  '/contato',
   '/src/cookie-banner.js',
-  '/politica-privacidade.html',
-  '/termos-de-uso.html',
-  '/simulador-entrevista.html',
-  '/teste-vocacional.html',
-  '/cursos-gratis-informatica.html',
-  '/cursos-gratis-excel.html',
-  '/cursos-gratis-programacao.html',
-  '/cursos-gratis-ia.html',
-  '/cursos-gratis-administracao.html',
-  '/cursos-gratis-ingles.html',
-  '/vagas-jovem-aprendiz-2026.html',
+  '/src/vlibras.js',
+  '/politica-privacidade',
+  '/termos-de-uso',
+  '/simulador-entrevista',
+  '/teste-vocacional',
+  '/cursos-gratis-informatica',
+  '/cursos-gratis-excel',
+  '/cursos-gratis-programacao',
+  '/cursos-gratis-ia',
+  '/cursos-gratis-administracao',
+  '/cursos-gratis-ingles',
+  '/vagas-jovem-aprendiz-2026',
   '/manifest.json',
+  '/src/tailwind.css',
   '/src/style.css',
   '/src/app.js',
   '/src/curriculo.js',
@@ -47,7 +49,9 @@ const PRECACHE_ASSETS = [
   '/assets/icon-192.png',
   '/assets/icon-512.png',
   '/assets/logo.png',
-  '/assets/logo-icon.png'
+  '/assets/logo-icon.png',
+  '/assets/pcd/pcd-protagonismo-profissional.webp',
+  '/assets/pcd/logo-ja-te-contaram-pcd.webp'
 ];
 
 self.addEventListener('install', (event) => {

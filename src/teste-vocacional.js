@@ -197,6 +197,18 @@
     renderResultView(quizResult);
   }
 
+  function normalizeAreaResult(item) {
+    if (!item) return null;
+    const areasMap = (window.CAREER_QUIZ && window.CAREER_QUIZ.areas) || {};
+    const areaObj = item.area || areasMap[item.areaKey] || {};
+    const percentage = item.percentage ?? item.percent ?? 0;
+    return {
+      ...areaObj,
+      ...item,
+      percentage
+    };
+  }
+
   function renderResultView(res) {
     const questionView = document.getElementById('tv-question-view');
     const resultView = document.getElementById('tv-result-view');
@@ -204,8 +216,8 @@
     if (questionView) questionView.classList.add('hidden');
     if (resultView) resultView.classList.remove('hidden');
 
-    const primary = res.primary;
-    const secondary = res.secondary;
+    const primary = normalizeAreaResult(res.primary) || {};
+    const secondary = normalizeAreaResult(res.secondary);
 
     // Header Destaque
     const primaryNameEl = document.getElementById('tv-res-primary-name');
@@ -244,7 +256,8 @@
     // Gráfico de Afinidades
     const chartContainer = document.getElementById('tv-res-affinities-container');
     if (chartContainer && res.affinities) {
-      chartContainer.innerHTML = res.affinities.map(aff => {
+      chartContainer.innerHTML = res.affinities.map(rawAff => {
+        const aff = normalizeAreaResult(rawAff);
         return `
           <div class="space-y-1.5">
             <div class="flex items-center justify-between text-xs font-bold text-slate-700 dark:text-slate-300">
@@ -314,7 +327,7 @@
           `🏆 Minha principal vocação é: *${primary.title}* (${primary.percentage}% de afinidade)!\n` +
           `📖 Minha Trilha Gratuita de Aprendizagem já está montada com cursos oficiais e certificados gratuitos.\n\n` +
           `Descubra a sua também no Você Pode Tudo:\n` +
-          `https://vocepodetudo.com/teste-vocacional.html`;
+          `https://vocepodetudo.com/teste-vocacional`;
         window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank');
       };
     }

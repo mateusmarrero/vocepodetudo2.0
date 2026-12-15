@@ -64,8 +64,8 @@ const options = {
     organization: "Voce Pode Tudo",
     organizationalUnit: "Educacao e Tecnologia",
     countryCode: "BR",
-    keyPassword: "VcpdtdAppSecure2026!",
-    storePassword: "VcpdtdAppSecure2026!"
+    keyPassword: process.env.VPT_KEYSTORE_PASSWORD || (() => { throw new Error('Defina VPT_KEYSTORE_PASSWORD no ambiente.'); })(),
+    storePassword: process.env.VPT_KEYSTORE_PASSWORD || (() => { throw new Error('Defina VPT_KEYSTORE_PASSWORD no ambiente.'); })()
   },
   splashScreenFadeOutDuration: 300,
   startUrl: "/",

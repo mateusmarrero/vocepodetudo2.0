@@ -27,31 +27,36 @@
   <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" content="#002776">
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              green: '#009B3A',
-              yellow: '#FFDF00',
-              blue: '#002776'
-            }
-          }
-        }
-      }
-    };
-  </script>
+  <!-- Tailwind CSS Pré-compilado (Performance Máxima) -->
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.21.5">
 
   <!-- Lucide Icons -->
-  <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js"></script>
-  <link rel="stylesheet" href="./src/style.css?v=4.86.0">
+  <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <link rel="stylesheet" href="/src/style.css?v=5.31.7">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Política de Cookies & Tecnologias de Armazenamento — Você Pode Tudo">
   <meta name="twitter:image" content="https://vocepodetudo.com/assets/og-banner.jpg">
+  <!-- Dados Estruturados Schema.org -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Política de Cookies & Tecnologias de Armazenamento — Você Pode Tudo",
+  "description": "Saiba como o Você Pode Tudo utiliza cookies essenciais, preferências de tema e cookies de publicidade com respeito à sua privacidade e conformidade com a LGPD.",
+  "url": "https://vocepodetudo.com/politica-de-cookies",
+  "inLanguage": "pt-BR",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Você Pode Tudo",
+    "url": "https://vocepodetudo.com/"
+  }
+}
+  </script>
+  <!-- Fonte Oficial Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col font-sans transition-colors duration-200">
 
@@ -155,9 +160,9 @@
             </div>
 
             <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-              <h3 class="font-black text-sm text-emerald-800 mb-1">B) Armazenamento Local de Ferramentas (Client-Side)</h3>
+              <h3 class="font-black text-sm text-emerald-800 mb-1">B) Armazenamento Local de Ferramentas (Client-Side) e Opt-in</h3>
               <p class="text-xs text-slate-600">
-                No <strong>Criador de Currículos</strong> e no <strong>Simulador de Entrevistas</strong>, os rascunhos de preenchimento são mantidos exclusivamente na memória do seu próprio navegador (<code>localStorage</code>), garantindo que seus dados nunca sejam transmitidos nem gravados em servidores externos.
+                No <strong>Criador de Currículos</strong> e no <strong>Simulador de Entrevistas</strong>, os rascunhos de preenchimento ficam salvos na memória do seu próprio navegador (<code>localStorage</code>). No Criador de Currículos, o envio ao banco de dados do portal só ocorre se você marcar explicitamente a autorização para indicação de vagas compatíveis.
               </p>
             </div>
 
@@ -285,5 +290,7 @@
       }
     });
   </script>
+  <!-- VLibras Widget Oficial (Componente Único) -->
+  <script defer src="/src/vlibras.js?v=5.39.6"></script>
 </body>
 </html>

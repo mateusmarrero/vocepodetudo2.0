@@ -191,7 +191,7 @@
       targetAudience: 'Cuidadores infantis, babás, técnicos de enfermagem, professores de educação infantil, mães, pais e agentes de saúde.'
     },
 
-    'avamec-tecnologia-educação': {
+    'avamec-tecnologia-educacao': {
       syllabus: [
         {
           number: 1,
@@ -765,33 +765,49 @@
     return outcomes;
   }
 
+  function resolveCertStatus(course) {
+    if (course && (course.certificateStatus === 'free' || course.certificateStatus === 'paid_optional' || course.certificateStatus === 'none')) {
+      return course.certificateStatus;
+    }
+    if (course && course.hasFreeCertificate === false) {
+      const note = String(course.certificateNote || '').toLowerCase();
+      return note.includes('opcional') || note.includes('pago') ? 'paid_optional' : 'none';
+    }
+    return 'free';
+  }
+
   /**
    * Gera a dica prática de currículo personalizada e formatada
    */
   function generateResumeTips(course) {
     const year = new Date().getFullYear();
     const workload = course.workloadHours || 20;
-    const provider = course.provider || 'Plataforma Oficial';
+    const provider = course.provider || 'Instituição Ofertante';
     const title = course.title || 'Curso de Capacitação';
     const category = course.categoryName || course.category || 'Geral';
     const tags = Array.isArray(course.tags) ? course.tags : [];
+    const certStatus = resolveCertStatus(course);
 
     // Formatação pronta para copiar
     const formattedEntry = `${title} – ${provider} (${workload}h, ${year})`;
 
     // Palavras-chave estratégicas para ATS (Gupy, Kenoby, LinkedIn)
-    const baseKeywords = [title, provider, category, `${workload}h`, 'Certificado Oficial'];
+    const baseKeywords = certStatus === 'free'
+      ? [title, provider, category, `${workload}h`, 'Certificado de Conclusão']
+      : [title, provider, category, `${workload}h`];
     const atsKeywords = Array.from(new Set([...baseKeywords, ...tags])).slice(0, 7);
 
     // Dica para entrevista (Pitch de Empregabilidade)
-    const interviewPitch = `Na entrevista de emprego, cite que concluiu a capacitação de ${workload} horas em "${title}" pela ${provider}. Explique como os conhecimentos práticos adquiridos nesta formação tornam você apto a executar as atividades exigidas pela vaga desde o primeiro dia de trabalho.`;
+    const interviewPitch = `Na entrevista de emprego, cite que estudou ${workload} horas em "${title}" pela ${provider}. Explique como os conhecimentos práticos adquiridos ajudam você a executar as atividades da vaga.`;
 
     return {
       recommendedSection: 'Cursos e Capacitações / Formação Complementar',
       formattedEntry: formattedEntry,
       atsKeywords: atsKeywords,
       interviewPitch: interviewPitch,
-      practicalAdvice: 'Adicione este curso no seu currículo em papel e no seu perfil do LinkedIn. No LinkedIn, insira a certificação oficial no campo "Licenças e Certificados", informando a instituição emissora para passar nos filtros de busca dos recrutadores de RH.'
+      practicalAdvice: certStatus === 'free'
+        ? 'Adicione este curso no seu currículo e no seu perfil do LinkedIn, informando a instituição emissora no campo "Licenças e Certificados".'
+        : 'Adicione este curso na seção de capacitações ou estudos complementares do seu currículo, informando a instituição ofertante e a carga horária.'
     };
   }
 
@@ -806,32 +822,26 @@
 
     const courseId = course.id || '';
     const title = course.title || 'Curso Gratuito';
-    const provider = course.provider || 'Instituição Oficial';
+    const provider = course.provider || 'Instituição Ofertante';
     const workload = Number(course.workloadHours) || 20;
     const level = course.level || 'Iniciante';
     const category = course.category || 'geral';
-    const hasFreeCert = course.hasFreeCertificate !== false;
-    const certNote = course.certificateNote || (hasFreeCert ? 'Certificado 100% Gratuito Oficial' : 'Aulas Gratuitas • Certificado Opcional');
+    const certStatus = resolveCertStatus(course);
+    const hasFreeCert = certStatus === 'free';
+    const certNote = course.certificateNote || (
+      certStatus === 'free'
+        ? 'Certificado gratuito incluso'
+        : certStatus === 'paid_optional'
+          ? 'Aulas gratuitas • Certificado opcional pago na plataforma'
+          : 'Sem certificado (modo ouvinte gratuito)'
+    );
     const url = course.url || 'https://vocepodetudo.com';
 
-    // 1. Verificar se existe curadoria específica por ID
-    let specificData = SPECIFIC_COURSE_SYLLABUS[courseId];
-
-    // 2. Se não encontrar por ID, verificar se encaixa em algum template temático
-    if (!specificData) {
-      const searchHaystack = normalizeText(`${title} ${course.description || ''} ${(course.tags || []).join(' ')} ${category}`);
-      for (const [key, tpl] of Object.entries(THEMATIC_TEMPLATES)) {
-        const matches = tpl.match.some(keyword => searchHaystack.includes(normalizeText(keyword)));
-        if (matches) {
-          specificData = tpl;
-          break;
-        }
-      }
-    }
-
-    // 3. Montar Ementa e Módulos
-    const syllabus = specificData && specificData.syllabus ? specificData.syllabus : generateDynamicSyllabus(course);
-    const learningOutcomes = specificData && specificData.learningOutcomes ? specificData.learningOutcomes : generateDynamicOutcomes(course);
+    // 1. Apenas ementa específica conferida por ID (nunca inventar ementa de modelo genérico)
+    const specificData = SPECIFIC_COURSE_SYLLABUS[courseId] || null;
+    const hasVerifiedSyllabus = Boolean(specificData && Array.isArray(specificData.syllabus) && specificData.syllabus.length > 0);
+    const syllabus = hasVerifiedSyllabus ? specificData.syllabus : [];
+    const learningOutcomes = specificData && specificData.learningOutcomes ? specificData.learningOutcomes : [];
     const passingScore = specificData && specificData.passingScorePercent ? specificData.passingScorePercent : getPassingScoreForCourse(course);
 
     // 4. Pré-requisitos & Público-Alvo
@@ -874,26 +884,43 @@
         'Questionários práticos de autoavaliação ao longo dos módulos',
         'Estudos de casos e exemplos práticos voltados ao mercado'
       ],
-      assessment: 'Avaliação final online com questões objetivas de múltipla escolha sobre o conteúdo estudado.',
-      passingScorePercent: passingScore,
-      passingScoreDescription: `Aproveitamento mínimo de ${passingScore}% para aprovação e liberação imediata do certificado.`,
-      attempts: 'Múltiplas tentativas permitidas com correção imediata para reforço e fixação do aprendizado.'
+      assessment: certStatus === 'none'
+        ? 'Curso em modo ouvinte livre, sem avaliação obrigatória para certificação.'
+        : 'Avaliação online conforme critérios da instituição ofertante.',
+      passingScorePercent: certStatus === 'none' ? '' : passingScore,
+      passingScoreDescription: certStatus === 'free'
+        ? `Aproveitamento mínimo de ${passingScore}% para aprovação e emissão do certificado na plataforma ofertante.`
+        : certStatus === 'paid_optional'
+          ? 'Aulas gratuitas em modo ouvinte; avaliação e emissão de certificado são opcionais e pagas na plataforma.'
+          : 'Estudo livre sem avaliação obrigatória ou emissão de certificado.',
+      attempts: 'Consulte as regras de avaliação diretamente na plataforma ofertante.'
     };
 
-    // 6. Certificação Gratuita
+    // 6. Certificação
     const certification = {
+      status: certStatus,
       isFree: hasFreeCert,
-      title: hasFreeCert ? 'Certificado Digital Oficial em PDF' : 'Atestado de Participação / Certificado Opcional',
+      title: certStatus === 'free'
+        ? 'Certificado Gratuito de Conclusão'
+        : certStatus === 'paid_optional'
+          ? 'Certificado Opcional Pago na Plataforma'
+          : 'Sem Certificado (Modo Ouvinte)',
       issuer: provider,
       hours: workload,
-      howToIssue: hasFreeCert
-        ? `Após concluir os módulos e atingir nota igual ou superior a ${passingScore}%, o certificado em PDF é gerado e disponibilizado para download imediato na própria plataforma oficial do curso.`
-        : 'As aulas são de livre acesso gratuito em modo ouvinte. A certificação pode exigir taxa opcional de verificação na plataforma de origem.',
-      authenticityCode: 'Contém código de autenticação eletrônica (hash verificador) e/ou QR Code público no verso para conferência instantânea de validade por empresas e faculdades.',
-      legalValidity: isMec
-        ? 'Emitido pelo Ministério da Educação (MEC) / Rede Federal de Educação Profissional, Científica e Tecnológica, respaldado pela Lei de Diretrizes e Bases da Educação Nacional (Lei nº 9.394/96).'
-        : `Emitido oficialmente por ${provider}, respaldado pela legislação brasileira de Cursos Livres de Capacitação e Aperfeiçoamento Profissional (Lei nº 9.394/96 e Decreto nº 5.154/04).`,
-      complementaryHours: 'Totalmente válido como Atividades Curriculares Complementares (ACC / Horas Complementares) em faculdades, universidades e cursos técnicos em todo o Brasil, além de prova de títulos em concursos públicos (conforme as regras de cada edital).'
+      howToIssue: certStatus === 'free'
+        ? `Após concluir os módulos e atingir os critérios de aprovação em ${provider}, o certificado é emitido diretamente pela plataforma da instituição sem custo.`
+        : certStatus === 'paid_optional'
+          ? `As aulas são gratuitas em modo ouvinte. Caso deseje certificado, a emissão é opcional e sujeita a taxa cobrada por ${provider}.`
+          : `Este curso é oferecido em modo ouvinte gratuito apenas para estudo, sem emissão de certificado.`,
+      authenticityCode: certStatus === 'free'
+        ? 'Verifique na plataforma emissora os recursos de código de validação disponíveis para o certificado.'
+        : '',
+      legalValidity: certStatus === 'none'
+        ? 'Modalidade de estudo livre sem certificação.'
+        : `Curso livre ofertado por ${provider} (Lei nº 9.394/96 e Decreto nº 5.154/04).`,
+      complementaryHours: certStatus === 'free'
+        ? 'Pode ser aceito como horas complementares; confirme previamente os critérios com a sua instituição de ensino.'
+        : 'Confirme com a plataforma ofertante e com sua instituição de ensino antes de contar para horas complementares.'
     };
 
     // 7. Como destacar no Currículo
@@ -907,7 +934,9 @@
       categoryName: course.categoryName || category,
       workloadHours: workload,
       level: level,
+      certificateStatus: certStatus,
       hasFreeCertificate: hasFreeCert,
+      hasVerifiedSyllabus: hasVerifiedSyllabus,
       certificateNote: certNote,
       url: url,
       totalModules: syllabus.length,
@@ -928,15 +957,28 @@
     const details = getCourseExpandedDetails(course);
     if (!details) return '';
 
+    const hasSyllabus = Array.isArray(details.syllabus) && details.syllabus.length > 0;
+    const certStatus = details.certificateStatus || (details.hasFreeCertificate ? 'free' : 'none');
+    const certShortLabel = certStatus === 'free'
+      ? 'Gratuito incluso'
+      : certStatus === 'paid_optional'
+        ? 'Pago / opcional'
+        : 'Sem certificado';
+    const evalShortLabel = certStatus === 'none'
+      ? 'Modo ouvinte livre'
+      : `Nota mín. ${escapeHtml(details.methodology?.passingScore || '60%')}`;
+
     // Módulos resumidos e diretos (máximo 4 tópicos em lista enxuta)
-    const modulesCompactHtml = (details.syllabus || []).slice(0, 4).map(m => `
-      <li class="flex items-center gap-1.5 py-0.5 text-[11px] text-slate-700 leading-tight">
-        <span class="w-3.5 h-3.5 rounded-full bg-emerald-100 text-[#00702a] text-[9px] font-black flex items-center justify-center flex-shrink-0">
-          ${m.number}
-        </span>
-        <span class="truncate font-medium">${escapeHtml(m.title)}</span>
-      </li>
-    `).join('');
+    const modulesCompactHtml = hasSyllabus
+      ? details.syllabus.slice(0, 4).map(m => `
+        <li class="flex items-center gap-1.5 py-0.5 text-[11px] text-slate-700 leading-tight">
+          <span class="w-3.5 h-3.5 rounded-full bg-emerald-100 text-[#00702a] text-[9px] font-black flex items-center justify-center flex-shrink-0">
+            ${m.number}
+          </span>
+          <span class="truncate font-medium">${escapeHtml(m.title)}</span>
+        </li>
+      `).join('')
+      : `<li class="py-1 text-[11px] text-slate-600 leading-snug">Ementa completa disponível no site da instituição: <a href="${escapeHtml(details.url)}" target="_blank" rel="noopener noreferrer" class="font-bold text-[#002776] underline">${escapeHtml(details.provider)}</a></li>`;
 
     // Tags ATS compactas (máximo 3)
     const atsTagsCompact = (details.resumeTips?.atsKeywords || []).slice(0, 3).map(kw => `
@@ -952,10 +994,10 @@
         <div class="p-2 rounded-xl bg-slate-50 border border-slate-200/90">
           <div class="flex items-center justify-between mb-1">
             <span class="text-[11px] font-bold text-slate-900 flex items-center gap-1">
-              <span>📖</span> Conteúdo (${details.totalModules} Módulos)
+              <span>📖</span> ${hasSyllabus ? `Conteúdo (${details.totalModules} Módulos)` : 'Ementa do Curso'}
             </span>
             <span class="text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">
-              ${details.workloadHours}h oficiais
+              ${details.workloadHours}h estimadas
             </span>
           </div>
           <ul class="space-y-0.5">
@@ -970,7 +1012,7 @@
             <i data-lucide="file-badge" class="w-3.5 h-3.5 text-emerald-600 flex-shrink-0"></i>
             <div class="min-w-0">
               <span class="block text-[9.5px] font-bold text-emerald-900 uppercase tracking-wide leading-none">Certificado</span>
-              <span class="text-[10.5px] font-semibold text-slate-700 truncate block">100% Grátis (PDF)</span>
+              <span class="text-[10.5px] font-semibold text-slate-700 truncate block">${certShortLabel}</span>
             </div>
           </div>
 
@@ -979,7 +1021,7 @@
             <i data-lucide="clipboard-check" class="w-3.5 h-3.5 text-amber-600 flex-shrink-0"></i>
             <div class="min-w-0">
               <span class="block text-[9.5px] font-bold text-amber-900 uppercase tracking-wide leading-none">Avaliação</span>
-              <span class="text-[10.5px] font-semibold text-slate-700 truncate block">Nota mín. ${escapeHtml(details.methodology?.passingScore || '60%')}</span>
+              <span class="text-[10.5px] font-semibold text-slate-700 truncate block">${evalShortLabel}</span>
             </div>
           </div>
 

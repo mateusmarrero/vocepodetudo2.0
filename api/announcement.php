@@ -10,21 +10,8 @@ header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
 header('X-Frame-Options: DENY');
 
-$origin = $_SERVER['HTTP_ORIGIN'] ?? '';
-$allowedOrigins = ['https://vocepodetudo.com', 'https://www.vocepodetudo.com', 'http://localhost:3000', 'http://localhost:3333', 'http://localhost:3456'];
-if (in_array($origin, $allowedOrigins, true)) {
-    header("Access-Control-Allow-Origin: $origin");
-} else {
-    header("Access-Control-Allow-Origin: https://vocepodetudo.com");
-}
-header('Access-Control-Allow-Methods: GET, POST, OPTIONS');
-header('Access-Control-Allow-Headers: Content-Type, Authorization, X-Requested-With');
-header('Access-Control-Allow-Credentials: true');
-
-if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
-    http_response_code(200);
-    exit;
-}
+require_once __DIR__ . '/config.php';
+vptApplyCors();
 
 $cacheFile = __DIR__ . '/cache_announcement.json';
 
@@ -64,9 +51,8 @@ if ($method === 'GET') {
 }
 
 if ($method === 'POST') {
-    // Autenticação Obrigatória de Administrador Pleno (Mutações requerem admin)
-    require_once __DIR__ . '/config.php';
-    $auth = requireAdmin(false);
+    // Autenticação Obrigatória com Permissão no módulo Avisos
+    $auth = requireAdminPermission('announcement', 'create_edit');
 
     $raw = file_get_contents('php://input');
     $payload = json_decode($raw, true);
@@ -82,6 +68,10 @@ if ($method === 'POST') {
     $type = isset($payload['type']) && in_array($payload['type'], ['info', 'warning', 'danger'], true) ? $payload['type'] : $current['type'];
     $link = isset($payload['link']) ? trim((string) $payload['link']) : $current['link'];
     $linkText = isset($payload['linkText']) ? trim((string) $payload['linkText']) : $current['linkText'];
+
+    if ($link !== '' && !preg_match('#^https?://#i', $link) && !str_starts_with($link, '/')) {
+        jsonResponse(['success' => false, 'error' => 'Link inválido no aviso: utilize https://, http:// ou caminho relativo iniciado por /.'], 400);
+    }
 
     $updated = [
         'active' => $active,

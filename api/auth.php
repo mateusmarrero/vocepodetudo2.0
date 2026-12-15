@@ -55,6 +55,70 @@ function generateBase32Secret($length = 16) {
     return $secret;
 }
 
+/**
+ * Obtém o IP real da conexão direta sem confiar em headers forjáveis pelo cliente.
+ */
+function getClientIp() {
+    return function_exists('vptGetClientIp') ? vptGetClientIp() : ($_SERVER['REMOTE_ADDR'] ?? '127.0.0.1');
+}
+
+function getRateLimitFile($ip) {
+    return rtrim(sys_get_temp_dir(), '/\\') . DIRECTORY_SEPARATOR . 'vpt_auth_rl_' . hash('sha256', $ip) . '.json';
+}
+
+/**
+ * Verifica se o IP está bloqueado por excesso de tentativas falhas.
+ */
+function checkAuthRateLimit($ip, $maxAttempts = 8, $windowSeconds = 900) {
+    $file = getRateLimitFile($ip);
+    if (!is_file($file)) return;
+    $raw = @file_get_contents($file);
+    $data = $raw ? json_decode($raw, true) : null;
+    if (!is_array($data)) return;
+
+    $now = time();
+    $attempts = array_values(array_filter($data['attempts'] ?? [], function ($ts) use ($now, $windowSeconds) {
+        return is_int($ts) && ($now - $ts) < $windowSeconds;
+    }));
+
+    if (count($attempts) >= $maxAttempts) {
+        $oldest = min($attempts);
+        $retryAfter = max(1, $windowSeconds - ($now - $oldest));
+        if (function_exists('vptRecordAuditLog')) {
+            vptRecordAuditLog('rate_limit', 'admin_auth_rate_limited', ['key_hash' => substr(hash('sha256', (string)$ip), 0, 12), 'retry_after' => $retryAfter]);
+        }
+        header('Retry-After: ' . $retryAfter);
+        jsonResponse([
+            'error' => true,
+            'message' => 'Muitas tentativas de login. Aguarde alguns minutos e tente novamente.'
+        ], 429);
+    }
+}
+
+function recordAuthFailure($ip, $windowSeconds = 900) {
+    $file = getRateLimitFile($ip);
+    $now = time();
+    $attempts = [];
+    if (is_file($file)) {
+        $raw = @file_get_contents($file);
+        $data = $raw ? json_decode($raw, true) : null;
+        if (is_array($data['attempts'] ?? null)) {
+            $attempts = array_values(array_filter($data['attempts'], function ($ts) use ($now, $windowSeconds) {
+                return is_int($ts) && ($now - $ts) < $windowSeconds;
+            }));
+        }
+    }
+    $attempts[] = $now;
+    @file_put_contents($file, json_encode(['attempts' => $attempts]), LOCK_EX);
+}
+
+function clearAuthRateLimit($ip) {
+    $file = getRateLimitFile($ip);
+    if (is_file($file)) {
+        @unlink($file);
+    }
+}
+
 $action = $_GET['action'] ?? 'login';
 $method = $_SERVER['REQUEST_METHOD'];
 
@@ -73,6 +137,9 @@ switch ($action) {
 
         $username = trim($inputData['username'] ?? '');
         $password = trim($inputData['password'] ?? '');
+        $clientIp = getClientIp();
+
+        checkAuthRateLimit($clientIp);
 
         if (empty($password)) {
             jsonResponse(['error' => true, 'message' => 'Informe a senha de acesso.'], 400);
@@ -81,29 +148,25 @@ switch ($action) {
         if (empty($username)) {
             $username = 'admin';
         }
+        $rateKey = $clientIp . '|' . strtolower($username);
+        checkAuthRateLimit($rateKey);
 
         $pdo = function_exists('tryGetDBConnection') ? tryGetDBConnection() : null;
         if (!$pdo) {
             jsonResponse(['error' => true, 'message' => 'Serviço temporariamente indisponível. Tente novamente mais tarde.'], 503);
         }
 
-        // Migração suave e garantia das colunas de role e 2FA TOTP
-        try {
-            $pdo->exec("ALTER TABLE admin_users ADD COLUMN IF NOT EXISTS `role` VARCHAR(20) NOT NULL DEFAULT 'admin'");
-            $pdo->exec("ALTER TABLE admin_users ADD COLUMN IF NOT EXISTS `totp_secret` VARCHAR(64) NULL");
-            $pdo->exec("ALTER TABLE admin_users ADD COLUMN IF NOT EXISTS `totp_enabled` TINYINT(1) NOT NULL DEFAULT 0");
-        } catch (Throwable $e) {}
+        // Migração suave e garantia das colunas de governança, permissões e 2FA TOTP
+        ensureAdminUsersSchema($pdo);
 
-        // Segurança P0: Bloco de auto-criação de usuário visualizador com credencial estática removido do código.
-
-        // Buscar usuário estritamente na base de dados (incluindo dados de 2FA)
-        $stmt = $pdo->prepare("SELECT id, username, password_hash, role, totp_secret, totp_enabled FROM admin_users WHERE username = ? LIMIT 1");
+        // Buscar usuário estritamente na base de dados (incluindo status, expiração, permissões e 2FA)
+        $stmt = $pdo->prepare("SELECT id, username, full_name, email, password_hash, role, permissions, is_active, expires_at, must_change_password, token_version, totp_secret, totp_enabled FROM admin_users WHERE username = ? LIMIT 1");
         $stmt->execute([$username]);
         $user = $stmt->fetch();
 
         // Se o usuário informado for 'administrador', mapear para a conta 'admin'
         if (!$user && ($username === 'administrador')) {
-            $stmt = $pdo->prepare("SELECT id, username, password_hash, role, totp_secret, totp_enabled FROM admin_users WHERE username = 'admin' LIMIT 1");
+            $stmt = $pdo->prepare("SELECT id, username, full_name, email, password_hash, role, permissions, is_active, expires_at, must_change_password, token_version, totp_secret, totp_enabled FROM admin_users WHERE username = 'admin' LIMIT 1");
             $stmt->execute();
             $user = $stmt->fetch();
         }
@@ -111,12 +174,34 @@ switch ($action) {
         $isValid = false;
         if ($user && !empty($user['password_hash'])) {
             $isValid = password_verify($password, $user['password_hash']);
+        } else {
+            // Verificação simulada em tempo constante para mitigar enumeração de usuários por timing
+            password_verify($password, '$2y$10$usesomesillystringfore7hnbRJHxXVLeakoG8K30oukPsA.ztMG');
         }
 
         if (!$isValid) {
             // Delay intencional para mitigar timing attacks e ataques de força bruta
+            recordAuthFailure($clientIp);
+            recordAuthFailure($rateKey);
+            if (function_exists('vptRecordAuditLog')) {
+                vptRecordAuditLog($username ?: 'anonymous', 'admin_login_failed', ['reason' => 'invalid_credentials']);
+            }
             usleep(250000); // 250ms
             jsonResponse(['error' => true, 'message' => 'Usuário ou senha incorretos.'], 401);
+        }
+
+        // Bloqueio por conta suspensa ou expirada
+        if (empty($user['is_active'])) {
+            if (function_exists('vptRecordAuditLog')) {
+                vptRecordAuditLog($user['username'] ?? $username, 'admin_login_failed', ['reason' => 'account_suspended']);
+            }
+            jsonResponse(['error' => true, 'message' => 'Sua conta está suspensa. Entre em contato com o Super Administrador.'], 403);
+        }
+        if (!empty($user['expires_at']) && strtotime((string)$user['expires_at']) <= time()) {
+            if (function_exists('vptRecordAuditLog')) {
+                vptRecordAuditLog($user['username'] ?? $username, 'admin_login_failed', ['reason' => 'account_expired']);
+            }
+            jsonResponse(['error' => true, 'message' => 'O acesso temporário desta conta expirou. Entre em contato com o Super Administrador.'], 403);
         }
 
         // Validação Estrita de 2FA (TOTP) se estiver ativado para a conta
@@ -130,35 +215,67 @@ switch ($action) {
                     'message' => 'Código de verificação em duas etapas (2FA) necessário.'
                 ], 200);
             }
-            if (!verifyTotp($user['totp_secret'], $totpCode)) {
+            $plainTotpSecret = function_exists('vptDecryptSecret')
+                ? vptDecryptSecret((string)$user['totp_secret'])
+                : (string)$user['totp_secret'];
+            if (!verifyTotp($plainTotpSecret, $totpCode)) {
+                recordAuthFailure($clientIp);
+                recordAuthFailure($rateKey);
+                if (function_exists('vptRecordAuditLog')) {
+                    vptRecordAuditLog($user['username'] ?? $username, 'admin_login_failed', ['reason' => 'invalid_2fa']);
+                }
                 usleep(250000);
                 jsonResponse(['error' => true, 'message' => 'Código 2FA incorreto ou expirado.'], 401);
             }
         }
 
+        clearAuthRateLimit($clientIp);
+        clearAuthRateLimit($rateKey);
+
         $userId = (int)$user['id'];
         $finalUsername = $user['username'];
-        $userRole = !empty($user['role']) ? $user['role'] : 'admin';
+        $userRole = !empty($user['role']) ? $user['role'] : 'viewer';
+        $tokenVersion = max(1, (int)($user['token_version'] ?? 1));
+        $permissions = resolveUserPermissions($user);
 
-        // Se a senha foi verificada com sucesso via BCRYPT, gera token JWT assinado criptograficamente com a role
-        $token = generateToken($userId, $finalUsername, $userRole);
+        try {
+            $updLogin = $pdo->prepare("UPDATE admin_users SET last_login_at = NOW(), last_login_ip = ? WHERE id = ?");
+            $updLogin->execute([$clientIp, $userId]);
+        } catch (Throwable $e) {}
+        if (function_exists('vptRecordAuditLog')) {
+            vptRecordAuditLog($finalUsername, 'admin_login_success', ['role' => $userRole]);
+        }
+
+        // Se a senha foi verificada com sucesso via BCRYPT, gera token JWT assinado criptograficamente com role e token_version
+        $token = generateToken($userId, $finalUsername, $userRole, $tokenVersion);
+        if (function_exists('vptSetAuthCookies')) {
+            vptSetAuthCookies('vpt_auth_token', $token, 43200);
+        }
 
         jsonResponse([
             'success' => true,
             'message' => 'Login realizado com sucesso.',
             'token' => $token,
+            'user_id' => $userId,
             'username' => $finalUsername,
-            'role' => $userRole
+            'full_name' => $user['full_name'] ?: $finalUsername,
+            'role' => $userRole,
+            'permissions' => $permissions,
+            'must_change_password' => !empty($user['must_change_password'])
         ]);
         break;
 
     case 'verify':
-        $userData = requireAdmin(true); // Permite admin e viewer verificarem sessão
+        $userData = requireAdmin(true); // Valida sessão em tempo real no banco
         jsonResponse([
             'success' => true,
             'valid' => true,
+            'user_id' => (int)($userData['uid'] ?? 0),
             'username' => $userData['user'],
-            'role' => $userData['role'] ?? 'admin'
+            'full_name' => $userData['full_name'] ?? $userData['user'],
+            'role' => $userData['role'] ?? 'admin',
+            'permissions' => $userData['permissions'] ?? [],
+            'must_change_password' => !empty($userData['must_change_password'])
         ]);
         break;
 
@@ -175,7 +292,7 @@ switch ($action) {
         break;
 
     case 'setup_2fa':
-        $userData = requireAdmin(false); // Apenas admin pleno pode configurar 2FA
+        $userData = requireAdmin(true); // Qualquer usuário administrativo ativo pode configurar seu próprio 2FA
         $secret = generateBase32Secret(16);
         $otpauthUrl = "otpauth://totp/VocePodeTudo:" . urlencode($userData['user']) . "?secret={$secret}&issuer=VocePodeTudo";
         jsonResponse([
@@ -189,7 +306,7 @@ switch ($action) {
         if ($method !== 'POST') {
             jsonResponse(['error' => true, 'message' => 'Método não permitido.'], 405);
         }
-        $userData = requireAdmin(false);
+        $userData = requireAdmin(true);
         $secret = trim($inputData['secret'] ?? '');
         $code = trim($inputData['code'] ?? '');
         if (empty($secret) || empty($code)) {
@@ -199,8 +316,12 @@ switch ($action) {
             jsonResponse(['error' => true, 'message' => 'Código 2FA incorreto. Verifique o horário do seu celular.'], 400);
         }
         $pdo = getDBConnection();
+        $storedSecret = function_exists('vptEncryptSecret') ? vptEncryptSecret($secret) : $secret;
         $stmt = $pdo->prepare("UPDATE admin_users SET totp_secret = ?, totp_enabled = 1 WHERE id = ?");
-        $stmt->execute([$secret, $userData['uid']]);
+        $stmt->execute([$storedSecret, $userData['uid']]);
+        if (function_exists('vptRecordAuditLog')) {
+            vptRecordAuditLog($userData['user'] ?? 'admin', 'admin_2fa_enabled', ['uid' => (int)$userData['uid']]);
+        }
         jsonResponse(['success' => true, 'message' => 'Autenticação em duas etapas ativada com sucesso!']);
         break;
 
@@ -208,17 +329,25 @@ switch ($action) {
         if ($method !== 'POST') {
             jsonResponse(['error' => true, 'message' => 'Método não permitido.'], 405);
         }
-        $userData = requireAdmin(false);
+        $userData = requireAdmin(true);
+        $clientIp = getClientIp();
+        checkAuthRateLimit($clientIp . '|disable_2fa|' . ($userData['uid'] ?? 0), 5, 900);
         $password = trim($inputData['password'] ?? '');
         $pdo = getDBConnection();
         $stmt = $pdo->prepare("SELECT password_hash FROM admin_users WHERE id = ? LIMIT 1");
         $stmt->execute([$userData['uid']]);
         $u = $stmt->fetch();
         if (!$u || !password_verify($password, $u['password_hash'])) {
+            recordAuthFailure($clientIp . '|disable_2fa|' . ($userData['uid'] ?? 0));
+            usleep(250000);
             jsonResponse(['error' => true, 'message' => 'Senha incorreta para desativar 2FA.'], 401);
         }
+        clearAuthRateLimit($clientIp . '|disable_2fa|' . ($userData['uid'] ?? 0));
         $stmt = $pdo->prepare("UPDATE admin_users SET totp_secret = NULL, totp_enabled = 0 WHERE id = ?");
         $stmt->execute([$userData['uid']]);
+        if (function_exists('vptRecordAuditLog')) {
+            vptRecordAuditLog($userData['user'] ?? 'admin', 'admin_2fa_disabled', ['uid' => (int)$userData['uid']]);
+        }
         jsonResponse(['success' => true, 'message' => 'Autenticação em duas etapas desativada com sucesso.']);
         break;
 
@@ -226,12 +355,14 @@ switch ($action) {
         if ($method !== 'POST') {
             jsonResponse(['error' => true, 'message' => 'Método não permitido. Utilize POST.'], 405);
         }
-        $userData = requireAdmin(false); // Apenas admin pleno pode alterar senha
+        $userData = requireAdmin(true); // Qualquer usuário ativo pode alterar a própria senha
+        $clientIp = getClientIp();
+        checkAuthRateLimit($clientIp . '|chg_pwd|' . ($userData['uid'] ?? 0), 5, 900);
         $currentPassword = trim($inputData['current_password'] ?? '');
         $newPassword = trim($inputData['new_password'] ?? '');
 
-        if (strlen($newPassword) < 6) {
-            jsonResponse(['error' => true, 'message' => 'A nova senha deve ter no mínimo 6 caracteres.'], 400);
+        if (strlen($newPassword) < 8) {
+            jsonResponse(['error' => true, 'message' => 'A nova senha deve ter no mínimo 8 caracteres.'], 400);
         }
 
         $pdo = getDBConnection();
@@ -240,18 +371,40 @@ switch ($action) {
         $user = $stmt->fetch();
 
         if (!$user || !password_verify($currentPassword, $user['password_hash'])) {
+            recordAuthFailure($clientIp . '|chg_pwd|' . ($userData['uid'] ?? 0));
+            usleep(250000);
             jsonResponse(['error' => true, 'message' => 'A senha atual informada está incorreta.'], 401);
         }
+        clearAuthRateLimit($clientIp . '|chg_pwd|' . ($userData['uid'] ?? 0));
 
-        // Criptografar nova senha com BCRYPT
+        // Criptografar nova senha com BCRYPT, limpar flag de troca obrigatória e revogar sessões antigas via token_version
         $newHash = password_hash($newPassword, PASSWORD_BCRYPT);
-        $updateStmt = $pdo->prepare("UPDATE admin_users SET password_hash = ? WHERE id = ?");
+        $updateStmt = $pdo->prepare("UPDATE admin_users SET password_hash = ?, must_change_password = 0, token_version = COALESCE(token_version, 1) + 1 WHERE id = ?");
         $updateStmt->execute([$newHash, $userData['uid']]);
+        $tvStmt = $pdo->prepare("SELECT token_version, role, username FROM admin_users WHERE id = ? LIMIT 1");
+        $tvStmt->execute([$userData['uid']]);
+        $updatedUser = $tvStmt->fetch() ?: [];
+        $newTokenVersion = max(1, (int)($updatedUser['token_version'] ?? 1));
+        $newToken = generateToken((int)$userData['uid'], $updatedUser['username'] ?? ($userData['user'] ?? 'admin'), $updatedUser['role'] ?? ($userData['role'] ?? 'viewer'), $newTokenVersion);
+        if (function_exists('vptSetAuthCookies')) {
+            vptSetAuthCookies('vpt_auth_token', $newToken, 43200);
+        }
+        if (function_exists('vptRecordAuditLog')) {
+            vptRecordAuditLog($userData['user'] ?? 'admin', 'admin_password_changed', ['uid' => (int)$userData['uid']]);
+        }
 
         jsonResponse([
             'success' => true,
-            'message' => 'Senha alterada com sucesso no banco de dados!'
+            'message' => 'Senha alterada com sucesso no banco de dados! Sessões anteriores foram encerradas.',
+            'token' => $newToken
         ]);
+        break;
+
+    case 'logout':
+        if (function_exists('vptClearAuthCookies')) {
+            vptClearAuthCookies('vpt_auth_token');
+        }
+        jsonResponse(['success' => true, 'message' => 'Sessão encerrada com segurança.']);
         break;
 
     default:

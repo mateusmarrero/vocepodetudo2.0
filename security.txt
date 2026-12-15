@@ -2,5 +2,5 @@ Contact: mailto:contato@vocepodetudo.com
 Expires: 2027-10-26T23:00:00.000Z
 Preferred-Languages: pt-BR, en
 Canonical: https://vocepodetudo.com/.well-known/security.txt
-Policy: https://vocepodetudo.com/termos.html
+Policy: https://vocepodetudo.com/politica-privacidade
 Acknowledgments: https://vocepodetudo.com/

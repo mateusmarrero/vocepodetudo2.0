@@ -57,8 +57,8 @@ const options = {
   signing: {
     file: keystoreBase64,
     alias: "vocepodetudo",
-    keyPassword: "0RkiUY7bTLBf",
-    storePassword: "0RkiUY7bTLBf"
+    keyPassword: process.env.VPT_KEYSTORE_PASSWORD || (() => { throw new Error('Defina VPT_KEYSTORE_PASSWORD no ambiente.'); })(),
+    storePassword: process.env.VPT_KEYSTORE_PASSWORD || (() => { throw new Error('Defina VPT_KEYSTORE_PASSWORD no ambiente.'); })()
   },
   splashScreenFadeOutDuration: 300,
   startUrl: "/",

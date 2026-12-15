@@ -10,23 +10,8 @@ header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
 header('X-Frame-Options: SAMEORIGIN');
 
-$origin = $_SERVER['HTTP_ORIGIN'] ?? '';
-$allowedOrigins = ['https://vocepodetudo.com', 'https://www.vocepodetudo.com', 'http://localhost:3000', 'http://localhost:3333', 'http://localhost:3456'];
-if (in_array($origin, $allowedOrigins, true)) {
-    header("Access-Control-Allow-Origin: $origin");
-} else {
-    header("Access-Control-Allow-Origin: *");
-}
-header('Access-Control-Allow-Methods: GET, POST, DELETE, OPTIONS');
-header('Access-Control-Allow-Headers: Content-Type, Authorization, X-Requested-With');
-header('Access-Control-Allow-Credentials: true');
-
-if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
-    http_response_code(200);
-    exit;
-}
-
 require_once __DIR__ . '/config.php';
+vptApplyCors();
 
 $cacheSubscriptions = __DIR__ . '/cache_push_subscriptions.json';
 $cacheNotifications = __DIR__ . '/cache_push_notifications.json';
@@ -76,10 +61,49 @@ $action = $_GET['action'] ?? '';
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 
 // -----------------------------------------------------------------------------
+// POST: Cancelar Inscrição de Notificação Push (Opt-out LGPD)
+// -----------------------------------------------------------------------------
+if ($method === 'POST' && $action === 'unsubscribe') {
+    vptEnforceRateLimit('push_unsub', vptGetClientIp(), 15, 600);
+    $rawInput = file_get_contents('php://input');
+    $data = json_decode($rawInput, true);
+    $endpoint = trim((string)($data['endpoint'] ?? ''));
+    $endpointHash = trim((string)($data['endpoint_hash'] ?? ($endpoint !== '' ? hash('sha256', $endpoint) : '')));
+
+    if ($endpointHash === '' || !preg_match('/^[a-f0-9]{64}$/i', $endpointHash)) {
+        http_response_code(400);
+        echo json_encode(['success' => false, 'error' => 'Endpoint ou hash de push inválido.']);
+        exit;
+    }
+
+    $pdo = function_exists('tryGetDBConnection') ? tryGetDBConnection() : null;
+    if ($pdo instanceof PDO) {
+        try {
+            $stmt = $pdo->prepare("DELETE FROM `push_subscriptions` WHERE `endpoint_hash` = ?");
+            $stmt->execute([$endpointHash]);
+        } catch (\Throwable $t) {}
+    }
+
+    $subs = loadJsonArray($cacheSubscriptions);
+    $subs = array_values(array_filter($subs, fn($s) => ($s['endpoint_hash'] ?? '') !== $endpointHash));
+    saveJsonArray($cacheSubscriptions, $subs);
+
+    echo json_encode(['success' => true, 'message' => 'Notificações Push desativadas com sucesso.']);
+    exit;
+}
+
+// -----------------------------------------------------------------------------
 // POST: Registrar Inscrição de Notificação (do Navegador do Usuário)
 // -----------------------------------------------------------------------------
 if ($method === 'POST' && $action === 'subscribe') {
+    vptEnforceRateLimit('push_sub', vptGetClientIp(), 15, 600);
+
     $rawInput = file_get_contents('php://input');
+    if (strlen($rawInput) > 16384) {
+        http_response_code(413);
+        echo json_encode(['success' => false, 'error' => 'Payload de inscrição excede o limite permitido.']);
+        exit;
+    }
     $data = json_decode($rawInput, true);
 
     if (!is_array($data) || empty($data['endpoint'])) {
@@ -89,13 +113,18 @@ if ($method === 'POST' && $action === 'subscribe') {
     }
 
     $endpoint = trim((string) $data['endpoint']);
+    if (!preg_match('#^https://#i', $endpoint) || !filter_var($endpoint, FILTER_VALIDATE_URL)) {
+        http_response_code(400);
+        echo json_encode(['success' => false, 'error' => 'Endpoint de push inválido: exige HTTPS.']);
+        exit;
+    }
     $endpointHash = hash('sha256', $endpoint);
-    $p256dh = $data['keys']['p256dh'] ?? '';
-    $auth = $data['keys']['auth'] ?? '';
-    $ua = $_SERVER['HTTP_USER_AGENT'] ?? '';
-    $ip = $_SERVER['REMOTE_ADDR'] ?? '';
+    $p256dh = substr((string)($data['keys']['p256dh'] ?? ''), 0, 512);
+    $auth = substr((string)($data['keys']['auth'] ?? ''), 0, 256);
+    $ua = substr((string)($_SERVER['HTTP_USER_AGENT'] ?? ''), 0, 255);
+    $ip = vptGetClientIp();
 
-    $pdo = getDbConnection();
+    $pdo = function_exists('tryGetDBConnection') ? tryGetDBConnection() : null;
     if ($pdo instanceof PDO) {
         try {
             ensurePushTables($pdo);
@@ -152,24 +181,19 @@ if ($method === 'POST' && $action === 'subscribe') {
 // POST: Enviar Notificação Push (Acesso Administrativo)
 // -----------------------------------------------------------------------------
 if ($method === 'POST' && $action === 'send') {
-    $authHeader = $_SERVER['HTTP_AUTHORIZATION'] ?? '';
-    $token = '';
-    if (preg_match('/Bearer\s+(.*)$/i', $authHeader, $matches)) {
-        $token = trim($matches[1]);
-    }
-    $user = verifyJwtToken($token);
-    if (!$user || ($user['role'] ?? '') !== 'admin') {
-        http_response_code(403);
-        echo json_encode(['success' => false, 'error' => 'Acesso negado. Apenas administradores podem disparar notificações.']);
-        exit;
-    }
+    $auth = requireAdminPermission('push', 'create_edit');
 
     $rawInput = file_get_contents('php://input');
     $data = json_decode($rawInput, true);
 
-    $title = trim($data['title'] ?? 'Nova Oportunidade no Você Pode Tudo');
-    $body = trim($data['body'] ?? 'Novos cursos gratuitos e vagas acabaram de ser adicionados!');
-    $url = trim($data['url'] ?? 'https://vocepodetudo.com');
+    $title = trim((string)($data['title'] ?? 'Nova Oportunidade no Você Pode Tudo'));
+    $body = trim((string)($data['body'] ?? 'Novos cursos gratuitos e vagas acabaram de ser adicionados!'));
+    $url = trim((string)($data['url'] ?? 'https://vocepodetudo.com'));
+    if (!preg_match('#^https?://#i', $url) && !str_starts_with($url, '/')) {
+        http_response_code(400);
+        echo json_encode(['success' => false, 'error' => 'URL de destino da notificação inválida.']);
+        exit;
+    }
 
     // Registrar no histórico de notificações
     $history = loadJsonArray($cacheNotifications);
@@ -188,7 +212,7 @@ if ($method === 'POST' && $action === 'send') {
     saveJsonArray($cacheNotifications, $history);
 
     // Salvar no MySQL
-    $pdo = getDbConnection();
+    $pdo = function_exists('tryGetDBConnection') ? tryGetDBConnection() : null;
     if ($pdo instanceof PDO) {
         try {
             ensurePushTables($pdo);
@@ -218,17 +242,7 @@ if ($method === 'GET') {
     }
 
     // Listagem para o admin
-    $authHeader = $_SERVER['HTTP_AUTHORIZATION'] ?? '';
-    $token = '';
-    if (preg_match('/Bearer\s+(.*)$/i', $authHeader, $matches)) {
-        $token = trim($matches[1]);
-    }
-    $user = verifyJwtToken($token);
-    if (!$user) {
-        http_response_code(401);
-        echo json_encode(['success' => false, 'error' => 'Acesso não autorizado.']);
-        exit;
-    }
+    $auth = requireAdminPermission('push', 'view');
 
     $subs = loadJsonArray($cacheSubscriptions);
     $history = loadJsonArray($cacheNotifications);

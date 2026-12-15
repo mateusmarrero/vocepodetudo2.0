@@ -10,30 +10,44 @@ require_once __DIR__ . '/config.php';
 header('Content-Type: application/rss+xml; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
 
-$cacheFile = __DIR__ . '/cache_blog.json';
-$seedFile = __DIR__ . '/seed_blog.json';
-
 $posts = [];
-if (file_exists($cacheFile)) {
-    $content = @file_get_contents($cacheFile);
-    if ($content) $posts = json_decode($content, true) ?: [];
-}
-if (empty($posts) && file_exists($seedFile)) {
-    $content = @file_get_contents($seedFile);
-    if ($content) $posts = json_decode($content, true) ?: [];
+$pdo = function_exists('tryGetDBConnection') ? tryGetDBConnection() : null;
+if ($pdo) {
+    try {
+        $stmt = $pdo->query("SELECT `slug`, `title`, `excerpt`, `category`, `author`, `cover_image`, `created_at` FROM `blog_posts` WHERE `is_published` = 1 AND `created_at` <= NOW() ORDER BY `created_at` DESC");
+        $posts = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    } catch (Throwable $e) {
+        error_log("Erro RSS MySQL: " . $e->getMessage());
+    }
 }
 
-// Filtrar apenas publicados e já no ar
-$now = date('Y-m-d H:i:s');
-$published = array_filter($posts, function($p) use ($now) {
-    $isPub = (int)($p['is_published'] ?? 1) === 1;
-    $date = $p['created_at'] ?? '2000-01-01 00:00:00';
-    return $isPub && $date <= $now;
-});
+if (empty($posts)) {
+    $cacheFile = __DIR__ . '/cache_blog.json';
+    $seedFile = __DIR__ . '/seed_blog.json';
 
-usort($published, function($a, $b) {
-    return strcmp($b['created_at'] ?? '', $a['created_at'] ?? '');
-});
+    $rawPosts = [];
+    if (file_exists($cacheFile)) {
+        $content = @file_get_contents($cacheFile);
+        if ($content) $rawPosts = json_decode($content, true) ?: [];
+    }
+    if (empty($rawPosts) && file_exists($seedFile)) {
+        $content = @file_get_contents($seedFile);
+        if ($content) $rawPosts = json_decode($content, true) ?: [];
+    }
+
+    // Filtrar apenas publicados e já no ar
+    $now = date('Y-m-d H:i:s');
+    $posts = array_filter($rawPosts, function($p) use ($now) {
+        $isPub = (int)($p['is_published'] ?? 1) === 1;
+        $date = $p['created_at'] ?? '2000-01-01 00:00:00';
+        return $isPub && $date <= $now;
+    });
+
+    usort($posts, function($a, $b) {
+        return strcmp($b['created_at'] ?? '', $a['created_at'] ?? '');
+    });
+}
+$published = $posts;
 
 echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
 ?>
@@ -44,9 +58,9 @@ echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
     <description>Dicas de currículo, entrevistas de emprego, mercado de trabalho e cursos gratuitos com certificado.</description>
     <language>pt-BR</language>
     <lastBuildDate><?= date(DATE_RSS) ?></lastBuildDate>
-    <atom:link href="https://www.vocepodetudo.com/api/rss.php" rel="self" type="application/rss+xml"/>
+    <atom:link href="https://vocepodetudo.com/rss.xml" rel="self" type="application/rss+xml"/>
     <image>
-      <url>https://www.vocepodetudo.com/assets/logo-icon.png</url>
+      <url>https://vocepodetudo.com/assets/logo-icon.png</url>
       <title>Você Pode Tudo</title>
       <link>https://vocepodetudo.com/blog</link>
     </image>

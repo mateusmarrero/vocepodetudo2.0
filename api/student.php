@@ -14,16 +14,9 @@
  */
 
 header('Content-Type: application/json; charset=UTF-8');
-header('Access-Control-Allow-Origin: *');
-header('Access-Control-Allow-Methods: GET, POST, OPTIONS');
-header('Access-Control-Allow-Headers: Content-Type, Authorization');
-
-if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
-    http_response_code(200);
-    exit;
-}
 
 require_once __DIR__ . '/config.php';
+vptApplyCors();
 
 $action = $_GET['action'] ?? 'me';
 $method = $_SERVER['REQUEST_METHOD'];
@@ -106,11 +99,15 @@ if ($pdo) {
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
         ");
 
-        // Migração suave: adiciona a coluna phone se a tabela já existir sem ela
+        // Migração suave: garante colunas phone e is_active se a tabela já existir sem elas
         try {
             $colCheck = $pdo->query("SHOW COLUMNS FROM `students` LIKE 'phone'");
             if ($colCheck && $colCheck->rowCount() === 0) {
                 $pdo->exec("ALTER TABLE `students` ADD COLUMN `phone` VARCHAR(30) NULL AFTER `email`");
+            }
+            $actCheck = $pdo->query("SHOW COLUMNS FROM `students` LIKE 'is_active'");
+            if ($actCheck && $actCheck->rowCount() === 0) {
+                $pdo->exec("ALTER TABLE `students` ADD COLUMN `is_active` TINYINT(1) NOT NULL DEFAULT 1 AFTER `password_hash`");
             }
         } catch (Exception $eCol) {}
     } catch (Exception $e) {
@@ -128,6 +125,7 @@ try {
             if ($method !== 'POST') {
                 jsonResponse(['error' => true, 'message' => 'Método inválido. O cadastro de alunos exige requisição POST.'], 405);
             }
+            vptEnforceRateLimit('student_register', vptGetClientIp(), 8, 900);
 
             // Credenciais lidas estritamente do corpo da requisição
             $bodyData = is_array($inputJson) ? $inputJson : $_POST;
@@ -143,14 +141,17 @@ try {
                 jsonResponse(['error' => true, 'message' => 'Por favor, informe um e-mail válido.'], 400);
             }
 
-            // Validação de Telefone Celular (com DDD)
+            // Validação opcional de Telefone Celular (minimização de dados LGPD)
             $phoneDigits = preg_replace('/\D/', '', $phone);
-            if (empty($phoneDigits) || strlen($phoneDigits) < 10 || strlen($phoneDigits) > 11) {
-                jsonResponse(['error' => true, 'message' => 'Por favor, informe um número de telefone celular válido com DDD (ex: (11) 98765-4321).'], 400);
+            $formattedPhone = '';
+            if ($phoneDigits !== '') {
+                if (strlen($phoneDigits) < 10 || strlen($phoneDigits) > 11) {
+                    jsonResponse(['error' => true, 'message' => 'Por favor, informe um número de telefone celular válido com DDD (ex: (11) 98765-4321).'], 400);
+                }
+                $formattedPhone = strlen($phoneDigits) === 11
+                    ? preg_replace('/^(\d{2})(\d{5})(\d{4})$/', '($1) $2-$3', $phoneDigits)
+                    : preg_replace('/^(\d{2})(\d{4})(\d{4})$/', '($1) $2-$3', $phoneDigits);
             }
-            $formattedPhone = strlen($phoneDigits) === 11 
-                ? preg_replace('/^(\d{2})(\d{5})(\d{4})$/', '($1) $2-$3', $phoneDigits)
-                : preg_replace('/^(\d{2})(\d{4})(\d{4})$/', '($1) $2-$3', $phoneDigits);
 
             if (empty($password) || strlen($password) < 6) {
                 jsonResponse(['error' => true, 'message' => 'A senha deve ter pelo menos 6 caracteres.'], 400);
@@ -262,6 +263,9 @@ try {
             }
 
             $token = generateStudentToken($studentId, $name, $email);
+            if (function_exists('vptSetAuthCookies')) {
+                vptSetAuthCookies('vpt_student_token', $token, 86400 * 7);
+            }
 
             jsonResponse([
                 'success' => true,
@@ -294,10 +298,11 @@ try {
             if (empty($email) || empty($password)) {
                 jsonResponse(['error' => true, 'message' => 'Informe seu e-mail e senha cadastrados.'], 400);
             }
+            vptEnforceRateLimit('student_login', vptGetClientIp() . ':' . $email, 8, 300);
 
             $student = null;
             if ($pdo) {
-                $stmt = $pdo->prepare("SELECT id, name, email, phone, password_hash, avatar_color, goal FROM students WHERE email = ? LIMIT 1");
+                $stmt = $pdo->prepare("SELECT id, name, email, phone, password_hash, is_active, avatar_color, goal FROM students WHERE email = ? LIMIT 1");
                 $stmt->execute([$email]);
                 $student = $stmt->fetch();
                 if ($student) {
@@ -315,12 +320,26 @@ try {
                 }
             }
 
-            if (!$student || !password_verify($password, $student['password_hash'])) {
+            $passOk = false;
+            if ($student && !empty($student['password_hash'])) {
+                $passOk = password_verify($password, $student['password_hash']);
+            } else {
+                password_verify($password, '$2y$10$usesomesillystringfore7hnbRJHxXVLeakoG8K30oukPsA.ztMG');
+            }
+
+            if (!$student || !$passOk) {
                 usleep(200000); // 200ms anti-bruteforce
                 jsonResponse(['error' => true, 'message' => 'E-mail ou senha incorretos.'], 401);
             }
 
+            if (isset($student['is_active']) && (int)$student['is_active'] === 0) {
+                jsonResponse(['error' => true, 'message' => 'Sua conta de aluno está temporariamente suspensa.'], 403);
+            }
+
             $token = generateStudentToken($student['id'], $student['name'], $student['email']);
+            if (function_exists('vptSetAuthCookies')) {
+                vptSetAuthCookies('vpt_student_token', $token, 86400 * 7);
+            }
 
             jsonResponse([
                 'success' => true,
@@ -344,6 +363,7 @@ try {
             if ($method !== 'POST') {
                 jsonResponse(['error' => true, 'message' => 'Método inválido. Requer requisição POST.'], 405);
             }
+            vptEnforceRateLimit('student_google_login', vptGetClientIp(), 15, 300);
 
             $bodyData = is_array($inputJson) ? $inputJson : $_POST;
             $credential = trim($bodyData['credential'] ?? '');
@@ -375,8 +395,8 @@ try {
                 jsonResponse(['error' => true, 'message' => 'Token do Google inválido ou expirado.'], 401);
             }
 
-            $expectedGoogleClientId = getenv('GOOGLE_CLIENT_ID') ?: '37658331837-j28kd107lpchocldtrplb8ompm6082cc.apps.googleusercontent.com';
-            if (($googlePayload['aud'] ?? '') !== $expectedGoogleClientId || ($googlePayload['email_verified'] ?? '') !== 'true') {
+            $expectedGoogleClientId = vptSecret('GOOGLE_CLIENT_ID');
+            if (empty($expectedGoogleClientId) || ($googlePayload['aud'] ?? '') !== $expectedGoogleClientId || ($googlePayload['email_verified'] ?? '') !== 'true') {
                 jsonResponse(['error' => true, 'message' => 'Token do Google não pertence a esta aplicação ou e-mail não verificado.'], 401);
             }
 
@@ -388,11 +408,14 @@ try {
             $isNew = false;
 
             if ($pdo) {
-                $stmt = $pdo->prepare("SELECT id, name, email, phone, avatar_color, goal FROM students WHERE email = ? LIMIT 1");
+                $stmt = $pdo->prepare("SELECT id, name, email, phone, is_active, avatar_color, goal FROM students WHERE email = ? LIMIT 1");
                 $stmt->execute([$email]);
                 $student = $stmt->fetch();
 
                 if ($student) {
+                    if (isset($student['is_active']) && (int)$student['is_active'] === 0) {
+                        jsonResponse(['error' => true, 'message' => 'Sua conta de aluno está temporariamente suspensa.'], 403);
+                    }
                     $pdo->prepare("UPDATE students SET last_login_at = NOW() WHERE id = ?")->execute([$student['id']]);
                 } else {
                     $isNew = true;
@@ -459,6 +482,9 @@ try {
             }
 
             $token = generateStudentToken($student['id'], $student['name'], $student['email']);
+            if (function_exists('vptSetAuthCookies')) {
+                vptSetAuthCookies('vpt_student_token', $token, 86400 * 7);
+            }
 
             jsonResponse([
                 'success' => true,
@@ -485,9 +511,13 @@ try {
 
             $student = null;
             if ($pdo) {
-                $stmt = $pdo->prepare("SELECT id, name, email, phone, avatar_color, goal, created_at FROM students WHERE id = ? LIMIT 1");
+                $stmt = $pdo->prepare("SELECT id, name, email, phone, is_active, avatar_color, goal, created_at FROM students WHERE id = ? LIMIT 1");
                 $stmt->execute([$studentId]);
                 $student = $stmt->fetch();
+                if ($student && isset($student['is_active']) && (int)$student['is_active'] === 0) {
+                    jsonResponse(['error' => true, 'message' => 'Sua conta de aluno está temporariamente suspensa.'], 403);
+                }
+                if ($student) unset($student['is_active']);
             } else {
                 $fData = loadStudentFileData($cacheFile);
                 foreach ($fData['students'] as $st) {
@@ -528,9 +558,13 @@ try {
             $courses = [];
 
             if ($pdo) {
-                $stmt = $pdo->prepare("SELECT id, name, email, phone, avatar_color, goal, created_at FROM students WHERE id = ? LIMIT 1");
+                $stmt = $pdo->prepare("SELECT id, name, email, phone, is_active, avatar_color, goal, created_at FROM students WHERE id = ? LIMIT 1");
                 $stmt->execute([$studentId]);
                 $student = $stmt->fetch();
+                if ($student && isset($student['is_active']) && (int)$student['is_active'] === 0) {
+                    jsonResponse(['error' => true, 'message' => 'Sua conta de aluno está temporariamente suspensa.'], 403);
+                }
+                if ($student) unset($student['is_active']);
 
                 $stmtTests = $pdo->prepare("SELECT id, primary_area, secondary_area, scores_json, recommended_track, created_at FROM student_career_tests WHERE student_id = ? ORDER BY created_at DESC");
                 $stmtTests->execute([$studentId]);
@@ -704,6 +738,9 @@ try {
             if (empty($courseId)) {
                 jsonResponse(['error' => true, 'message' => 'Identificador do curso não informado.'], 400);
             }
+            if ($certificateUrl !== '' && (!filter_var($certificateUrl, FILTER_VALIDATE_URL) || !preg_match('#^https?://#i', $certificateUrl))) {
+                jsonResponse(['error' => true, 'message' => 'Informe um link válido iniciando com https:// ou http:// para o certificado.'], 400);
+            }
             if (!in_array($status, ['saved', 'in_progress', 'completed'])) {
                 $status = 'saved';
             }
@@ -816,7 +853,10 @@ try {
                         $pdo->prepare("DELETE FROM generated_resumes WHERE student_id = ? OR candidate_email = ?")->execute([$studentId, $studentEmail]);
                     } catch (Throwable $eIgnore) {}
                 }
-            } else {
+            }
+
+            // Expurgo abrangente também nos arquivos de cache espelho (independente de MySQL ativo)
+            if (file_exists($cacheFile)) {
                 $fData = loadStudentFileData($cacheFile);
                 if (empty($studentEmail)) {
                     foreach ($fData['students'] as $st) {
@@ -826,7 +866,6 @@ try {
                         }
                     }
                 }
-
                 $fData['students'] = array_values(array_filter($fData['students'], function($st) use ($studentId) {
                     return (int)$st['id'] !== $studentId;
                 }));
@@ -837,28 +876,39 @@ try {
                     return (int)$sc['student_id'] !== $studentId;
                 }));
                 saveStudentFileData($cacheFile, $fData);
+            }
 
-                // Expurgo nos arquivos de cache auxiliares
-                if (!empty($studentEmail)) {
-                    $newsCache = __DIR__ . '/cache_newsletter.json';
-                    if (file_exists($newsCache)) {
-                        $nData = @json_decode(@file_get_contents($newsCache), true);
-                        if (is_array($nData)) {
-                            $nData = array_values(array_filter($nData, function($item) use ($studentEmail) {
-                                return strtolower(trim($item['email'] ?? '')) !== strtolower($studentEmail);
-                            }));
-                            @file_put_contents($newsCache, json_encode($nData, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
-                        }
+            if (!empty($studentEmail)) {
+                $emailLower = strtolower($studentEmail);
+                $newsCache = __DIR__ . '/cache_newsletter.json';
+                if (file_exists($newsCache)) {
+                    $nData = @json_decode(@file_get_contents($newsCache), true);
+                    if (is_array($nData)) {
+                        $nData = array_values(array_filter($nData, function($item) use ($emailLower) {
+                            return strtolower(trim($item['email'] ?? '')) !== $emailLower;
+                        }));
+                        @file_put_contents($newsCache, json_encode($nData, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE), LOCK_EX);
                     }
-                    $resumesCache = __DIR__ . '/cache_generated_resumes.json';
-                    if (file_exists($resumesCache)) {
-                        $rData = @json_decode(@file_get_contents($resumesCache), true);
-                        if (is_array($rData)) {
-                            $rData = array_values(array_filter($rData, function($item) use ($studentId, $studentEmail) {
-                                return (int)($item['student_id'] ?? 0) !== $studentId && strtolower(trim($item['email'] ?? '')) !== strtolower($studentEmail);
-                            }));
-                            @file_put_contents($resumesCache, json_encode($rData, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
-                        }
+                }
+                $resumesCache = __DIR__ . '/cache_generated_resumes.json';
+                if (file_exists($resumesCache)) {
+                    $rData = @json_decode(@file_get_contents($resumesCache), true);
+                    if (is_array($rData)) {
+                        $rData = array_values(array_filter($rData, function($item) use ($studentId, $emailLower) {
+                            $itemEmail = strtolower(trim($item['candidate_email'] ?? ($item['email'] ?? '')));
+                            return (int)($item['student_id'] ?? 0) !== $studentId && $itemEmail !== $emailLower;
+                        }));
+                        @file_put_contents($resumesCache, json_encode($rData, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE), LOCK_EX);
+                    }
+                }
+                $contactsCache = __DIR__ . '/cache_contacts.json';
+                if (file_exists($contactsCache)) {
+                    $cData = @json_decode(@file_get_contents($contactsCache), true);
+                    if (is_array($cData)) {
+                        $cData = array_values(array_filter($cData, function($item) use ($emailLower) {
+                            return strtolower(trim($item['email'] ?? '')) !== $emailLower;
+                        }));
+                        @file_put_contents($contactsCache, json_encode($cData, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE), LOCK_EX);
                     }
                 }
             }
@@ -882,12 +932,101 @@ try {
             ]);
             break;
 
+        case 'update_profile':
+            if ($method !== 'POST') {
+                jsonResponse(['error' => true, 'message' => 'Método inválido. Utilize POST.'], 405);
+            }
+            $auth = requireStudentAuth();
+            $studentId = (int)$auth['sub'];
+            $body = is_array($inputJson) ? $inputJson : $_POST;
+            $newName = mb_substr(trim(strip_tags((string)($body['name'] ?? ''))), 0, 120, 'UTF-8');
+            $newPhone = mb_substr(trim(strip_tags((string)($body['phone'] ?? ''))), 0, 30, 'UTF-8');
+            $newGoal = mb_substr(trim(strip_tags((string)($body['goal'] ?? ''))), 0, 120, 'UTF-8');
+
+            if ($newName !== '' && mb_strlen($newName, 'UTF-8') < 2) {
+                jsonResponse(['error' => true, 'message' => 'O nome deve ter pelo menos 2 caracteres.'], 400);
+            }
+
+            if ($pdo) {
+                $fields = [];
+                $params = [];
+                if ($newName !== '') { $fields[] = 'name = ?'; $params[] = $newName; }
+                if (array_key_exists('phone', $body)) { $fields[] = 'phone = ?'; $params[] = $newPhone; }
+                if ($newGoal !== '') { $fields[] = 'goal = ?'; $params[] = $newGoal; }
+                if (!empty($fields)) {
+                    $params[] = $studentId;
+                    $pdo->prepare("UPDATE students SET " . implode(', ', $fields) . " WHERE id = ?")->execute($params);
+                }
+            } elseif (file_exists($cacheFile)) {
+                $fData = loadStudentFileData($cacheFile);
+                foreach ($fData['students'] as &$st) {
+                    if ((int)$st['id'] === $studentId) {
+                        if ($newName !== '') $st['name'] = $newName;
+                        if (array_key_exists('phone', $body)) $st['phone'] = $newPhone;
+                        if ($newGoal !== '') $st['goal'] = $newGoal;
+                        break;
+                    }
+                }
+                unset($st);
+                saveStudentFileData($cacheFile, $fData);
+            }
+
+            jsonResponse(['success' => true, 'message' => 'Dados cadastrais atualizados com sucesso.']);
+            break;
+
+        case 'export_my_data':
+            $auth = requireStudentAuth();
+            $studentId = (int)$auth['sub'];
+            $studentEmail = trim((string)($auth['email'] ?? ''));
+            $export = [
+                'exported_at' => date('c'),
+                'legal_basis' => 'LGPD Art. 18, II e V (Acesso e Portabilidade)',
+                'profile' => null,
+                'courses' => [],
+                'career_tests' => [],
+                'resumes' => []
+            ];
+            if ($pdo) {
+                $st = $pdo->prepare("SELECT id, name, email, phone, goal, created_at, last_login_at FROM students WHERE id = ? LIMIT 1");
+                $st->execute([$studentId]);
+                $export['profile'] = $st->fetch(PDO::FETCH_ASSOC) ?: null;
+                if (empty($studentEmail) && !empty($export['profile']['email'])) {
+                    $studentEmail = (string)$export['profile']['email'];
+                }
+                $cStmt = $pdo->prepare("SELECT course_id, course_title, status, workload_hours, enrolled_at, completed_at FROM student_courses WHERE student_id = ?");
+                $cStmt->execute([$studentId]);
+                $export['courses'] = $cStmt->fetchAll(PDO::FETCH_ASSOC);
+
+                $tStmt = $pdo->prepare("SELECT primary_area, secondary_area, created_at FROM student_career_tests WHERE student_id = ?");
+                $tStmt->execute([$studentId]);
+                $export['career_tests'] = $tStmt->fetchAll(PDO::FETCH_ASSOC);
+
+                try {
+                    $rStmt = $pdo->prepare("SELECT id, target_role, template_id, created_at, updated_at, resume_data FROM generated_resumes WHERE student_id = ? OR (candidate_email = ? AND candidate_email != '')");
+                    $rStmt->execute([$studentId, $studentEmail]);
+                    $export['resumes'] = $rStmt->fetchAll(PDO::FETCH_ASSOC);
+                } catch (Throwable $eIgnore) {}
+            } elseif (file_exists($cacheFile)) {
+                $fData = loadStudentFileData($cacheFile);
+                foreach ($fData['students'] as $st) {
+                    if ((int)$st['id'] === $studentId) {
+                        unset($st['password_hash']);
+                        $export['profile'] = $st;
+                        break;
+                    }
+                }
+                $export['courses'] = array_values(array_filter($fData['student_courses'] ?? [], fn($c) => (int)($c['student_id'] ?? 0) === $studentId));
+                $export['career_tests'] = array_values(array_filter($fData['career_tests'] ?? [], fn($t) => (int)($t['student_id'] ?? 0) === $studentId));
+            }
+            jsonResponse(['success' => true, 'data' => $export]);
+            break;
+
         // ==========================================
         // 9. LISTAGEM GERAL DE ALUNOS (RESTRITO AO ADMINISTRADOR)
         // ==========================================
         case 'list_all':
         case 'admin_list':
-            requireAuth(true); // Permite visualizadores consultarem a base de alunos
+            requireAdminPermission('students', 'view');
             $studentsList = [];
             if ($pdo) {
                 try {
@@ -952,6 +1091,13 @@ try {
                 'count' => count($studentsList),
                 'students' => $studentsList
             ]);
+            break;
+
+        case 'logout':
+            if (function_exists('vptClearAuthCookies')) {
+                vptClearAuthCookies('vpt_student_token');
+            }
+            jsonResponse(['success' => true, 'message' => 'Sessão do aluno encerrada.']);
             break;
 
         default:

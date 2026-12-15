@@ -27,36 +27,50 @@
   <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" content="#005e24">
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              green: '#009B3A',
-              yellow: '#FFDF00',
-              blue: '#002776'
-            }
-          }
-        }
-      }
-    };
-  </script>
+  <!-- Tailwind CSS Pré-compilado (Performance Máxima) -->
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.21.5">
 
   <!-- Lucide Icons -->
-  <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js"></script>
-  <link rel="stylesheet" href="./src/style.css?v=4.83.0">
+  <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <link rel="stylesheet" href="/src/style.css?v=5.31.7">
 
   <!-- Google AdSense Oficial -->
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9421145457118515" crossorigin="anonymous"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function(){var c=null;try{c=localStorage.getItem('vpt_lgpd_consent');}catch(e){}var g=(c==='all')?'granted':'denied';gtag('consent','default',{'ad_storage':g,'ad_user_data':g,'ad_personalization':g,'analytics_storage':g,'wait_for_update':500});})();
+  </script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9421145457118515" crossorigin="anonymous"></script>
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Calculadora Trabalhista CLT 2026: Salário Líquido, Férias, 13º e Rescisão — Você Pode Tudo">
   <meta name="twitter:image" content="https://vocepodetudo.com/assets/og-banner.jpg">
+  <!-- Dados Estruturados Schema.org -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Calculadora Trabalhista CLT 2026: Salário Líquido, Férias, 13º e Rescisão — Você Pode Tudo",
+  "description": "Calcule gratuitamente seu Salário Líquido com as tabelas oficiais de INSS e IRRF 2026, simule férias com 1/3, 13º salário e rescisão de contrato com cálculo de multa de 40% do FGTS.",
+  "url": "https://vocepodetudo.com/calculadora-trabalhista",
+  "inLanguage": "pt-BR",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Você Pode Tudo",
+    "url": "https://vocepodetudo.com/"
+  },
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "isAccessibleForFree": true
+}
+  </script>
+  <!-- Fonte Oficial Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
 </head>
-<body class="bg-slate-100 text-slate-800 antialiased min-h-screen flex flex-col font-sans transition-colors duration-200">
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col font-sans transition-colors duration-200">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#ffcc29] focus:text-slate-950 focus:font-black focus:rounded-xl focus:shadow-2xl focus:outline-none focus:ring-4 focus:ring-blue-600">Ir para o conteúdo principal</a>
 
   <!-- Barra de Utilidades do Topo -->
   <aside class="bg-gradient-to-r from-[#005e24] via-[#008031] to-[#005e24] text-white border-b-2 border-[#ffcc29] text-xs py-1.5 px-3 select-none relative z-30">
@@ -188,7 +202,7 @@
   </aside>
 
   <!-- Hero da Calculadora -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-8 space-y-8">
+  <main id="main-content" tabindex="-1" class="flex-1 max-w-7xl w-full mx-auto px-4 py-8 space-y-8">
     <section class="text-center max-w-3xl mx-auto space-y-3">
       <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 uppercase tracking-wider">
         <i data-lucide="scale" class="w-3.5 h-3.5"></i>
@@ -229,10 +243,10 @@
       <div id="panel-salario" class="calc-panel space-y-6">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
           <form id="form-calc-salario" class="space-y-4">
-            <h3 class="text-base font-black text-slate-900 dark:text-white flex items-center gap-2">
+            <h2 class="text-base font-black text-slate-900 dark:text-white flex items-center gap-2">
               <i data-lucide="sliders" class="w-4 h-4 text-emerald-600"></i>
               <span>Informe seus Dados Salariais</span>
-            </h3>
+            </h2>
 
             <div>
               <label for="sal-bruto" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
@@ -304,8 +318,8 @@
               </div>
             </div>
 
-            <a href="blog?artigo=banco-de-horas-como-funciona-direitos" class="inline-flex items-center gap-1.5 text-xs text-emerald-400 hover:text-emerald-300 font-bold transition-colors">
-              <span>Entenda as regras de horas extras e descontos no Blog</span>
+            <a href="/artigo/seguro-desemprego-2026-regras-tabela-como-pedir" class="inline-flex items-center gap-1.5 text-xs text-emerald-400 hover:text-emerald-300 font-bold transition-colors">
+              <span>Entenda também as regras do Seguro-Desemprego 2026 no Blog</span>
               <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
             </a>
           </div>
@@ -739,16 +753,6 @@
 
 </div>
 
-    <!-- Bloco Oficial AdSense Responsivo -->
-    <div class="my-6 p-2 bg-white dark:bg-slate-900 rounded-2xl border border-dashed border-slate-200 dark:border-slate-800 text-center overflow-hidden">
-      <span class="block text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-1.5">Publicidade</span>
-      <ins class="adsbygoogle" style="display:block; min-width:250px; min-height:90px;"
-           data-ad-client="ca-pub-9421145457118515"
-           data-ad-format="auto"
-           data-full-width-responsive="true"></ins>
-      <script>try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch(e) { console.debug("[AdSense]", e); }</script>
-    </div>
-
     <!-- Artigos e Orientações Recomendadas -->
     <section class="bg-gradient-to-r from-emerald-950 via-slate-900 to-[#002776] rounded-3xl p-6 sm:p-8 text-white shadow-xl flex flex-col sm:flex-row items-center justify-between gap-6 border border-emerald-800/40">
       <div class="space-y-2">
@@ -977,7 +981,7 @@
             </li>
             <li>
               <a href="simulador-entrevista" class="hover:text-white transition-colors flex items-center gap-1.5">
-                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-purple-400"></i>
+                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-blue-400"></i>
                 <span>Simulador de Entrevistas</span>
               </a>
             </li>
@@ -1138,7 +1142,7 @@
         <i data-lucide="download" class="w-5 h-5"></i>
         <span class="text-[10px] font-bold mt-0.5 leading-none">Downloads</span>
       </a>
-      <a href="/#student-auth" class="flex flex-col items-center justify-center py-1 rounded-xl text-purple-700 dark:text-purple-400 hover:text-purple-900 transition-colors">
+      <a href="/#student-auth" class="flex flex-col items-center justify-center py-1 rounded-xl text-[#002776] dark:text-blue-300 hover:text-[#002776] transition-colors">
         <i data-lucide="user" class="w-5 h-5"></i>
         <span class="text-[10px] font-bold mt-0.5 leading-none">Aluno</span>
       </a>
@@ -1172,5 +1176,7 @@
     </a>
   </aside>
 
+  <!-- VLibras Widget Oficial (Componente Único) -->
+  <script defer src="/src/vlibras.js?v=5.39.6"></script>
 </body>
 </html>

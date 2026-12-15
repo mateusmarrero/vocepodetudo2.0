@@ -32,20 +32,147 @@ function saveCourseFileData($cacheFile, $data) {
     @file_put_contents($cacheFile, json_encode($data, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
 }
 
+function normalizeCourseCategory($category) {
+    $key = mb_strtolower(trim((string) $category), 'UTF-8');
+    $aliases = [
+        'administracao' => 'gestao',
+        'administração' => 'gestao',
+        'ti' => 'tecnologia',
+        'profissionalização' => 'profissionalizacao',
+        'educação' => 'educacao',
+        'saúde' => 'saude',
+        'finanças' => 'financas',
+        'gestão' => 'gestao',
+        'agronegócio' => 'agro',
+        'negócios' => 'negocios'
+    ];
+    return $aliases[$key] ?? ($key ?: 'tecnologia');
+}
+
+function getCourseCategoryName($category) {
+    $names = [
+        'tecnologia' => 'Tecnologia',
+        'ia' => 'Inteligência Artificial',
+        'nuvem' => 'Computação em Nuvem',
+        'profissionalizacao' => 'Profissionalização',
+        'gestao' => 'Gestão',
+        'negocios' => 'Negócios',
+        'empreendedorismo' => 'Empreendedorismo',
+        'financas' => 'Finanças',
+        'produtividade' => 'Produtividade',
+        'saude' => 'Saúde',
+        'educacao' => 'Educação',
+        'acessibilidade' => 'Acessibilidade',
+        'artes' => 'Artes & Design',
+        'idiomas' => 'Idiomas',
+        'concursos' => 'Concursos & Setor Público',
+        'agro' => 'Agronegócio',
+        'outros' => 'Geral'
+    ];
+    return $names[$category] ?? ucfirst($category);
+}
+
 switch ($action) {
     case 'list':
-        $isAdminRequest = !empty($_GET['admin']) || !empty($_GET['all']);
+        $hasValidAdminSession = function_exists('checkAdminSession') && checkAdminSession() !== null;
+        $isAdminRequest = (!empty($_GET['admin']) || !empty($_GET['all'])) && $hasValidAdminSession;
         $courses = [];
+        $existingDbIds = [];
 
         if ($pdo) {
             try {
-                // Carregar cache local para enriquecer com imagens fotográficas por assunto
+                // Carregar cache local para enriquecer com imagens fotográficas e dados canônicos (Fases 1 e 3)
                 $fileCoursesForImages = loadCourseFileData($cacheFile);
+                if (empty($fileCoursesForImages)) {
+                    $fileCoursesForImages = loadCourseFileData(__DIR__ . '/seed_courses.json');
+                }
                 $imageMap = [];
+                $catalogMap = [];
                 foreach ($fileCoursesForImages as $fc) {
-                    if (!empty($fc['id']) && !empty($fc['imageUrl'])) {
-                        $imageMap[$fc['id']] = $fc['imageUrl'];
+                    if (!empty($fc['id'])) {
+                        $catalogMap[$fc['id']] = $fc;
+                        if (!empty($fc['imageUrl'])) {
+                            $imageMap[$fc['id']] = $fc['imageUrl'];
+                        }
                     }
+                }
+
+                // Carregar instituições canônicas e mapa de aliases
+                $aliasToInst = [];
+                $instFile = __DIR__ . '/institutions.json';
+                if (file_exists($instFile)) {
+                    $instList = @json_decode(@file_get_contents($instFile), true);
+                    if (is_array($instList)) {
+                        foreach ($instList as $inst) {
+                            if (empty($inst['id']) || empty($inst['name'])) continue;
+                            $instInfo = ['id' => $inst['id'], 'name' => $inst['name']];
+                            $aliasToInst[mb_strtolower(trim((string)$inst['name']), 'UTF-8')] = $instInfo;
+                            if (!empty($inst['aliases']) && is_array($inst['aliases'])) {
+                                foreach ($inst['aliases'] as $al) {
+                                    $alKey = mb_strtolower(trim((string)$al), 'UTF-8');
+                                    if ($alKey !== '') {
+                                        $aliasToInst[$alKey] = $instInfo;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // Coleta todos os IDs no banco (ativos e inativos) para não re-injetar inativos do JSON
+                $allDbIds = $pdo->query("SELECT id FROM courses")->fetchAll(PDO::FETCH_COLUMN);
+                if (is_array($allDbIds)) {
+                    // Remove eventual registro duplicado antigo do IFRS cujo título já está sob o ID canônico atual do catálogo
+                    $fileIdSet = array_flip(array_filter(array_column($fileCoursesForImages, 'id')));
+                    $fileTitlesNorm = [];
+                    foreach ($fileCoursesForImages as $fcItem) {
+                        if (!empty($fcItem['title'])) {
+                            $fileTitlesNorm[mb_strtolower(trim((string)$fcItem['title']), 'UTF-8')] = true;
+                        }
+                    }
+                    $staleIfrsIds = [];
+                    foreach ($allDbIds as $dbId) {
+                        $dbIdStr = (string)$dbId;
+                        if (strncmp($dbIdStr, 'ifrs-', 5) === 0 && !isset($fileIdSet[$dbIdStr])) {
+                            $staleIfrsIds[] = $dbIdStr;
+                        }
+                    }
+                    if (!empty($staleIfrsIds)) {
+                        $delStmt = $pdo->prepare("DELETE FROM courses WHERE id = ?");
+                        $chkStmt = $pdo->prepare("SELECT title FROM courses WHERE id = ?");
+                        foreach ($staleIfrsIds as $tid) {
+                            $chkStmt->execute([$tid]);
+                            $tTitle = mb_strtolower(trim((string)$chkStmt->fetchColumn()), 'UTF-8');
+                            if ($tTitle !== '' && isset($fileTitlesNorm[$tTitle])) {
+                                $delStmt->execute([$tid]);
+                            }
+                        }
+                        $allDbIds = $pdo->query("SELECT id FROM courses")->fetchAll(PDO::FETCH_COLUMN);
+                    }
+                    $retiredDuplicates = [
+                        'usp-coursera-ciencia-computacao-python' => 'usp-python',
+                        'ev-comunicacao-escrita-redacao'         => 'fb-comunicacao-escrita',
+                        'como-fazer-curriculo'                   => 'curriculo-ats',
+                        'python-basico'                          => 'cv-python3',
+                        'ia-microsoft'                           => 'ms-ia-generativa',
+                        'dio-bootcamp'                           => 'dio-bootcamps',
+                        'evg-lgpd-privacidade-conformidade'      => 'evg-lgpd',
+                    ];
+                    $dbIdSet = array_flip($allDbIds);
+                    $retiredToDelete = [];
+                    foreach ($retiredDuplicates as $oldDupId => $keeperId) {
+                        if (isset($dbIdSet[$oldDupId]) && !isset($fileIdSet[$oldDupId]) && isset($fileIdSet[$keeperId])) {
+                            $retiredToDelete[] = $oldDupId;
+                        }
+                    }
+                    if (!empty($retiredToDelete)) {
+                        $delDupStmt = $pdo->prepare("DELETE FROM courses WHERE id = ?");
+                        foreach ($retiredToDelete as $rdid) {
+                            $delDupStmt->execute([$rdid]);
+                        }
+                        $allDbIds = $pdo->query("SELECT id FROM courses")->fetchAll(PDO::FETCH_COLUMN);
+                    }
+                    $existingDbIds = array_flip($allDbIds);
                 }
 
                 if ($isAdminRequest) {
@@ -75,21 +202,59 @@ switch ($action) {
                 }
 
                 $rows = $stmt->fetchAll();
-                $courses = array_map(function($c) use ($imageMap) {
+                $toSyncDb = [];
+                $courses = array_map(function($c) use ($imageMap, $catalogMap, $aliasToInst, &$toSyncDb) {
                     $cid = $c['id'];
+                    $normCat = normalizeCourseCategory($c['category']);
+                    $catItem = $catalogMap[$cid] ?? null;
+
+                    if ($catItem) {
+                        $canonicalProvider = $catItem['provider'] ?? $c['provider'];
+                        $canonicalInstId = $catItem['institutionId'] ?? null;
+                        $canonicalHasFree = isset($catItem['hasFreeCertificate']) ? (bool)$catItem['hasFreeCertificate'] : (bool)$c['hasFreeCertificate'];
+                        $canonicalCertStatus = $catItem['certificateStatus'] ?? ($canonicalHasFree ? 'free' : 'none');
+                        $canonicalCertNote = $catItem['certificateNote'] ?? ($c['certificateNote'] ?: ($canonicalHasFree ? 'Certificado 100% Gratuito' : 'Modo Ouvinte Gratuito'));
+                        $canonicalHasVerifiedSyllabus = (bool)($catItem['hasVerifiedSyllabus'] ?? false);
+
+                        if (
+                            trim((string)$c['provider']) !== trim((string)$canonicalProvider) ||
+                            (int)(bool)$c['hasFreeCertificate'] !== ($canonicalHasFree ? 1 : 0) ||
+                            trim((string)($c['certificateNote'] ?? '')) !== trim((string)$canonicalCertNote)
+                        ) {
+                            $toSyncDb[] = [
+                                'id' => $cid,
+                                'provider' => $canonicalProvider,
+                                'has_free_certificate' => $canonicalHasFree ? 1 : 0,
+                                'certificate_note' => $canonicalCertNote
+                            ];
+                        }
+                    } else {
+                        $provKey = mb_strtolower(trim((string)$c['provider']), 'UTF-8');
+                        $instMatch = $aliasToInst[$provKey] ?? null;
+                        $canonicalProvider = $instMatch ? $instMatch['name'] : $c['provider'];
+                        $canonicalInstId = $instMatch ? $instMatch['id'] : null;
+                        $canonicalHasFree = (bool)$c['hasFreeCertificate'];
+                        $canonicalCertStatus = $canonicalHasFree ? 'free' : 'none';
+                        $canonicalCertNote = $c['certificateNote'] ?: ($canonicalHasFree ? 'Certificado 100% Gratuito' : 'Modo Ouvinte Gratuito');
+                        $canonicalHasVerifiedSyllabus = false;
+                    }
+
                     return [
                         'id' => $cid,
                         'title' => $c['title'],
-                        'provider' => $c['provider'],
-                        'providerTag' => $c['providerTag'] ?: substr($c['provider'], 0, 15),
+                        'provider' => $canonicalProvider,
+                        'institutionId' => $canonicalInstId,
+                        'providerTag' => $c['providerTag'] ?: substr($canonicalProvider, 0, 15),
                         'providerColor' => $c['providerColor'] ?: 'bg-slate-100 text-slate-800 border-slate-300 font-bold',
-                        'category' => $c['category'],
-                        'categoryName' => $c['category'],
+                        'category' => $normCat,
+                        'categoryName' => getCourseCategoryName($normCat),
                         'description' => $c['description'] ?: '',
                         'url' => $c['url'],
                         'workloadHours' => (int) $c['workloadHours'],
-                        'hasFreeCertificate' => (bool) $c['hasFreeCertificate'],
-                        'certificateNote' => $c['certificateNote'] ?: ($c['hasFreeCertificate'] ? 'Certificado 100% Gratuito' : 'Modo Ouvinte Gratuito'),
+                        'hasFreeCertificate' => $canonicalHasFree,
+                        'certificateStatus' => $canonicalCertStatus,
+                        'certificateNote' => $canonicalCertNote,
+                        'hasVerifiedSyllabus' => $canonicalHasVerifiedSyllabus,
                         'level' => $c['level'] ?: 'Iniciante',
                         'tags' => !empty($c['tags']) ? (json_decode($c['tags'], true) ?: array_map('trim', explode(',', $c['tags']))) : [],
                         'featured' => (bool) $c['featured'],
@@ -99,6 +264,22 @@ switch ($action) {
                         'imageUrl' => $imageMap[$cid] ?? null
                     ];
                 }, $rows);
+
+                if (!empty($toSyncDb)) {
+                    try {
+                        $syncStmt = $pdo->prepare("UPDATE courses SET provider = ?, has_free_certificate = ?, certificate_note = ? WHERE id = ?");
+                        foreach ($toSyncDb as $syncRow) {
+                            $syncStmt->execute([
+                                $syncRow['provider'],
+                                $syncRow['has_free_certificate'],
+                                $syncRow['certificate_note'],
+                                $syncRow['id']
+                            ]);
+                        }
+                    } catch (Exception $eSync) {
+                        // Ignora falha silenciosa de sincronização para não bloquear leitura pública
+                    }
+                }
             } catch (Exception $e) {
                 $courses = [];
             }
@@ -115,11 +296,19 @@ switch ($action) {
         }
 
         if (!empty($fileCourses)) {
-            $existingIds = !empty($courses) ? array_flip(array_column($courses, 'id')) : [];
+            $existingIds = !empty($existingDbIds) ? $existingDbIds : (!empty($courses) ? array_flip(array_column($courses, 'id')) : []);
             $missingCourses = [];
             foreach ($fileCourses as $fc) {
+                if (empty($fc['id'])) continue;
+                $normCat = normalizeCourseCategory($fc['category'] ?? 'tecnologia');
+                $fc['category'] = $normCat;
+                if (empty($fc['categoryName'])) {
+                    $fc['categoryName'] = getCourseCategoryName($normCat);
+                }
                 if (!isset($existingIds[$fc['id']])) {
-                    $courses[] = $fc;
+                    if ($isAdminRequest || !isset($fc['isActive']) || $fc['isActive'] === true) {
+                        $courses[] = $fc;
+                    }
                     $missingCourses[] = $fc;
                 }
             }
@@ -198,10 +387,41 @@ switch ($action) {
 
     case 'institutions':
         // Relação agregada de instituições com cursos gratuitos já adicionados
-        $fileCourses = loadCourseFileData($cacheFile);
-        if (empty($fileCourses) || count($fileCourses) < 50) {
-            $seedFile = __DIR__ . '/seed_courses.json';
-            $fileCourses = loadCourseFileData($seedFile);
+        $instCourses = [];
+        if ($pdo) {
+            try {
+                $stmtInst = $pdo->query("
+                    SELECT provider, provider_tag AS providerTag, category, workload_hours AS workloadHours,
+                           has_free_certificate AS hasFreeCertificate, is_active AS isActive
+                    FROM courses
+                    WHERE is_active = 1
+                ");
+                $instRows = $stmtInst->fetchAll();
+                if (!empty($instRows)) {
+                    $instCourses = array_map(function($r) {
+                        $normCat = normalizeCourseCategory($r['category']);
+                        return [
+                            'provider' => $r['provider'],
+                            'providerTag' => $r['providerTag'],
+                            'category' => $normCat,
+                            'categoryName' => getCourseCategoryName($normCat),
+                            'workloadHours' => (int) $r['workloadHours'],
+                            'hasFreeCertificate' => (bool) $r['hasFreeCertificate'],
+                            'isActive' => true
+                        ];
+                    }, $instRows);
+                }
+            } catch (Exception $e) {
+                $instCourses = [];
+            }
+        }
+
+        if (empty($instCourses)) {
+            $instCourses = loadCourseFileData($cacheFile);
+            if (empty($instCourses) || count($instCourses) < 50) {
+                $seedFile = __DIR__ . '/seed_courses.json';
+                $instCourses = loadCourseFileData($seedFile);
+            }
         }
 
         $institutions = [];
@@ -209,7 +429,7 @@ switch ($action) {
         $totalCert = 0;
         $totalHours = 0;
 
-        foreach ($fileCourses as $c) {
+        foreach ($instCourses as $c) {
             if (isset($c['isActive']) && $c['isActive'] === false) continue;
             $prov = trim($c['provider'] ?? 'Não informado');
             if (!isset($institutions[$prov])) {
@@ -232,7 +452,8 @@ switch ($action) {
             $institutions[$prov]['totalHours'] += $hrs;
             $totalHours += $hrs;
 
-            $cat = $c['categoryName'] ?? ($c['category'] ?? '');
+            $normCat = normalizeCourseCategory($c['category'] ?? '');
+            $cat = $c['categoryName'] ?? getCourseCategoryName($normCat);
             if ($cat && !in_array($cat, $institutions[$prov]['categories'])) {
                 $institutions[$prov]['categories'][] = $cat;
             }
@@ -253,11 +474,15 @@ switch ($action) {
         break;
 
     case 'create':
-        requireAuth();
+        if ($method !== 'POST') {
+            jsonResponse(['error' => true, 'message' => 'Método não permitido. Utilize POST.'], 405);
+        }
+        requireAdminPermission('courses', 'create_edit');
 
         $title = trim($inputData['title'] ?? '');
         $provider = trim($inputData['provider'] ?? '');
-        $category = trim($inputData['category'] ?? 'tecnologia');
+        $category = normalizeCourseCategory($inputData['category'] ?? 'tecnologia');
+        $categoryName = getCourseCategoryName($category);
         $url = trim($inputData['url'] ?? '');
         $workloadHours = (int) ($inputData['workloadHours'] ?? 20);
         $hasFreeCert = !empty($inputData['hasFreeCertificate']) ? 1 : 0;
@@ -269,8 +494,8 @@ switch ($action) {
             jsonResponse(['error' => true, 'message' => 'Título, instituição e link oficial são obrigatórios.'], 400);
         }
 
-        if (!filter_var($url, FILTER_VALIDATE_URL)) {
-            jsonResponse(['error' => true, 'message' => 'O link informado não é uma URL válida.'], 400);
+        if (!filter_var($url, FILTER_VALIDATE_URL) || !preg_match('#^https?://#i', $url)) {
+            jsonResponse(['error' => true, 'message' => 'O link informado não é uma URL HTTP/HTTPS válida.'], 400);
         }
 
         $id = 'curso-' . time() . '-' . mt_rand(100, 999);
@@ -286,7 +511,7 @@ switch ($action) {
             'providerTag' => $providerTag,
             'providerColor' => $providerColor,
             'category' => $category,
-            'categoryName' => $category,
+            'categoryName' => $categoryName,
             'description' => $desc,
             'url' => $url,
             'workloadHours' => $workloadHours,
@@ -334,12 +559,16 @@ switch ($action) {
         break;
 
     case 'update':
-        requireAuth();
+        if (!in_array($method, ['POST', 'PUT'], true)) {
+            jsonResponse(['error' => true, 'message' => 'Método não permitido. Utilize POST ou PUT.'], 405);
+        }
+        requireAdminPermission('courses', 'create_edit');
 
         $id = trim($inputData['id'] ?? '');
         $title = trim($inputData['title'] ?? '');
         $provider = trim($inputData['provider'] ?? '');
-        $category = trim($inputData['category'] ?? '');
+        $rawCategory = trim($inputData['category'] ?? '');
+        $category = $rawCategory !== '' ? normalizeCourseCategory($rawCategory) : '';
         $url = trim($inputData['url'] ?? '');
         $workloadHours = isset($inputData['workloadHours']) ? (int)$inputData['workloadHours'] : null;
         $hasFreeCert = isset($inputData['hasFreeCertificate']) ? (!empty($inputData['hasFreeCertificate']) ? 1 : 0) : null;
@@ -348,6 +577,9 @@ switch ($action) {
 
         if (empty($id)) {
             jsonResponse(['error' => true, 'message' => 'ID do curso obrigatório.'], 400);
+        }
+        if ($url !== '' && (!filter_var($url, FILTER_VALIDATE_URL) || !preg_match('#^https?://#i', $url))) {
+            jsonResponse(['error' => true, 'message' => 'O link informado não é uma URL HTTP/HTTPS válida.'], 400);
         }
 
         if ($pdo) {
@@ -377,7 +609,7 @@ switch ($action) {
             if ($c['id'] === $id) {
                 if ($title) $c['title'] = $title;
                 if ($provider) $c['provider'] = $provider;
-                if ($category) { $c['category'] = $category; $c['categoryName'] = $category; }
+                if ($category) { $c['category'] = $category; $c['categoryName'] = getCourseCategoryName($category); }
                 if ($url) $c['url'] = $url;
                 if ($workloadHours !== null) $c['workloadHours'] = $workloadHours;
                 if ($hasFreeCert !== null) $c['hasFreeCertificate'] = (bool)$hasFreeCert;
@@ -395,7 +627,10 @@ switch ($action) {
         break;
 
     case 'toggle':
-        requireAuth();
+        if ($method !== 'POST') {
+            jsonResponse(['error' => true, 'message' => 'Método não permitido. Utilize POST.'], 405);
+        }
+        requireAdminPermission('courses', 'create_edit');
 
         $id = trim($inputData['id'] ?? '');
         if (empty($id)) {
@@ -432,7 +667,10 @@ switch ($action) {
         break;
 
     case 'delete':
-        requireAuth();
+        if (!in_array($method, ['POST', 'DELETE'], true)) {
+            jsonResponse(['error' => true, 'message' => 'Método não permitido. Utilize POST ou DELETE.'], 405);
+        }
+        requireAdminPermission('courses', 'delete');
 
         $courseId = trim($inputData['id'] ?? '');
         if (empty($courseId)) {
@@ -462,7 +700,7 @@ switch ($action) {
         break;
 
     case 'check_url':
-        requireAdminRead();
+        requireAdminPermission('courses', 'view');
 
         $targetUrl = trim($inputData['url'] ?? '');
         if (empty($targetUrl) || !filter_var($targetUrl, FILTER_VALIDATE_URL)) {

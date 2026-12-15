@@ -1,6 +1,7 @@
 const ftp = require('basic-ftp');
 const fs = require('fs');
 const path = require('path');
+const { execFileSync } = require('child_process');
 const { getFtpConfig, projectRoot } = require('./ftp_config');
 
 const ftpConfig = getFtpConfig();
@@ -24,6 +25,14 @@ async function uploadWithRetry(client, localPath, remotePath, maxRetries = 3) {
 }
 
 async function deploy() {
+  if (!process.argv.includes('--skip-tests')) {
+    console.log('🔒 Executando suíte de segurança P0 antes do deploy...');
+    execFileSync(process.execPath, [path.resolve(projectRoot, 'scripts/test_p0_security.js')], {
+      cwd: projectRoot,
+      stdio: 'inherit'
+    });
+  }
+
   const client = new ftp.Client();
   client.ftp.verbose = false;
   client.ftp.timeout = 60000; // 60s timeout para estabilidade
@@ -46,12 +55,15 @@ async function deploy() {
       { local: 'exclusao-de-dados.html', remote: 'exclusao-de-dados.html' },
       { local: 'termos-de-uso.html', remote: 'termos-de-uso.html' },
       { local: 'robots.txt', remote: 'robots.txt' },
+      { local: 'llms.txt', remote: 'llms.txt' },
       { local: 'security.txt', remote: 'security.txt' },
       { local: 'sitemap.xml', remote: 'sitemap.xml' },
       { local: 'sitemap.php', remote: 'sitemap.php' },
       { local: 'rss.xml', remote: 'rss.xml' },
       { local: 'artigo.php', remote: 'artigo.php' },
+      { local: 'blog.php', remote: 'blog.php' },
       { local: 'curso.php', remote: 'curso.php' },
+      { local: 'vaga.php', remote: 'vaga.php' },
       { local: 'index.html', remote: 'index.html' },
       { local: 'midia-kit.html', remote: 'midia-kit.html' },
       { local: 'admin.html', remote: 'admin.html' },
@@ -70,13 +82,18 @@ async function deploy() {
       { local: 'como-funciona.html', remote: 'como-funciona.html' },
       { local: 'parcerias.html', remote: 'parcerias.html' },
       { local: 'ja-te-contaram-pcd.html', remote: 'ja-te-contaram-pcd.html' },
+      { local: 'ja-te-contaram-pcd-empresas.html', remote: 'ja-te-contaram-pcd-empresas.html' },
       { local: 'recursos.html', remote: 'recursos.html' },
       { local: 'central-de-ajuda.html', remote: 'central-de-ajuda.html' },
       { local: 'politica-de-cookies.html', remote: 'politica-de-cookies.html' },
       { local: 'lgpd.html', remote: 'lgpd.html' },
       { local: 'termos-de-servico.html', remote: 'termos-de-servico.html' },
       { local: 'src/cookie-banner.js', remote: 'src/cookie-banner.js' },
+      { local: 'src/vlibras.js', remote: 'src/vlibras.js' },
       { local: 'api/contact.php', remote: 'api/contact.php' },
+      { local: 'api/cron_retention.php', remote: 'api/cron_retention.php' },
+      { local: 'api/cron_backup.php', remote: 'api/cron_backup.php' },
+      { local: 'api/institutions.json', remote: 'api/institutions.json' },
       { local: 'simulador-entrevista.html', remote: 'simulador-entrevista.html' },
       { local: 'teste-vocacional.html', remote: 'teste-vocacional.html' },
       { local: 'central-academica.html', remote: 'central-academica.html' },
@@ -95,9 +112,39 @@ async function deploy() {
       { local: 'assets/logo-icon.png', remote: 'assets/logo-icon.png' },
       { local: 'assets/og-banner.jpg', remote: 'assets/og-banner.jpg' },
       { local: 'assets/ja-te-contaram-pcd-parceria.jpg', remote: 'assets/ja-te-contaram-pcd-parceria.jpg' },
+      { local: 'assets/moises-souza.jpg', remote: 'assets/moises-souza.jpg' },
+      { local: 'assets/pcd/pcd-protagonismo-profissional.webp', remote: 'assets/pcd/pcd-protagonismo-profissional.webp' },
+      { local: 'assets/pcd/pcd-comunidade-inclusao-social.webp', remote: 'assets/pcd/pcd-comunidade-inclusao-social.webp' },
+      { local: 'assets/pcd/pcd-empreendedorismo-oficina-tecnica.webp', remote: 'assets/pcd/pcd-empreendedorismo-oficina-tecnica.webp' },
+      { local: 'assets/pcd/pcd-mobilidade-urbana-transporte.webp', remote: 'assets/pcd/pcd-mobilidade-urbana-transporte.webp' },
+      { local: 'assets/pcd/pcd-tecnologia-assistiva-mobilidade.webp', remote: 'assets/pcd/pcd-tecnologia-assistiva-mobilidade.webp' },
+      { local: 'assets/pcd/pcd-direitos-sine-carteira-trabalho.webp', remote: 'assets/pcd/pcd-direitos-sine-carteira-trabalho.webp' },
+      { local: 'assets/pcd/pcd-educacao-capacitacao-online.webp', remote: 'assets/pcd/pcd-educacao-capacitacao-online.webp' },
+      { local: 'assets/pcd/pcd-colaboracao-ambiente-trabalho.webp', remote: 'assets/pcd/pcd-colaboracao-ambiente-trabalho.webp' },
+      { local: 'assets/pcd/pcd-autonomia-trabalho-remoto.webp', remote: 'assets/pcd/pcd-autonomia-trabalho-remoto.webp' },
+      { local: 'assets/pcd/pcd-acessibilidade-digital-braille.webp', remote: 'assets/pcd/pcd-acessibilidade-digital-braille.webp' },
+      { local: 'assets/pcd/logo-ja-te-contaram-pcd.webp', remote: 'assets/pcd/logo-ja-te-contaram-pcd.webp' },
+      { local: 'assets/pcd/originais/pcd-protagonismo-profissional.jpg', remote: 'assets/pcd/originais/pcd-protagonismo-profissional.jpg' },
+      { local: 'assets/pcd/originais/pcd-comunidade-inclusao-social.jpg', remote: 'assets/pcd/originais/pcd-comunidade-inclusao-social.jpg' },
+      { local: 'assets/pcd/originais/pcd-empreendedorismo-oficina-tecnica.jpg', remote: 'assets/pcd/originais/pcd-empreendedorismo-oficina-tecnica.jpg' },
+      { local: 'assets/pcd/originais/pcd-mobilidade-urbana-transporte.jpg', remote: 'assets/pcd/originais/pcd-mobilidade-urbana-transporte.jpg' },
+      { local: 'assets/pcd/originais/pcd-tecnologia-assistiva-mobilidade.jpg', remote: 'assets/pcd/originais/pcd-tecnologia-assistiva-mobilidade.jpg' },
+      { local: 'assets/pcd/originais/pcd-direitos-sine-carteira-trabalho.jpg', remote: 'assets/pcd/originais/pcd-direitos-sine-carteira-trabalho.jpg' },
+      { local: 'assets/pcd/originais/pcd-educacao-capacitacao-online.jpg', remote: 'assets/pcd/originais/pcd-educacao-capacitacao-online.jpg' },
+      { local: 'assets/pcd/originais/pcd-colaboracao-ambiente-trabalho.jpg', remote: 'assets/pcd/originais/pcd-colaboracao-ambiente-trabalho.jpg' },
+      { local: 'assets/pcd/originais/pcd-autonomia-trabalho-remoto.jpg', remote: 'assets/pcd/originais/pcd-autonomia-trabalho-remoto.jpg' },
+      { local: 'assets/pcd/originais/pcd-acessibilidade-digital-braille.jpg', remote: 'assets/pcd/originais/pcd-acessibilidade-digital-braille.jpg' },
+      { local: 'assets/pcd/originais/logo-ja-te-contaram-pcd.jpg', remote: 'assets/pcd/originais/logo-ja-te-contaram-pcd.jpg' },
       { local: 'assets/mascote.png', remote: 'assets/mascote.png' },
       { local: 'src/app.js', remote: 'src/app.js' },
       { local: 'src/admin.js', remote: 'src/admin.js' },
+      { local: 'src/admin/blog.js', remote: 'src/admin/blog.js' },
+      { local: 'src/admin/newsletter-push.js', remote: 'src/admin/newsletter-push.js' },
+      { local: 'src/admin/operations-marketing.js', remote: 'src/admin/operations-marketing.js' },
+      { local: 'src/admin/seo-panel.js', remote: 'src/admin/seo-panel.js' },
+      { local: 'src/admin/social-links.js', remote: 'src/admin/social-links.js' },
+      { local: 'src/admin/users.js', remote: 'src/admin/users.js' },
+      { local: 'src/tailwind.css', remote: 'src/tailwind.css' },
       { local: 'src/style.css', remote: 'src/style.css' },
       { local: 'src/curriculo.js', remote: 'src/curriculo.js' },
       { local: 'src/curriculo.css', remote: 'src/curriculo.css' },
@@ -110,7 +157,10 @@ async function deploy() {
       { local: 'src/data/course_details.js', remote: 'src/data/course_details.js' },
       { local: 'src/data/career_quiz.js', remote: 'src/data/career_quiz.js' },
       { local: 'api/auth.php', remote: 'api/auth.php' },
+      { local: 'api/secrets.php', remote: 'api/secrets.php' },
       { local: 'api/config.php', remote: 'api/config.php' },
+      { local: 'api/permissions.php', remote: 'api/permissions.php' },
+      { local: 'api/admin_users.php', remote: 'api/admin_users.php' },
       { local: 'api/courses.php', remote: 'api/courses.php' },
       { local: 'api/curation.php', remote: 'api/curation.php' },
       { local: 'api/resumes.php', remote: 'api/resumes.php' },
@@ -151,7 +201,10 @@ async function deploy() {
     ];
 
     try { await client.send('MKD assets'); } catch (e) {}
+    try { await client.send('MKD assets/pcd'); } catch (e) {}
+    try { await client.send('MKD assets/pcd/originais'); } catch (e) {}
     try { await client.send('MKD curadoria_pendente'); } catch (e) {}
+    try { await client.send('MKD src/admin'); } catch (e) {}
 
     for (const item of filesToUpload) {
       const localPath = path.resolve(projectRoot, item.local);

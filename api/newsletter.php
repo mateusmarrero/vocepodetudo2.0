@@ -10,23 +10,8 @@ header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
 header('X-Frame-Options: SAMEORIGIN');
 
-$origin = $_SERVER['HTTP_ORIGIN'] ?? '';
-$allowedOrigins = ['https://vocepodetudo.com', 'https://www.vocepodetudo.com', 'http://localhost:3000', 'http://localhost:3333', 'http://localhost:3456'];
-if (in_array($origin, $allowedOrigins, true)) {
-    header("Access-Control-Allow-Origin: $origin");
-} else {
-    header("Access-Control-Allow-Origin: *");
-}
-header('Access-Control-Allow-Methods: GET, POST, DELETE, OPTIONS');
-header('Access-Control-Allow-Headers: Content-Type, Authorization, X-Requested-With');
-header('Access-Control-Allow-Credentials: true');
-
-if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
-    http_response_code(200);
-    exit;
-}
-
 require_once __DIR__ . '/config.php';
+vptApplyCors();
 
 $cacheFile = __DIR__ . '/cache_newsletter.json';
 
@@ -75,17 +60,7 @@ $action = $_GET['action'] ?? '';
 // POST: Disparo de Edição Semanal / Broadcast de Newsletter (Acesso Admin)
 // -----------------------------------------------------------------------------
 if ($method === 'POST' && $action === 'broadcast') {
-    $authHeader = $_SERVER['HTTP_AUTHORIZATION'] ?? '';
-    $token = '';
-    if (preg_match('/Bearer\s+(.*)$/i', $authHeader, $matches)) {
-        $token = trim($matches[1]);
-    }
-    $user = verifyJwtToken($token);
-    if (!$user || ($user['role'] ?? '') !== 'admin') {
-        http_response_code(403);
-        echo json_encode(['success' => false, 'error' => 'Acesso negado. Apenas administradores podem disparar newsletters.']);
-        exit;
-    }
+    $auth = requireAdminPermission('newsletter', 'create_edit');
 
     $rawInput = file_get_contents('php://input');
     $data = json_decode($rawInput, true);
@@ -95,7 +70,7 @@ if ($method === 'POST' && $action === 'broadcast') {
     $link = trim($data['link'] ?? 'https://vocepodetudo.com/blog.html');
 
     $subscribers = [];
-    $pdo = getDbConnection();
+    $pdo = function_exists('tryGetDBConnection') ? tryGetDBConnection() : null;
     if ($pdo instanceof PDO) {
         try {
             ensureNewsletterTableExists($pdo);
@@ -133,9 +108,53 @@ if ($method === 'POST' && $action === 'broadcast') {
 }
 
 // -----------------------------------------------------------------------------
+// REVOGAÇÃO PÚBLICA DE CONSENTIMENTO (UNSUBSCRIBE — LGPD Art. 18, IX)
+// -----------------------------------------------------------------------------
+$action = $_GET['action'] ?? '';
+if ($action === 'unsubscribe' && ($method === 'POST' || $method === 'GET')) {
+    vptEnforceRateLimit('newsletter_unsub', vptGetClientIp(), 10, 600);
+    $rawInput = $method === 'POST' ? file_get_contents('php://input') : '';
+    $body = $rawInput ? json_decode($rawInput, true) : [];
+    $email = trim((string)($body['email'] ?? $_GET['email'] ?? ''));
+    $token = trim((string)($body['token'] ?? $_GET['token'] ?? ''));
+
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        http_response_code(400);
+        echo json_encode(['success' => false, 'error' => 'E-mail inválido para descadastramento.']);
+        exit;
+    }
+
+    if ($method === 'GET') {
+        $expectedToken = hash_hmac('sha256', strtolower($email), vptSecret('JWT_STUDENT_SECRET', JWT_SECRET));
+        if ($token === '' || !hash_equals($expectedToken, $token)) {
+            http_response_code(403);
+            echo json_encode(['success' => false, 'error' => 'Token de descadastramento inválido ou ausente.']);
+            exit;
+        }
+    }
+
+    $pdo = function_exists('tryGetDBConnection') ? tryGetDBConnection() : null;
+    if ($pdo instanceof PDO) {
+        try {
+            $stmt = $pdo->prepare("UPDATE `newsletter_subscribers` SET `is_active` = 0 WHERE `email` = :email");
+            $stmt->execute([':email' => $email]);
+        } catch (\Throwable $t) {}
+    }
+
+    $cached = loadSubscribersFromCache($cacheFile);
+    $cached = array_values(array_filter($cached, fn($s) => strtolower(trim($s['email'] ?? '')) !== strtolower($email)));
+    saveSubscribersToCache($cacheFile, $cached);
+
+    echo json_encode(['success' => true, 'message' => 'Seu e-mail foi descadastrado com sucesso da newsletter.']);
+    exit;
+}
+
+// -----------------------------------------------------------------------------
 // POST: Nova Inscrição na Newsletter
 // -----------------------------------------------------------------------------
 if ($method === 'POST') {
+    vptEnforceRateLimit('newsletter_sub', vptGetClientIp(), 8, 600);
+
     $rawInput = file_get_contents('php://input');
     $data = json_decode($rawInput, true);
 
@@ -145,10 +164,10 @@ if ($method === 'POST') {
         exit;
     }
 
-    $email = trim($data['email'] ?? '');
-    $name = trim($data['name'] ?? '');
-    $source = trim($data['source'] ?? 'rodape');
-    $ip = $_SERVER['REMOTE_ADDR'] ?? '';
+    $email = trim((string)($data['email'] ?? ''));
+    $name = mb_substr(trim(strip_tags(str_replace(["\r", "\n", "\0"], '', (string)($data['name'] ?? '')))), 0, 120);
+    $source = mb_substr(trim(strip_tags(str_replace(["\r", "\n", "\0"], '', (string)($data['source'] ?? 'rodape')))), 0, 100);
+    $ip = vptGetClientIp();
 
     // Validação de E-mail
     if (empty($email) || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
@@ -158,22 +177,41 @@ if ($method === 'POST') {
     }
 
     $emailLower = strtolower($email);
+    $consentVersion = 'v1-2026-12';
+    $consentTimestamp = date('Y-m-d H:i:s');
     $savedInDb = false;
 
     // Tentar gravar no MySQL via PDO
-    $pdo = getDbConnection();
+    $pdo = function_exists('tryGetDBConnection') ? tryGetDBConnection() : null;
     if ($pdo instanceof PDO) {
         try {
             ensureNewsletterTableExists($pdo);
-            $stmt = $pdo->prepare("INSERT INTO `newsletter_subscribers` (`email`, `name`, `source_page`, `ip_address`) 
-                                   VALUES (:email, :name, :source, :ip) 
-                                   ON DUPLICATE KEY UPDATE `is_active` = 1");
-            $stmt->execute([
-                ':email' => $emailLower,
-                ':name' => $name ?: null,
-                ':source' => substr($source, 0, 100),
-                ':ip' => substr($ip, 0, 45)
-            ]);
+            try {
+                $pdo->exec("ALTER TABLE `newsletter_subscribers` ADD COLUMN `consent_version` VARCHAR(32) NULL, ADD COLUMN `consent_timestamp` DATETIME NULL");
+            } catch (\Throwable $ignoreCol) {}
+            try {
+                $stmt = $pdo->prepare("INSERT INTO `newsletter_subscribers` (`email`, `name`, `source_page`, `ip_address`, `consent_version`, `consent_timestamp`) 
+                                       VALUES (:email, :name, :source, :ip, :cver, :cts) 
+                                       ON DUPLICATE KEY UPDATE `is_active` = 1, `consent_version` = VALUES(`consent_version`), `consent_timestamp` = VALUES(`consent_timestamp`)");
+                $stmt->execute([
+                    ':email' => $emailLower,
+                    ':name' => $name ?: null,
+                    ':source' => substr($source, 0, 100),
+                    ':ip' => substr($ip, 0, 45),
+                    ':cver' => $consentVersion,
+                    ':cts' => $consentTimestamp
+                ]);
+            } catch (\Throwable $fallbackCol) {
+                $stmt = $pdo->prepare("INSERT INTO `newsletter_subscribers` (`email`, `name`, `source_page`, `ip_address`) 
+                                       VALUES (:email, :name, :source, :ip) 
+                                       ON DUPLICATE KEY UPDATE `is_active` = 1");
+                $stmt->execute([
+                    ':email' => $emailLower,
+                    ':name' => $name ?: null,
+                    ':source' => substr($source, 0, 100),
+                    ':ip' => substr($ip, 0, 45)
+                ]);
+            }
             $savedInDb = true;
         } catch (\Throwable $t) {
             error_log("[Newsletter DB Error] " . $t->getMessage());
@@ -186,7 +224,9 @@ if ($method === 'POST') {
     foreach ($cached as &$sub) {
         if (strtolower($sub['email'] ?? '') === $emailLower) {
             $sub['is_active'] = 1;
-            $sub['updated_at'] = date('Y-m-d H:i:s');
+            $sub['consent_version'] = $consentVersion;
+            $sub['consent_timestamp'] = $consentTimestamp;
+            $sub['updated_at'] = $consentTimestamp;
             $exists = true;
             break;
         }
@@ -201,7 +241,9 @@ if ($method === 'POST') {
             'source_page' => $source,
             'ip_address' => $ip,
             'is_active' => 1,
-            'created_at' => date('Y-m-d H:i:s')
+            'consent_version' => $consentVersion,
+            'consent_timestamp' => $consentTimestamp,
+            'created_at' => $consentTimestamp
         ];
     }
     saveSubscribersToCache($cacheFile, $cached);
@@ -218,32 +260,11 @@ if ($method === 'POST') {
 // GET: Listagem de Inscritos (Acesso Administrativo ou Exportação)
 // -----------------------------------------------------------------------------
 if ($method === 'GET') {
-    // Autenticação simples de Admin via Token Bearer
-    $authHeader = $_SERVER['HTTP_AUTHORIZATION'] ?? '';
-    $token = '';
-    if (preg_match('/Bearer\s+(.*)$/i', $authHeader, $matches)) {
-        $token = trim($matches[1]);
-    }
-
     $export = isset($_GET['export']) && $_GET['export'] === 'csv';
-
-    // Verificação de autenticação administrativa
-    $isAdmin = false;
-    if (!empty($token)) {
-        $user = verifyJwtToken($token);
-        if ($user && in_array($user['role'] ?? '', ['admin', 'viewer'], true)) {
-            $isAdmin = true;
-        }
-    }
-
-    if (!$isAdmin) {
-        http_response_code(401);
-        echo json_encode(['success' => false, 'error' => 'Acesso não autorizado. É necessário login administrativo.']);
-        exit;
-    }
+    $auth = requireAdminPermission('newsletter', $export ? 'export' : 'view');
 
     $subscribers = [];
-    $pdo = getDbConnection();
+    $pdo = function_exists('tryGetDBConnection') ? tryGetDBConnection() : null;
 
     if ($pdo instanceof PDO) {
         try {
@@ -294,17 +315,7 @@ if ($method === 'GET') {
 // DELETE: Excluir/Desativar Inscrição (Acesso Administrativo)
 // -----------------------------------------------------------------------------
 if ($method === 'DELETE') {
-    $authHeader = $_SERVER['HTTP_AUTHORIZATION'] ?? '';
-    $token = '';
-    if (preg_match('/Bearer\s+(.*)$/i', $authHeader, $matches)) {
-        $token = trim($matches[1]);
-    }
-    $user = verifyJwtToken($token);
-    if (!$user || ($user['role'] ?? '') !== 'admin') {
-        http_response_code(403);
-        echo json_encode(['success' => false, 'error' => 'Apenas administradores podem remover inscrições.']);
-        exit;
-    }
+    $auth = requireAdminPermission('newsletter', 'delete');
 
     $id = isset($_GET['id']) ? (int) $_GET['id'] : 0;
     if ($id <= 0) {
@@ -313,7 +324,7 @@ if ($method === 'DELETE') {
         exit;
     }
 
-    $pdo = getDbConnection();
+    $pdo = function_exists('tryGetDBConnection') ? tryGetDBConnection() : null;
     if ($pdo instanceof PDO) {
         try {
             $stmt = $pdo->prepare("DELETE FROM `newsletter_subscribers` WHERE `id` = :id");

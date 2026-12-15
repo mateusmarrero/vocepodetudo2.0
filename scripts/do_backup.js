@@ -10,10 +10,12 @@ const now = new Date();
 const pad = n => String(n).padStart(2, '0');
 const ts = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}_${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}`;
 
-// 1. Snapshot dos JSONs do blog
+// 1. Snapshot dos JSONs do blog e cursos
 fs.copyFileSync(path.resolve(projectRoot, 'api/seed_blog.json'), path.join(backupDir, `seed_blog_backup_${ts}.json`));
 fs.copyFileSync(path.resolve(projectRoot, 'api/cache_blog.json'), path.join(backupDir, `cache_blog_backup_${ts}.json`));
-console.log('✅ Backups de segurança de api/seed_blog.json e api/cache_blog.json criados.');
+fs.copyFileSync(path.resolve(projectRoot, 'api/seed_courses.json'), path.join(backupDir, `seed_courses_backup_${ts}.json`));
+fs.copyFileSync(path.resolve(projectRoot, 'api/cache_courses.json'), path.join(backupDir, `cache_courses_backup_${ts}.json`));
+console.log('✅ Backups de segurança de blog e cursos criados.');
 
 // 2. Snapshot em ZIP
 const zipName = `backup_vocepodetudo_pre_deploy_${ts}.zip`;

@@ -23,6 +23,19 @@ if (empty($rawSlug)) {
 
 $slug = preg_replace('/[^a-zA-Z0-9_-]/', '', $rawSlug);
 
+// Mapeamento de fallback para slugs legados corrigidos (301 permanente mesmo sem MySQL)
+$legacySlugRedirects = [
+    'soft-skills-vs-hard-skills-mercado-de-trabalho' => 'soft-skills-12-habilidades-comportamentais-mais-valorizadas',
+    'transicao-de-carreira-tecnologia-gratuita' => 'os-10-melhores-cursos-gratuitos-com-certificado-oficial-2026',
+];
+
+function redirectPermanentToSlug(string $targetSlug): void {
+    $location = 'https://vocepodetudo.com/artigo/' . urlencode($targetSlug);
+    header('Location: ' . $location, true, 301);
+    header('Cache-Control: public, max-age=3600');
+    exit;
+}
+
 // 2. Carregar o artigo do Banco de Dados MySQL ou Cache/Seed JSON
 require_once __DIR__ . '/api/config.php';
 
@@ -37,50 +50,71 @@ $post = null;
 $allPosts = [];
 $isPreview = false;
 
-// Tentar buscar no MySQL se disponível
+// Tentar buscar no MySQL se disponível (busca estrita por slug — evita coerção numérica tipo '10-foo' -> id=10)
 $pdo = function_exists('tryGetDBConnection') ? tryGetDBConnection() : null;
 if ($pdo && !empty($slug)) {
     try {
-        if ($isAdmin) {
-            // Administrador autenticado: pode consultar tanto publicados quanto agendados
-            $stmt = $pdo->prepare("SELECT * FROM `blog_posts` WHERE (`slug` = :slug OR `id` = :id) AND `is_published` = 1 LIMIT 1");
-        } else {
-            // Visitante anônimo: SOMENTE publicados cuja data/hora de publicação já foi atingida (created_at <= NOW() no Horário de Brasília)
-            $stmt = $pdo->prepare("SELECT * FROM `blog_posts` WHERE (`slug` = :slug OR `id` = :id) AND `is_published` = 1 AND `created_at` <= NOW() LIMIT 1");
-        }
-        $stmt->execute([':slug' => $slug, ':id' => $slug]);
+        // 2.1 Busca estrita por slug exato
+        $stmt = $pdo->prepare("SELECT * FROM `blog_posts` WHERE `slug` = :slug AND `is_published` = 1 LIMIT 1");
+        $stmt->execute([':slug' => $slug]);
         $row = $stmt->fetch(PDO::FETCH_ASSOC);
+
         if ($row) {
-            $post = $row;
-            $postScheduled = !empty($post['created_at']) && (strtotime($post['created_at']) > time());
+            $postScheduled = !empty($row['created_at']) && (strtotime($row['created_at']) > time());
             if ($postScheduled) {
                 if ($isAdmin) {
+                    $post = $row;
                     $isPreview = true;
-                } else {
-                    // Camada de segurança estrita: anônimo NUNCA carrega artigo futuro
-                    $post = null;
                 }
             } else {
-                // Anti-Inflação de Cliques: Apenas acessos de visitantes humanos reais, com bloqueio de robôs/crawlers, administradores e deduplicação de F5 por sessão (2h)
-                $userAgent = strtolower($_SERVER['HTTP_USER_AGENT'] ?? '');
-                $isBot = empty($userAgent) || (bool)preg_match('/(bot|crawl|spider|slurp|facebookexternalhit|whatsapp|telegrambot|twitterbot|pinterest|google|bing|yahoo|duckduckgo|yandex|baidu|curl|wget|python|headless|lighthouse)/i', $userAgent);
-                $viewCookie = $_COOKIE['vpt_viewed_articles'] ?? '';
-                $viewedList = array_filter(explode(',', $viewCookie));
-                $articleIdStr = (string)$post['id'];
-                $alreadyViewed = in_array($articleIdStr, $viewedList, true);
+                $post = $row;
+            }
+        } else {
+            // 2.2 Verificar histórico de slugs alterados (Redirecionamento 301)
+            try {
+                $histStmt = $pdo->prepare("
+                    SELECT bp.`slug`, bp.`created_at`
+                    FROM `blog_slug_history` h
+                    INNER JOIN `blog_posts` bp ON bp.`id` = h.`post_id`
+                    WHERE h.`old_slug` = :old_slug AND bp.`is_published` = 1
+                    LIMIT 1
+                ");
+                $histStmt->execute([':old_slug' => $slug]);
+                $histRow = $histStmt->fetch(PDO::FETCH_ASSOC);
+                if ($histRow && !empty($histRow['slug']) && $histRow['slug'] !== $slug) {
+                    $histScheduled = !empty($histRow['created_at']) && (strtotime($histRow['created_at']) > time());
+                    if (!$histScheduled) {
+                        redirectPermanentToSlug((string)$histRow['slug']);
+                    }
+                }
+            } catch (Throwable $eHist) {
+                // Tabela blog_slug_history ainda pode não existir antes da primeira execução da API
+            }
 
-                if (!$isAdmin && !$isBot && !$alreadyViewed) {
-                    $pdo->prepare("UPDATE `blog_posts` SET `views_count` = `views_count` + 1 WHERE `id` = :id")->execute([':id' => $post['id']]);
-                    $post['views_count'] = (int)($post['views_count'] ?? 0) + 1;
-                    $viewedList[] = $articleIdStr;
-                    if (count($viewedList) > 50) array_shift($viewedList);
-                    @setcookie('vpt_viewed_articles', implode(',', $viewedList), [
-                        'expires' => time() + 7200,
-                        'path' => '/',
-                        'secure' => true,
-                        'httponly' => true,
-                        'samesite' => 'Lax'
-                    ]);
+            // 2.3 Redirecionamento legado conhecido (caso histórico ainda não tenha sido semeado no DB)
+            if (isset($legacySlugRedirects[$slug])) {
+                $targetSlug = $legacySlugRedirects[$slug];
+                $tStmt = $pdo->prepare("SELECT `slug`, `created_at` FROM `blog_posts` WHERE `slug` = :slug AND `is_published` = 1 LIMIT 1");
+                $tStmt->execute([':slug' => $targetSlug]);
+                $tRow = $tStmt->fetch(PDO::FETCH_ASSOC);
+                if ($tRow && !empty($tRow['created_at']) && strtotime($tRow['created_at']) <= time()) {
+                    redirectPermanentToSlug((string)$tRow['slug']);
+                }
+            }
+
+            // 2.4 Acesso por ID estritamente numérico (/artigo/6): redirecionar 301 para slug canônico
+            if (ctype_digit($slug)) {
+                $idStmt = $pdo->prepare("SELECT * FROM `blog_posts` WHERE `id` = :id AND `is_published` = 1 LIMIT 1");
+                $idStmt->execute([':id' => (int)$slug]);
+                $idRow = $idStmt->fetch(PDO::FETCH_ASSOC);
+                if ($idRow && !empty($idRow['slug'])) {
+                    $idScheduled = !empty($idRow['created_at']) && (strtotime($idRow['created_at']) > time());
+                    if (!$idScheduled) {
+                        redirectPermanentToSlug((string)$idRow['slug']);
+                    } elseif ($isAdmin) {
+                        $post = $idRow;
+                        $isPreview = true;
+                    }
                 }
             }
         }
@@ -89,7 +123,7 @@ if ($pdo && !empty($slug)) {
     }
 }
 
-// Fallback para Cache e Seed JSON
+// Carregar Cache/Seed JSON para artigos relacionados e fallback quando MySQL estiver indisponível
 if (file_exists($cacheFile)) {
     $content = @file_get_contents($cacheFile);
     if ($content) $allPosts = json_decode($content, true) ?: [];
@@ -101,12 +135,10 @@ if (empty($allPosts) && file_exists($seedFile)) {
 
 if (!$post && !empty($slug) && !empty($allPosts)) {
     $nowTs = time();
+    // Fallback estrito por slug
     foreach ($allPosts as $p) {
-        $matchesSlug = (($p['slug'] ?? '') === $slug || (string)($p['id'] ?? '') === $slug);
-        if (!$matchesSlug) continue;
-
-        $isPub = (int)($p['is_published'] ?? 1) === 1;
-        if (!$isPub) continue;
+        if (($p['slug'] ?? '') !== $slug) continue;
+        if ((int)($p['is_published'] ?? 1) !== 1) continue;
 
         $pScheduled = !empty($p['created_at']) && (strtotime($p['created_at']) > $nowTs);
         if ($pScheduled) {
@@ -114,13 +146,39 @@ if (!$post && !empty($slug) && !empty($allPosts)) {
                 $post = $p;
                 $isPreview = true;
                 break;
-            } else {
-                // Visitante anônimo: artigo agendado permanece inacessível (HTTP 404)
-                continue;
             }
-        } else {
-            $post = $p;
-            break;
+            continue;
+        }
+        $post = $p;
+        break;
+    }
+
+    // Fallback de redirecionamento legado conhecido no JSON
+    if (!$post && isset($legacySlugRedirects[$slug])) {
+        $targetSlug = $legacySlugRedirects[$slug];
+        foreach ($allPosts as $p) {
+            if (($p['slug'] ?? '') === $targetSlug && (int)($p['is_published'] ?? 1) === 1) {
+                $pScheduled = !empty($p['created_at']) && (strtotime($p['created_at']) > $nowTs);
+                if (!$pScheduled) {
+                    redirectPermanentToSlug($targetSlug);
+                }
+            }
+        }
+    }
+
+    // Fallback estritamente numérico por ID no JSON -> 301 para slug canônico
+    if (!$post && ctype_digit($slug)) {
+        foreach ($allPosts as $p) {
+            if ((string)($p['id'] ?? '') !== $slug) continue;
+            if ((int)($p['is_published'] ?? 1) !== 1) continue;
+            $pScheduled = !empty($p['created_at']) && (strtotime($p['created_at']) > $nowTs);
+            if (!$pScheduled && !empty($p['slug'])) {
+                redirectPermanentToSlug((string)$p['slug']);
+            } elseif ($pScheduled && $isAdmin) {
+                $post = $p;
+                $isPreview = true;
+                break;
+            }
         }
     }
 }
@@ -145,11 +203,13 @@ if (!$post) {
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <title><?= htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8') ?></title>
       <meta name="robots" content="noindex, follow">
-      <script src="https://cdn.tailwindcss.com"></script>
-      <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js"></script>
-      <link rel="stylesheet" href="/src/style.css?v=4.72.0">
+  <!-- Tailwind CSS Pré-compilado (Performance Máxima) -->
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.21.5">
+      <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+      <link rel="stylesheet" href="/src/style.css?v=5.31.7">
     </head>
     <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between antialiased">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#ffcc29] focus:text-slate-950 focus:font-black focus:rounded-xl focus:shadow-2xl focus:outline-none focus:ring-4 focus:ring-blue-600">Ir para o conteúdo principal</a>
       <header class="bg-white border-b border-slate-200 py-4 px-6 shadow-xs">
         <div class="max-w-7xl mx-auto flex items-center justify-between">
           <a href="/" class="flex items-center gap-2.5 group">
@@ -165,7 +225,7 @@ if (!$post) {
         </div>
       </header>
 
-      <main class="max-w-2xl mx-auto px-4 py-16 text-center flex-1 flex flex-col items-center justify-center">
+      <main id="main-content" tabindex="-1" class="max-w-2xl mx-auto px-4 py-16 text-center flex-1 flex flex-col items-center justify-center">
         <div class="w-20 h-20 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mb-6 shadow-inner">
           <i data-lucide="file-question" class="w-10 h-10"></i>
         </div>
@@ -193,7 +253,9 @@ if (!$post) {
           if (window.lucide) window.lucide.createIcons();
         });
       </script>
-    </body>
+      <!-- VLibras Widget Oficial (Componente Único) -->
+  <script defer src="/src/vlibras.js?v=5.39.6"></script>
+</body>
     </html>
     <?php
     exit;
@@ -260,9 +322,32 @@ $imageExt = strtolower(pathinfo(parse_url($coverImage, PHP_URL_PATH) ?? '', PATH
 $imageMimeType = ($imageExt === 'png') ? 'image/png' : (($imageExt === 'webp') ? 'image/webp' : 'image/jpeg');
 $slugStr = (string)($post['slug'] ?? $slug);
 $canonicalUrl = 'https://vocepodetudo.com/artigo/' . urlencode($slugStr);
+function vptSanitizeArticleHtml(string $html): string {
+    $clean = preg_replace('#<(script|iframe|object|embed|form|style)[^>]*>.*?</\1>#is', '', $html);
+    $clean = preg_replace('#<(script|iframe|object|embed|form)[^>]*\/?>#is', '', (string)$clean);
+    $clean = preg_replace('/\s+on[a-z]+\s*=\s*(?:"[^"]*"|\'[^\']*\'|[^\s>]+)/i', '', (string)$clean);
+    $clean = preg_replace('/(href|src)\s*=\s*(["\'])\s*(?:javascript|vbscript|data:text\/html)[^"\']*\2/i', '$1=$2#$2', (string)$clean);
+    return (string)$clean;
+}
+
 $contentHtml = (string)($post['content'] ?? '<p>' . htmlspecialchars($excerpt, ENT_QUOTES, 'UTF-8') . '</p>');
-// Sanitizar qualquer quebra de linha escapada como texto literal (\r\n, \n) que possa ter vazado de dumps legados
+// Sanitizar qualquer quebra de linha escapada como texto literal (\r\n, \n) que possa ter ter vazado de dumps legados
 $contentHtml = str_replace(["\\r\\n", "\\r", "\\n"], "\n", $contentHtml);
+$contentHtml = vptSanitizeArticleHtml($contentHtml);
+
+$isSponsored = !empty($post['is_sponsored'])
+    || !empty($post['sponsored'])
+    || in_array(mb_strtolower(trim((string)($post['category'] ?? '')), 'UTF-8'), ['patrocinado', 'publieditorial', 'publi'], true);
+
+if ($isSponsored) {
+    $contentHtml = preg_replace_callback('/<a\s+([^>]*href=["\']https?:\/\/[^"\']+["\'][^>]*)>/i', function ($m) {
+        $attrs = $m[1];
+        if (stripos($attrs, 'rel=') !== false) {
+            return '<a ' . preg_replace('/rel=(["\'])([^"\']*)\1/i', 'rel=$1sponsored noopener noreferrer $2$1', $attrs) . '>';
+        }
+        return '<a ' . $attrs . ' rel="sponsored noopener noreferrer">';
+    }, $contentHtml);
+}
 
 
 
@@ -361,18 +446,28 @@ function generateArticleTableOfContents(string &$contentHtml): string {
 
 $tocHtml = generateArticleTableOfContents($contentHtml);
 
-// Dicionário de Categorias Amigáveis e Cores
+// Dicionário de Categorias Amigáveis e Cores (alinhado com 100% das categorias do banco)
 $categoryMap = [
-    'carreira'   => ['label' => 'Carreira & Emprego',       'badgeBg' => 'bg-emerald-500', 'badgeText' => 'text-white', 'border' => 'border-emerald-500'],
-    'entrevista' => ['label' => 'Dicas de Entrevista',      'badgeBg' => 'bg-indigo-600',  'badgeText' => 'text-white', 'border' => 'border-indigo-600'],
-    'curriculo'  => ['label' => 'Currículo Profissional',   'badgeBg' => 'bg-blue-600',    'badgeText' => 'text-white', 'border' => 'border-blue-600'],
-    'estudos'    => ['label' => 'Cursos & Capacitação',     'badgeBg' => 'bg-purple-600',  'badgeText' => 'text-white', 'border' => 'border-purple-600'],
-    'financas'   => ['label' => 'Educação Financeira',      'badgeBg' => 'bg-amber-500',   'badgeText' => 'text-slate-950', 'border' => 'border-amber-500'],
-    'tecnologia' => ['label' => 'Tecnologia & Inovação',    'badgeBg' => 'bg-cyan-600',    'badgeText' => 'text-white', 'border' => 'border-cyan-600'],
-    'clt'        => ['label' => 'Direitos Trabalhistas',    'badgeBg' => 'bg-rose-600',    'badgeText' => 'text-white', 'border' => 'border-rose-600'],
-    'academico'  => ['label' => 'Vida Acadêmica & Lattes',  'badgeBg' => 'bg-teal-600',    'badgeText' => 'text-white', 'border' => 'border-teal-600']
+    'carreira'              => ['label' => 'Carreira & Emprego',       'badgeBg' => 'bg-emerald-500', 'badgeText' => 'text-white',     'border' => 'border-emerald-500'],
+    'primeiro_emprego'      => ['label' => 'Primeiro Emprego',         'badgeBg' => 'bg-emerald-600', 'badgeText' => 'text-white',     'border' => 'border-emerald-600'],
+    'curriculo_linkedin'    => ['label' => 'Currículo & LinkedIn',     'badgeBg' => 'bg-blue-600',    'badgeText' => 'text-white',     'border' => 'border-blue-600'],
+    'curriculo'             => ['label' => 'Currículo Profissional',   'badgeBg' => 'bg-blue-600',    'badgeText' => 'text-white',     'border' => 'border-blue-600'],
+    'entrevistas'           => ['label' => 'Entrevistas de Emprego',   'badgeBg' => 'bg-blue-700',    'badgeText' => 'text-white',     'border' => 'border-blue-700'],
+    'entrevista'            => ['label' => 'Dicas de Entrevista',      'badgeBg' => 'bg-blue-700',    'badgeText' => 'text-white',     'border' => 'border-blue-700'],
+    'estudos'               => ['label' => 'Cursos & Capacitação',     'badgeBg' => 'bg-[#002776]',  'badgeText' => 'text-white',     'border' => 'border-[#002776]'],
+    'estudos_e_ferramentas' => ['label' => 'Estudos & Ferramentas',    'badgeBg' => 'bg-[#002776]',  'badgeText' => 'text-white',     'border' => 'border-[#002776]'],
+    'tecnologia'            => ['label' => 'Tecnologia & Inovação',    'badgeBg' => 'bg-cyan-600',    'badgeText' => 'text-white',     'border' => 'border-cyan-600'],
+    'direitos'              => ['label' => 'Direitos Trabalhistas',    'badgeBg' => 'bg-rose-600',    'badgeText' => 'text-white',     'border' => 'border-rose-600'],
+    'clt'                   => ['label' => 'Direitos Trabalhistas',    'badgeBg' => 'bg-rose-600',    'badgeText' => 'text-white',     'border' => 'border-rose-600'],
+    'financas'              => ['label' => 'Educação Financeira',      'badgeBg' => 'bg-amber-500',   'badgeText' => 'text-slate-950', 'border' => 'border-amber-500'],
+    'cidadania_digital'     => ['label' => 'Cidadania Digital',        'badgeBg' => 'bg-sky-600',     'badgeText' => 'text-white',     'border' => 'border-sky-600'],
+    'produtividade'         => ['label' => 'Produtividade',            'badgeBg' => 'bg-violet-600',  'badgeText' => 'text-white',     'border' => 'border-violet-600'],
+    'acessibilidade'        => ['label' => 'Acessibilidade & Inclusão','badgeBg' => 'bg-teal-600',    'badgeText' => 'text-white',     'border' => 'border-teal-600'],
+    'empreendedorismo'      => ['label' => 'Empreendedorismo',         'badgeBg' => 'bg-amber-600',   'badgeText' => 'text-white',     'border' => 'border-amber-600'],
+    'academico'             => ['label' => 'Vida Acadêmica & Lattes',  'badgeBg' => 'bg-teal-600',    'badgeText' => 'text-white',     'border' => 'border-teal-600'],
+    'dicas'                 => ['label' => 'Dicas Práticas',           'badgeBg' => 'bg-emerald-600', 'badgeText' => 'text-white',     'border' => 'border-emerald-600']
 ];
-$currentCat = $categoryMap[$categoryKey] ?? ['label' => ucfirst($categoryKey), 'badgeBg' => 'bg-emerald-600', 'badgeText' => 'text-white', 'border' => 'border-emerald-600'];
+$currentCat = $categoryMap[$categoryKey] ?? ['label' => ucwords(str_replace('_', ' ', $categoryKey)), 'badgeBg' => 'bg-emerald-600', 'badgeText' => 'text-white', 'border' => 'border-emerald-600'];
 
 // Processar Tags
 $tags = [];
@@ -405,7 +500,12 @@ function formatBrazilianFullDate(?string $dateStr): string {
 }
 
 $datePublishedIso = !empty($post['created_at']) ? date('c', strtotime($post['created_at'])) : date('c');
+$dateModifiedIso = (!empty($post['updated_at']) && strtotime((string)$post['updated_at']) > strtotime((string)($post['created_at'] ?? 'now')))
+    ? date('c', strtotime((string)$post['updated_at']))
+    : $datePublishedIso;
 $dateFormatted = formatBrazilianFullDate($post['created_at'] ?? null);
+$dateModifiedFormatted = ($dateModifiedIso !== $datePublishedIso) ? formatBrazilianFullDate((string)$post['updated_at']) : null;
+$articleWordCount = max(1, str_word_count(strip_tags($contentHtml)));
 
 // Buscar Artigos Relacionados (Apenas artigos EFETIVAMENTE PUBLICADOS)
 $relatedPosts = [];
@@ -442,7 +542,7 @@ if (!empty($allPosts)) {
 $ctaConfig = [
     'badge' => 'Ferramenta 100% Gratuita',
     'title' => 'Turbine seu Currículo com Cursos Gratuitos',
-    'desc'  => 'Capacite-se com mais de 190 cursos online com certificado reconhecido pelo MEC e aumente suas chances de contratação.',
+    'desc'  => 'Capacite-se com mais de 240 cursos online gratuitos com certificado oficial e aumente suas chances de contratação.',
     'btn'   => 'Ver Cursos Gratuitos',
     'url'   => '/',
     'icon'  => 'graduation-cap',
@@ -460,7 +560,7 @@ if ($categoryKey === 'academico' || str_contains($titleLower, 'lattes') || str_c
         'icon'  => 'book-open',
         'bg'    => 'from-teal-700 to-emerald-900'
     ];
-} elseif ($categoryKey === 'curriculo' || str_contains($titleLower, 'currículo') || str_contains($titleLower, 'curriculo') || str_contains($titleLower, 'ats')) {
+} elseif (in_array($categoryKey, ['curriculo', 'curriculo_linkedin'], true) || str_contains($titleLower, 'currículo') || str_contains($titleLower, 'curriculo') || str_contains($titleLower, 'ats')) {
     $ctaConfig = [
         'badge' => 'Criador Profissional ATS',
         'title' => 'Crie seu Currículo Perfeito em Minutos',
@@ -468,9 +568,9 @@ if ($categoryKey === 'academico' || str_contains($titleLower, 'lattes') || str_c
         'btn'   => 'Criar Currículo Grátis',
         'url'   => '/curriculo',
         'icon'  => 'file-check-2',
-        'bg'    => 'from-blue-700 to-indigo-800'
+        'bg'    => 'from-blue-700 to-[#002776]'
     ];
-} elseif ($categoryKey === 'entrevista' || str_contains($titleLower, 'entrevista') || str_contains($titleLower, 'rh') || str_contains($titleLower, 'star')) {
+} elseif (in_array($categoryKey, ['entrevista', 'entrevistas'], true) || str_contains($titleLower, 'entrevista') || str_contains($titleLower, 'rh') || str_contains($titleLower, 'star')) {
     $ctaConfig = [
         'badge' => 'Simulador Interativo STAR',
         'title' => 'Treine para Entrevistas de Emprego Reais',
@@ -478,9 +578,9 @@ if ($categoryKey === 'academico' || str_contains($titleLower, 'lattes') || str_c
         'btn'   => 'Treinar Entrevista Agora',
         'url'   => '/simulador-entrevista',
         'icon'  => 'message-square',
-        'bg'    => 'from-indigo-700 to-purple-800'
+        'bg'    => 'from-[#002776] to-[#00471b]'
     ];
-} elseif ($categoryKey === 'clt' || str_contains($titleLower, 'rescisão') || str_contains($titleLower, 'rescisao') || str_contains($titleLower, 'demissão') || str_contains($titleLower, 'trabalhista')) {
+} elseif (in_array($categoryKey, ['clt', 'direitos'], true) || str_contains($titleLower, 'rescisão') || str_contains($titleLower, 'rescisao') || str_contains($titleLower, 'demissão') || str_contains($titleLower, 'trabalhista')) {
     $ctaConfig = [
         'badge' => 'Cálculo Conforme a CLT 2026',
         'title' => 'Calcule sua Rescisão Trabalhista Grátis',
@@ -500,10 +600,8 @@ if ($isPreview) {
     header('Pragma: no-cache');
     header('Expires: 0');
 } else {
-    // Artigo publicado: Cache privado sem proxy intermediário para garantir contagem 100% autêntica de cliques em tempo real
-    header('Cache-Control: private, no-cache, no-store, must-revalidate, max-age=0');
-    header('Pragma: no-cache');
-    header('Expires: 0');
+    // Artigo publicado: cache público moderado (contagem de views via beacon assíncrono em POST)
+    header('Cache-Control: public, max-age=300, stale-while-revalidate=600');
 }
 ?>
 <!DOCTYPE html>
@@ -538,7 +636,7 @@ if ($isPreview) {
   <meta property="og:image:alt" content="<?= htmlspecialchars($title, ENT_QUOTES, 'UTF-8') ?>">
   <meta property="og:url" content="<?= $canonicalUrl ?>">
   <meta property="article:published_time" content="<?= $datePublishedIso ?>">
-  <meta property="article:modified_time" content="<?= $datePublishedIso ?>">
+  <meta property="article:modified_time" content="<?= $dateModifiedIso ?>">
   <meta property="article:author" content="<?= htmlspecialchars($author, ENT_QUOTES, 'UTF-8') ?>">
   <meta property="article:section" content="<?= htmlspecialchars($currentCat['label'], ENT_QUOTES, 'UTF-8') ?>">
   <?php foreach ($tags as $t): ?>
@@ -564,35 +662,20 @@ if ($isPreview) {
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#005e24">
 
-  <!-- Resource Hints -->
+  <!-- Resource Hints & Fonte Oficial Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://cdn.tailwindcss.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              green: '#009B3A',
-              yellow: '#FFDF00',
-              blue: '#002776'
-            }
-          }
-        }
-      }
-    };
-  </script>
+  <!-- Tailwind CSS Pré-compilado (Performance Máxima) -->
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.21.5">
 
   <!-- Lucide Icons -->
-  <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js"></script>
+  <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
   <!-- Estilos Globais -->
-  <link rel="stylesheet" href="/src/style.css?v=4.72.0">
+  <link rel="stylesheet" href="/src/style.css?v=5.31.7">
 
   <!-- Estilos Ricos de Leitura Tipográfica e Impressão -->
   <style>
@@ -821,13 +904,13 @@ if ($isPreview) {
   </style>
 
   <?php if (!$isPreview): ?>
-  <!-- Schema.org Estruturado: NewsArticle e BreadcrumbList -->
+  <!-- Schema.org Estruturado: BlogPosting e BreadcrumbList -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "NewsArticle",
+        "@type": "BlogPosting",
         "@id": <?= json_encode($canonicalUrl . '#article') ?>,
         "isPartOf": {
           "@type": "WebPage",
@@ -838,7 +921,9 @@ if ($isPreview) {
         "inLanguage": "pt-BR",
         "image": [<?= json_encode($coverImage) ?>],
         "datePublished": <?= json_encode($datePublishedIso) ?>,
-        "dateModified": <?= json_encode($datePublishedIso) ?>,
+        "dateModified": <?= json_encode($dateModifiedIso) ?>,
+        "wordCount": <?= $articleWordCount ?>,
+        "timeRequired": "PT<?= $readTime ?>M",
         "mainEntityOfPage": <?= json_encode($canonicalUrl) ?>,
         "author": {
           "@type": "Person",
@@ -915,8 +1000,16 @@ if ($isPreview) {
   </script>
   <?php endif; ?>
 
+  <!-- Consent Mode v2 & Banner LGPD -->
+  <script src="/src/cookie-banner.js?v=5.21.0"></script>
+
   <!-- Google AdSense Oficial -->
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9421145457118515" crossorigin="anonymous"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function(){var c=null;try{c=localStorage.getItem('vpt_lgpd_consent');}catch(e){}var g=(c==='all')?'granted':'denied';gtag('consent','default',{'ad_storage':g,'ad_user_data':g,'ad_personalization':g,'analytics_storage':g,'wait_for_update':500});})();
+  </script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9421145457118515" crossorigin="anonymous"></script>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col font-sans">
 
@@ -1013,7 +1106,7 @@ if ($isPreview) {
   </header>
 
   <!-- Conteúdo Principal do Artigo -->
-  <main class="flex-1 py-8 px-4 sm:px-6">
+  <main id="main-content" tabindex="-1" class="flex-1 py-8 px-4 sm:px-6">
     <article class="max-w-4xl mx-auto bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden p-6 sm:p-10">
 
       <!-- Breadcrumbs Estruturados -->
@@ -1039,14 +1132,21 @@ if ($isPreview) {
         <span class="px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider <?= $currentCat['badgeBg'] ?> <?= $currentCat['badgeText'] ?> shadow-xs">
           <?= htmlspecialchars($currentCat['label'], ENT_QUOTES, 'UTF-8') ?>
         </span>
+        <?php if (!empty($isSponsored)): ?>
+        <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-amber-100 text-amber-900 border border-amber-300 shadow-xs">
+          Conteúdo Patrocinado / Publieditorial
+        </span>
+        <?php endif; ?>
         <span class="inline-flex items-center gap-1 text-xs font-bold text-slate-500 bg-slate-100 px-3 py-1 rounded-full">
           <i data-lucide="clock" class="w-3.5 h-3.5 text-emerald-600"></i>
           <span><?= $readTime ?> min de leitura</span>
         </span>
-        <span class="inline-flex items-center gap-1.5 text-xs font-black text-purple-700 bg-purple-50 border border-purple-200 px-3 py-1 rounded-full shadow-2xs" title="Total de visualizações e cliques registrados">
-          <i data-lucide="eye" class="w-3.5 h-3.5 text-purple-600"></i>
-          <span><?= number_format($viewsCount, 0, ',', '.') ?> cliques</span>
+        <?php if ($viewsCount > 0): ?>
+        <span class="inline-flex items-center gap-1.5 text-xs font-black text-slate-700 bg-slate-100 border border-slate-200 tabular-nums px-3 py-1 rounded-full shadow-2xs" title="Total de visualizações e cliques registrados">
+          <i data-lucide="eye" class="w-3.5 h-3.5 text-slate-500"></i>
+          <span><?= $viewsCount === 1 ? '1 clique' : number_format($viewsCount, 0, ',', '.') . ' cliques' ?></span>
         </span>
+        <?php endif; ?>
       </div>
 
       <!-- Título Principal do Artigo -->
@@ -1071,9 +1171,11 @@ if ($isPreview) {
               <i data-lucide="badge-check" class="w-3.5 h-3.5 text-emerald-600" title="Redação Oficial Verificada"></i>
             </div>
             <div class="text-[11px] text-slate-500 flex items-center gap-1.5 flex-wrap">
-              <span>Publicado em <?= $dateFormatted ?></span>
+              <span>Publicado em <?= $dateFormatted ?><?php if ($dateModifiedFormatted): ?> (Atualizado em <?= $dateModifiedFormatted ?>)<?php endif; ?></span>
+              <?php if ($viewsCount > 0): ?>
               <span>•</span>
-              <span class="font-bold text-purple-700 flex items-center gap-1"><i data-lucide="eye" class="w-3 h-3 text-purple-600"></i> <?= number_format($viewsCount, 0, ',', '.') ?> cliques</span>
+              <span class="font-bold text-slate-700 flex items-center gap-1"><i data-lucide="eye" class="w-3 h-3 text-slate-500"></i> <?= $viewsCount === 1 ? '1 clique' : number_format($viewsCount, 0, ',', '.') . ' cliques' ?></span>
+              <?php endif; ?>
               <span>•</span>
               <span>Atualizado para 2026</span>
             </div>
@@ -1163,7 +1265,7 @@ if ($isPreview) {
       <!-- Caixa de Avaliação & Feedback Interativo -->
       <div id="article-reactions" class="mb-10 p-5 rounded-2xl bg-slate-50 border border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
         <div>
-          <h4 class="text-sm font-bold text-slate-900">Este conteúdo foi útil para você?</h4>
+          <h2 class="text-sm font-bold text-slate-900">Este conteúdo foi útil para você?</h2>
           <p class="text-xs text-slate-500">Sua avaliação nos ajuda a produzir conteúdos cada vez melhores.</p>
         </div>
         <div class="flex items-center gap-2" id="reaction-btns-container">
@@ -1254,7 +1356,7 @@ if ($isPreview) {
             <button 
               type="button" 
               id="share-native-mobile-btn" 
-              class="px-4 py-2.5 rounded-xl bg-purple-700 hover:bg-purple-800 text-white font-black text-xs shadow-xs transition-transform hover:scale-105 flex items-center gap-1.5 cursor-pointer"
+              class="px-4 py-2.5 rounded-xl bg-[#002776] hover:bg-[#001a4e] text-white font-black text-xs shadow-xs transition-transform hover:scale-105 flex items-center gap-1.5 cursor-pointer"
               title="Compartilhar no celular"
             >
               <i data-lucide="share-2" class="w-4 h-4"></i>
@@ -1354,12 +1456,19 @@ if ($isPreview) {
               <p class="text-xs text-slate-500 line-clamp-2 leading-relaxed mb-3">
                 <?= htmlspecialchars((string)($rel['excerpt'] ?? ''), ENT_QUOTES, 'UTF-8') ?>
               </p>
-              <div class="flex items-center justify-between text-[11px] text-slate-400 font-semibold pt-2 border-t border-slate-100">
+              <div class="flex items-center justify-between text-[11px] text-slate-500 font-semibold pt-2 border-t border-slate-100 gap-2">
                 <span><?= $rel['read_time_minutes'] ?? 5 ?> min de leitura</span>
-                <span class="inline-flex items-center gap-1 font-bold text-purple-700 bg-purple-50 px-2 py-0.5 rounded-md border border-purple-200">
-                  <i data-lucide="eye" class="w-3 h-3 text-purple-600"></i>
-                  <?= number_format((int)($rel['views_count'] ?? 0), 0, ',', '.') ?> cliques
-                </span>
+                <?php
+                  $relRawDate = trim((string)($rel['published_at'] ?? ''));
+                  if ($relRawDate === '') $relRawDate = trim((string)($rel['created_at'] ?? ''));
+                  $relTs = $relRawDate !== '' ? strtotime($relRawDate) : false;
+                  if ($relTs !== false):
+                ?>
+                <time datetime="<?= htmlspecialchars(date('Y-m-d', $relTs), ENT_QUOTES, 'UTF-8') ?>" class="inline-flex items-center gap-1 shrink-0">
+                  <i data-lucide="calendar" class="w-3 h-3 text-slate-400"></i>
+                  <?= date('d/m/Y', $relTs) ?>
+                </time>
+                <?php endif; ?>
               </div>
             </div>
           </div>
@@ -1401,7 +1510,7 @@ if ($isPreview) {
         </div>
 
         <div>
-          <h5 class="text-xs font-black uppercase text-white tracking-wider mb-3">Ferramentas Gratuitas</h5>
+          <h4 class="text-xs font-black uppercase text-white tracking-wider mb-3">Ferramentas Gratuitas</h4>
           <ul class="text-xs space-y-2 text-slate-400">
             <li><a href="/curriculo" class="hover:text-emerald-400 transition-colors">Criador de Currículos ATS</a></li>
             <li><a href="/simulador-entrevista" class="hover:text-emerald-400 transition-colors">Simulador de Entrevistas STAR</a></li>
@@ -1414,11 +1523,11 @@ if ($isPreview) {
         <div>
           <h5 class="text-xs font-black uppercase text-white tracking-wider mb-3">Categorias do Blog</h5>
           <ul class="text-xs space-y-2 text-slate-400">
-            <li><a href="/blog?cat=carreira" class="hover:text-emerald-400 transition-colors">Carreira & Primeiro Emprego</a></li>
-            <li><a href="/blog?cat=entrevista" class="hover:text-emerald-400 transition-colors">Perguntas de Entrevista de RH</a></li>
-            <li><a href="/blog?cat=curriculo" class="hover:text-emerald-400 transition-colors">Dicas para Currículo Perfeito</a></li>
+            <li><a href="/blog?cat=primeiro_emprego" class="hover:text-emerald-400 transition-colors">Carreira & Primeiro Emprego</a></li>
+            <li><a href="/blog?cat=entrevistas" class="hover:text-emerald-400 transition-colors">Perguntas de Entrevista de RH</a></li>
+            <li><a href="/blog?cat=curriculo_linkedin" class="hover:text-emerald-400 transition-colors">Dicas para Currículo Perfeito</a></li>
             <li><a href="/blog?cat=estudos" class="hover:text-emerald-400 transition-colors">Cursos Gratuitos com Certificado</a></li>
-            <li><a href="/blog?cat=clt" class="hover:text-emerald-400 transition-colors">Direitos do Trabalhador</a></li>
+            <li><a href="/blog?cat=direitos" class="hover:text-emerald-400 transition-colors">Direitos do Trabalhador</a></li>
           </ul>
         </div>
 
@@ -1509,9 +1618,17 @@ if ($isPreview) {
 
   <!-- Scripts Interativos da Página Própria do Artigo -->
   <script>
-    // Inicializar ícones Lucide
+    // Inicializar ícones Lucide e registrar visualização humana de forma assíncrona
     document.addEventListener('DOMContentLoaded', () => {
       if (window.lucide) window.lucide.createIcons();
+      <?php if (!$isPreview && !empty($post['id'])): ?>
+      fetch('/api/blog.php?action=track_view', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: <?= (int)$post['id'] ?> }),
+        keepalive: true
+      }).catch(() => {});
+      <?php endif; ?>
     });
 
     // Barra de Progresso de Leitura
@@ -1741,5 +1858,7 @@ if ($isPreview) {
     if (ttsPlayBtn) ttsPlayBtn.addEventListener('click', toggleArticleSpeech);
     if (ttsStopBtn) ttsStopBtn.addEventListener('click', stopArticleSpeech);
   </script>
+  <!-- VLibras Widget Oficial (Componente Único) -->
+  <script defer src="/src/vlibras.js?v=5.39.6"></script>
 </body>
 </html>

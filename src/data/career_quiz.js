@@ -649,11 +649,22 @@ function calculateCareerTestResults(userAnswers = {}, catalogCourses = []) {
     const rawScore = scores[areaKey];
     const maxScore = MAX_THEORETICAL_SCORES[areaKey] || 25;
     const percent = Math.min(100, Math.round((rawScore / maxScore) * 100));
+    const areaObj = CAREER_AREAS[areaKey] || {};
     return {
       areaKey,
-      area: CAREER_AREAS[areaKey],
+      area: areaObj,
+      title: areaObj.title,
+      shortName: areaObj.shortName,
+      icon: areaObj.icon,
+      color: areaObj.color,
+      badge: areaObj.badge,
+      tagline: areaObj.tagline,
+      description: areaObj.description,
+      marketContext: areaObj.marketContext,
+      trackTitle: areaObj.trackTitle,
       rawScore,
-      percent
+      percent,
+      percentage: percent
     };
   }).sort((a, b) => b.percent - a.percent || b.rawScore - a.rawScore);
 
@@ -661,7 +672,9 @@ function calculateCareerTestResults(userAnswers = {}, catalogCourses = []) {
   const primary = affinityList[0] || {
     areaKey: 'tecnologia',
     area: CAREER_AREAS.tecnologia,
+    ...CAREER_AREAS.tecnologia,
     percent: 100,
+    percentage: 100,
     rawScore: 20
   };
 

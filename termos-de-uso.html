@@ -26,36 +26,41 @@
   <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" content="#005e24">
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              green: '#009B3A',
-              yellow: '#FFDF00',
-              blue: '#002776'
-            }
-          }
-        }
-      }
-    };
-  </script>
+  <!-- Tailwind CSS Pré-compilado (Performance Máxima) -->
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.21.5">
 
   <!-- Lucide Icons -->
-  <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js"></script>
-  <link rel="stylesheet" href="./src/style.css?v=4.83.0">
+  <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <link rel="stylesheet" href="/src/style.css?v=5.31.7">
 
   <!-- Google AdSense Oficial -->
   <!-- AdSense explicitamente desativado em página jurídica (conformidade Google) -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Termos de Uso & Condições Gerais — Você Pode Tudo">
   <meta name="twitter:image" content="https://vocepodetudo.com/assets/og-banner.jpg">
+  <!-- Dados Estruturados Schema.org -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Termos de Uso & Condições Gerais — Você Pode Tudo",
+  "description": "Leia os Termos de Uso do portal Você Pode Tudo. Condições gerais de navegação, gratuidade dos serviços, propriedade intelectual e isenção de responsabilidade.",
+  "url": "https://vocepodetudo.com/termos-de-uso",
+  "inLanguage": "pt-BR",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Você Pode Tudo",
+    "url": "https://vocepodetudo.com/"
+  }
+}
+  </script>
+  <!-- Fonte Oficial Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
 </head>
-<body class="bg-slate-100 text-slate-800 antialiased min-h-screen flex flex-col font-sans transition-colors duration-200">
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col font-sans transition-colors duration-200">
 
   <!-- Topo -->
   <aside class="bg-gradient-to-r from-[#005e24] via-[#008031] to-[#005e24] text-white border-b-2 border-[#ffcc29] text-xs py-1.5 px-3 select-none relative z-30">
@@ -242,18 +247,18 @@
           <span>Links Externos e Propriedade Intelectual</span>
         </h2>
         <p>
-          Nosso portal contém links para sites e plataformas de terceiros. Não possuímos controle sobre as políticas de privacidade ou conteúdo dessas páginas externas. O logotipo e a marca do portal Você Pode Tudo são de uso exclusivo e protegidos por lei.
+          Nosso portal contém links para sites e plataformas de terceiros. Não possuímos controle sobre as políticas de privacidade ou conteúdo dessas páginas externas. O logotipo e a marca do portal Você Pode Tudo são de uso exclusivo e protegidos por lei. As bibliotecas de código aberto utilizadas no portal (como Lucide, Tailwind CSS, Chart.js e html2pdf.js) mantêm suas respectivas licenças originais (MIT, ISC ou OFL).
         </p>
       </section>
 
-      <!-- 5. Modificações dos Termos -->
+      <!-- 5. Modificações dos Termos e Responsável -->
       <section class="space-y-3 text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
         <h2 class="text-base sm:text-lg font-black text-slate-900 dark:text-white flex items-center gap-2">
           <span class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center text-xs font-black">5</span>
-          <span>Alterações e Contato</span>
+          <span>Alterações, Responsável e Legislação Aplicável</span>
         </h2>
         <p>
-          Podemos atualizar estes Termos de Uso periodicamente para refletir melhorias no portal. Em caso de dúvidas, envie mensagem para: <a href="mailto:contato@vocepodetudo.com" class="text-emerald-600 font-bold underline">contato@vocepodetudo.com</a>.
+          O portal <strong>Você Pode Tudo</strong> (<code>vocepodetudo.com</code>) é mantido e administrado por <strong>Mateus S. Marrero</strong> (Pessoa Física), não possuindo assinaturas pagas ou cobranças para usuários finais. Eventuais parcerias comerciais ou espaços publicitários são regidos por acordo específico entre as partes. Estes Termos são regidos pelas leis da República Federativa do Brasil. Em caso de dúvidas, envie mensagem para: <a href="mailto:contato@vocepodetudo.com" class="text-emerald-600 font-bold underline">contato@vocepodetudo.com</a>.
         </p>
       </section>
 
@@ -308,5 +313,7 @@
     if (window.lucide) window.lucide.createIcons();
   </script>
   <script src="./src/cookie-banner.js?v=4.83.0"></script>
+  <!-- VLibras Widget Oficial (Componente Único) -->
+  <script defer src="/src/vlibras.js?v=5.39.6"></script>
 </body>
 </html>

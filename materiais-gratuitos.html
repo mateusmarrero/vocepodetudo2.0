@@ -123,36 +123,31 @@
   <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" content="#005e24">
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              green: '#009B3A',
-              yellow: '#FFDF00',
-              blue: '#002776'
-            }
-          }
-        }
-      }
-    };
-  </script>
+  <!-- Tailwind CSS Pré-compilado (Performance Máxima) -->
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.21.5">
 
   <!-- Lucide Icons -->
-  <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js"></script>
-  <link rel="stylesheet" href="./src/style.css?v=4.83.0">
+  <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <link rel="stylesheet" href="/src/style.css?v=5.31.7">
 
   <!-- Google AdSense Oficial -->
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9421145457118515" crossorigin="anonymous"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function(){var c=null;try{c=localStorage.getItem('vpt_lgpd_consent');}catch(e){}var g=(c==='all')?'granted':'denied';gtag('consent','default',{'ad_storage':g,'ad_user_data':g,'ad_personalization':g,'analytics_storage':g,'wait_for_update':500});})();
+  </script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9421145457118515" crossorigin="anonymous"></script>
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Central de Downloads Gratuitos: Softwares de Estudo, Modelos de Currículo e Planilhas — Você Pode Tudo">
   <meta name="twitter:image" content="https://vocepodetudo.com/assets/og-banner.jpg">
+  <!-- Fonte Oficial Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
 </head>
-<body class="bg-slate-100 text-slate-800 antialiased min-h-screen flex flex-col font-sans transition-colors duration-200">
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 antialiased min-h-screen flex flex-col font-sans transition-colors duration-200">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#ffcc29] focus:text-slate-950 focus:font-black focus:rounded-xl focus:shadow-2xl focus:outline-none focus:ring-4 focus:ring-blue-600">Ir para o conteúdo principal</a>
 
   <!-- Topo -->
   <aside class="bg-gradient-to-r from-[#005e24] via-[#008031] to-[#005e24] text-white border-b-2 border-[#ffcc29] text-xs py-1.5 px-3 select-none relative z-30 max-w-full overflow-hidden">
@@ -280,9 +275,11 @@
   </aside>
 
   <!-- Conteúdo Principal -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-8 space-y-8">
+  <main id="main-content" tabindex="-1" class="flex-1 max-w-7xl w-full mx-auto px-4 py-8 space-y-8">
     
-    <section class="text-center max-w-3xl mx-auto space-y-3">
+    <section class="vpt-hero-surface relative rounded-3xl border border-slate-200/90 dark:border-slate-800 px-5 sm:px-8 py-8 sm:py-10 text-center shadow-sm overflow-hidden">
+      <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#009639] via-[#ffcc29] to-[#002776]"></div>
+      <div class="max-w-3xl mx-auto space-y-3">
       <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 uppercase tracking-wider">
         <i data-lucide="package-check" class="w-3.5 h-3.5"></i>
         <span>Recursos Prontos & 100% Gratuitos</span>
@@ -313,6 +310,7 @@
           <span>Planilhas Excel & Ciclos</span>
         </button>
       </div>
+    </div>
     </section>
 
     <!-- Grid de Materiais para Download -->
@@ -326,14 +324,14 @@
               Disponível para Android
             </span>
             <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white/10 text-white/80">
-              Versão 5.0.0 Oficial (App Real Offline) • 8.3 MB
+              Versão 5.0.0 (App Real Offline) • 8.3 MB
             </span>
           </div>
           <h2 class="text-xl sm:text-2xl font-black text-white">
-            Baixe o Aplicativo Oficial Você Pode Tudo para Celular
+            Baixe o Aplicativo Você Pode Tudo para Celular
           </h2>
           <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
-            Tenha acesso rápido a mais de 100 cursos gratuitos com certificado, 140+ artigos informativos, calculadora CLT e gerador de currículos diretamente na tela inicial do seu celular, com funcionamento rápido e notificações de vagas.
+            Tenha acesso rápido a mais de 530 cursos com aulas gratuitas, 140+ artigos informativos, calculadora CLT e gerador de currículos diretamente na tela inicial do seu celular, com funcionamento rápido e notificações de vagas.
           </p>
           <div class="flex flex-wrap items-center gap-4 text-xs text-emerald-200 font-semibold pt-1">
             <span class="flex items-center gap-1.5"><i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i> Instalação direta no celular (.apk)</span>
@@ -433,13 +431,13 @@
       </div>
 
       <!-- Software 3: Anki -->
-      <div data-category="apps" class="download-card bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-7 shadow-lg border border-slate-200 dark:border-slate-800 flex flex-col justify-between hover:border-purple-500 transition-all group">
+      <div data-category="apps" class="download-card bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-7 shadow-lg border border-slate-200 dark:border-slate-800 flex flex-col justify-between hover:border-[#002776] transition-all group">
         <div class="space-y-4">
           <div class="flex items-center justify-between">
-            <span class="w-12 h-12 rounded-2xl bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300 flex items-center justify-center font-black">
+            <span class="w-12 h-12 rounded-2xl bg-blue-100 dark:bg-blue-950 text-[#002776] dark:text-blue-300 flex items-center justify-center font-black">
               <i data-lucide="brain" class="w-6 h-6"></i>
             </span>
-            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300">
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-blue-100 dark:bg-blue-950 text-[#002776] dark:text-blue-300">
               Método Científico • 100% Gratuito
             </span>
           </div>
@@ -448,9 +446,9 @@
               <span class="px-2 py-0.5 rounded text-[9px] font-black uppercase tracking-wider bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
                 Windows • Mac • Linux • Celular
               </span>
-              <span class="text-[10px] font-bold text-purple-600 dark:text-purple-400">Repetição Espaçada (SRS)</span>
+              <span class="text-[10px] font-bold text-blue-700 dark:text-blue-300">Repetição Espaçada (SRS)</span>
             </div>
-            <h3 class="text-base sm:text-lg font-black text-slate-900 dark:text-white group-hover:text-purple-600 transition-colors">
+            <h3 class="text-base sm:text-lg font-black text-slate-900 dark:text-white group-hover:text-blue-700 dark:group-hover:text-blue-300 transition-colors">
               Anki (Flashcards Inteligentes para Memorização)
             </h3>
             <p class="text-xs text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
@@ -458,16 +456,16 @@
             </p>
           </div>
           <ul class="text-[11px] space-y-1.5 text-slate-500 dark:text-slate-400 font-medium">
-            <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-purple-500 flex-shrink-0"></i> Criação de flashcards com textos, imagens, áudios e fórmulas</li>
-            <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-purple-500 flex-shrink-0"></i> Sincronização em nuvem grátis entre o PC e o celular (AnkiDroid)</li>
-            <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-purple-500 flex-shrink-0"></i> Milhares de baralhos prontos compartilhados pela comunidade de estudantes</li>
+            <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-blue-600 flex-shrink-0"></i> Criação de flashcards com textos, imagens, áudios e fórmulas</li>
+            <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-blue-600 flex-shrink-0"></i> Sincronização em nuvem grátis entre o PC e o celular (AnkiDroid)</li>
+            <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-blue-600 flex-shrink-0"></i> Milhares de baralhos prontos compartilhados pela comunidade de estudantes</li>
           </ul>
         </div>
         <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
-          <a href="https://apps.ankiweb.net/" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-black text-xs transition-all shadow-sm flex items-center gap-1.5 cursor-pointer">
+          <a href="https://apps.ankiweb.net/" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-[#002776] hover:bg-[#001a4e] text-white font-black text-xs transition-all shadow-sm flex items-center gap-1.5 cursor-pointer">
             <i data-lucide="download" class="w-3.5 h-3.5"></i>
             <span>Baixar Anki Oficial</span>
-            <i data-lucide="external-link" class="w-3 h-3 text-purple-200"></i>
+            <i data-lucide="external-link" class="w-3 h-3 text-blue-200"></i>
           </a>
           <span class="text-[10px] text-slate-400 font-bold">Site Oficial Seguro</span>
         </div>
@@ -908,8 +906,8 @@
             <i data-lucide="download" class="w-3.5 h-3.5"></i>
             <span>Baixar Planilha (.csv)</span>
           </button>
-          <a href="blog?artigo=como-controlar-entradas-e-saidas-de-dinheiro-de-um-pequeno-negocio" class="text-xs text-amber-600 dark:text-amber-400 hover:underline font-bold">
-            Ver guia prático de finanças →
+          <a href="/artigo/cursos-gratuitos-area-financeira-investimentos-guia-completo" class="text-xs text-amber-600 dark:text-amber-400 hover:underline font-bold">
+            Ver cursos gratuitos de finanças →
           </a>
         </div>
       </div>
@@ -918,10 +916,10 @@
       <div data-category="docs" class="download-card bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-7 shadow-lg border border-slate-200 dark:border-slate-800 flex flex-col justify-between hover:border-emerald-500 transition-all group">
         <div class="space-y-4">
           <div class="flex items-center justify-between">
-            <span class="w-12 h-12 rounded-2xl bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300 flex items-center justify-center font-black">
+            <span class="w-12 h-12 rounded-2xl bg-blue-100 dark:bg-blue-950 text-[#002776] dark:text-blue-300 flex items-center justify-center font-black">
               <i data-lucide="check-square" class="w-6 h-6"></i>
             </span>
-            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300">
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-blue-100 dark:bg-blue-950 text-[#002776] dark:text-blue-300">
               Guia em PDF / TXT
             </span>
           </div>
@@ -940,11 +938,11 @@
           </ul>
         </div>
         <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
-          <button type="button" id="btn-download-checklist" class="px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-black text-xs transition-all shadow-sm flex items-center gap-1.5 cursor-pointer">
+          <button type="button" id="btn-download-checklist" class="px-4 py-2.5 rounded-xl bg-[#002776] hover:bg-[#001a4e] text-white font-black text-xs transition-all shadow-sm flex items-center gap-1.5 cursor-pointer">
             <i data-lucide="download" class="w-3.5 h-3.5"></i>
             <span>Baixar Checklist (.txt)</span>
           </button>
-          <a href="simulador-entrevista" class="text-xs text-purple-600 dark:text-purple-400 hover:underline font-bold">
+          <a href="simulador-entrevista" class="text-xs text-blue-700 dark:text-blue-300 hover:underline font-bold">
             Treinar no Simulador Virtual →
           </a>
         </div>
@@ -980,8 +978,8 @@
             <i data-lucide="download" class="w-3.5 h-3.5"></i>
             <span>Baixar Contrato (.doc)</span>
           </button>
-          <a href="blog?artigo=mei-quais-sao-as-obrigacoes-e-responsabilidades-do-microempreendedor" class="text-xs text-blue-600 dark:text-blue-400 hover:underline font-bold">
-            Ver obrigações do MEI no Blog →
+          <a href="/artigo/trabalho-remoto-como-conseguir-sua-primeira-vaga-home-office" class="text-xs text-blue-600 dark:text-blue-400 hover:underline font-bold">
+            Ver guia de trabalho remoto →
           </a>
         </div>
       </div>
@@ -1078,16 +1076,6 @@
       </div>
     </section>
 
-    <!-- Bloco Oficial AdSense Responsivo -->
-    <div class="my-6 p-2 bg-white dark:bg-slate-900 rounded-2xl border border-dashed border-slate-200 dark:border-slate-800 text-center overflow-hidden">
-      <span class="block text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-1.5">Publicidade</span>
-      <ins class="adsbygoogle" style="display:block; min-width:250px; min-height:90px;"
-           data-ad-client="ca-pub-9421145457118515"
-           data-ad-format="auto"
-           data-full-width-responsive="true"></ins>
-      <script>try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch(e) { console.debug("[AdSense]", e); }</script>
-    </div>
-
     <!-- Newsletter para novos materiais -->
     <section class="bg-gradient-to-r from-[#002776] via-[#005e24] to-[#009639] rounded-3xl p-6 sm:p-10 text-white shadow-xl text-center space-y-3">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-black bg-[#ffcc29] text-slate-950 uppercase tracking-wider">
@@ -1156,7 +1144,7 @@
             </li>
             <li>
               <a href="simulador-entrevista" class="hover:text-white transition-colors flex items-center gap-1.5">
-                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-purple-400"></i>
+                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-blue-400"></i>
                 <span>Simulador de Entrevistas</span>
               </a>
             </li>
@@ -1260,7 +1248,7 @@
       <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 text-center sm:text-left">
         <div>
           <span>© 2026 Você Pode Tudo. Todos os direitos reservados.</span>
-          <span class="block text-[11px] text-slate-500 mt-0.5">Central oficial de recursos e downloads 100% gratuitos.</span>
+          <span class="block text-[11px] text-slate-500 mt-0.5">Central independente de recursos e downloads gratuitos.</span>
         </div>
       </div>
 
@@ -1296,7 +1284,12 @@
           .contato { font-size: 10pt; color: #555; margin-bottom: 12pt; }
           .cargo { font-weight: bold; }
           .empresa-data { font-style: italic; color: #555; }
-        </style></head>
+        </style>  <!-- Fonte Oficial Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
+</head>
         <body>
           <h1>[SEU NOME COMPLETO]</h1>
           <div class='contato'>Cidade, Estado | (XX) 9XXXX-XXXX | seuemail@email.com | linkedin.com/in/seuperfil</div>
@@ -1326,7 +1319,7 @@
             <li><strong>[Nome do Curso Gratuito com Certificado]</strong> — [Instituição, ex: Fundação Bradesco / EV.G] (Carga horária: XX horas)</li>
             <li><strong>Informática & Produtividade</strong> — Portal Você Pode Tudo</li>
           </ul>
-          </body></html>
+</body></html>
       `;
       triggerDownload(docHtml, 'modelo_curriculo_ats_vocepodetudo.doc', 'application/msword;charset=utf-8');
     });
@@ -1393,6 +1386,11 @@ h2 { color: #009639; margin-top: 24pt; font-size: 14pt; }
 .box { background: #f8fafc; border-left: 4px solid #002776; padding: 12px; margin: 15px 0; }
 .destaque { font-weight: bold; color: #002776; }
 </style>
+  <!-- Fonte Oficial Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
 </head>
 <body>
 <h1>MODELOS DE CARTA DE APRESENTAÇÃO PROFISSIONAL</h1>
@@ -1464,7 +1462,12 @@ Domingo;Descanso Ativo;Revisão Leve ou Planejamento Semanal;60;60;0;-;Planejame
           p { margin-bottom: 8pt; text-align: justify; }
           .clausula { font-weight: bold; }
           .assinaturas { margin-top: 40pt; display: flex; justify-content: space-between; }
-        </style></head>
+        </style>  <!-- Fonte Oficial Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
+</head>
         <body>
           <h1>CONTRATO DE PRESTAÇÃO DE SERVIÇOS</h1>
           
@@ -1599,7 +1602,7 @@ Domingo;Descanso Ativo;Revisão Leve ou Planejamento Semanal;60;60;0;-;Planejame
         <i data-lucide="download" class="w-5 h-5"></i>
         <span class="text-[10px] font-bold mt-0.5 leading-none">Downloads</span>
       </a>
-      <a href="/#student-auth" class="flex flex-col items-center justify-center py-1 rounded-xl text-purple-700 dark:text-purple-400 hover:text-purple-900 transition-colors">
+      <a href="/#student-auth" class="flex flex-col items-center justify-center py-1 rounded-xl text-[#002776] dark:text-blue-300 hover:text-[#002776] transition-colors">
         <i data-lucide="user" class="w-5 h-5"></i>
         <span class="text-[10px] font-bold mt-0.5 leading-none">Aluno</span>
       </a>
@@ -1607,5 +1610,7 @@ Domingo;Descanso Ativo;Revisão Leve ou Planejamento Semanal;60;60;0;-;Planejame
   </nav>
 
   <script src="./src/cookie-banner.js?v=4.83.0"></script>
+  <!-- VLibras Widget Oficial (Componente Único) -->
+  <script defer src="/src/vlibras.js?v=5.39.6"></script>
 </body>
 </html>

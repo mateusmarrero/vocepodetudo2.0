@@ -11,16 +11,9 @@
  */
 
 header('Content-Type: application/json; charset=UTF-8');
-header('Access-Control-Allow-Origin: *');
-header('Access-Control-Allow-Methods: GET, POST, OPTIONS');
-header('Access-Control-Allow-Headers: Content-Type, Authorization');
-
-if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
-    http_response_code(200);
-    exit;
-}
 
 require_once __DIR__ . '/config.php';
+vptApplyCors();
 
 $cacheFile = __DIR__ . '/cache_analytics.json';
 $action = $_GET['action'] ?? 'stats';
@@ -189,20 +182,24 @@ function saveAnalyticsData($cacheFile, $data) {
 
 switch ($action) {
     case 'track':
+        vptEnforceRateLimit('analytics_track', vptGetClientIp(), 60, 60);
         $inputRaw = file_get_contents('php://input');
         $inputJson = json_decode($inputRaw, true);
         $input = is_array($inputJson) ? array_merge($_GET, $inputJson) : array_merge($_GET, $_POST);
 
-        $event = trim($input['event'] ?? 'pageview_home');
-        $city = trim($input['city'] ?? '');
-        $region = strtoupper(trim($input['region'] ?? ''));
-        $country = trim($input['country'] ?? 'Brasil');
-        $referrer = trim((string)($input['referrer'] ?? ($_SERVER['HTTP_REFERER'] ?? '')));
-        $utmSource = trim((string)($input['utm_source'] ?? ''));
-        $utmCampaign = trim((string)($input['utm_campaign'] ?? ''));
-        $trafficSource = classifyTrafficSource($input['traffic_source'] ?? '', $referrer, $utmSource);
-        $deviceType = detectDeviceType($input['device'] ?? '', $_SERVER['HTTP_USER_AGENT'] ?? '');
-        $clickPage = trim((string)($input['click_page'] ?? ''));
+        $sanitizeStr = function($val, int $maxLen = 100): string {
+            return mb_substr(trim(strip_tags(str_replace(["\r", "\n", "\0"], ' ', (string)$val))), 0, $maxLen, 'UTF-8');
+        };
+        $event = $sanitizeStr($input['event'] ?? 'pageview_home', 50);
+        $city = $sanitizeStr($input['city'] ?? '', 80);
+        $region = strtoupper($sanitizeStr($input['region'] ?? '', 10));
+        $country = $sanitizeStr($input['country'] ?? 'Brasil', 60);
+        $referrer = $sanitizeStr($input['referrer'] ?? ($_SERVER['HTTP_REFERER'] ?? ''), 300);
+        $utmSource = $sanitizeStr($input['utm_source'] ?? '', 60);
+        $utmCampaign = $sanitizeStr($input['utm_campaign'] ?? '', 60);
+        $trafficSource = classifyTrafficSource($sanitizeStr($input['traffic_source'] ?? '', 80), $referrer, $utmSource);
+        $deviceType = detectDeviceType($sanitizeStr($input['device'] ?? '', 40), $_SERVER['HTTP_USER_AGENT'] ?? '');
+        $clickPage = $sanitizeStr($input['click_page'] ?? '', 80);
 
         $data = loadAnalyticsData($cacheFile);
 
@@ -210,9 +207,11 @@ switch ($action) {
         if (in_array($event, ['pageview_home', 'pageview_tracks', 'pageview_course', 'pageview_blog', 'course_click'], true)) {
             $data['traffic_sources'][$trafficSource] = ($data['traffic_sources'][$trafficSource] ?? 0) + 1;
             $data['device_types'][$deviceType] = ($data['device_types'][$deviceType] ?? 0) + 1;
-            if (!empty($utmCampaign)) {
+            if (!empty($utmCampaign) && (isset($data['utm_campaigns'][$utmCampaign]) || count($data['utm_campaigns']) < 300)) {
                 $campKey = ($utmSource ? $utmSource . ' / ' : '') . mb_substr($utmCampaign, 0, 60, 'UTF-8');
-                $data['utm_campaigns'][$campKey] = ($data['utm_campaigns'][$campKey] ?? 0) + 1;
+                if (isset($data['utm_campaigns'][$campKey]) || count($data['utm_campaigns']) < 300) {
+                    $data['utm_campaigns'][$campKey] = ($data['utm_campaigns'][$campKey] ?? 0) + 1;
+                }
             }
         }
 
@@ -227,17 +226,21 @@ switch ($action) {
             $data['summary']['total_visits']++;
         } elseif ($event === 'course_click') {
             $data['summary']['course_clicks']++;
-            $courseId = trim($input['course_id'] ?? '');
-            $title = trim($input['course_title'] ?? 'Curso Oficial');
-            $provider = trim($input['course_provider'] ?? 'Parceiro');
-            $category = trim($input['course_category'] ?? 'Geral');
+            $courseId = $sanitizeStr($input['course_id'] ?? '', 80);
+            $title = $sanitizeStr($input['course_title'] ?? 'Curso Oficial', 120);
+            $provider = $sanitizeStr($input['course_provider'] ?? 'Parceiro', 80);
+            $category = $sanitizeStr($input['course_category'] ?? 'Geral', 60);
             $pageLabel = !empty($clickPage) ? mb_substr($clickPage, 0, 80, 'UTF-8') : 'Catálogo Principal (Home)';
 
             // Contadores específicos de Origem dos Cliques
-            $data['click_traffic_sources'][$trafficSource] = ($data['click_traffic_sources'][$trafficSource] ?? 0) + 1;
-            $data['click_origins_pages'][$pageLabel] = ($data['click_origins_pages'][$pageLabel] ?? 0) + 1;
+            if (isset($data['click_traffic_sources'][$trafficSource]) || count($data['click_traffic_sources']) < 300) {
+                $data['click_traffic_sources'][$trafficSource] = ($data['click_traffic_sources'][$trafficSource] ?? 0) + 1;
+            }
+            if (isset($data['click_origins_pages'][$pageLabel]) || count($data['click_origins_pages']) < 300) {
+                $data['click_origins_pages'][$pageLabel] = ($data['click_origins_pages'][$pageLabel] ?? 0) + 1;
+            }
 
-            if (!empty($courseId)) {
+            if (!empty($courseId) && (isset($data['top_courses'][$courseId]) || count($data['top_courses']) < 300)) {
                 if (!isset($data['top_courses'][$courseId])) {
                     $data['top_courses'][$courseId] = [
                         'title' => $title,
@@ -291,25 +294,20 @@ switch ($action) {
         // 2. Atualizar Geolocalização (Países)
         if (!empty($country)) {
             $countryNorm = (stripos($country, 'Brazil') !== false || stripos($country, 'Brasil') !== false) ? 'Brasil' : $country;
-            if (!isset($data['locations_world'][$countryNorm])) {
-                $data['locations_world'][$countryNorm] = 0;
+            if (isset($data['locations_world'][$countryNorm]) || count($data['locations_world']) < 300) {
+                $data['locations_world'][$countryNorm] = ($data['locations_world'][$countryNorm] ?? 0) + 1;
             }
-            $data['locations_world'][$countryNorm]++;
         }
 
         // 3. Atualizar Geolocalização (Estados e Cidades do Brasil)
-        if (!empty($region) && strlen($region) === 2) {
-            if (!isset($data['locations_brazil_states'][$region])) {
-                $data['locations_brazil_states'][$region] = 0;
-            }
-            $data['locations_brazil_states'][$region]++;
+        if (!empty($region) && strlen($region) === 2 && preg_match('/^[A-Z]{2}$/', $region)) {
+            $data['locations_brazil_states'][$region] = ($data['locations_brazil_states'][$region] ?? 0) + 1;
         }
 
         if (!empty($city) && !in_array($city, ['Brasil', 'Identificando...', 'Sua Localização', 'Localizando...'])) {
-            if (!isset($data['locations_brazil_cities'][$city])) {
-                $data['locations_brazil_cities'][$city] = 0;
+            if (isset($data['locations_brazil_cities'][$city]) || count($data['locations_brazil_cities']) < 300) {
+                $data['locations_brazil_cities'][$city] = ($data['locations_brazil_cities'][$city] ?? 0) + 1;
             }
-            $data['locations_brazil_cities'][$city]++;
         }
 
         saveAnalyticsData($cacheFile, $data);
@@ -513,7 +511,7 @@ switch ($action) {
         fputcsv($out, ['Documento de Comprovação de Tráfego e Métricas de Visitantes'], ';');
         fputcsv($out, ['Data de Emissão', $dateStr], ';');
         fputcsv($out, ['URL Oficial', 'https://www.vocepodetudo.com'], ';');
-        fputcsv($out, ['Ambiente', 'Servidor de Produção ServerByte / StackCP'], ';');
+        fputcsv($out, ['Ambiente', 'Ambiente de Produção Oficial'], ';');
         fputcsv($out, [], ';');
 
         // 1. Resumo Executivo
@@ -536,7 +534,7 @@ switch ($action) {
             foreach ($data['locations_brazil_states'] as $uf => $cnt) {
                 $name = $brazilStateNames[$uf] ?? $uf;
                 $pct = round(($cnt / $totalSt) * 100, 1);
-                fputcsv($out, [$uf, $name, $cnt, $pct . '%'], ';');
+                fputcsv($out, array_map('sanitizeCsvField', [$uf, $name, $cnt, $pct . '%']), ';');
             }
         } else {
             fputcsv($out, ['Nenhum dado registrado ainda', '-', 0, '0%'], ';');
@@ -549,7 +547,7 @@ switch ($action) {
         if (!empty($data['locations_brazil_cities'])) {
             arsort($data['locations_brazil_cities']);
             foreach (array_slice($data['locations_brazil_cities'], 0, 15, true) as $city => $cnt) {
-                fputcsv($out, [$city, $cnt], ';');
+                fputcsv($out, array_map('sanitizeCsvField', [$city, $cnt]), ';');
             }
         }
         fputcsv($out, [], ';');
@@ -560,7 +558,7 @@ switch ($action) {
         if (!empty($data['locations_world'])) {
             arsort($data['locations_world']);
             foreach ($data['locations_world'] as $country => $cnt) {
-                fputcsv($out, [$country, $cnt], ';');
+                fputcsv($out, array_map('sanitizeCsvField', [$country, $cnt]), ';');
             }
         }
         fputcsv($out, [], ';');
@@ -574,7 +572,7 @@ switch ($action) {
             foreach ($data['career_test_areas'] as $k => $cnt) {
                 $title = $careerAreaTitles[$k] ?? ucfirst($k);
                 $pct = round(($cnt / $totalQ) * 100, 1);
-                fputcsv($out, [$title, $cnt, $pct . '%'], ';');
+                fputcsv($out, array_map('sanitizeCsvField', [$title, $cnt, $pct . '%']), ';');
             }
         }
         fputcsv($out, [], ';');
@@ -588,7 +586,7 @@ switch ($action) {
             });
             $rank = 1;
             foreach (array_slice($data['top_courses'], 0, 20, true) as $c) {
-                fputcsv($out, [$rank++, $c['title'] ?? '', $c['provider'] ?? '', $c['category'] ?? '', $c['clicks'] ?? 0], ';');
+                fputcsv($out, array_map('sanitizeCsvField', [$rank++, $c['title'] ?? '', $c['provider'] ?? '', $c['category'] ?? '', $c['clicks'] ?? 0]), ';');
             }
         }
 
@@ -629,7 +627,10 @@ switch ($action) {
         exit;
 
     case 'reset':
-        requireAdmin();
+        if ($method !== 'POST') {
+            jsonResponse(['error' => true, 'message' => 'Método não permitido. Utilize POST.'], 405);
+        }
+        requireAdminPermission('system', 'create_edit');
         $fresh = getDefaultAnalyticsData();
         saveAnalyticsData($cacheFile, $fresh);
         echo json_encode(['success' => true, 'message' => 'Métricas reiniciadas com sucesso.', 'data' => $fresh]);

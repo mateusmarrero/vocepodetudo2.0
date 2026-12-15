@@ -10,23 +10,8 @@ header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
 header('X-Frame-Options: SAMEORIGIN');
 
-$origin = $_SERVER['HTTP_ORIGIN'] ?? '';
-$allowedOrigins = ['https://vocepodetudo.com', 'https://www.vocepodetudo.com', 'http://localhost:3000', 'http://localhost:3333', 'http://localhost:3456'];
-if (in_array($origin, $allowedOrigins, true)) {
-    header("Access-Control-Allow-Origin: $origin");
-} else {
-    header("Access-Control-Allow-Origin: https://vocepodetudo.com");
-}
-header('Access-Control-Allow-Methods: GET, POST, OPTIONS');
-header('Access-Control-Allow-Headers: Content-Type, Authorization, X-Requested-With');
-header('Access-Control-Allow-Credentials: true');
-
-if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
-    http_response_code(200);
-    exit;
-}
-
 require_once __DIR__ . '/config.php';
+vptApplyCors();
 
 $cacheFile = __DIR__ . '/cache_jobs.json';
 $seedFile = __DIR__ . '/seed_jobs.json';
@@ -144,6 +129,9 @@ $action = $_GET['action'] ?? 'list';
 if ($method === 'GET' && $action === 'click') {
     $id = (int) ($_GET['id'] ?? 0);
     if ($id > 0) {
+        if (function_exists('vptEnforceRateLimit') && function_exists('vptGetClientIp')) {
+            vptEnforceRateLimit('job_click_' . $id, vptGetClientIp(), 20, 300);
+        }
         if ($pdo) {
             try {
                 $pdo->prepare("UPDATE `job_vacancies` SET `clicks_count` = `clicks_count` + 1 WHERE `id` = ?")->execute([$id]);
@@ -173,6 +161,9 @@ if ($method === 'GET' && ($action === 'list' || $action === '')) {
     $area = trim($_GET['area'] ?? 'all');
     $stateFilter = trim($_GET['state'] ?? 'all');
     $status = trim($_GET['status'] ?? 'active'); // 'active', 'all' (admin)
+    if ($status !== 'active' && (!function_exists('checkAdminSession') || checkAdminSession() === null)) {
+        $status = 'active';
+    }
     $page = max(1, (int) ($_GET['page'] ?? 1));
     $limit = min(150, max(6, (int) ($_GET['limit'] ?? 12)));
     $offset = ($page - 1) * $limit;
@@ -304,8 +295,9 @@ if ($method === 'GET' && $action === 'get') {
 // 4. ROTAS ADMINISTRATIVAS (POST MUTATIONS)
 // -------------------------------------------------------------
 if ($method === 'POST') {
-    // Exige autenticação de administrador
-    $auth = requireAdmin(false);
+    // Exige permissão granular no módulo Vagas
+    $jobsPerm = ($action === 'delete') ? 'delete' : 'create_edit';
+    $auth = requireAdminPermission('jobs', $jobsPerm);
 
     $raw = file_get_contents('php://input');
     $payload = json_decode($raw, true) ?? $_POST;
@@ -388,6 +380,11 @@ if ($method === 'POST') {
         if (empty($title) || empty($company) || empty($applyUrl)) {
             http_response_code(400);
             echo json_encode(['success' => false, 'error' => 'Título, Empresa e Link de Inscrição são obrigatórios.'], JSON_UNESCAPED_UNICODE);
+            exit;
+        }
+        if (!preg_match('#^https?://#i', $applyUrl) && !str_starts_with($applyUrl, '/vaga/')) {
+            http_response_code(400);
+            echo json_encode(['success' => false, 'error' => 'O link de inscrição deve iniciar com https:// ou http://.'], JSON_UNESCAPED_UNICODE);
             exit;
         }
 

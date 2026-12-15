@@ -5,11 +5,8 @@ Este arquivo define os requisitos fundamentais do projeto que devem ser mantidos
 ---
 
 ### 1. 🔒 Credenciais Administrativas Oficiais
-* **Usuário:** `admin`
-* **Senha Oficial:** `Rx178gpo2@1985`
-* **Hash BCRYPT de Referência:** `$2b$10$X.fiIOTfTyCr1XsA7Na5A.Uqi.EfRRIfiqCNLfuexDCmxN9DNsoDG`
-* **Regra Fundamental:** Esta senha deve se manter ativa, permanente e imutável em qualquer alteração futura do site, migrações de banco, atualizações de scripts PHP, `.sql` ou fallbacks de autenticação, até que o proprietário solicite expressamente a sua alteração.
-* **Proibição:** Nunca reverter para `admin123` ou qualquer senha de exemplo.
+* **Política de Credenciais:** Credenciais administrativas gerenciadas exclusivamente no painel `/admin` e banco MySQL; nunca versionar senhas aqui.
+* **Proibição:** Nunca versionar senhas em texto plano, hashes BCRYPT ou fallbacks hardcoded no repositório, e nunca utilizar senhas padrão fracas (como `admin123`).
 
 ---
 

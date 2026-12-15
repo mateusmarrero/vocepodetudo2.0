@@ -53,7 +53,8 @@ $authHeader = $headers['Authorization'] ?? $headers['authorization'] ?? '';
 $isAdminReq = !empty($authHeader) && stripos($authHeader, 'Bearer ') === 0;
 
 if ($isAdminReq && in_array($action, ['admin_list', 'moderate', 'delete', 'stats'], true)) {
-    $auth = requireAdmin(false);
+    $ratingPerm = ($action === 'delete') ? 'delete' : (($action === 'moderate') ? 'create_edit' : 'view');
+    $auth = requireAdminPermission('ratings', $ratingPerm);
 
     $pdo = function_exists('tryGetDBConnection') ? tryGetDBConnection() : null;
 
@@ -170,6 +171,7 @@ if ($isAdminReq && in_array($action, ['admin_list', 'moderate', 'delete', 'stats
 // POST: Enviar Avaliação Pública (Estrelas de 1 a 5)
 // -----------------------------------------------------------------------------
 if ($method === 'POST') {
+    vptEnforceRateLimit('ratings_post', vptGetClientIp(), 10, 300);
     $rawInput = file_get_contents('php://input');
     $data = json_decode($rawInput, true);
 
@@ -266,8 +268,8 @@ if ($method === 'GET') {
     $cache = loadRatingsCache($cacheRatings);
 
     if (!empty($courseId)) {
-        $data = $cache[$courseId] ?? ['avg' => 5.0, 'count' => 1];
-        echo json_encode(['success' => true, 'course_id' => $courseId, 'rating' => $data['avg'], 'count' => $data['count']]);
+        $data = $cache[$courseId] ?? ['avg' => null, 'count' => 0];
+        echo json_encode(['success' => true, 'course_id' => $courseId, 'rating' => $data['avg'], 'count' => (int)($data['count'] ?? 0)]);
         exit;
     }
 

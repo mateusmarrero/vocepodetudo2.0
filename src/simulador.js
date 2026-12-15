@@ -27,7 +27,7 @@
           idealAnswer: 'Tenho 17 anos, estou no 3º ano do Ensino Médio no período matutino e sou muito dedicado aos meus estudos. No contraturno, busco me qualificar com cursos livres gratuitos na área de informática e rotinas de escritório. Busco a vaga de Jovem Aprendiz porque quero colocar meus conhecimentos em prática, ajudar minha família e construir uma trajetória profissional sólida dentro da empresa.',
           recommendedCourses: [
             { title: 'Fundamentos de Informática', url: 'cursos-gratis-informatica.html' },
-            { title: 'Comunicação Empresarial', url: 'cursos-gratis-administracao.html' }
+            { title: 'Comunicação Empresarial', url: '/cursos-gratis-administracao' }
           ]
         },
         {
@@ -38,7 +38,7 @@
           starType: 'self_awareness',
           idealAnswer: 'Meu maior ponto forte é a facilidade para aprender coisas novas e a pontualidade com horários. Um ponto que estou desenvolvendo ativamente é falar em público diante de grupos grandes; para vencer a timidez, tenho me voluntariado para apresentar trabalhos em sala de aula e assistido a videoaulas de oratória e comunicação.',
           recommendedCourses: [
-            { title: 'Comunicação e Redação Oficial', url: 'cursos-gratis-administracao.html' }
+            { title: 'Comunicação e Redação Oficial', url: '/cursos-gratis-administracao' }
           ]
         },
         {
@@ -49,7 +49,7 @@
           starType: 'star_method',
           idealAnswer: 'No último semestre, nosso grupo escolar precisava entregar uma feira de ciências, mas um dos colegas não pôde comparecer na véspera (Situação). Como líder da apresentação (Tarefa), reuni os colegas restantes, reorganizamos a divisão das falas e montei os cartazes principais (Ação). O trabalho foi entregue no prazo e nosso grupo tirou nota 9,5 (Resultado).',
           recommendedCourses: [
-            { title: 'Gestão de Projetos e Trabalho em Equipe', url: 'cursos-gratis-administracao.html' }
+            { title: 'Gestão de Projetos e Trabalho em Equipe', url: '/cursos-gratis-administracao' }
           ]
         },
         {
@@ -71,7 +71,7 @@
           starType: 'organization',
           idealAnswer: 'Minhas aulas terminam às 12h20 e reservei o período da tarde exclusivamente para o expediente de 4 horas do contrato de aprendizagem. Costumo organizar minhas tarefas escolares com antecedência nos finais de semana e no início da noite, garantindo que nem minhas notas caiam nem haja atrasos no trabalho.',
           recommendedCourses: [
-            { title: 'Gestão do Tempo e Produtividade', url: 'cursos-gratis-administracao.html' }
+            { title: 'Gestão do Tempo e Produtividade', url: '/cursos-gratis-administracao' }
           ]
         }
       ]
@@ -95,7 +95,7 @@
           idealAnswer: 'Costumo classificar as tarefas entre urgentes e importantes. Listo tudo em uma planilha ou bloco de notas, resolvo primeiro as que travam o trabalho de outros colegas e, havendo conflito de horários, alinho imediatamente com o supervisor para confirmar a prioridade do dia.',
           recommendedCourses: [
             { title: 'Excel Intermediário e Avançado', url: 'cursos-gratis-excel.html' },
-            { title: 'Rotinas Administrativas', url: 'cursos-gratis-administracao.html' }
+            { title: 'Rotinas Administrativas', url: '/cursos-gratis-administracao' }
           ]
         },
         {
@@ -117,7 +117,7 @@
           starType: 'star_method',
           idealAnswer: 'Ao revisar uma planilha de notas fiscais, notei uma divergência de valores em relação ao espelho de compras (Situação). Antes de fechar o arquivo mensal (Tarefa), recalculei as alíquotas e levei o apontamento com a sugestão de correção ao responsável (Ação). O ajuste evitou um retrabalho contábil posterior (Resultado).',
           recommendedCourses: [
-            { title: 'Contabilidade e Noções Financeiras', url: 'cursos-gratis-administracao.html' }
+            { title: 'Contabilidade e Noções Financeiras', url: '/cursos-gratis-administracao' }
           ]
         },
         {
@@ -139,7 +139,7 @@
           starType: 'vision',
           idealAnswer: 'Pretendo estar consolidado na equipe, dominando os processos internos do setor e avançando em certificações em gestão e análise de dados. Meu objetivo é me tornar um profissional de referência e confiança para a liderança.',
           recommendedCourses: [
-            { title: 'Gestão de Processos e Liderança', url: 'cursos-gratis-administracao.html' }
+            { title: 'Gestão de Processos e Liderança', url: '/cursos-gratis-administracao' }
           ]
         }
       ]
@@ -162,7 +162,7 @@
           starType: 'emotional_intelligence',
           idealAnswer: 'O primeiro passo é manter a calma e praticar a escuta ativa, deixando o cliente desabafar sem interrompê-lo. Demonstro empatia dizendo que compreendo a frustração dele e assumo a responsabilidade por buscar uma solução imediata dentro dos procedimentos da empresa.',
           recommendedCourses: [
-            { title: 'Atendimento ao Cliente com Excelência', url: 'cursos-gratis-administracao.html' }
+            { title: 'Atendimento ao Cliente com Excelência', url: '/cursos-gratis-administracao' }
           ]
         },
         {
@@ -173,7 +173,7 @@
           starType: 'definition',
           idealAnswer: 'Empatia no atendimento é não tratar o cliente como mais um número de protocolo. É entender o momento dele, responder com clareza e dedicação como eu gostaria de ser atendido se estivesse do outro lado da linha.',
           recommendedCourses: [
-            { title: 'Inteligência Emocional no Trabalho', url: 'cursos-gratis-administracao.html' }
+            { title: 'Inteligência Emocional no Trabalho', url: '/cursos-gratis-administracao' }
           ]
         },
         {
@@ -184,7 +184,7 @@
           starType: 'star_method',
           idealAnswer: 'Um cliente procurava um produto específico que estava esgotado na prateleira física (Situação). Em vez de apenas dizer que acabou (Tarefa), verifiquei o sistema central, contatei a filial mais próxima e reservei a peça no nome dele (Ação). O cliente elogiou o atendimento e se tornou fiel à loja (Resultado).',
           recommendedCourses: [
-            { title: 'Técnicas de Vendas e Negociação', url: 'cursos-gratis-administracao.html' }
+            { title: 'Técnicas de Vendas e Negociação', url: '/cursos-gratis-administracao' }
           ]
         },
         {
@@ -195,7 +195,7 @@
           starType: 'performance',
           idealAnswer: 'Entendo que a meta é um direcionador. Mantenho o foco no processo: fazendo atendimentos claros e assertivos na primeira tentativa, evito que o cliente precise retornar, o que naturalmente aumenta o número de atendimentos diários com qualidade.',
           recommendedCourses: [
-            { title: 'Comunicação Assertiva e Persuasão', url: 'cursos-gratis-administracao.html' }
+            { title: 'Comunicação Assertiva e Persuasão', url: '/cursos-gratis-administracao' }
           ]
         },
         {
@@ -206,7 +206,7 @@
           starType: 'integrity',
           idealAnswer: 'Sou transparente: informo que vou checar a informação com a equipe técnica para garantir precisão, peço um breve instante ou o contato dele e retorno imediatamente com a resposta correta e validada.',
           recommendedCourses: [
-            { title: 'Comunicação Empresarial e Redação', url: 'cursos-gratis-administracao.html' }
+            { title: 'Comunicação Empresarial e Redação', url: '/cursos-gratis-administracao' }
           ]
         }
       ]
@@ -230,7 +230,7 @@
           idealAnswer: 'Primeiro, tento reproduzir o erro exatamente como o usuário descreveu. Em seguida, verifico logs e mensagens de erro no console ou sistema operacional para isolar a causa-raiz (rede, permissão, código ou hardware). Após aplicar a correção, testo novamente antes de liberar o sistema e documento a solução para a equipe.',
           recommendedCourses: [
             { title: 'Redes e Suporte de TI', url: 'cursos-gratis-informatica.html' },
-            { title: 'Lógica de Programação e Algoritmos', url: 'cursos-gratis-programacao.html' }
+            { title: 'Lógica de Programação e Algoritmos', url: '/cursos-gratis-programacao' }
           ]
         },
         {
@@ -241,7 +241,7 @@
           starType: 'communication',
           idealAnswer: 'Evito jargões técnicos excessivos. Uso analogias do cotidiano: por exemplo, explico largura de banda como faixas de uma rodovia ou memória RAM como uma mesa de trabalho física. O essencial é que a pessoa entenda o impacto no dia a dia dela e como o problema foi resolvido.',
           recommendedCourses: [
-            { title: 'Comunicação e Redação Técnica', url: 'cursos-gratis-administracao.html' }
+            { title: 'Comunicação e Redação Técnica', url: '/cursos-gratis-administracao' }
           ]
         },
         {
@@ -252,7 +252,7 @@
           starType: 'portfolio',
           idealAnswer: 'Desenvolvi recentemente uma página web responsiva com formulário e validação de campos em JavaScript puro, hospedada no GitHub Pages. Foi uma experiência muito enriquecedora para praticar manipulação do DOM e boas práticas de versionamento no Git.',
           recommendedCourses: [
-            { title: 'Programação Web Front-End (HTML/CSS/JS)', url: 'cursos-gratis-programacao.html' }
+            { title: 'Programação Web Front-End (HTML/CSS/JS)', url: '/cursos-gratis-programacao' }
           ]
         },
         {
@@ -274,7 +274,7 @@
           starType: 'resilience',
           idealAnswer: 'Mantenho a serenidade. Quando o código trava, divido o problema em partes menores, testo linha por linha e consulto a documentação oficial. Se esgotar minhas hipóteses razoáveis, peço orientação a um colega mais experiente com perguntas específicas e bem formuladas.',
           recommendedCourses: [
-            { title: 'Lógica de Programação do Zero', url: 'cursos-gratis-programacao.html' }
+            { title: 'Lógica de Programação do Zero', url: '/cursos-gratis-programacao' }
           ]
         }
       ]
@@ -297,8 +297,8 @@
           starType: 'star_method',
           idealAnswer: 'No meu último estágio em pronto-socorro, acolhi uma paciente idosa extremamente angustiada e hiperventilando (Situação). Minha responsabilidade imediata era aferir os sinais vitais e garantir a estabilização emocional para a conduta médica (Tarefa). Aproximei-me mantendo contato visual no mesmo nível, expliquei calmamente cada passo da triagem, validei a dor que sentia e ofereci apoio contínuo (Ação). A paciente se acalmou, permitiu a coleta de exames e o médico elogiou a abordagem humanizada que preveniu uma crise de pânico (Resultado).',
           recommendedCourses: [
-            { title: 'Noções de Primeiros Socorros e Saúde', url: 'cursos-gratis-administracao.html' },
-            { title: 'Inteligência Emocional no Trabalho', url: 'cursos-gratis-administracao.html' }
+            { title: 'Noções de Primeiros Socorros e Saúde', url: '/cursos-gratis-administracao' },
+            { title: 'Inteligência Emocional no Trabalho', url: '/cursos-gratis-administracao' }
           ]
         },
         {
@@ -309,7 +309,7 @@
           starType: 'compliance',
           idealAnswer: 'Sigo rigorosamente o protocolo dos 9 certos da segurança na administração de medicamentos. Confiro o nome completo e data de nascimento na pulseira de identificação, checo duas vezes a prescrição médica contra a etiqueta da ampola, calculo a dosagem e confirmo se o paciente possui histórico de alergias antes de qualquer aplicação. Esse rigor técnico é inegociável para garantir zero incidentes.',
           recommendedCourses: [
-            { title: 'Biossegurança e Segurança do Paciente', url: 'cursos-gratis-administracao.html' }
+            { title: 'Biossegurança e Segurança do Paciente', url: '/cursos-gratis-administracao' }
           ]
         },
         {
@@ -320,7 +320,7 @@
           starType: 'prioritization',
           idealAnswer: 'Utilizo o protocolo de priorização clínica e a metodologia de triagem Manchester. Diante de múltiplas demandas, avalio imediatamente a estabilidade respiratória e hemodinâmica dos pacientes para priorizar os casos graves. Mantenho a comunicação clara em alça fechada com a equipe médica e técnica, delegando cuidados secundários e mantendo a calma para preservar a precisão assistencial.',
           recommendedCourses: [
-            { title: 'Gestão do Tempo e Liderança em Saúde', url: 'cursos-gratis-administracao.html' }
+            { title: 'Gestão do Tempo e Liderança em Saúde', url: '/cursos-gratis-administracao' }
           ]
         },
         {
@@ -331,7 +331,7 @@
           starType: 'communication',
           idealAnswer: 'Conduzo a conversa em um espaço reservado, sem interrupções. Pratico a escuta empática, transmito as informações de enfermagem de maneira acessível e transparente, sem gerar falsas expectativas e sempre respeitando a autonomia médica para diagnósticos conclusivos. Garantir que a família se sinta ouvida e amparada reduz conflitos e fortalece a confiança no tratamento.',
           recommendedCourses: [
-            { title: 'Comunicação Assertiva e Inteligência Emocional', url: 'cursos-gratis-administracao.html' }
+            { title: 'Comunicação Assertiva e Inteligência Emocional', url: '/cursos-gratis-administracao' }
           ]
         },
         {
@@ -342,7 +342,7 @@
           starType: 'safety',
           idealAnswer: 'Cumpro estritamente as diretrizes da NR-32 e os 5 momentos da higienização das mãos preconizados pela OMS. Utilizo sempre os EPIs adequados ao nível de precaução (luvas, máscara N95, óculos e avental) e jamais reencapo agulhas após procedimentos, descartando perfurocortantes imediatamente na caixa rígida coletora até o limite de 2/3 da capacidade para eliminar riscos de acidentes biológicos.',
           recommendedCourses: [
-            { title: 'Biossegurança e Boas Práticas em Saúde', url: 'cursos-gratis-administracao.html' }
+            { title: 'Biossegurança e Boas Práticas em Saúde', url: '/cursos-gratis-administracao' }
           ]
         }
       ]
@@ -365,8 +365,8 @@
           starType: 'star_method',
           idealAnswer: 'Parabenizo o cliente por já contar com uma solução no mercado e respeito a parceria dele (Situação). Em vez de pressionar ou criticar o concorrente, pergunto se existe algum ponto específico de pós-venda, integração ou custo que ele gostaria que fosse mais eficiente (Tarefa e Ação). Em uma prospecção recente, identifiquei um gargalo de tempo na entrega que o fornecedor dele não cobria; apresentei nossa solução e ganhei um teste piloto que resultou em um contrato anual de alto ticket (Resultado).',
           recommendedCourses: [
-            { title: 'Técnicas de Vendas e Negociação Avançada', url: 'cursos-gratis-administracao.html' },
-            { title: 'Comunicação e Persuasão', url: 'cursos-gratis-administracao.html' }
+            { title: 'Técnicas de Vendas e Negociação Avançada', url: '/cursos-gratis-administracao' },
+            { title: 'Comunicação e Persuasão', url: '/cursos-gratis-administracao' }
           ]
         },
         {
@@ -377,7 +377,7 @@
           starType: 'negotiation',
           idealAnswer: 'Investigo a objeção com tranquilidade: pergunto "caro em relação a quê?" para entender o referencial do cliente. Em seguida, desvio o foco de preço para valor agregado e retorno sobre o investimento (ROI), demonstrando a durabilidade, o suporte técnico especializado e a economia de tempo gerada a médio prazo. O desconto só entra como última cartada em troca de contrapartidas contratuais, como maior prazo ou maior volume.',
           recommendedCourses: [
-            { title: 'Técnicas de Fechamento e Contorno de Objeções', url: 'cursos-gratis-administracao.html' }
+            { title: 'Técnicas de Fechamento e Contorno de Objeções', url: '/cursos-gratis-administracao' }
           ]
         },
         {
@@ -388,7 +388,7 @@
           starType: 'star_method',
           idealAnswer: 'Um cliente corporativo cancelaria a compra devido a uma reestruturação orçamentária interna (Situação). Para evitar a perda (Tarefa), solicitei uma conversa presencial, mapeei com ele os módulos indispensáveis para o primeiro trimestre e reestruturei o plano de pagamento em fases vinculadas às entregas (Ação). O cliente aprovou a readequação, manteve a contratação conosco e atingimos 115% da meta comercial do mês (Resultado).',
           recommendedCourses: [
-            { title: 'Negociação Estratégica e Gestão Comercial', url: 'cursos-gratis-administracao.html' }
+            { title: 'Negociação Estratégica e Gestão Comercial', url: '/cursos-gratis-administracao' }
           ]
         },
         {
@@ -399,7 +399,7 @@
           starType: 'organization',
           idealAnswer: 'Utilizo CRM para gerenciar todas as etapas do funil de vendas, registrando histórico de conversas, prazos de retorno e nível de maturidade do lead. Todo contato de follow-up é precedido de um alinhamento prévio ("podemos falar na próxima quinta às 14h?") e sempre levo um elemento útil de valor — como um case de sucesso ou cálculo de economia — em vez de apenas cobrar uma decisão.',
           recommendedCourses: [
-            { title: 'Gestão de CRM e Ferramentas Comerciais', url: 'cursos-gratis-administracao.html' }
+            { title: 'Gestão de CRM e Ferramentas Comerciais', url: '/cursos-gratis-administracao' }
           ]
         },
         {
@@ -410,7 +410,7 @@
           starType: 'resilience',
           idealAnswer: 'Encaro o não atingimento como uma oportunidade de diagnóstico analítico. Reviso minhas taxas de conversão por etapa do funil para identificar onde houve perda: no volume de prospecção, na qualificação ou no fechamento. A partir disso, monto um plano de recuperação intensificando contatos com base de clientes inativos e participando de mentorias com colegas de alto desempenho para virar o jogo no mês seguinte.',
           recommendedCourses: [
-            { title: 'Análise de Métricas e Produtividade em Vendas', url: 'cursos-gratis-administracao.html' }
+            { title: 'Análise de Métricas e Produtividade em Vendas', url: '/cursos-gratis-administracao' }
           ]
         }
       ]
@@ -433,7 +433,7 @@
           starType: 'organization',
           idealAnswer: 'Aplico rigorosamente o conceito PEPS/FIFO (Primeiro que Entra, Primeiro que Sai), posicionando lotes mais antigos à frente nas gôndolas e no sistema WMS. Além disso, realizo contagens cíclicas semanais baseadas na Curva ABC dos itens de maior giro e valor, o que mantém a acurácia de estoque acima de 98% e zera perdas por obsolescência ou vencimento.',
           recommendedCourses: [
-            { title: 'Logística Integrada e Gestão de Estoques', url: 'cursos-gratis-administracao.html' }
+            { title: 'Logística Integrada e Gestão de Estoques', url: '/cursos-gratis-administracao' }
           ]
         },
         {
@@ -444,7 +444,7 @@
           starType: 'star_method',
           idealAnswer: 'Primeiro checo a telemetria e o contato com o motorista para entender a gravidade do incidente (Situação). Minha obrigação é proteger a pontualidade da entrega e a integridade da carga (Tarefa). Aciono imediatamente o plano de contingência para transbordo ou redirecionamento de rota e aviso proativamente o cliente sobre a previsão recalculada (Ação). A transparência e agilidade evitam multas contratuais e mantêm a confiança na nossa operação (Resultado).',
           recommendedCourses: [
-            { title: 'Gestão de Frotas e Roteirização', url: 'cursos-gratis-administracao.html' }
+            { title: 'Gestão de Frotas e Roteirização', url: '/cursos-gratis-administracao' }
           ]
         },
         {
@@ -455,7 +455,7 @@
           starType: 'star_method',
           idealAnswer: 'Durante a expedição de um pedido fracionado de alto valor, o leitor de código de barras acusou uma variação de SKU entre o lote físico e o espelho da nota fiscal (Situação). Paralisei a liberação antes do carregamento (Tarefa), conferi manualmente cada volume, acionei o faturamento para emitir a carta de correção e regularizei o lote no sistema (Ação). Evitamos uma devolução com frete duplicado e insatisfação do cliente corporativo (Resultado).',
           recommendedCourses: [
-            { title: 'Expedição, Picking e Packing no Armazém', url: 'cursos-gratis-administracao.html' }
+            { title: 'Expedição, Picking e Packing no Armazém', url: '/cursos-gratis-administracao' }
           ]
         },
         {
@@ -466,7 +466,7 @@
           starType: 'safety',
           idealAnswer: 'A integridade física da equipe é o pilar número um. Não permito a entrada na área operacional sem bota de proteção com biqueira, luvas e colete refletivo. Asseguro o respeito às faixas exclusivas de pedestres e realizo checklist prévio diário em empilhadeiras e paleteiras elétricas (freios, buzina e garfos), respeitando todas as diretrizes das NRs 11 e 12.',
           recommendedCourses: [
-            { title: 'Segurança no Trabalho e Normas Regulamentadoras', url: 'cursos-gratis-administracao.html' }
+            { title: 'Segurança no Trabalho e Normas Regulamentadoras', url: '/cursos-gratis-administracao' }
           ]
         },
         {
@@ -500,7 +500,7 @@
           starType: 'star_method',
           idealAnswer: 'Dois analistas seniores discordavam agressivamente sobre a arquitetura de um projeto, gerando atritos na equipe (Situação). Como gestor, chamei cada um individualmente para uma conversa empática e neutra para compreender as frustrações (Tarefa). Em seguida, reuni ambos em uma sessão técnica com foco exclusivamente nos requisitos do cliente e nos dados objetivos, definindo os papéis de cada um (Ação). O atrito cessou, o projeto foi entregue com excelência e ambos passaram a colaborar mutuamente (Resultado).',
           recommendedCourses: [
-            { title: 'Liderança Comportamental e Gestão de Conflitos', url: 'cursos-gratis-administracao.html' }
+            { title: 'Liderança Comportamental e Gestão de Conflitos', url: '/cursos-gratis-administracao' }
           ]
         },
         {
@@ -511,7 +511,7 @@
           starType: 'communication',
           idealAnswer: 'Conduzo feedbacks difíceis sempre em particular e com antecedência. Inicio destacando os pontos positivos para gerar segurança psicológica, apresento com dados e fatos documentados as entregas que ficaram aquém do esperado e ouço as dificuldades que o colaborador está enfrentando. Ao final, construímos juntos um Plano de Desenvolvimento Individual (PDI) com metas claras e revisões quinzenais para viabilizar a recuperação do desempenho.',
           recommendedCourses: [
-            { title: 'Comunicação Assertiva para Líderes e Gestores', url: 'cursos-gratis-administracao.html' }
+            { title: 'Comunicação Assertiva para Líderes e Gestores', url: '/cursos-gratis-administracao' }
           ]
         },
         {
@@ -522,7 +522,7 @@
           starType: 'management',
           idealAnswer: 'Delegar não é delargar. Ao transferir uma responsabilidade, explico com clareza o objetivo final, o impacto estratégico e os critérios de qualidade esperados, dando liberdade para o profissional definir o método de execução. Estabeleço marcos intermediários de checagem (checkpoints) pré-acordados, mantendo-me disponível para destravar impedimentos sem sufocar a iniciativa do time.',
           recommendedCourses: [
-            { title: 'Gestão Ágil de Projetos e Equipes', url: 'cursos-gratis-administracao.html' }
+            { title: 'Gestão Ágil de Projetos e Equipes', url: '/cursos-gratis-administracao' }
           ]
         },
         {
@@ -533,7 +533,7 @@
           starType: 'engagement',
           idealAnswer: 'Primeiro assimilo a estratégia e esclareço todas as dúvidas com a diretoria para me apropriar dos motivos da mudança. Diante do time, transmito a meta não como um fardo, mas como um desafio com propósito claro, dividindo a meta macro em vitórias parciais alcançáveis semana a semana. Reconheço e celebro publicamente cada avanço para manter a moral elevada mesmo sob pressão.',
           recommendedCourses: [
-            { title: 'Gestão de Mudanças e Cultura Organizacional', url: 'cursos-gratis-administracao.html' }
+            { title: 'Gestão de Mudanças e Cultura Organizacional', url: '/cursos-gratis-administracao' }
           ]
         },
         {
@@ -544,7 +544,7 @@
           starType: 'technical',
           idealAnswer: 'Acompanho o turnover voluntário somado ao eNPS (Employee Net Promoter Score) e absenteísmo. Índices elevados de rotatividade drenam o conhecimento da empresa e aumentam custos de contratação. Uma liderança saudável se mede pela retenção dos melhores talentos, satisfação do time e capacidade contínua de promoção interna com sustentabilidade emocional.',
           recommendedCourses: [
-            { title: 'Métricas de RH e People Analytics', url: 'cursos-gratis-administracao.html' }
+            { title: 'Métricas de RH e People Analytics', url: '/cursos-gratis-administracao' }
           ]
         }
       ]
@@ -567,7 +567,7 @@
           starType: 'star_method',
           idealAnswer: 'Historicamente, eu tinha dificuldade em delegar tarefas por receio de perder o padrão dos detalhes (Situação). Reconheci que esse comportamento sobrecarregava minha rotina e limitava o crescimento dos meus colegas (Tarefa). Para corrigir isso, passei a utilizar quadros visuais no Trello e estabeleci reuniões breves de alinhamento semanal (Ação). Hoje consigo distribuir demandas com segurança e acompanho os prazos sem ansiedade (Resultado).',
           recommendedCourses: [
-            { title: 'Inteligência Emocional e Autoconhecimento Profissional', url: 'cursos-gratis-administracao.html' }
+            { title: 'Inteligência Emocional e Autoconhecimento Profissional', url: '/cursos-gratis-administracao' }
           ]
         },
         {
@@ -578,7 +578,7 @@
           starType: 'ethics',
           idealAnswer: 'Sou muito grato por todo o aprendizado e pelas oportunidades que tive na minha empresa anterior, onde construí relações de muito respeito e conquistei resultados sólidos. No entanto, sinto que cheguei a um momento de maturidade profissional em que busco novos desafios em um segmento com maior dinamismo e oportunidade de expansão, exatamente como os projetos que esta empresa desenvolve.',
           recommendedCourses: [
-            { title: 'Ética Corporativa e Marca Pessoal', url: 'cursos-gratis-administracao.html' }
+            { title: 'Ética Corporativa e Marca Pessoal', url: '/cursos-gratis-administracao' }
           ]
         },
         {
@@ -589,7 +589,7 @@
           starType: 'salary_negotiation',
           idealAnswer: 'Com base nas minhas pesquisas sobre a média praticada pelo mercado para essa função no nosso estado e considerando meu histórico de qualificações e resultados, minha pretensão está na faixa entre R$ 3.200 e R$ 3.800. Estou totalmente aberto a compreender a política interna da empresa, a grade de cargos e salários e o pacote global de benefícios oferecidos.',
           recommendedCourses: [
-            { title: 'Planejamento de Carreira e Negociação Salarial', url: 'cursos-gratis-administracao.html' }
+            { title: 'Planejamento de Carreira e Negociação Salarial', url: '/cursos-gratis-administracao' }
           ]
         },
         {
@@ -600,7 +600,7 @@
           starType: 'pitch',
           idealAnswer: 'Certamente os outros candidatos possuem excelentes qualificações e eu respeito muito isso. O meu diferencial reside na combinação de sólida disciplina técnica com uma rápida capacidade de aprendizado e adaptação. Não trago apenas a execução de tarefas diárias, mas o compromisso em encontrar soluções que otimizem custos e tempo, somado a um alinhamento genuíno com os valores de transparência desta organização.',
           recommendedCourses: [
-            { title: 'Marketing Pessoal e Empregabilidade', url: 'cursos-gratis-administracao.html' }
+            { title: 'Marketing Pessoal e Empregabilidade', url: '/cursos-gratis-administracao' }
           ]
         },
         {
@@ -611,7 +611,7 @@
           starType: 'star_method',
           idealAnswer: 'No fechamento de um lote fiscal, inverti o dígito do código de um cliente, gerando uma guia com tributação incorreta (Situação). Assim que identifiquei o equívoco, não tentei ocultar: procurei imediatamente meu supervisor, assumi a responsabilidade e apresentei a guia retificadora já preenchida (Tarefa e Ação). O ajuste foi homologado a tempo sem penalidades e criei uma rotina de dupla checagem que evitou novas falhas (Resultado).',
           recommendedCourses: [
-            { title: 'Gestão de Riscos e Tomada de Decisão', url: 'cursos-gratis-administracao.html' }
+            { title: 'Gestão de Riscos e Tomada de Decisão', url: '/cursos-gratis-administracao' }
           ]
         }
       ]
@@ -1174,7 +1174,7 @@
     }
     if (feedbackBox) {
       feedbackBox.classList.add('hidden');
-      feedbackBox.innerHTML = '';
+      feedbackBox.replaceChildren();
     }
     if (evaluateBtn) {
       evaluateBtn.classList.remove('hidden');
@@ -1567,7 +1567,7 @@
             </div>
             <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-center">
               <span class="text-[11px] font-bold text-slate-500 block">Relevância para a Vaga</span>
-              <div class="text-2xl font-black text-purple-600 my-1">${avgRelevance}%</div>
+              <div class="text-2xl font-black text-blue-700 my-1">${avgRelevance}%</div>
               <span class="text-[10px] text-slate-400">Aderência Temática</span>
             </div>
           </div>
@@ -1645,9 +1645,9 @@
               <span class="text-xs font-black text-slate-900 dark:text-white block group-hover:text-blue-600">Mural de Vagas</span>
               <span class="text-[11px] text-slate-500 mt-1 block">Oportunidades em todo o Brasil</span>
             </a>
-            <a href="/" class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-purple-500 bg-slate-50 dark:bg-slate-800/50 transition-all text-center group shadow-2xs">
-              <i data-lucide="graduation-cap" class="w-6 h-6 text-purple-600 mx-auto mb-2"></i>
-              <span class="text-xs font-black text-slate-900 dark:text-white block group-hover:text-purple-600">Cursos Gratuitos</span>
+            <a href="/" class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-[#002776] bg-slate-50 dark:bg-slate-800/50 transition-all text-center group shadow-2xs">
+              <i data-lucide="graduation-cap" class="w-6 h-6 text-blue-700 mx-auto mb-2"></i>
+              <span class="text-xs font-black text-slate-900 dark:text-white block group-hover:text-blue-700 dark:group-hover:text-blue-300">Cursos Gratuitos</span>
               <span class="text-[11px] text-slate-500 mt-1 block">Certificados oficiais gratuitos</span>
             </a>
           </div>

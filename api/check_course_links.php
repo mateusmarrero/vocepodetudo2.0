@@ -13,44 +13,16 @@ date_default_timezone_set('America/Sao_Paulo');
 header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
 
-$origin = $_SERVER['HTTP_ORIGIN'] ?? '';
-$allowedOrigins = ['https://vocepodetudo.com', 'https://www.vocepodetudo.com', 'http://localhost:3000', 'http://localhost:3333'];
-if (in_array($origin, $allowedOrigins, true)) {
-    header("Access-Control-Allow-Origin: $origin");
-} else {
-    header("Access-Control-Allow-Origin: https://vocepodetudo.com");
-}
-header('Access-Control-Allow-Methods: GET, POST, OPTIONS');
-header('Access-Control-Allow-Headers: Content-Type, Authorization');
-
-if (($_SERVER['REQUEST_METHOD'] ?? '') === 'OPTIONS') {
-    http_response_code(200);
-    exit;
-}
-
 require_once __DIR__ . '/config.php';
+vptApplyCors();
 
-$CRON_SECRET = 'vpt_links_cron_2026_secure';
 $action = $_GET['action'] ?? $_POST['action'] ?? 'report';
 $isCli = (php_sapi_name() === 'cli' || empty($_SERVER['REMOTE_ADDR']));
-$cronKey = $_GET['cron_key'] ?? $_POST['cron_key'] ?? '';
 
-$isAuthorized = false;
-if ($isCli || ($action === 'run' && $cronKey === $CRON_SECRET)) {
-    $isAuthorized = true;
+if ($isCli || ($action === 'run' && vptVerifyCronKey(CRON_SECRET_LINKS))) {
+    // Execução autorizada via CLI ou Cron Key
 } else {
-    $authHeader = $_SERVER['HTTP_AUTHORIZATION'] ?? $_SERVER['REDIRECT_HTTP_AUTHORIZATION'] ?? '';
-    if (preg_match('/Bearer\s+(\S+)/i', $authHeader, $m)) {
-        if (function_exists('verifyToken') && verifyToken($m[1])) {
-            $isAuthorized = true;
-        }
-    }
-}
-
-if (!$isAuthorized) {
-    http_response_code(401);
-    echo json_encode(['success' => false, 'error' => 'Acesso não autorizado.'], JSON_UNESCAPED_UNICODE);
-    exit;
+    requireAdminPermission('courses', $action === 'run' ? 'create_edit' : 'view');
 }
 
 $reportFile = __DIR__ . '/cache_links_report.json';
@@ -91,7 +63,12 @@ if ($action === 'run') {
         $slice = array_slice($urls, $offset, $batchSize);
         $mh = curl_multi_init();
         $handles = [];
+        $blockedUrls = [];
         foreach ($slice as $u) {
+            if (!isSafePublicUrl($u)) {
+                $blockedUrls[$u] = true;
+                continue;
+            }
             $ch = curl_init($u);
             curl_setopt($ch, CURLOPT_NOBODY, true);
             curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);
@@ -99,10 +76,28 @@ if ($action === 'run') {
             curl_setopt($ch, CURLOPT_TIMEOUT, 7);
             curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 4);
             curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-            curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+            curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, true);
+            curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 2);
+            if (defined('CURLPROTO_HTTP') && defined('CURLPROTO_HTTPS')) {
+                curl_setopt($ch, CURLOPT_PROTOCOLS, CURLPROTO_HTTP | CURLPROTO_HTTPS);
+                curl_setopt($ch, CURLOPT_REDIR_PROTOCOLS, CURLPROTO_HTTP | CURLPROTO_HTTPS);
+            }
             curl_setopt($ch, CURLOPT_USERAGENT, 'Mozilla/5.0 (compatible; VocePodeTudo-LinkChecker/1.0)');
             curl_multi_add_handle($mh, $ch);
             $handles[$u] = $ch;
+        }
+
+        foreach (array_keys($blockedUrls) as $bu) {
+            foreach ($urlMap[$bu] as $courseRef) {
+                $broken[] = [
+                    'id' => $courseRef['id'],
+                    'title' => $courseRef['title'],
+                    'provider' => $courseRef['provider'],
+                    'url' => $bu,
+                    'http_code' => 0,
+                    'error' => 'Bloqueado (Anti-SSRF)'
+                ];
+            }
         }
 
         $running = null;
@@ -127,7 +122,12 @@ if ($action === 'run') {
                 curl_setopt($chGet, CURLOPT_TIMEOUT, 12);
                 curl_setopt($chGet, CURLOPT_CONNECTTIMEOUT, 6);
                 curl_setopt($chGet, CURLOPT_RETURNTRANSFER, true);
-                curl_setopt($chGet, CURLOPT_SSL_VERIFYPEER, false);
+                curl_setopt($chGet, CURLOPT_SSL_VERIFYPEER, true);
+                curl_setopt($chGet, CURLOPT_SSL_VERIFYHOST, 2);
+                if (defined('CURLPROTO_HTTP') && defined('CURLPROTO_HTTPS')) {
+                    curl_setopt($chGet, CURLOPT_PROTOCOLS, CURLPROTO_HTTP | CURLPROTO_HTTPS);
+                    curl_setopt($chGet, CURLOPT_REDIR_PROTOCOLS, CURLPROTO_HTTP | CURLPROTO_HTTPS);
+                }
                 curl_setopt($chGet, CURLOPT_USERAGENT, 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36');
                 curl_exec($chGet);
                 $codeGet = (int)curl_getinfo($chGet, CURLINFO_HTTP_CODE);

@@ -790,7 +790,7 @@
    */
   function generateDynamicOutcomes(course) {
     const title = course.title || 'este curso';
-    const provider = course.provider || 'instituição oficial parceira';
+    const provider = course.provider || 'instituição ofertante';
     const tags = Array.isArray(course.tags) ? course.tags : [];
 
     const outcomes = [
@@ -802,7 +802,7 @@
     if (tags.length > 0) {
       outcomes.push(`Aplicar conhecimentos específicos em ${tags.slice(0, 3).join(', ')}`);
     } else {
-      outcomes.push(`Comprovar capacitação oficial reconhecida emitida por ${provider}`);
+      outcomes.push(`Comprovar capacitação emitida por ${provider}`);
     }
 
     return outcomes;
@@ -1068,7 +1068,7 @@
 
         <div class="pt-0.5 text-[11px]">
           <a href="${escapeHtml(details.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-bold text-[#002776] hover:underline">
-            <span>Link oficial: ${escapeHtml(details.provider)}</span>
+            <span>Página da instituição: ${escapeHtml(details.provider)}</span>
             <i data-lucide="external-link" class="w-3 h-3"></i>
           </a>
         </div>

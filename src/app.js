@@ -1422,7 +1422,7 @@
       : (isExpanded ? 'Recolher Detalhes' : 'Detalhes do curso');
     const expandBtnTitle = hasVerifiedSyllabus
       ? 'Ver módulos da ementa e detalhes deste curso'
-      : 'Ver detalhes factuais e link oficial deste curso';
+      : 'Ver detalhes factuais e página da instituição';
 
     return `
       <article 

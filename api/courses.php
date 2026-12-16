@@ -211,6 +211,7 @@ switch ($action) {
                     if ($catItem) {
                         $canonicalProvider = $catItem['provider'] ?? $c['provider'];
                         $canonicalInstId = $catItem['institutionId'] ?? null;
+                        $canonicalDescription = !empty($catItem['description']) ? (string)$catItem['description'] : (string)($c['description'] ?? '');
                         $canonicalHasFree = isset($catItem['hasFreeCertificate']) ? (bool)$catItem['hasFreeCertificate'] : (bool)$c['hasFreeCertificate'];
                         $canonicalCertStatus = $catItem['certificateStatus'] ?? ($canonicalHasFree ? 'free' : 'none');
                         $canonicalCertNote = $catItem['certificateNote'] ?? ($c['certificateNote'] ?: ($canonicalHasFree ? 'Certificado 100% Gratuito' : 'Modo Ouvinte Gratuito'));
@@ -218,12 +219,14 @@ switch ($action) {
 
                         if (
                             trim((string)$c['provider']) !== trim((string)$canonicalProvider) ||
+                            trim((string)($c['description'] ?? '')) !== trim($canonicalDescription) ||
                             (int)(bool)$c['hasFreeCertificate'] !== ($canonicalHasFree ? 1 : 0) ||
                             trim((string)($c['certificateNote'] ?? '')) !== trim((string)$canonicalCertNote)
                         ) {
                             $toSyncDb[] = [
                                 'id' => $cid,
                                 'provider' => $canonicalProvider,
+                                'description' => $canonicalDescription,
                                 'has_free_certificate' => $canonicalHasFree ? 1 : 0,
                                 'certificate_note' => $canonicalCertNote
                             ];
@@ -233,6 +236,7 @@ switch ($action) {
                         $instMatch = $aliasToInst[$provKey] ?? null;
                         $canonicalProvider = $instMatch ? $instMatch['name'] : $c['provider'];
                         $canonicalInstId = $instMatch ? $instMatch['id'] : null;
+                        $canonicalDescription = (string)($c['description'] ?? '');
                         $canonicalHasFree = (bool)$c['hasFreeCertificate'];
                         $canonicalCertStatus = $canonicalHasFree ? 'free' : 'none';
                         $canonicalCertNote = $c['certificateNote'] ?: ($canonicalHasFree ? 'Certificado 100% Gratuito' : 'Modo Ouvinte Gratuito');
@@ -255,7 +259,7 @@ switch ($action) {
                         'providerColor' => $c['providerColor'] ?: 'bg-slate-100 text-slate-800 border-slate-300 font-bold',
                         'category' => $normCat,
                         'categoryName' => getCourseCategoryName($normCat),
-                        'description' => $c['description'] ?: '',
+                        'description' => $canonicalDescription,
                         'url' => $c['url'],
                         'workloadHours' => (int) $c['workloadHours'],
                         'hasFreeCertificate' => $certMeta['hasFreeCertificate'],
@@ -275,10 +279,11 @@ switch ($action) {
 
                 if (!empty($toSyncDb)) {
                     try {
-                        $syncStmt = $pdo->prepare("UPDATE courses SET provider = ?, has_free_certificate = ?, certificate_note = ? WHERE id = ?");
+                        $syncStmt = $pdo->prepare("UPDATE courses SET provider = ?, description = ?, has_free_certificate = ?, certificate_note = ? WHERE id = ?");
                         foreach ($toSyncDb as $syncRow) {
                             $syncStmt->execute([
                                 $syncRow['provider'],
+                                $syncRow['description'],
                                 $syncRow['has_free_certificate'],
                                 $syncRow['certificate_note'],
                                 $syncRow['id']

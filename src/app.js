@@ -380,7 +380,7 @@
           }
           state.allCourses = nextCourses;
           if (prevSig !== nextSig) {
-            renderCourses();
+            renderCourses(false);
             renderTracksRoadmap();
             renderCategories();
             renderProviderOptions();
@@ -652,10 +652,10 @@
       if (state.sortBy === 'name') return (a.title || '').localeCompare(b.title || '', 'pt-BR');
       if (a.featured && !b.featured) return -1;
       if (!a.featured && b.featured) return 1;
-      // Critério fixo e estável: destaque > nota > ordem alfabética > id
+      // Critério fixo e estável: destaque > nota > ordem alfabética (A-Z) > id
       const byRating = (b.rating || 0) - (a.rating || 0);
       if (byRating !== 0) return byRating;
-      const byTitle = (a.title || '').localeCompare(b.title || '', 'pt-BR');
+      const byTitle = (a.title || '').localeCompare(b.title || '', 'pt-BR', { sensitivity: 'base' });
       if (byTitle !== 0) return byTitle;
       return String(a.id).localeCompare(String(b.id));
     });
@@ -1887,6 +1887,10 @@
     return cardHtml.repeat(Math.max(1, count));
   }
 
+  let catalogRenderEpoch = 0;
+  let loadMoreTimerId = null;
+  let needsMoreTimerId = null;
+
   function loadMoreCourses() {
     if (state.isLoadingMore) return;
     const filtered = getFilteredCourses();
@@ -1895,8 +1899,10 @@
     if (startIndex >= totalFiltered) return;
 
     state.isLoadingMore = true;
+    const epochAtStart = catalogRenderEpoch;
     const grid = document.getElementById('courses-grid');
     if (grid) {
+      grid.querySelectorAll('[data-skeleton-card="true"]').forEach(el => el.remove());
       const skeletonCount = Math.min(3, totalFiltered - startIndex);
       grid.insertAdjacentHTML('beforeend', createCourseSkeletonHtml(skeletonCount));
     }
@@ -1912,42 +1918,62 @@
       spinner.classList.add('inline-flex');
     }
 
-    setTimeout(() => {
-      const nextBatch = filtered.slice(startIndex, startIndex + state.coursesPerPage);
+    if (loadMoreTimerId) {
+      clearTimeout(loadMoreTimerId);
+    }
+
+    loadMoreTimerId = setTimeout(() => {
+      loadMoreTimerId = null;
+      if (epochAtStart !== catalogRenderEpoch) {
+        state.isLoadingMore = false;
+        return;
+      }
+
+      const freshFiltered = getFilteredCourses();
+      const freshTotal = freshFiltered.length;
+      const nextBatch = freshFiltered.slice(startIndex, startIndex + state.coursesPerPage);
       state.currentPage++;
 
       if (grid) {
         grid.querySelectorAll('[data-skeleton-card="true"]').forEach(el => el.remove());
       }
       if (grid && nextBatch.length > 0) {
-        const cardsHtml = [];
-        nextBatch.forEach((course, idx) => {
-          cardsHtml.push(createCourseCardHtml(course, idx));
-        });
+        const existingIds = new Set(
+          Array.from(grid.querySelectorAll('article[data-course-id]'))
+            .map(el => el.getAttribute('data-course-id'))
+            .filter(Boolean)
+        );
+        const uniqueBatch = nextBatch.filter(c => c && !existingIds.has(String(c.id)));
 
-        const tempContainer = document.createElement('div');
-        tempContainer.innerHTML = cardsHtml.join('');
-        
-        const newCards = Array.from(tempContainer.children);
-        newCards.forEach(card => {
-          grid.appendChild(card);
-          attachCourseCardListeners(card);
-        });
+        if (uniqueBatch.length > 0) {
+          const cardsHtml = uniqueBatch.map((course, idx) => createCourseCardHtml(course, idx));
+          const tempContainer = document.createElement('div');
+          tempContainer.innerHTML = cardsHtml.join('');
 
-        if (window.lucide) {
-          window.lucide.createIcons({ root: grid });
+          const newCards = Array.from(tempContainer.children);
+          newCards.forEach(card => {
+            const cardId = card.getAttribute('data-course-id');
+            if (!cardId || !existingIds.has(cardId)) {
+              if (cardId) existingIds.add(cardId);
+              grid.appendChild(card);
+              attachCourseCardListeners(card);
+            }
+          });
+
+          if (window.lucide) {
+            window.lucide.createIcons({ root: grid });
+          }
         }
       }
 
-      // Atualiza o contador de resultados no cabeçalho do catálogo preservando chips de filtro
-      const currentlyShown = Math.min(state.currentPage * state.coursesPerPage, totalFiltered);
-      renderResultsCountHeader(currentlyShown, totalFiltered, false);
+      const renderedCount = grid ? grid.querySelectorAll('article[data-course-id]').length : Math.min(state.currentPage * state.coursesPerPage, freshTotal);
+      const currentlyShown = Math.min(renderedCount, freshTotal);
+      renderResultsCountHeader(currentlyShown, freshTotal, false);
 
-      const hasMore = (state.currentPage * state.coursesPerPage) < totalFiltered;
-      updateScrollUI(hasMore, totalFiltered);
+      const hasMore = (state.currentPage * state.coursesPerPage) < freshTotal;
+      updateScrollUI(hasMore, freshTotal);
       state.isLoadingMore = false;
 
-      // Se a tela for alta ou o scroll estiver próximo ao final, busca automaticamente mais um lote
       if (hasMore) {
         checkIfNeedsMoreCourses();
       }
@@ -2062,6 +2088,17 @@ function renderCourses(resetPagination = true) {
     const emptyState = document.getElementById('empty-state');
     if (!grid) return;
 
+    catalogRenderEpoch++;
+    if (loadMoreTimerId) {
+      clearTimeout(loadMoreTimerId);
+      loadMoreTimerId = null;
+    }
+    if (needsMoreTimerId) {
+      clearTimeout(needsMoreTimerId);
+      needsMoreTimerId = null;
+    }
+    state.isLoadingMore = false;
+
     if (resetPagination) {
       state.currentPage = 1;
     }
@@ -2097,7 +2134,10 @@ function renderCourses(resetPagination = true) {
 
     // Se o catálogo tem mais cursos e a tela for grande o suficiente, antecipa o próximo lote
     if (hasMore) {
-      setTimeout(checkIfNeedsMoreCourses, 200);
+      needsMoreTimerId = setTimeout(() => {
+        needsMoreTimerId = null;
+        checkIfNeedsMoreCourses();
+      }, 200);
     }
   }
 

@@ -652,7 +652,14 @@
       if (state.sortBy === 'name') return (a.title || '').localeCompare(b.title || '', 'pt-BR');
       if (a.featured && !b.featured) return -1;
       if (!a.featured && b.featured) return 1;
-      // Critério fixo e estável: destaque > nota > ordem alfabética (A-Z) > id
+      // Prioriza cursos com certificado gratuito antes de pago/ouvinte na vitrine
+      const certRank = (c) => {
+        const s = getCourseCertStatus(c);
+        return s === 'free' ? 0 : (s === 'paid_optional' ? 1 : 2);
+      };
+      const byCert = certRank(a) - certRank(b);
+      if (byCert !== 0) return byCert;
+      // Critério fixo e estável: destaque > certificado grátis > nota > ordem alfabética (A-Z) > id
       const byRating = (b.rating || 0) - (a.rating || 0);
       if (byRating !== 0) return byRating;
       const byTitle = (a.title || '').localeCompare(b.title || '', 'pt-BR', { sensitivity: 'base' });
@@ -1444,6 +1451,7 @@
                 ${safeTag}
               </span>
             </div>
+            ${certStatus === 'paid_optional' ? `<div class="absolute top-2 right-2"><span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold bg-amber-600 text-white shadow-xs">Certificado Pago</span></div>` : (certStatus === 'none' ? `<div class="absolute top-2 right-2"><span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-800/90 text-white shadow-xs">Sem Certificado (Ouvinte)</span></div>` : '')}
             <div class="absolute bottom-2 right-2">
               <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-semibold bg-slate-900/85 text-white tabular-nums">
                 <i data-lucide="clock" class="w-3.5 h-3.5 text-emerald-300"></i>

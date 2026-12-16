@@ -448,15 +448,15 @@ $tocHtml = generateArticleTableOfContents($contentHtml);
 
 // Dicionário de Categorias Amigáveis e Cores (alinhado com 100% das categorias do banco)
 $categoryMap = [
-    'carreira'              => ['label' => 'Carreira & Emprego',       'badgeBg' => 'bg-emerald-500', 'badgeText' => 'text-white',     'border' => 'border-emerald-500'],
+    'carreira'              => ['label' => 'Desenvolvimento Profissional', 'badgeBg' => 'bg-emerald-500', 'badgeText' => 'text-white',     'border' => 'border-emerald-500'],
     'primeiro_emprego'      => ['label' => 'Primeiro Emprego',         'badgeBg' => 'bg-emerald-600', 'badgeText' => 'text-white',     'border' => 'border-emerald-600'],
     'curriculo_linkedin'    => ['label' => 'Currículo & LinkedIn',     'badgeBg' => 'bg-blue-600',    'badgeText' => 'text-white',     'border' => 'border-blue-600'],
     'curriculo'             => ['label' => 'Currículo Profissional',   'badgeBg' => 'bg-blue-600',    'badgeText' => 'text-white',     'border' => 'border-blue-600'],
     'entrevistas'           => ['label' => 'Entrevistas de Emprego',   'badgeBg' => 'bg-blue-700',    'badgeText' => 'text-white',     'border' => 'border-blue-700'],
     'entrevista'            => ['label' => 'Dicas de Entrevista',      'badgeBg' => 'bg-blue-700',    'badgeText' => 'text-white',     'border' => 'border-blue-700'],
-    'estudos'               => ['label' => 'Cursos & Capacitação',     'badgeBg' => 'bg-[#002776]',  'badgeText' => 'text-white',     'border' => 'border-[#002776]'],
+    'estudos'               => ['label' => 'Estudos & Certificações',  'badgeBg' => 'bg-[#002776]',  'badgeText' => 'text-white',     'border' => 'border-[#002776]'],
     'estudos_e_ferramentas' => ['label' => 'Estudos & Ferramentas',    'badgeBg' => 'bg-[#002776]',  'badgeText' => 'text-white',     'border' => 'border-[#002776]'],
-    'tecnologia'            => ['label' => 'Tecnologia & Inovação',    'badgeBg' => 'bg-cyan-600',    'badgeText' => 'text-white',     'border' => 'border-cyan-600'],
+    'tecnologia'            => ['label' => 'Carreira em TI',           'badgeBg' => 'bg-cyan-600',    'badgeText' => 'text-white',     'border' => 'border-cyan-600'],
     'direitos'              => ['label' => 'Direitos Trabalhistas',    'badgeBg' => 'bg-rose-600',    'badgeText' => 'text-white',     'border' => 'border-rose-600'],
     'clt'                   => ['label' => 'Direitos Trabalhistas',    'badgeBg' => 'bg-rose-600',    'badgeText' => 'text-white',     'border' => 'border-rose-600'],
     'financas'              => ['label' => 'Educação Financeira',      'badgeBg' => 'bg-amber-500',   'badgeText' => 'text-slate-950', 'border' => 'border-amber-500'],

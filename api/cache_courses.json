@@ -476,8 +476,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "curso-em-video",
-    "verifiedAt": null,
-    "hasVerifiedSyllabus": false
+    "verifiedAt": "2026-12-16",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "canvas-negocio",
@@ -731,8 +731,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "microsoft-learn",
-    "verifiedAt": null,
-    "hasVerifiedSyllabus": false
+    "verifiedAt": "2026-12-16",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "linkedin-profissional",
@@ -2022,8 +2022,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "curso-em-video",
-    "verifiedAt": null,
-    "hasVerifiedSyllabus": false
+    "verifiedAt": "2026-12-16",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ios-programacao-web",
@@ -4006,8 +4006,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "curso-em-video",
-    "verifiedAt": null,
-    "hasVerifiedSyllabus": false
+    "verifiedAt": "2026-12-16",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "cv-git",
@@ -4693,8 +4693,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "microsoft-learn",
-    "verifiedAt": null,
-    "hasVerifiedSyllabus": false
+    "verifiedAt": "2026-12-16",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ms-azure-fundamentals",

@@ -964,7 +964,82 @@
     "hasVerifiedSyllabus": false
   },
   "cv-python3": {
-    "syllabus": [],
+    "syllabus": [
+      {
+        "number": 1,
+        "title": "Introdução ao Mundo da Programação",
+        "description": "Módulo com 1 aula(s)/exercício(s).",
+        "topics": [
+          "Aula 1 – Seja um Programador"
+        ]
+      },
+      {
+        "number": 2,
+        "title": "Primeiros passos com o Python",
+        "description": "Módulo com 6 aula(s)/exercício(s).",
+        "topics": [
+          "Aula 2 – Para que serve o Python?",
+          "Aula 3 – Instalando o Python3 e o IDLE",
+          "Aula 4 – Primeiros comandos em Python3",
+          "Aula 5 – Instalando o PyCharm e o QPython3",
+          "Exercício 1 – Deixando tudo pronto",
+          "Exercício 2 – Respondendo ao Usuário"
+        ]
+      },
+      {
+        "number": 3,
+        "title": "Tratando dados e fazendo contas",
+        "description": "Módulo com 15 aula(s)/exercício(s).",
+        "topics": [
+          "Aula 6 – Tipos Primitivos e Saída de Dados",
+          "Exercício 3 – Somando dois números",
+          "Exercício 4 – Dissecando uma Variável",
+          "Aula 7 – Operadores Aritméticos",
+          "Exercício 5 – Antecessor e Sucessor",
+          "Exercício 6 – Dobro, Triplo, Raiz Quadrada",
+          "Exercício 7 – Média Aritmética",
+          "Exercício 8 – Conversor de Medidas"
+        ]
+      },
+      {
+        "number": 4,
+        "title": "Usando módulos do Python",
+        "description": "Módulo com 14 aula(s)/exercício(s).",
+        "topics": [
+          "Aula 8 – Utilizando Módulos",
+          "Exercício 16 – Quebrando um número",
+          "Exercício 17 – Catetos e Hipotenusa",
+          "Exercício 18 – Seno, Cosseno e Tangente",
+          "Exercício 19 – Sorteando um item na lista",
+          "Exercício 20 – Sorteando uma ordem na lista",
+          "Exercício 21 – Tocando um MP3",
+          "Aula 9 – Manipulando Texto"
+        ]
+      },
+      {
+        "number": 5,
+        "title": "Condições em Python (if..else)",
+        "description": "Módulo com 9 aula(s)/exercício(s).",
+        "topics": [
+          "Aula 10 – Condições (Parte 1)",
+          "Exercício 28 – Jogo da Adivinhação v.1.0",
+          "Exercício 29 – Radar eletrônico",
+          "Exercício 30 – Par ou Ímpar?",
+          "Exercício 31 – Custo da Viagem",
+          "Exercício 32 – Ano Bissexto",
+          "Exercício 33 – Maior e menor valores",
+          "Exercício 34 – Aumentos múltiplos"
+        ]
+      },
+      {
+        "number": 6,
+        "title": "Adicionando cores ao Python",
+        "description": "Módulo com 1 aula(s)/exercício(s).",
+        "topics": [
+          "Aula 11 – Cores no Terminal"
+        ]
+      }
+    ],
     "learningOutcomes": [],
     "passingScore": "60%",
     "minEducation": "Ensino Fundamental II ou Médio em andamento",
@@ -1030,7 +1105,8 @@
         "a": "Clique no botão de acesso nesta página para ir diretamente ao site de Curso em Vídeo (Guanabara), onde você realiza seu cadastro gratuito e inicia as aulas."
       }
     ],
-    "hasVerifiedSyllabus": false
+    "hasVerifiedSyllabus": true,
+    "verifiedAt": "2026-12-16"
   },
   "canvas-negocio": {
     "syllabus": [],
@@ -1515,7 +1591,56 @@
     "hasVerifiedSyllabus": false
   },
   "ms-ia-generativa": {
-    "syllabus": [],
+    "syllabus": [
+      {
+        "number": 1,
+        "title": "Introdução à IA no Azure",
+        "description": "Este módulo apresenta o Azure e seus recursos para a criação de soluções de IA. Explore os principais recursos e benefícios do uso do Microsoft Foundry para desenvolvimento de IA.",
+        "topics": []
+      },
+      {
+        "number": 2,
+        "title": "Introdução à IA gerativa e aos agentes no Azure",
+        "description": "Saiba como usar modelos e agentes de IA generativos com o Microsoft Foundry.",
+        "topics": []
+      },
+      {
+        "number": 3,
+        "title": "Introdução à análise de texto no Azure",
+        "description": "Introdução à análise de texto no Azure",
+        "topics": []
+      },
+      {
+        "number": 4,
+        "title": "Introdução à fala no Azure",
+        "description": "Saiba como usar o Azure Speech no Foundry Tools para reconhecer e sintetizar a fala.",
+        "topics": []
+      },
+      {
+        "number": 5,
+        "title": "Introdução à pesquisa visual computacional no Azure",
+        "description": "Os modelos habilitados para visão no Foundry permitem que os desenvolvedores criem soluções inteligentes que analisam imagens e gerem imagens e vídeos.",
+        "topics": []
+      },
+      {
+        "number": 6,
+        "title": "Introdução à extração de informações alimentadas por IA no Azure",
+        "description": "Saiba como usar o Azure Content Understanding nas Ferramentas de Fundimento para extrair informações do conteúdo.",
+        "topics": []
+      },
+      {
+        "number": 7,
+        "title": "Introdução ao IQ do Microsoft Foundry",
+        "description": "Saiba como Microsoft O IQ do Foundry ajuda os agentes de IA a recuperar informações relevantes de dados corporativos e gerar respostas aterradas e com base em citações.",
+        "topics": []
+      },
+      {
+        "number": 8,
+        "title": "Get started with voice agents in Microsoft Foundry",
+        "description": "Learn how to create, configure, and test a voice agent in the Microsoft Foundry playground.",
+        "topics": []
+      }
+    ],
     "learningOutcomes": [],
     "passingScore": "60%",
     "minEducation": "Ensino Médio em andamento ou completo",
@@ -1581,7 +1706,8 @@
         "a": "Clique no botão de acesso nesta página para ir diretamente ao site de Microsoft Learn Brasil, onde você realiza seu cadastro gratuito e inicia as aulas."
       }
     ],
-    "hasVerifiedSyllabus": false
+    "hasVerifiedSyllabus": true,
+    "verifiedAt": "2026-12-16"
   },
   "linkedin-profissional": {
     "syllabus": [],
@@ -4344,7 +4470,83 @@
     "hasVerifiedSyllabus": false
   },
   "javascript-basico": {
-    "syllabus": [],
+    "syllabus": [
+      {
+        "number": 1,
+        "title": "Introdução ao Curso",
+        "description": "Módulo com 1 aula(s)/exercício(s).",
+        "topics": [
+          "Introdução – JavaScript Moderno"
+        ]
+      },
+      {
+        "number": 2,
+        "title": "Módulo A: Conhecendo o JavaScript",
+        "description": "Módulo com 4 aula(s)/exercício(s).",
+        "topics": [
+          "Aula 1 – O que o JavaScript é capaz de fazer?",
+          "Aula 2 – Como chegamos até aqui?",
+          "Aula 3 – Dando os primeiros passos",
+          "Aula 4 – Criando o seu primeiro script"
+        ]
+      },
+      {
+        "number": 3,
+        "title": "Módulo B: Comandos Básicos do JavaScript",
+        "description": "Módulo com 4 aula(s)/exercício(s).",
+        "topics": [
+          "Aula 5 – Variáveis e Tipos Primitivos",
+          "Aula 6 – Tratamento de dados",
+          "Aula 7 – Operadores (Parte1)",
+          "Aula 8 – Operadores (Parte 2)"
+        ]
+      },
+      {
+        "number": 4,
+        "title": "Módulo C: Entendendo o DOM",
+        "description": "Módulo com 2 aula(s)/exercício(s).",
+        "topics": [
+          "Aula 9 – Introdução ao DOM",
+          "Aula 10 – Eventos DOM"
+        ]
+      },
+      {
+        "number": 5,
+        "title": "Módulo D: Condições em JavaScript",
+        "description": "Módulo com 5 aula(s)/exercício(s).",
+        "topics": [
+          "Aula 11 – Condições (Parte 1)",
+          "Aula 12 – Condições (Parte 2)",
+          "Exercícios JavaScript (Parte 1)",
+          "Exercícios JavaScript (Parte 2)",
+          "Exercícios JavaScript (Parte 3)"
+        ]
+      },
+      {
+        "number": 6,
+        "title": "Módulo E: Repetições em JavaScript",
+        "description": "Módulo com 5 aula(s)/exercício(s).",
+        "topics": [
+          "Aula 13 – Repetições (Parte 1)",
+          "Aula 14 – Repetições (Parte 2)",
+          "Exercícios JavaScript (Parte 4)",
+          "Exercícios JavaScript (Parte 5)",
+          "Exercícios JavaScript (Parte 6)"
+        ]
+      },
+      {
+        "number": 7,
+        "title": "Módulo F: Avançando os estudos em JavaScript",
+        "description": "Módulo com 5 aula(s)/exercício(s).",
+        "topics": [
+          "Aula 15 – Variáveis Compostas",
+          "Aula 16 – Funções",
+          "Exercícios JavaScript (Parte 7)",
+          "Exercícios JavaScript (Parte 8)",
+          "Aula 17 – Próximos Passos"
+        ]
+      }
+    ],
     "learningOutcomes": [],
     "passingScore": "60%",
     "minEducation": "Ensino Fundamental II ou Médio em andamento",
@@ -4410,7 +4612,8 @@
         "a": "Clique no botão de acesso nesta página para ir diretamente ao site de Curso em Vídeo, onde você realiza seu cadastro gratuito e inicia as aulas."
       }
     ],
-    "hasVerifiedSyllabus": false
+    "hasVerifiedSyllabus": true,
+    "verifiedAt": "2026-12-16"
   },
   "ios-programacao-web": {
     "syllabus": [],
@@ -8689,7 +8892,83 @@
     "hasVerifiedSyllabus": false
   },
   "cv-javascript": {
-    "syllabus": [],
+    "syllabus": [
+      {
+        "number": 1,
+        "title": "Introdução ao Curso",
+        "description": "Módulo com 1 aula(s)/exercício(s).",
+        "topics": [
+          "Introdução – JavaScript Moderno"
+        ]
+      },
+      {
+        "number": 2,
+        "title": "Módulo A: Conhecendo o JavaScript",
+        "description": "Módulo com 4 aula(s)/exercício(s).",
+        "topics": [
+          "Aula 1 – O que o JavaScript é capaz de fazer?",
+          "Aula 2 – Como chegamos até aqui?",
+          "Aula 3 – Dando os primeiros passos",
+          "Aula 4 – Criando o seu primeiro script"
+        ]
+      },
+      {
+        "number": 3,
+        "title": "Módulo B: Comandos Básicos do JavaScript",
+        "description": "Módulo com 4 aula(s)/exercício(s).",
+        "topics": [
+          "Aula 5 – Variáveis e Tipos Primitivos",
+          "Aula 6 – Tratamento de dados",
+          "Aula 7 – Operadores (Parte1)",
+          "Aula 8 – Operadores (Parte 2)"
+        ]
+      },
+      {
+        "number": 4,
+        "title": "Módulo C: Entendendo o DOM",
+        "description": "Módulo com 2 aula(s)/exercício(s).",
+        "topics": [
+          "Aula 9 – Introdução ao DOM",
+          "Aula 10 – Eventos DOM"
+        ]
+      },
+      {
+        "number": 5,
+        "title": "Módulo D: Condições em JavaScript",
+        "description": "Módulo com 5 aula(s)/exercício(s).",
+        "topics": [
+          "Aula 11 – Condições (Parte 1)",
+          "Aula 12 – Condições (Parte 2)",
+          "Exercícios JavaScript (Parte 1)",
+          "Exercícios JavaScript (Parte 2)",
+          "Exercícios JavaScript (Parte 3)"
+        ]
+      },
+      {
+        "number": 6,
+        "title": "Módulo E: Repetições em JavaScript",
+        "description": "Módulo com 5 aula(s)/exercício(s).",
+        "topics": [
+          "Aula 13 – Repetições (Parte 1)",
+          "Aula 14 – Repetições (Parte 2)",
+          "Exercícios JavaScript (Parte 4)",
+          "Exercícios JavaScript (Parte 5)",
+          "Exercícios JavaScript (Parte 6)"
+        ]
+      },
+      {
+        "number": 7,
+        "title": "Módulo F: Avançando os estudos em JavaScript",
+        "description": "Módulo com 5 aula(s)/exercício(s).",
+        "topics": [
+          "Aula 15 – Variáveis Compostas",
+          "Aula 16 – Funções",
+          "Exercícios JavaScript (Parte 7)",
+          "Exercícios JavaScript (Parte 8)",
+          "Aula 17 – Próximos Passos"
+        ]
+      }
+    ],
     "learningOutcomes": [],
     "passingScore": "60%",
     "minEducation": "Ensino Fundamental II ou Médio em andamento",
@@ -8755,7 +9034,8 @@
         "a": "Clique no botão de acesso nesta página para ir diretamente ao site de Curso em Vídeo (Guanabara), onde você realiza seu cadastro gratuito e inicia as aulas."
       }
     ],
-    "hasVerifiedSyllabus": false
+    "hasVerifiedSyllabus": true,
+    "verifiedAt": "2026-12-16"
   },
   "cv-git": {
     "syllabus": [],
@@ -10207,7 +10487,20 @@
     "hasVerifiedSyllabus": false
   },
   "ms-cybersecurity": {
-    "syllabus": [],
+    "syllabus": [
+      {
+        "number": 1,
+        "title": "Descrever conceitos de segurança e conformidade",
+        "description": "Descreva os conceitos de segurança e conformidade.",
+        "topics": []
+      },
+      {
+        "number": 2,
+        "title": "Descrever os conceitos de identidade",
+        "description": "Descrever conceitos de identidade.",
+        "topics": []
+      }
+    ],
     "learningOutcomes": [],
     "passingScore": "60%",
     "minEducation": "Ensino Médio em andamento ou completo",
@@ -10273,7 +10566,8 @@
         "a": "Clique no botão de acesso nesta página para ir diretamente ao site de Microsoft Learn Brasil, onde você realiza seu cadastro gratuito e inicia as aulas."
       }
     ],
-    "hasVerifiedSyllabus": false
+    "hasVerifiedSyllabus": true,
+    "verifiedAt": "2026-12-16"
   },
   "ms-azure-fundamentals": {
     "syllabus": [],

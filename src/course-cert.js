@@ -100,7 +100,7 @@
 
   function buildCertBadgeHtml(course) {
     var meta = getCourseCertMeta(course);
-    return '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] ' + meta.badgeClasses + '">' +
+    return '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs ' + meta.badgeClasses + '">' +
       '<i data-lucide="' + meta.badgeIcon + '" class="w-3.5 h-3.5"></i>' +
       meta.badgeLabel +
       '</span>';

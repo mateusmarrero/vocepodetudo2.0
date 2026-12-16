@@ -434,11 +434,11 @@
     if (adminBtn) {
       if (isLogged) {
         adminBtn.innerHTML = `
-          <span class="w-2 h-2 rounded-full bg-[#009639] animate-pulse"></span>
-          <span class="text-emerald-900 font-black">Admin</span>
-          <i data-lucide="external-link" class="w-3 h-3 text-[#009639]"></i>
+          <span class="w-2 h-2 rounded-full bg-[#008031]"></span>
+          <span class="text-emerald-900 font-semibold">Admin</span>
+          <i data-lucide="external-link" class="w-3.5 h-3.5 text-[#008031]"></i>
         `;
-        adminBtn.className = 'inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-black text-emerald-900 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 transition-all cursor-pointer shadow-sm';
+        adminBtn.className = 'inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold text-emerald-900 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 transition-colors cursor-pointer';
         adminBtn.title = 'Painel Administrativo Conectado — Clique para abrir em nova janela';
       } else {
         adminBtn.innerHTML = `
@@ -676,42 +676,42 @@
 
       return `
         <article
-          class="relative rounded-2xl border-2 text-left transition-all flex flex-col justify-between ${
+          class="relative rounded-xl border text-left transition-colors flex flex-col justify-between ${
             isSelected 
-              ? 'bg-[#002776] text-white border-[#ffcc29] shadow-lg scale-[1.02]' 
-              : 'bg-white hover:border-[#009639] border-slate-200 text-slate-800 shadow-sm hover:shadow'
+              ? 'bg-[#002776] text-white border-[#002776] shadow-xs' 
+              : 'bg-white hover:border-[#008031] border-slate-200 text-slate-800 shadow-xs'
           }"
         >
           <button
             type="button"
             data-track-id="${escapeHTML(track.id)}"
-            class="track-btn p-3.5 pb-2 text-left w-full flex-1 flex flex-col justify-between cursor-pointer rounded-t-2xl"
+            class="track-btn p-4 pb-3 text-left w-full flex-1 flex flex-col justify-between cursor-pointer rounded-t-xl"
           >
             <div>
-              <div class="flex items-center justify-between gap-1 mb-2">
-                <span class="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-md ${
-                  isSelected ? 'bg-white/20 text-[#ffcc29]' : 'bg-emerald-50 text-[#00702a] border border-emerald-200'
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-md ${
+                  isSelected ? 'bg-white/15 text-white' : 'bg-emerald-50 text-[#00702a] border border-emerald-200'
                 }">
                   <i data-lucide="${safeIcon}" class="w-3.5 h-3.5" aria-hidden="true"></i>
                   <span>Trilha</span>
                 </span>
-                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${
-                  isSelected ? 'bg-white/10 text-white' : 'bg-slate-100 text-slate-600'
+                <span class="text-xs font-medium px-2 py-0.5 rounded-md tabular-nums ${
+                  isSelected ? 'bg-white/10 text-blue-100' : 'bg-slate-100 text-slate-600'
                 }">
                   ${safeDuration}
                 </span>
               </div>
-              <h3 class="text-xs sm:text-sm font-black leading-tight mb-1 ${isSelected ? 'text-white' : 'text-[#002776]'}">
+              <h3 class="text-sm font-bold leading-snug mb-1 ${isSelected ? 'text-white' : 'text-slate-900'}">
                 ${safeTitle}
               </h3>
-              <p class="text-[11px] line-clamp-2 leading-relaxed ${isSelected ? 'text-blue-100' : 'text-slate-500'}">
+              <p class="text-xs line-clamp-2 leading-relaxed ${isSelected ? 'text-blue-100' : 'text-slate-600'}">
                 ${safeDesc}
               </p>
             </div>
           </button>
-          <div class="px-3.5 pb-3 pt-2 border-t ${isSelected ? 'border-white/20' : 'border-slate-100'} flex items-center justify-between gap-2 text-[10px] font-bold">
-            <span class="${isSelected ? 'text-[#ffcc29]' : 'text-[#00702a]'}">
-              ${isSelected ? '✓ Trilha Ativa' : 'Iniciar Trilha →'}
+          <div class="px-4 pb-3 pt-2 border-t ${isSelected ? 'border-white/15' : 'border-slate-100'} flex items-center justify-between gap-2 text-xs font-semibold">
+            <span class="${isSelected ? 'text-white' : 'text-[#008031]'}">
+              ${isSelected ? 'Trilha Ativa' : 'Iniciar Trilha →'}
             </span>
             <div class="flex items-center gap-1.5">
               <span class="${isSelected ? 'text-blue-200' : 'text-slate-500'}">
@@ -975,10 +975,10 @@
         <button 
           data-category-id="${escapeHTML(cat.id)}"
           aria-pressed="${isActive}"
-          class="category-btn snap-start flex items-center gap-2 px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition-all border ${
+          class="category-btn snap-start flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors border ${
             isActive 
-              ? 'bg-[#009639] border-[#009639] text-white shadow-md shadow-emerald-700/20' 
-              : 'bg-white border-slate-300 text-slate-700 hover:border-[#009639] hover:text-[#009639] hover:bg-emerald-50/50'
+              ? 'bg-[#008031] border-[#008031] text-white' 
+              : 'bg-white border-slate-300 text-slate-700 hover:border-[#008031] hover:text-[#008031] hover:bg-slate-50'
           }"
         >
           <i data-lucide="${escapeHTML(cat.icon || 'book-open')}" class="w-4 h-4"></i>
@@ -1377,13 +1377,13 @@
     
     const certMeta = getCourseCertMeta(course);
     const certStatus = certMeta.status;
-    const certBadge = `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] ${certMeta.badgeClasses}">
+    const certBadge = `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs ${certMeta.badgeClasses}">
       <i data-lucide="${certMeta.badgeIcon}" class="w-3.5 h-3.5"></i>
       ${escapeHTML(certMeta.badgeLabel)}
     </span>`;
 
     const tagsHtml = getFilteredCourseTags(course).slice(0, 2).map(tag => `
-      <span class="inline-block px-2 py-0.5 rounded-md text-[10px] font-semibold bg-slate-100 text-slate-700 border border-slate-200">
+      <span class="inline-block px-2 py-0.5 rounded-md text-xs font-medium bg-slate-50 text-slate-600 border border-slate-200">
         #${escapeHTML(tag)}
       </span>
     `).join('');
@@ -1419,7 +1419,7 @@
 
     return `
       <article 
-        class="course-card animate-fade-in-up flex flex-col justify-between bg-white dark:bg-slate-800/95 border border-slate-200/90 dark:border-slate-700/80 rounded-2xl p-4 sm:p-5 shadow-xs hover:shadow-xl hover:border-[#009639] hover:-translate-y-1 transition-all duration-200 relative group cursor-pointer ${isExpanded ? 'is-expanded' : ''}" 
+        class="course-card animate-fade-in-up flex flex-col justify-between bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-4 sm:p-5 hover:border-[#008031] transition-colors relative group cursor-pointer ${isExpanded ? 'is-expanded' : ''}" 
         style="--stagger-index: ${clampedStagger};"
         aria-label="${safeTitle}"
         data-course-id="${escapeHTML(course.id)}"
@@ -1428,7 +1428,7 @@
       >
         <div>
           <!-- Capa do Curso com Imagem em Alta Resolução & Lazy Loading -->
-          <a href="${coursePageUrl}" class="block relative w-full aspect-video rounded-xl overflow-hidden bg-slate-100 mb-3.5 border border-slate-200 shadow-2xs group-hover:shadow-md transition-all cursor-pointer" title="${hasVerifiedSyllabus ? 'Ver página e ementa do curso' : 'Ver página e detalhes do curso'} ${safeTitle}">
+          <a href="${coursePageUrl}" class="block relative w-full aspect-video rounded-lg overflow-hidden bg-slate-100 mb-4 border border-slate-200 cursor-pointer" title="${hasVerifiedSyllabus ? 'Ver página e ementa do curso' : 'Ver página e detalhes do curso'} ${safeTitle}">
             <img 
               src="${courseCoverImg}" 
               alt="${safeTitle}" 
@@ -1436,18 +1436,17 @@
               decoding="async" 
               width="600" 
               height="338" 
-              class="w-full h-full object-cover transition-transform duration-200 group-hover:scale-105" 
+              class="w-full h-full object-cover" 
               onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=600&q=80';"
             >
-            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity"></div>
-            <div class="absolute top-2.5 left-2.5 flex items-center gap-1.5 flex-wrap">
-              <span class="inline-flex items-center px-2 py-0.5 rounded-lg text-[10px] font-black border ${course.providerColor || 'bg-white/95 text-slate-800 border-slate-300'} shadow-xs">
+            <div class="absolute top-2 left-2 flex items-center gap-1.5 flex-wrap">
+              <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold border ${course.providerColor || 'bg-white/95 text-slate-800 border-slate-300'} shadow-xs">
                 ${safeTag}
               </span>
             </div>
-            <div class="absolute bottom-2.5 right-2.5">
-              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-900/80 backdrop-blur-xs text-white shadow-xs tabular-nums">
-                <i data-lucide="clock" class="w-3 h-3 text-emerald-400"></i>
+            <div class="absolute bottom-2 right-2">
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-semibold bg-slate-900/85 text-white tabular-nums">
+                <i data-lucide="clock" class="w-3.5 h-3.5 text-emerald-300"></i>
                 ${course.workloadHours}h
               </span>
             </div>
@@ -1455,7 +1454,7 @@
 
           <div class="flex items-center justify-between gap-2 mb-2">
             <div class="flex items-center gap-2 min-w-0">
-              <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider truncate">
+              <span class="text-xs font-medium text-slate-500 truncate">
                 ${escapeHTML(course.categoryName || ((course.category || 'Curso Gratuito').charAt(0).toUpperCase() + (course.category || 'Curso Gratuito').slice(1)))}
               </span>
             </div>
@@ -1490,7 +1489,7 @@
             </div>
           </div>
 
-          <h3 class="text-base font-black text-slate-900 leading-snug mb-1.5 group-hover:text-[#009639] transition-colors">
+          <h3 class="text-base font-bold text-slate-900 leading-snug mb-2 group-hover:text-[#008031] transition-colors">
             <a href="${coursePageUrl}" class="hover:underline">
               ${safeTitle}
             </a>
@@ -1536,24 +1535,24 @@
           <!-- Botão Intuitivo de Expansão (Ementa somente quando verificada; caso contrário Detalhes do curso) -->
           <button 
             type="button"
-            class="toggle-course-details-btn w-full mb-3 py-2 px-3 rounded-xl font-bold text-xs ${isExpanded ? 'bg-emerald-50 text-[#00702a] border-emerald-300' : 'bg-slate-100 hover:bg-slate-200 text-slate-800 border-slate-300/80'} border flex items-center justify-between transition-all group/toggle cursor-pointer"
+            class="toggle-course-details-btn w-full mb-3 py-2 px-3 rounded-lg font-semibold text-xs ${isExpanded ? 'bg-emerald-50 text-[#00702a] border-emerald-300' : 'bg-slate-50 hover:bg-slate-100 text-slate-800 border-slate-300'} border flex items-center justify-between transition-colors group/toggle cursor-pointer"
             aria-expanded="${isExpanded ? 'true' : 'false'}"
             aria-controls="course-details-${escapeHTML(course.id)}"
             data-course-id="${escapeHTML(course.id)}"
             title="${expandBtnTitle}"
           >
-            <span class="flex items-center gap-1.5 font-bold pointer-events-none">
-              <span class="inline-flex items-center justify-center"><i data-lucide="list-checks" class="w-3.5 h-3.5 text-[#009639]"></i></span>
+            <span class="flex items-center gap-2 font-semibold pointer-events-none">
+              <span class="inline-flex items-center justify-center"><i data-lucide="list-checks" class="w-3.5 h-3.5 text-[#008031]"></i></span>
               <span class="toggle-btn-label">${expandBtnText}</span>
             </span>
-            <i data-lucide="chevron-down" class="toggle-chevron w-4 h-4 text-slate-500 group-hover/toggle:text-slate-900 pointer-events-none transition-transform duration-300"></i>
+            <i data-lucide="chevron-down" class="toggle-chevron w-4 h-4 text-slate-500 group-hover/toggle:text-slate-900 pointer-events-none transition-transform duration-200"></i>
           </button>
 
-          <div class="flex items-center gap-1.5">
+          <div class="flex items-center gap-2">
             <!-- Link Principal para a Página Exclusiva do Curso -->
             <a 
               href="${coursePageUrl}"
-              class="course-page-link flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-black text-xs bg-gradient-to-r from-[#009639] via-[#008031] to-[#005e24] hover:from-[#008031] hover:to-[#00471b] text-white shadow-md shadow-emerald-700/20 active:scale-95 transition-all truncate group/btn"
+              class="course-page-link flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg font-semibold text-xs bg-[#008031] hover:bg-[#006827] text-white transition-colors truncate group/btn"
               data-course-id="${course.id}"
               data-course-title="${safeTitle}"
               data-course-provider="${safeProvider}"
@@ -1561,7 +1560,7 @@
               aria-label="Ver informações completas e acessar curso ${safeTitle}"
             >
               <span>Ver Curso Completo</span>
-              <i data-lucide="arrow-right" class="w-3.5 h-3.5 flex-shrink-0 group-hover/btn:translate-x-1 transition-transform"></i>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5 flex-shrink-0"></i>
             </a>
 
             <!-- Compartilhar direto no WhatsApp -->
@@ -1569,7 +1568,7 @@
               href="${directWhatsappUrl}" 
               target="_blank" 
               rel="noopener noreferrer"
-              class="p-2.5 rounded-xl border border-emerald-300 bg-emerald-50 text-[#00702a] hover:bg-emerald-100 transition-colors flex-shrink-0"
+              class="p-2.5 rounded-lg border border-slate-300 bg-white text-[#00702a] hover:bg-emerald-50 transition-colors flex-shrink-0"
               title="Compartilhar no WhatsApp"
               aria-label="Compartilhar curso ${safeTitle} no WhatsApp"
             >
@@ -1581,7 +1580,7 @@
               data-share-url="${safeUrl}"
               data-course-title="${safeTitle}"
               data-course-provider="${safeProvider}"
-              class="open-share-modal-btn p-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-100 transition-colors flex-shrink-0"
+              class="open-share-modal-btn p-2.5 rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition-colors flex-shrink-0"
               title="Mais opções de compartilhamento"
               aria-label="Mais opções de compartilhamento para ${safeTitle}"
             >

@@ -18,7 +18,7 @@
             </div>
           </div>
           <p class="text-xs text-slate-600 dark:text-slate-300 max-w-sm font-medium leading-relaxed">
-            Iniciativa aberta de utilidade pública que reúne <span data-stat="total-courses">538</span> cursos gratuitos (<span data-stat="free-certs">527</span> com certificado gratuito) de <span data-stat="total-institutions">55</span> instituições, além de mural de vagas e ferramentas de carreira.
+            Iniciativa aberta de utilidade pública que reúne <span data-stat="total-courses">538</span> cursos com aulas gratuitas (<span data-stat="free-certs">527</span> com certificado grátis) de <span data-stat="total-institutions">55</span> instituições, além de mural de vagas e ferramentas de carreira.
           </p>
           <div class="flex items-center gap-2 pt-1 flex-wrap">
             <a href="https://chat.whatsapp.com/FN9jb73jdKs1UYq0BbIC3j" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#15803d] hover:bg-[#166534] text-white font-black text-xs shadow-xs transition-all" title="Entrar no Grupo do WhatsApp">
@@ -88,13 +88,6 @@
           <a href="/como-funciona" class="hover:underline hover:text-[#002776] dark:hover:text-white">Como Funciona</a>
           <span>•</span>
           <a href="/central-de-ajuda" class="hover:underline hover:text-[#002776] dark:hover:text-white">Central de Ajuda</a>
-          <span>•</span>
-          <a href="/contato" class="hover:underline hover:text-[#002776] dark:hover:text-white">Fale Conosco</a>
-          <span>•</span>
-          <a href="/politica-editorial" class="hover:underline flex items-center gap-1 hover:text-[#002776] dark:hover:text-white">
-            <i data-lucide="book-open-check" class="w-3.5 h-3.5 text-slate-400"></i>
-            <span>Diretrizes Editoriais</span>
-          </a>
         </div>
       </div>
     </div>

@@ -334,7 +334,7 @@ $pillOrder = [
     'academico' => 'Vida Acadêmica & Lattes',
     'entrevistas' => 'Entrevistas de Emprego',
     'tecnologia' => 'Carreira em TI',
-    'carreira' => 'Desenvolvimento',
+    'carreira' => 'Desenvolvimento Profissional',
     'estudos' => 'Estudos & Cursos',
     'estudos_e_ferramentas' => 'Estudos & Ferramentas',
     'direitos' => 'Direitos CLT',
@@ -419,13 +419,13 @@ $ssrStatePayload = [
   <meta name="apple-mobile-web-app-title" content="Você Pode Tudo">
 
   <!-- Tailwind CSS Pré-compilado (Performance Máxima) -->
-  <link rel="stylesheet" href="/src/tailwind.css?v=5.41.0">
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.42.0">
 
   <!-- Lucide Icons -->
   <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
   <!-- Estilos Globais -->
-  <link rel="stylesheet" href="/src/style.css?v=5.41.0">
+  <link rel="stylesheet" href="/src/style.css?v=5.42.0">
 
   <style>
     /* Estilos Ricos de Leitura para o Conteúdo do Artigo */
@@ -738,7 +738,7 @@ $ssrStatePayload = [
 
     <!-- Filtros por Categoria de Artigos -->
     <section class="flex items-center justify-between gap-3 flex-wrap mb-6">
-      <div class="flex items-center gap-1.5 overflow-x-auto py-1 custom-scrollbar w-full sm:w-auto" id="blog-category-pills">
+      <div class="flex flex-wrap items-center gap-1.5 py-1 w-full sm:w-auto" id="blog-category-pills">
 <?php foreach ($pillOrder as $pillKey => $pillLabel):
     $isAvailable = ($pillKey === 'todos') || !empty($categoryCounts[$pillKey]);
     $isSelected = ($activeCat === $pillKey);

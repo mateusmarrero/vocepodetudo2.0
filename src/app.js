@@ -2030,7 +2030,7 @@
         });
       }
     } else {
-      const viewLabel = state.viewMode === 'favorites' ? 'curso(s) salvo(s)' : 'cursos gratuitos catalogados';
+      const viewLabel = state.viewMode === 'favorites' ? 'curso(s) salvo(s)' : 'cursos com aulas gratuitas catalogados (527 com certificado grátis)';
       const activeSearch = (state.searchQuery || '').trim();
       const hasSearch = Boolean(activeSearch);
       const hasCategory = !!(state.activeCategory && state.activeCategory !== 'all');

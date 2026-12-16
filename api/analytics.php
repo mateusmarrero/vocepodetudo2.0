@@ -66,6 +66,9 @@ function getDefaultAnalyticsData() {
         'device_types' => [],
         'utm_campaigns' => [],
         'recent_clicks' => [],
+        'timeseries_hourly' => [],
+        'timeseries_daily' => [],
+        'hour_of_day_views' => [],
         'last_updated' => date('c')
     ];
 }
@@ -149,7 +152,8 @@ function loadAnalyticsData($cacheFile) {
                     'locations_brazil_states', 'locations_brazil_cities', 'locations_world',
                     'top_courses', 'career_test_areas', 'traffic_sources',
                     'click_traffic_sources', 'click_origins_pages', 'device_types',
-                    'utm_campaigns', 'recent_clicks'
+                    'utm_campaigns', 'recent_clicks',
+                    'timeseries_hourly', 'timeseries_daily', 'hour_of_day_views'
                 ];
                 foreach ($arrayKeys as $key) {
                     if (!isset($data[$key]) || !is_array($data[$key])) {
@@ -215,17 +219,39 @@ switch ($action) {
             }
         }
 
-        // 1. Atualizar Contadores de Evento
+        // 1. Atualizar Contadores de Evento e Séries Temporais Reais
+        $hourBucket = date('Y-m-d H');
+        $dayBucket = date('Y-m-d');
+        $hourOfDay = date('H');
+
+        if (!isset($data['timeseries_hourly'][$hourBucket]) || !is_array($data['timeseries_hourly'][$hourBucket])) {
+            $data['timeseries_hourly'][$hourBucket] = ['views' => 0, 'clicks' => 0];
+        }
+        if (!isset($data['timeseries_daily'][$dayBucket]) || !is_array($data['timeseries_daily'][$dayBucket])) {
+            $data['timeseries_daily'][$dayBucket] = ['views' => 0, 'clicks' => 0];
+        }
+
         if ($event === 'pageview_home') {
             $data['summary']['home_views']++;
             $data['summary']['total_visits']++;
+            $data['timeseries_hourly'][$hourBucket]['views']++;
+            $data['timeseries_daily'][$dayBucket]['views']++;
+            $data['hour_of_day_views'][$hourOfDay] = ($data['hour_of_day_views'][$hourOfDay] ?? 0) + 1;
         } elseif ($event === 'pageview_tracks') {
             $data['summary']['tracks_views']++;
             $data['summary']['total_visits']++;
+            $data['timeseries_hourly'][$hourBucket]['views']++;
+            $data['timeseries_daily'][$dayBucket]['views']++;
+            $data['hour_of_day_views'][$hourOfDay] = ($data['hour_of_day_views'][$hourOfDay] ?? 0) + 1;
         } elseif ($event === 'pageview_course' || $event === 'pageview_blog') {
             $data['summary']['total_visits']++;
+            $data['timeseries_hourly'][$hourBucket]['views']++;
+            $data['timeseries_daily'][$dayBucket]['views']++;
+            $data['hour_of_day_views'][$hourOfDay] = ($data['hour_of_day_views'][$hourOfDay] ?? 0) + 1;
         } elseif ($event === 'course_click') {
             $data['summary']['course_clicks']++;
+            $data['timeseries_hourly'][$hourBucket]['clicks']++;
+            $data['timeseries_daily'][$dayBucket]['clicks']++;
             $courseId = $sanitizeStr($input['course_id'] ?? '', 80);
             $title = $sanitizeStr($input['course_title'] ?? 'Curso Oficial', 120);
             $provider = $sanitizeStr($input['course_provider'] ?? 'Parceiro', 80);
@@ -308,6 +334,16 @@ switch ($action) {
             if (isset($data['locations_brazil_cities'][$city]) || count($data['locations_brazil_cities']) < 300) {
                 $data['locations_brazil_cities'][$city] = ($data['locations_brazil_cities'][$city] ?? 0) + 1;
             }
+        }
+
+        // Podar séries antigas para evitar crescimento ilimitado
+        if (count($data['timeseries_hourly']) > 72) {
+            ksort($data['timeseries_hourly']);
+            $data['timeseries_hourly'] = array_slice($data['timeseries_hourly'], -72, null, true);
+        }
+        if (count($data['timeseries_daily']) > 60) {
+            ksort($data['timeseries_daily']);
+            $data['timeseries_daily'] = array_slice($data['timeseries_daily'], -60, null, true);
         }
 
         saveAnalyticsData($cacheFile, $data);
@@ -452,6 +488,93 @@ switch ($action) {
         $utmCampaignsList = $formatAssocStats($data['utm_campaigns'] ?? [], 'campaign', 10);
         $recentClicksList = array_slice($data['recent_clicks'] ?? [], 0, 50);
 
+        // Séries temporais reais (24h em blocos de 2h, 7d diário, 30d semanal)
+        $tsHourly = is_array($data['timeseries_hourly'] ?? null) ? $data['timeseries_hourly'] : [];
+        $tsDaily = is_array($data['timeseries_daily'] ?? null) ? $data['timeseries_daily'] : [];
+        $nowTs = time();
+
+        $series24hLabels = [];
+        $series24hViews = [];
+        $series24hClicks = [];
+        for ($b = 11; $b >= 0; $b--) {
+            $h2Ts = $nowTs - ($b * 2 * 3600);
+            $h1Ts = $h2Ts - 3600;
+            $k1 = date('Y-m-d H', $h1Ts);
+            $k2 = date('Y-m-d H', $h2Ts);
+            $v = (int)($tsHourly[$k1]['views'] ?? 0) + (int)($tsHourly[$k2]['views'] ?? 0);
+            $c = (int)($tsHourly[$k1]['clicks'] ?? 0) + (int)($tsHourly[$k2]['clicks'] ?? 0);
+            $series24hLabels[] = date('H', $h2Ts) . 'h';
+            $series24hViews[] = $v;
+            $series24hClicks[] = $c;
+        }
+
+        $weekdayNames = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
+        $series7dLabels = [];
+        $series7dViews = [];
+        $series7dClicks = [];
+        for ($d = 6; $d >= 0; $d--) {
+            $dTs = strtotime("-{$d} days", $nowTs);
+            $dKey = date('Y-m-d', $dTs);
+            $wIdx = (int)date('w', $dTs);
+            $series7dLabels[] = $weekdayNames[$wIdx];
+            $series7dViews[] = (int)($tsDaily[$dKey]['views'] ?? 0);
+            $series7dClicks[] = (int)($tsDaily[$dKey]['clicks'] ?? 0);
+        }
+
+        $series30dLabels = ['Semana 1', 'Semana 2', 'Semana 3', 'Semana 4 (Atual)'];
+        $series30dViews = [0, 0, 0, 0];
+        $series30dClicks = [0, 0, 0, 0];
+        for ($d = 27; $d >= 0; $d--) {
+            $dKey = date('Y-m-d', strtotime("-{$d} days", $nowTs));
+            $weekIdx = (int)floor((27 - $d) / 7);
+            $series30dViews[$weekIdx] += (int)($tsDaily[$dKey]['views'] ?? 0);
+            $series30dClicks[$weekIdx] += (int)($tsDaily[$dKey]['clicks'] ?? 0);
+        }
+
+        // Horário de pico real (janela de 3 horas com maior soma de pageviews)
+        $hourViewsMap = is_array($data['hour_of_day_views'] ?? null) ? $data['hour_of_day_views'] : [];
+        $totalHourViews = array_sum($hourViewsMap);
+        $peakHours = null;
+        if ($totalHourViews > 0) {
+            $bestStart = 0;
+            $bestSum = -1;
+            for ($h = 0; $h < 24; $h++) {
+                $h0 = str_pad((string)$h, 2, '0', STR_PAD_LEFT);
+                $h1 = str_pad((string)(($h + 1) % 24), 2, '0', STR_PAD_LEFT);
+                $h2 = str_pad((string)(($h + 2) % 24), 2, '0', STR_PAD_LEFT);
+                $sum = (int)($hourViewsMap[$h0] ?? 0) + (int)($hourViewsMap[$h1] ?? 0) + (int)($hourViewsMap[$h2] ?? 0);
+                if ($sum > $bestSum) {
+                    $bestSum = $sum;
+                    $bestStart = $h;
+                }
+            }
+            $endHour = ($bestStart + 3) % 24;
+            $peakHours = [
+                'label' => str_pad((string)$bestStart, 2, '0', STR_PAD_LEFT) . 'h00 às ' . str_pad((string)$endHour, 2, '0', STR_PAD_LEFT) . 'h00',
+                'views' => $bestSum
+            ];
+        }
+
+        // Breakdown real de dispositivos
+        $devRaw = is_array($data['device_types'] ?? null) ? $data['device_types'] : [];
+        $smartphoneCnt = (int)($devRaw['Celular (Mobile)'] ?? 0);
+        $tabletCnt = (int)($devRaw['Tablet'] ?? 0);
+        $desktopCnt = (int)($devRaw['Computador (Desktop)'] ?? 0);
+        $devTotal = $smartphoneCnt + $tabletCnt + $desktopCnt;
+        $deviceSummary = null;
+        if ($devTotal > 0) {
+            $mobileAll = $smartphoneCnt + $tabletCnt;
+            $mobilePct = round(($mobileAll / $devTotal) * 100);
+            $desktopPct = max(0, 100 - $mobilePct);
+            $smartphonePct = round(($smartphoneCnt / $devTotal) * 100);
+            $deviceSummary = [
+                'total' => $devTotal,
+                'mobile_percent' => $mobilePct,
+                'smartphone_percent' => $smartphonePct,
+                'desktop_percent' => $desktopPct
+            ];
+        }
+
         echo json_encode([
             'success' => true,
             'summary' => $data['summary'],
@@ -464,6 +587,13 @@ switch ($action) {
             'traffic_sources' => $trafficSourcesList,
             'click_origins_pages' => $clickOriginsPagesList,
             'device_types' => $deviceTypesList,
+            'device_summary' => $deviceSummary,
+            'peak_hours' => $peakHours,
+            'traffic_series' => [
+                '24h' => ['labels' => $series24hLabels, 'views' => $series24hViews, 'clicks' => $series24hClicks],
+                '7d' => ['labels' => $series7dLabels, 'views' => $series7dViews, 'clicks' => $series7dClicks],
+                '30d' => ['labels' => $series30dLabels, 'views' => $series30dViews, 'clicks' => $series30dClicks]
+            ],
             'utm_campaigns' => $utmCampaignsList,
             'recent_clicks' => $recentClicksList,
             'last_updated' => $data['last_updated'] ?? date('c')

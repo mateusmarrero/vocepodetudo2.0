@@ -457,9 +457,18 @@
       let propostaPj = parseFloat(document.getElementById('cltpj-proposta-pj')?.value) || 0;
       const aliquotaPj = parseFloat(document.getElementById('cltpj-imposto-pj')?.value) || 0.06;
 
+      const alertEl = document.getElementById('cltpj-inline-alert');
       if (salarioClt <= 0 && propostaPj <= 0) {
-        alert('Por favor, informe ao menos o Salário CLT ou a Proposta PJ.');
+        if (alertEl) {
+          alertEl.textContent = 'Por favor, informe ao menos o Salário CLT ou a Proposta PJ.';
+          alertEl.classList.remove('hidden');
+        }
+        document.getElementById('cltpj-salario-clt')?.focus();
         return;
+      }
+      if (alertEl) {
+        alertEl.textContent = '';
+        alertEl.classList.add('hidden');
       }
 
       // Cálculos CLT

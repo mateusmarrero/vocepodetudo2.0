@@ -39,11 +39,11 @@
   <link rel="icon" type="image/png" sizes="512x512" href="/assets/icon-512.png">
   <link rel="apple-touch-icon" sizes="192x192" href="/assets/icon-192.png">
   <link rel="manifest" href="./manifest.json">
-  <meta name="theme-color" content="#002776">
+  <meta name="theme-color" content="#009639">
 
   <!-- Tailwind CSS Pré-compilado (Performance Máxima) -->
-  <link rel="stylesheet" href="/src/tailwind.css?v=5.40.0">
-  <link rel="stylesheet" href="/src/style.css?v=5.40.0">
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.41.0">
+  <link rel="stylesheet" href="/src/style.css?v=5.41.0">
 
   <!-- Lucide Icons -->
   <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
@@ -105,6 +105,7 @@
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col font-sans">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#ffcc29] focus:text-slate-950 focus:font-black focus:rounded-xl focus:shadow-2xl focus:outline-none focus:ring-4 focus:ring-blue-600">Ir para o conteúdo principal</a>
 
   <!-- Barra Superior de Utilidades -->
   <aside class="bg-gradient-to-r from-[#002776] via-[#003da5] to-[#002776] text-white border-b-2 border-[#ffcc29] text-xs py-1.5 px-3 select-none relative z-30">
@@ -175,7 +176,7 @@
   </div>
 
   <!-- Conteúdo Principal -->
-  <main class="max-w-7xl mx-auto px-4 py-6 flex-1 w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+  <main id="main-content" tabindex="-1" class="max-w-7xl mx-auto px-4 py-6 flex-1 w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
     
     <!-- Formulário do Assistente (7 Colunas) -->
     <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
@@ -227,13 +228,13 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label for="pessoal-nome" class="block text-xs font-black text-slate-800 mb-1">Nome Completo *</label>
-              <input type="text" id="pessoal-nome" placeholder="Ex: Mariana Costa Ribeiro" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 border-2 border-slate-200 text-slate-900 focus:outline-none focus:border-[#002776] transition-all" required oninput="autoUpdateCitation()">
+              <input type="text" id="pessoal-nome" autocomplete="name" placeholder="Ex: Mariana Costa Ribeiro" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 border-2 border-slate-200 text-slate-900 focus:outline-none focus:border-[#002776] transition-all" required oninput="autoUpdateCitation()">
             </div>
             <div>
               <label for="pessoal-citacao" class="block text-xs font-black text-slate-800 mb-1">
                 Nome em Citações Bibliográficas *
               </label>
-              <input type="text" id="pessoal-citacao" placeholder="Ex: RIBEIRO, M. C.; COSTA RIBEIRO, Mariana" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 border-2 border-slate-200 text-slate-900 focus:outline-none focus:border-[#002776] transition-all" required>
+              <input type="text" id="pessoal-citacao" spellcheck="false" placeholder="Ex: RIBEIRO, M. C.; COSTA RIBEIRO, Mariana" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 border-2 border-slate-200 text-slate-900 focus:outline-none focus:border-[#002776] transition-all" required>
               <span class="text-[11px] text-slate-400 mt-1 block">Como seu nome aparecerá nas referências de trabalhos.</span>
             </div>
           </div>
@@ -897,19 +898,22 @@
       this.dataset.manualEdited = 'true';
     });
 
+    let dynamicRowCounter = 0;
+
     // Adicionar Linhas Dinâmicas de Formação
     function addFormationRow() {
       const container = document.getElementById('formation-container');
+      const uid = ++dynamicRowCounter;
       const div = document.createElement('div');
       div.className = 'formation-card p-4 rounded-2xl bg-slate-50 border-2 border-slate-200 space-y-3 relative';
       div.innerHTML = `
-        <button type="button" onclick="this.closest('.formation-card').remove();" class="absolute top-3 right-3 text-slate-400 hover:text-rose-600 p-1" title="Remover">
+        <button type="button" onclick="this.closest('.formation-card').remove();" class="absolute top-3 right-3 text-slate-400 hover:text-rose-600 p-1" title="Remover" aria-label="Remover formação">
           <i data-lucide="trash-2" class="w-4 h-4"></i>
         </button>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Nível / Grau *</label>
-            <select class="formation-level w-full px-3 py-2 rounded-xl text-sm bg-white border border-slate-200 outline-none focus:border-[#002776]">
+            <label for="formation-level-${uid}" class="block text-xs font-bold text-slate-700 mb-1">Nível / Grau *</label>
+            <select id="formation-level-${uid}" class="formation-level w-full px-3 py-2 rounded-xl text-sm bg-white border border-slate-200 outline-none focus:border-[#002776]">
               <option value="Especialização">Pós-Graduação (Especialização / MBA)</option>
               <option value="Mestrado">Mestrado</option>
               <option value="Doutorado">Doutorado</option>
@@ -918,27 +922,27 @@
             </select>
           </div>
           <div class="sm:col-span-2">
-            <label class="block text-xs font-bold text-slate-700 mb-1">Nome do Curso *</label>
-            <input type="text" class="formation-course w-full px-3 py-2 rounded-xl text-sm bg-white border border-slate-200 outline-none focus:border-[#002776]" placeholder="Ex: Especialização em Gestão de Projetos">
+            <label for="formation-course-${uid}" class="block text-xs font-bold text-slate-700 mb-1">Nome do Curso *</label>
+            <input type="text" id="formation-course-${uid}" class="formation-course w-full px-3 py-2 rounded-xl text-sm bg-white border border-slate-200 outline-none focus:border-[#002776]" placeholder="Ex: Especialização em Gestão de Projetos">
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
           <div class="sm:col-span-6">
-            <label class="block text-xs font-bold text-slate-700 mb-1">Instituição de Ensino *</label>
-            <input type="text" class="formation-institution w-full px-3 py-2 rounded-xl text-sm bg-white border border-slate-200 outline-none focus:border-[#002776]" placeholder="Ex: Pontifícia Universidade Católica (PUC)">
+            <label for="formation-institution-${uid}" class="block text-xs font-bold text-slate-700 mb-1">Instituição de Ensino *</label>
+            <input type="text" id="formation-institution-${uid}" class="formation-institution w-full px-3 py-2 rounded-xl text-sm bg-white border border-slate-200 outline-none focus:border-[#002776]" placeholder="Ex: Pontifícia Universidade Católica (PUC)">
           </div>
           <div class="sm:col-span-3">
-            <label class="block text-xs font-bold text-slate-700 mb-1">Situação</label>
-            <select class="formation-status w-full px-3 py-2 rounded-xl text-sm bg-white border border-slate-200 outline-none focus:border-[#002776]">
+            <label for="formation-status-${uid}" class="block text-xs font-bold text-slate-700 mb-1">Situação</label>
+            <select id="formation-status-${uid}" class="formation-status w-full px-3 py-2 rounded-xl text-sm bg-white border border-slate-200 outline-none focus:border-[#002776]">
               <option value="Concluído">Concluído</option>
               <option value="Em andamento">Em andamento</option>
               <option value="Incompleto">Incompleto</option>
             </select>
           </div>
           <div class="sm:col-span-3">
-            <label class="block text-xs font-bold text-slate-700 mb-1">Ano Início - Fim</label>
-            <input type="text" class="formation-years w-full px-3 py-2 rounded-xl text-sm bg-white border border-slate-200 outline-none focus:border-[#002776]" placeholder="Ex: 2024 - 2025">
+            <label for="formation-years-${uid}" class="block text-xs font-bold text-slate-700 mb-1">Ano Início - Fim</label>
+            <input type="text" id="formation-years-${uid}" class="formation-years w-full px-3 py-2 rounded-xl text-sm bg-white border border-slate-200 outline-none focus:border-[#002776]" placeholder="Ex: 2024 - 2025">
           </div>
         </div>
       `;
@@ -949,20 +953,21 @@
     // Adicionar Linhas Dinâmicas de Trabalho
     function addJobRow() {
       const container = document.getElementById('job-container');
+      const uid = ++dynamicRowCounter;
       const div = document.createElement('div');
       div.className = 'job-card p-4 rounded-2xl bg-slate-50 border-2 border-slate-200 space-y-3 relative';
       div.innerHTML = `
-        <button type="button" onclick="this.closest('.job-card').remove();" class="absolute top-3 right-3 text-slate-400 hover:text-rose-600 p-1" title="Remover">
+        <button type="button" onclick="this.closest('.job-card').remove();" class="absolute top-3 right-3 text-slate-400 hover:text-rose-600 p-1" title="Remover" aria-label="Remover vínculo profissional">
           <i data-lucide="trash-2" class="w-4 h-4"></i>
         </button>
         <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
           <div class="sm:col-span-7">
-            <label class="block text-xs font-bold text-slate-700 mb-1">Instituição / Empresa</label>
-            <input type="text" class="job-institution w-full px-3 py-2 rounded-xl text-sm bg-white border border-slate-200 outline-none focus:border-[#002776]" placeholder="Nome da empresa ou instituição">
+            <label for="job-institution-${uid}" class="block text-xs font-bold text-slate-700 mb-1">Instituição / Empresa</label>
+            <input type="text" id="job-institution-${uid}" autocomplete="organization" class="job-institution w-full px-3 py-2 rounded-xl text-sm bg-white border border-slate-200 outline-none focus:border-[#002776]" placeholder="Nome da empresa ou instituição">
           </div>
           <div class="sm:col-span-5">
-            <label class="block text-xs font-bold text-slate-700 mb-1">Tipo de Vínculo</label>
-            <select class="job-type w-full px-3 py-2 rounded-xl text-sm bg-white border border-slate-200 outline-none focus:border-[#002776]">
+            <label for="job-type-${uid}" class="block text-xs font-bold text-slate-700 mb-1">Tipo de Vínculo</label>
+            <select id="job-type-${uid}" class="job-type w-full px-3 py-2 rounded-xl text-sm bg-white border border-slate-200 outline-none focus:border-[#002776]">
               <option value="Celetista (CLT)">Empregado (CLT)</option>
               <option value="Estágio">Estágio</option>
               <option value="Bolsista">Bolsista</option>
@@ -974,16 +979,16 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
           <div class="sm:col-span-6">
-            <label class="block text-xs font-bold text-slate-700 mb-1">Cargo / Função</label>
-            <input type="text" class="job-role w-full px-3 py-2 rounded-xl text-sm bg-white border border-slate-200 outline-none focus:border-[#002776]" placeholder="Ex: Analista Júnior">
+            <label for="job-role-${uid}" class="block text-xs font-bold text-slate-700 mb-1">Cargo / Função</label>
+            <input type="text" id="job-role-${uid}" autocomplete="organization-title" class="job-role w-full px-3 py-2 rounded-xl text-sm bg-white border border-slate-200 outline-none focus:border-[#002776]" placeholder="Ex: Analista Júnior">
           </div>
           <div class="sm:col-span-3">
-            <label class="block text-xs font-bold text-slate-700 mb-1">Carga Semanal</label>
-            <input type="text" class="job-hours w-full px-3 py-2 rounded-xl text-sm bg-white border border-slate-200 outline-none focus:border-[#002776]" placeholder="Ex: 40h">
+            <label for="job-hours-${uid}" class="block text-xs font-bold text-slate-700 mb-1">Carga Semanal</label>
+            <input type="text" id="job-hours-${uid}" class="job-hours w-full px-3 py-2 rounded-xl text-sm bg-white border border-slate-200 outline-none focus:border-[#002776]" placeholder="Ex: 40h">
           </div>
           <div class="sm:col-span-3">
-            <label class="block text-xs font-bold text-slate-700 mb-1">Período</label>
-            <input type="text" class="job-period w-full px-3 py-2 rounded-xl text-sm bg-white border border-slate-200 outline-none focus:border-[#002776]" placeholder="Ex: 2024 - Atual">
+            <label for="job-period-${uid}" class="block text-xs font-bold text-slate-700 mb-1">Período</label>
+            <input type="text" id="job-period-${uid}" class="job-period w-full px-3 py-2 rounded-xl text-sm bg-white border border-slate-200 outline-none focus:border-[#002776]" placeholder="Ex: 2024 - Atual">
           </div>
         </div>
       `;
@@ -994,35 +999,36 @@
     // Adicionar Linhas Dinâmicas de Cursos Livres
     function addCourseRow() {
       const container = document.getElementById('course-container');
+      const uid = ++dynamicRowCounter;
       const div = document.createElement('div');
       div.className = 'course-card p-4 rounded-2xl bg-slate-50 border-2 border-slate-200 space-y-3 relative';
       div.innerHTML = `
-        <button type="button" onclick="this.closest('.course-card').remove();" class="absolute top-3 right-3 text-slate-400 hover:text-rose-600 p-1" title="Remover">
+        <button type="button" onclick="this.closest('.course-card').remove();" class="absolute top-3 right-3 text-slate-400 hover:text-rose-600 p-1" title="Remover" aria-label="Remover curso complementar">
           <i data-lucide="trash-2" class="w-4 h-4"></i>
         </button>
         <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
           <div class="sm:col-span-7">
-            <label class="block text-xs font-bold text-slate-700 mb-1">Nome do Curso / Treinamento</label>
-            <input type="text" class="course-name w-full px-3 py-2 rounded-xl text-sm bg-white border border-slate-200 outline-none focus:border-[#002776]" placeholder="Nome do curso">
+            <label for="course-name-${uid}" class="block text-xs font-bold text-slate-700 mb-1">Nome do Curso / Treinamento</label>
+            <input type="text" id="course-name-${uid}" class="course-name w-full px-3 py-2 rounded-xl text-sm bg-white border border-slate-200 outline-none focus:border-[#002776]" placeholder="Nome do curso">
           </div>
           <div class="sm:col-span-5">
-            <label class="block text-xs font-bold text-slate-700 mb-1">Instituição Emissora</label>
-            <input type="text" class="course-institution w-full px-3 py-2 rounded-xl text-sm bg-white border border-slate-200 outline-none focus:border-[#002776]" placeholder="Ex: Você Pode Tudo">
+            <label for="course-institution-${uid}" class="block text-xs font-bold text-slate-700 mb-1">Instituição Emissora</label>
+            <input type="text" id="course-institution-${uid}" class="course-institution w-full px-3 py-2 rounded-xl text-sm bg-white border border-slate-200 outline-none focus:border-[#002776]" placeholder="Ex: Você Pode Tudo">
           </div>
         </div>
 
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Carga Horária</label>
-            <input type="text" class="course-hours w-full px-3 py-2 rounded-xl text-sm bg-white border border-slate-200 outline-none focus:border-[#002776]" placeholder="Ex: 20h">
+            <label for="course-hours-${uid}" class="block text-xs font-bold text-slate-700 mb-1">Carga Horária</label>
+            <input type="text" id="course-hours-${uid}" class="course-hours w-full px-3 py-2 rounded-xl text-sm bg-white border border-slate-200 outline-none focus:border-[#002776]" placeholder="Ex: 20h">
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Ano</label>
-            <input type="text" class="course-year w-full px-3 py-2 rounded-xl text-sm bg-white border border-slate-200 outline-none focus:border-[#002776]" placeholder="Ex: 2024">
+            <label for="course-year-${uid}" class="block text-xs font-bold text-slate-700 mb-1">Ano</label>
+            <input type="text" id="course-year-${uid}" inputmode="numeric" class="course-year w-full px-3 py-2 rounded-xl text-sm bg-white border border-slate-200 outline-none focus:border-[#002776]" placeholder="Ex: 2024">
           </div>
           <div class="col-span-2 sm:col-span-1">
-            <label class="block text-xs font-bold text-slate-700 mb-1">Status</label>
-            <select class="course-status w-full px-3 py-2 rounded-xl text-sm bg-white border border-slate-200 outline-none focus:border-[#002776]">
+            <label for="course-status-${uid}" class="block text-xs font-bold text-slate-700 mb-1">Status</label>
+            <select id="course-status-${uid}" class="course-status w-full px-3 py-2 rounded-xl text-sm bg-white border border-slate-200 outline-none focus:border-[#002776]">
               <option value="Concluído">Concluído</option>
               <option value="Em andamento">Em andamento</option>
             </select>
@@ -1036,43 +1042,45 @@
     // Adicionar Linhas Dinâmicas de Idiomas
     function addLanguageRow() {
       const container = document.getElementById('language-container');
+      const uid = ++dynamicRowCounter;
       const div = document.createElement('div');
       div.className = 'language-card p-3 rounded-xl bg-slate-50 border border-slate-200 grid grid-cols-1 sm:grid-cols-12 gap-2 items-center relative';
       div.innerHTML = `
-        <button type="button" onclick="this.closest('.language-card').remove();" class="absolute -top-2 -right-2 bg-white text-slate-400 hover:text-rose-600 p-0.5 rounded-full border border-slate-200 shadow-sm" title="Remover">
+        <button type="button" onclick="this.closest('.language-card').remove();" class="absolute -top-2 -right-2 bg-white text-slate-400 hover:text-rose-600 p-0.5 rounded-full border border-slate-200 shadow-sm" title="Remover" aria-label="Remover idioma">
           <i data-lucide="x" class="w-3.5 h-3.5"></i>
         </button>
         <div class="sm:col-span-4">
-          <input type="text" class="lang-name w-full px-3 py-1.5 rounded-lg text-xs bg-white border border-slate-200 outline-none focus:border-[#002776]" placeholder="Ex: Espanhol, Francês">
+          <label for="lang-name-${uid}" class="sr-only">Idioma</label>
+          <input type="text" id="lang-name-${uid}" class="lang-name w-full px-3 py-1.5 rounded-lg text-xs bg-white border border-slate-200 outline-none focus:border-[#002776]" placeholder="Ex: Espanhol, Francês">
         </div>
         <div class="sm:col-span-8 grid grid-cols-4 gap-1.5 text-[11px]">
           <div>
-            <span class="block text-slate-500 text-[10px]">Leitura</span>
-            <select class="lang-read w-full px-1.5 py-1 rounded bg-white border border-slate-200 text-xs">
+            <label for="lang-read-${uid}" class="block text-slate-500 text-[10px]">Leitura</label>
+            <select id="lang-read-${uid}" class="lang-read w-full px-1.5 py-1 rounded bg-white border border-slate-200 text-xs">
               <option value="Bem">Bem</option>
               <option value="Razoavelmente" selected>Razoável</option>
               <option value="Pouco">Pouco</option>
             </select>
           </div>
           <div>
-            <span class="block text-slate-500 text-[10px]">Fala</span>
-            <select class="lang-speak w-full px-1.5 py-1 rounded bg-white border border-slate-200 text-xs">
+            <label for="lang-speak-${uid}" class="block text-slate-500 text-[10px]">Fala</label>
+            <select id="lang-speak-${uid}" class="lang-speak w-full px-1.5 py-1 rounded bg-white border border-slate-200 text-xs">
               <option value="Bem">Bem</option>
               <option value="Razoavelmente">Razoável</option>
               <option value="Pouco" selected>Pouco</option>
             </select>
           </div>
           <div>
-            <span class="block text-slate-500 text-[10px]">Escrita</span>
-            <select class="lang-write w-full px-1.5 py-1 rounded bg-white border border-slate-200 text-xs">
+            <label for="lang-write-${uid}" class="block text-slate-500 text-[10px]">Escrita</label>
+            <select id="lang-write-${uid}" class="lang-write w-full px-1.5 py-1 rounded bg-white border border-slate-200 text-xs">
               <option value="Bem">Bem</option>
               <option value="Razoavelmente" selected>Razoável</option>
               <option value="Pouco">Pouco</option>
             </select>
           </div>
           <div>
-            <span class="block text-slate-500 text-[10px]">Compreensão</span>
-            <select class="lang-comprehend w-full px-1.5 py-1 rounded bg-white border border-slate-200 text-xs">
+            <label for="lang-comprehend-${uid}" class="block text-slate-500 text-[10px]">Compreensão</label>
+            <select id="lang-comprehend-${uid}" class="lang-comprehend w-full px-1.5 py-1 rounded bg-white border border-slate-200 text-xs">
               <option value="Bem">Bem</option>
               <option value="Razoavelmente" selected>Razoável</option>
               <option value="Pouco">Pouco</option>

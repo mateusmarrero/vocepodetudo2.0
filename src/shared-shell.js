@@ -1,0 +1,147 @@
+/**
+ * src/shared-shell.js
+ * Comportamento padronizado de shell público (Dark Mode, Menu Mobile, Accordions, Dropdowns, Lucide).
+ * Seguro para rodar junto a scripts específicos de página (ex: blog.js, vagas.js) sem duplicar listeners.
+ */
+(function () {
+  'use strict';
+
+  function applyTheme(isDark) {
+    document.documentElement.classList.toggle('dark', isDark);
+    document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+
+    let colorMeta = document.querySelector('meta[name="color-scheme"]');
+    if (!colorMeta) {
+      colorMeta = document.createElement('meta');
+      colorMeta.name = 'color-scheme';
+      document.head.appendChild(colorMeta);
+    }
+    colorMeta.content = isDark ? 'dark' : 'light';
+
+    const icon = document.getElementById('dark-mode-icon');
+    if (icon) icon.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
+
+    const label = document.getElementById('dark-mode-label');
+    if (label) label.textContent = isDark ? 'Claro' : 'Escuro';
+
+    const mobileIcon = document.getElementById('mobile-dark-mode-icon');
+    if (mobileIcon) mobileIcon.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
+
+    const mobileText = document.getElementById('mobile-dark-mode-text');
+    if (mobileText) mobileText.textContent = isDark ? 'Mudar para Modo Claro' : 'Mudar para Modo Escuro';
+
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      window.lucide.createIcons();
+    }
+  }
+
+  function initDarkMode() {
+    const savedDark = localStorage.getItem('vpt_theme') === 'dark';
+    applyTheme(savedDark);
+
+    const toggleHandler = function () {
+      const nextDark = !document.documentElement.classList.contains('dark');
+      localStorage.setItem('vpt_theme', nextDark ? 'dark' : 'light');
+      applyTheme(nextDark);
+    };
+
+    const pageHasOwnThemeScript = !!document.querySelector('script[src*="blog.js"], script[src*="vagas.js"]');
+
+    const desktopBtn = document.getElementById('btn-dark-mode-toggle');
+    if (desktopBtn && !pageHasOwnThemeScript && !desktopBtn.dataset.vptShellBound) {
+      desktopBtn.dataset.vptShellBound = '1';
+      desktopBtn.addEventListener('click', toggleHandler);
+    }
+
+    const mobileBtn = document.getElementById('mobile-dark-mode-toggle');
+    if (mobileBtn && !mobileBtn.dataset.vptShellBound) {
+      mobileBtn.dataset.vptShellBound = '1';
+      mobileBtn.addEventListener('click', toggleHandler);
+    }
+  }
+
+  function initMobileNav() {
+    const toggleBtn =
+      document.getElementById('mobile-nav-toggle-btn') ||
+      document.getElementById('btn-mobile-nav-toggle');
+    const drawer = document.getElementById('mobile-nav-drawer');
+    const closeBtn = document.getElementById('btn-close-mobile-drawer');
+
+    if (toggleBtn && drawer && !toggleBtn.dataset.vptShellBound) {
+      toggleBtn.dataset.vptShellBound = '1';
+      toggleBtn.addEventListener('click', function () {
+        const isHidden = drawer.classList.toggle('hidden');
+        toggleBtn.setAttribute('aria-expanded', isHidden ? 'false' : 'true');
+      });
+    }
+
+    if (closeBtn && drawer && !closeBtn.dataset.vptShellBound) {
+      closeBtn.dataset.vptShellBound = '1';
+      closeBtn.addEventListener('click', function () {
+        drawer.classList.add('hidden');
+        if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'false');
+      });
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && drawer && !drawer.classList.contains('hidden')) {
+        drawer.classList.add('hidden');
+        if (toggleBtn) {
+          toggleBtn.setAttribute('aria-expanded', 'false');
+          toggleBtn.focus();
+        }
+      }
+    });
+
+    const accordionTriggers = document.querySelectorAll('.nav-mobile-accordion-trigger');
+    accordionTriggers.forEach(function (trigger) {
+      if (trigger.dataset.vptShellBound) return;
+      trigger.dataset.vptShellBound = '1';
+      trigger.addEventListener('click', function () {
+        const parent = trigger.closest('.nav-mobile-accordion');
+        if (parent) parent.classList.toggle('is-expanded');
+      });
+    });
+
+    const cascataButtons = document.querySelectorAll('.nav-cascata > button');
+    cascataButtons.forEach(function (btn) {
+      if (btn.dataset.vptShellBound) return;
+      btn.dataset.vptShellBound = '1';
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        const wrapper = btn.closest('.nav-cascata');
+        if (!wrapper) return;
+        const isOpen = wrapper.classList.toggle('is-open');
+        btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+    });
+
+    document.addEventListener('click', function (e) {
+      document.querySelectorAll('.nav-cascata.is-open').forEach(function (openEl) {
+        if (!openEl.contains(e.target)) {
+          openEl.classList.remove('is-open');
+          const b = openEl.querySelector('button');
+          if (b) b.setAttribute('aria-expanded', 'false');
+        }
+      });
+    });
+  }
+
+  function initIcons() {
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      window.lucide.createIcons();
+    }
+  }
+
+  function init() {
+    initDarkMode();
+    initMobileNav();
+    initIcons();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();

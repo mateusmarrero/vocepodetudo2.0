@@ -89,7 +89,7 @@
   }
 
   window.deleteNewsletterSubscriber = async function(id) {
-    if (!confirm('Tem certeza que deseja remover este e-mail da newsletter?')) return;
+    if (!(await window.vptConfirm('Tem certeza que deseja remover este e-mail da newsletter?', 'Remover inscrito', 'danger'))) return;
     try {
       const token = state.token || localStorage.getItem('vpt_admin_token') || sessionStorage.getItem('vpt_auth_token');
       const res = await fetch(`${API_BASE}/newsletter.php?id=${id}`, {
@@ -120,13 +120,13 @@
       return;
     }
     const count = state.newsletter ? state.newsletter.length : 0;
-    const subject = prompt('Assunto da Edição Semanal da Newsletter:', 'Destaques da Semana: Novos Artigos, Cursos e Direitos no Você Pode Tudo');
+    const subject = await window.vptPrompt('Assunto da Edição Semanal da Newsletter:', 'Destaques da Semana: Novos Artigos, Cursos e Direitos no Você Pode Tudo', 'Edição Semanal da Newsletter');
     if (!subject) return;
 
-    const summary = prompt('Resumo / Mensagem curta para os alunos:', 'Confira nossa seleção exclusiva dos melhores artigos e calculadoras trabalhistas desta semana!');
+    const summary = await window.vptPrompt('Resumo / Mensagem curta para os alunos:', 'Confira nossa seleção exclusiva dos melhores artigos e calculadoras trabalhistas desta semana!', 'Resumo da Newsletter');
     if (!summary) return;
 
-    if (!confirm(`Confirmar disparo da Edição Semanal para ${count} inscritos ativos?\n\nAssunto: "${subject}"`)) return;
+    if (!(await window.vptConfirm(`Confirmar disparo da Edição Semanal para ${count} inscritos ativos?\n\nAssunto: "${subject}"`, 'Confirmar disparo'))) return;
 
     try {
       const token = state.token || localStorage.getItem('vpt_admin_token') || sessionStorage.getItem('vpt_auth_token');

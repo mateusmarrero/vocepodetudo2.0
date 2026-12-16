@@ -484,15 +484,15 @@
           const res = await postUserAction('toggle_status', { id: userId });
           toast(res.message, 'success');
         } else if (action === 'revoke') {
-          if (!confirm(`Encerrar todas as sessões ativas de "${user.username}"?`)) return;
+          if (!(await window.vptConfirm(`Encerrar todas as sessões ativas de "${user.username}"?`, 'Encerrar sessões', 'danger'))) return;
           const res = await postUserAction('revoke_sessions', { id: userId });
           toast(res.message, 'info');
         } else if (action === 'reset2fa') {
-          if (!confirm(`Remover a autenticação em duas etapas (2FA) de "${user.username}"?`)) return;
+          if (!(await window.vptConfirm(`Remover a autenticação em duas etapas (2FA) de "${user.username}"?`, 'Remover 2FA', 'danger'))) return;
           const res = await postUserAction('reset_2fa', { id: userId });
           toast(res.message, 'info');
         } else if (action === 'delete') {
-          if (!confirm(`Excluir permanentemente o usuário "${user.username}"? Esta ação não pode ser desfeita.`)) return;
+          if (!(await window.vptConfirm(`Excluir permanentemente o usuário "${user.username}"? Esta ação não pode ser desfeita.`, 'Excluir usuário', 'danger'))) return;
           const res = await postUserAction('delete', { id: userId });
           toast(res.message, 'success');
         }

@@ -25,14 +25,14 @@
   <!-- Favicon & PWA -->
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-icon.png">
   <link rel="manifest" href="./manifest.json">
-  <meta name="theme-color" content="#005e24">
+  <meta name="theme-color" content="#009639">
 
   <!-- Tailwind CSS Pré-compilado (Performance Máxima) -->
-  <link rel="stylesheet" href="/src/tailwind.css?v=5.40.0">
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.41.0">
 
   <!-- Lucide Icons -->
   <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <link rel="stylesheet" href="/src/style.css?v=5.40.0">
+  <link rel="stylesheet" href="/src/style.css?v=5.41.0">
 
   <!-- Google AdSense Oficial -->
     <script>
@@ -264,7 +264,7 @@
               <label for="sal-bruto" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                 Salário Bruto Mensal (R$)
               </label>
-              <input type="number" id="sal-bruto" step="50" min="0" value="2500" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold text-sm focus:ring-2 focus:ring-emerald-500">
+              <input type="number" id="sal-bruto" inputmode="decimal" step="50" min="0" value="2500" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold text-sm focus:ring-2 focus:ring-emerald-500">
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -272,13 +272,13 @@
                 <label for="sal-dependentes" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                   Número de Dependentes
                 </label>
-                <input type="number" id="sal-dependentes" min="0" max="15" value="0" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold text-sm focus:ring-2 focus:ring-emerald-500">
+                <input type="number" id="sal-dependentes" inputmode="numeric" min="0" max="15" value="0" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold text-sm focus:ring-2 focus:ring-emerald-500">
               </div>
               <div>
                 <label for="sal-pensao" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                   Pensão Alimentícia (R$)
                 </label>
-                <input type="number" id="sal-pensao" min="0" value="0" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold text-sm focus:ring-2 focus:ring-emerald-500">
+                <input type="number" id="sal-pensao" inputmode="decimal" min="0" value="0" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold text-sm focus:ring-2 focus:ring-emerald-500">
               </div>
             </div>
 
@@ -286,7 +286,7 @@
               <label for="sal-outros" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                 Outros Descontos (Plano de Saúde, Coparticipação, etc.)
               </label>
-              <input type="number" id="sal-outros" min="0" value="0" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold text-sm focus:ring-2 focus:ring-emerald-500">
+              <input type="number" id="sal-outros" inputmode="decimal" min="0" value="0" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold text-sm focus:ring-2 focus:ring-emerald-500">
             </div>
 
             <label class="flex items-center gap-2 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 cursor-pointer">
@@ -351,7 +351,7 @@
               <label for="ferias-salario" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                 Salário Base Mensal (R$)
               </label>
-              <input type="number" id="ferias-salario" step="50" min="0" value="3000" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold text-sm focus:ring-2 focus:ring-emerald-500">
+              <input type="number" id="ferias-salario" inputmode="decimal" step="50" min="0" value="3000" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold text-sm focus:ring-2 focus:ring-emerald-500">
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -370,7 +370,7 @@
                 <label for="ferias-dependentes" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                   Dependentes de IRRF
                 </label>
-                <input type="number" id="ferias-dependentes" min="0" value="0" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold text-sm focus:ring-2 focus:ring-emerald-500">
+                <input type="number" id="ferias-dependentes" inputmode="numeric" min="0" value="0" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold text-sm focus:ring-2 focus:ring-emerald-500">
               </div>
             </div>
 
@@ -428,7 +428,7 @@
               <label for="dec-salario" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                 Salário Base Mensal (R$)
               </label>
-              <input type="number" id="dec-salario" step="50" min="0" value="2800" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold text-sm focus:ring-2 focus:ring-emerald-500">
+              <input type="number" id="dec-salario" inputmode="decimal" step="50" min="0" value="2800" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold text-sm focus:ring-2 focus:ring-emerald-500">
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -436,14 +436,14 @@
                 <label for="dec-meses" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                   Meses Trabalhados no Ano
                 </label>
-                <input type="number" id="dec-meses" min="1" max="12" value="12" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold text-sm focus:ring-2 focus:ring-emerald-500">
+                <input type="number" id="dec-meses" inputmode="numeric" min="1" max="12" value="12" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold text-sm focus:ring-2 focus:ring-emerald-500">
                 <span class="text-[10px] text-slate-400">Fração igual ou superior a 15 dias conta como mês completo.</span>
               </div>
               <div>
                 <label for="dec-dependentes" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                   Dependentes
                 </label>
-                <input type="number" id="dec-dependentes" min="0" value="0" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold text-sm focus:ring-2 focus:ring-emerald-500">
+                <input type="number" id="dec-dependentes" inputmode="numeric" min="0" value="0" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold text-sm focus:ring-2 focus:ring-emerald-500">
               </div>
             </div>
           </form>
@@ -508,13 +508,13 @@
                 <label for="rescisao-salario" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                   Último Salário Bruto (R$)
                 </label>
-                <input type="number" id="rescisao-salario" step="50" min="0" value="3200" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold text-sm focus:ring-2 focus:ring-emerald-500">
+                <input type="number" id="rescisao-salario" inputmode="decimal" step="50" min="0" value="3200" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold text-sm focus:ring-2 focus:ring-emerald-500">
               </div>
               <div>
                 <label for="rescisao-meses" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                   Meses Totais de Contrato
                 </label>
-                <input type="number" id="rescisao-meses" min="1" value="18" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold text-sm focus:ring-2 focus:ring-emerald-500">
+                <input type="number" id="rescisao-meses" inputmode="numeric" min="1" value="18" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold text-sm focus:ring-2 focus:ring-emerald-500">
               </div>
             </div>
 
@@ -523,13 +523,13 @@
                 <label for="rescisao-dias-saldo" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                   Dias Trabalhados no Mês
                 </label>
-                <input type="number" id="rescisao-dias-saldo" min="1" max="31" value="15" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold text-sm focus:ring-2 focus:ring-emerald-500">
+                <input type="number" id="rescisao-dias-saldo" inputmode="numeric" min="1" max="31" value="15" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold text-sm focus:ring-2 focus:ring-emerald-500">
               </div>
               <div>
                 <label for="rescisao-fgts" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                   Saldo Total Acumulado do FGTS (R$)
                 </label>
-                <input type="number" id="rescisao-fgts" min="0" value="4600" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold text-sm focus:ring-2 focus:ring-emerald-500">
+                <input type="number" id="rescisao-fgts" inputmode="decimal" min="0" value="4600" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold text-sm focus:ring-2 focus:ring-emerald-500">
               </div>
             </div>
 
@@ -597,7 +597,7 @@
               <label for="he-salario-bruto" class="block text-xs font-black text-slate-700 dark:text-slate-300">Salário Base Mensal (R$) *</label>
               <div class="relative">
                 <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-xs font-bold text-slate-400">R$</span>
-                <input type="number" id="he-salario-bruto" step="0.01" min="0" required placeholder="Ex: 3000.00" class="w-full pl-9 pr-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold text-slate-900 dark:text-white focus:ring-2 focus:ring-amber-500 outline-none">
+                <input type="number" id="he-salario-bruto" inputmode="decimal" step="0.01" min="0" required placeholder="Ex: 3000.00" class="w-full pl-9 pr-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold text-slate-900 dark:text-white focus:ring-2 focus:ring-amber-500 outline-none">
               </div>
             </div>
 
@@ -614,19 +614,19 @@
 
               <div class="space-y-1.5">
                 <label for="he-qtd-50" class="block text-xs font-black text-slate-700 dark:text-slate-300">Horas Extras a 50% (Dias Úteis)</label>
-                <input type="number" id="he-qtd-50" step="0.5" min="0" value="10" placeholder="Ex: 10" class="w-full px-3 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold text-slate-900 dark:text-white focus:ring-2 focus:ring-amber-500 outline-none">
+                <input type="number" id="he-qtd-50" inputmode="decimal" step="0.5" min="0" value="10" placeholder="Ex: 10" class="w-full px-3 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold text-slate-900 dark:text-white focus:ring-2 focus:ring-amber-500 outline-none">
               </div>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div class="space-y-1.5">
                 <label for="he-qtd-100" class="block text-xs font-black text-slate-700 dark:text-slate-300">Horas Extras a 100% (Domingos/Feriados)</label>
-                <input type="number" id="he-qtd-100" step="0.5" min="0" value="0" placeholder="Ex: 5" class="w-full px-3 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold text-slate-900 dark:text-white focus:ring-2 focus:ring-amber-500 outline-none">
+                <input type="number" id="he-qtd-100" inputmode="decimal" step="0.5" min="0" value="0" placeholder="Ex: 5" class="w-full px-3 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold text-slate-900 dark:text-white focus:ring-2 focus:ring-amber-500 outline-none">
               </div>
 
               <div class="space-y-1.5">
                 <label for="he-qtd-noturnas" class="block text-xs font-black text-slate-700 dark:text-slate-300">Horas Noturnas (22h às 5h)</label>
-                <input type="number" id="he-qtd-noturnas" step="0.5" min="0" value="0" placeholder="Ex: 20" class="w-full px-3 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold text-slate-900 dark:text-white focus:ring-2 focus:ring-amber-500 outline-none">
+                <input type="number" id="he-qtd-noturnas" inputmode="decimal" step="0.5" min="0" value="0" placeholder="Ex: 20" class="w-full px-3 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold text-slate-900 dark:text-white focus:ring-2 focus:ring-amber-500 outline-none">
               </div>
             </div>
 
@@ -702,21 +702,21 @@
 
             <div class="space-y-1.5">
               <label for="seg-meses" class="block text-xs font-black text-slate-700 dark:text-slate-300">Meses trabalhados com carteira assinada (últimos 36 meses) *</label>
-              <input type="number" id="seg-meses" min="1" max="120" value="18" required placeholder="Ex: 18" class="w-full px-3 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold text-slate-900 dark:text-white focus:ring-2 focus:ring-cyan-500 outline-none">
+              <input type="number" id="seg-meses" inputmode="numeric" min="1" max="120" value="18" required placeholder="Ex: 18" class="w-full px-3 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold text-slate-900 dark:text-white focus:ring-2 focus:ring-cyan-500 outline-none">
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div class="space-y-1.5">
                 <label for="seg-sal1" class="block text-[11px] font-black text-slate-700 dark:text-slate-300">Salário Penúltimo Mês (R$) *</label>
-                <input type="number" id="seg-sal1" step="0.01" min="0" required value="2500" placeholder="Ex: 2500" class="w-full px-3 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold text-slate-900 dark:text-white focus:ring-2 focus:ring-cyan-500 outline-none">
+                <input type="number" id="seg-sal1" inputmode="decimal" step="0.01" min="0" required value="2500" placeholder="Ex: 2500" class="w-full px-3 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold text-slate-900 dark:text-white focus:ring-2 focus:ring-cyan-500 outline-none">
               </div>
               <div class="space-y-1.5">
                 <label for="seg-sal2" class="block text-[11px] font-black text-slate-700 dark:text-slate-300">Salário Mês Anterior (R$) *</label>
-                <input type="number" id="seg-sal2" step="0.01" min="0" required value="2500" placeholder="Ex: 2500" class="w-full px-3 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold text-slate-900 dark:text-white focus:ring-2 focus:ring-cyan-500 outline-none">
+                <input type="number" id="seg-sal2" inputmode="decimal" step="0.01" min="0" required value="2500" placeholder="Ex: 2500" class="w-full px-3 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold text-slate-900 dark:text-white focus:ring-2 focus:ring-cyan-500 outline-none">
               </div>
               <div class="space-y-1.5">
                 <label for="seg-sal3" class="block text-[11px] font-black text-slate-700 dark:text-slate-300">Último Salário (R$) *</label>
-                <input type="number" id="seg-sal3" step="0.01" min="0" required value="2500" placeholder="Ex: 2500" class="w-full px-3 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold text-slate-900 dark:text-white focus:ring-2 focus:ring-cyan-500 outline-none">
+                <input type="number" id="seg-sal3" inputmode="decimal" step="0.01" min="0" required value="2500" placeholder="Ex: 2500" class="w-full px-3 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold text-slate-900 dark:text-white focus:ring-2 focus:ring-cyan-500 outline-none">
               </div>
             </div>
 
@@ -806,6 +806,7 @@
               <input 
                 type="number" 
                 id="cltpj-salario-clt" 
+                inputmode="decimal"
                 placeholder="Ex: 5000" 
                 step="0.01" 
                 min="0"
@@ -819,6 +820,7 @@
               <input 
                 type="number" 
                 id="cltpj-beneficios-clt" 
+                inputmode="decimal"
                 placeholder="Ex: 800" 
                 step="0.01" 
                 min="0"
@@ -835,6 +837,7 @@
               <input 
                 type="number" 
                 id="cltpj-proposta-pj" 
+                inputmode="decimal"
                 placeholder="Ex: 8500" 
                 step="0.01" 
                 min="0"
@@ -856,6 +859,8 @@
               </select>
             </div>
           </div>
+
+          <p id="cltpj-inline-alert" role="status" aria-live="polite" class="hidden text-xs font-bold text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 rounded-xl px-3.5 py-2.5"></p>
 
           <button 
             type="button" 

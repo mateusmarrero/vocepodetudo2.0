@@ -75,6 +75,10 @@ async function deploy() {
       { local: 'downloads.html', remote: 'downloads.html' },
       ...(process.argv.includes('--apk') ? [{ local: 'vocepodetudo.apk', remote: 'vocepodetudo.apk' }] : []),
       { local: '404.html', remote: '404.html' },
+      { local: 'offline.html', remote: 'offline.html' },
+      { local: 'politica-editorial.html', remote: 'politica-editorial.html' },
+      { local: 'includes/header-publico.php', remote: 'includes/header-publico.php' },
+      { local: 'includes/footer-publico.php', remote: 'includes/footer-publico.php' },
       { local: 'sobre.html', remote: 'sobre.html' },
       { local: 'contato.html', remote: 'contato.html' },
       { local: 'funcionalidades.html', remote: 'funcionalidades.html' },
@@ -89,6 +93,7 @@ async function deploy() {
       { local: 'lgpd.html', remote: 'lgpd.html' },
       { local: 'termos-de-servico.html', remote: 'termos-de-servico.html' },
       { local: 'src/cookie-banner.js', remote: 'src/cookie-banner.js' },
+      { local: 'src/shared-shell.js', remote: 'src/shared-shell.js' },
       { local: 'src/vlibras.js', remote: 'src/vlibras.js' },
       { local: 'api/contact.php', remote: 'api/contact.php' },
       { local: 'api/cron_retention.php', remote: 'api/cron_retention.php' },
@@ -207,6 +212,7 @@ async function deploy() {
     try { await client.send('MKD assets/pcd/originais'); } catch (e) {}
     try { await client.send('MKD curadoria_pendente'); } catch (e) {}
     try { await client.send('MKD src/admin'); } catch (e) {}
+    try { await client.send('MKD includes'); } catch (e) {}
 
     for (const item of filesToUpload) {
       const localPath = path.resolve(projectRoot, item.local);

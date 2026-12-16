@@ -176,7 +176,7 @@ if (!$course) {
       <meta name="robots" content="noindex, follow">
       <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-icon.png">
   <!-- Tailwind CSS Pré-compilado (Performance Máxima) -->
-  <link rel="stylesheet" href="/src/tailwind.css?v=5.40.0">
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.41.0">
       <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     </head>
     <body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col justify-between">
@@ -383,7 +383,7 @@ foreach ($faqs as $faqItem) {
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
   <link rel="apple-touch-icon" href="/assets/icon-192.png">
   <link rel="manifest" href="/manifest.json">
-  <meta name="theme-color" content="#005e24">
+  <meta name="theme-color" content="#009639">
 
   <!-- Pré-conexão & Fonte Oficial Plus Jakarta Sans -->
   <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
@@ -394,8 +394,8 @@ foreach ($faqs as $faqItem) {
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
 
   <!-- Tailwind CSS Pré-compilado (Performance Máxima) -->
-  <link rel="stylesheet" href="/src/tailwind.css?v=5.40.0">
-  <link rel="stylesheet" href="/src/style.css?v=5.40.0">
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.41.0">
+  <link rel="stylesheet" href="/src/style.css?v=5.41.0">
   <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
   <!-- Consent Mode v2 & Banner LGPD -->
@@ -515,7 +515,7 @@ foreach ($faqs as $faqItem) {
   <div class="bg-[#003819] text-emerald-50 py-1.5 px-4 text-xs font-semibold border-b border-emerald-900/60">
     <div class="max-w-7xl mx-auto flex items-center justify-between">
       <div class="flex items-center gap-2">
-        <span class="inline-flex items-center justify-center w-2 h-2 rounded-full bg-[#ffcc29] animate-pulse"></span>
+        <span class="inline-flex items-center justify-center w-2 h-2 rounded-full bg-[#ffcc29]"></span>
         <span>Guia de Cursos Gratuitos no Brasil</span>
       </div>
       <div class="flex items-center gap-4 text-[11px]">
@@ -525,46 +525,11 @@ foreach ($faqs as $faqItem) {
     </div>
   </div>
 
-  <!-- Header Principal com Navegação Global -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-2xs transition-colors">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
-      
-      <!-- Logotipo -->
-      <a href="/" class="flex items-center gap-3 group focus:outline-none" aria-label="Você Pode Tudo - Página Inicial">
-        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-[#009639] via-[#007a2e] to-[#002776] p-0.5 shadow-md group-hover:scale-105 transition-transform">
-          <div class="w-full h-full bg-white rounded-[14px] flex items-center justify-center overflow-hidden">
-            <img src="/assets/logo-icon.png" alt="Logotipo Você Pode Tudo" class="w-7 h-7 sm:w-8 sm:h-8 object-contain">
-          </div>
-        </div>
-        <div class="flex flex-col">
-          <span class="text-base sm:text-xl font-black tracking-tight leading-none text-slate-900 group-hover:text-[#009639] transition-colors">
-            Você<span class="text-[#009639]">Pode</span><span class="text-[#d97706]">Tudo</span>
-          </span>
-          <span class="text-[9px] sm:text-[10px] font-bold text-slate-500 uppercase tracking-widest mt-0.5">
-            Cursos Gratuitos
-          </span>
-        </div>
-      </a>
-
-      <!-- Menu Superior -->
-      <nav class="hidden md:flex items-center gap-5 text-sm font-bold text-slate-700">
-        <a href="/" class="hover:text-[#009639] transition-colors">Catálogo de Cursos</a>
-        <a href="/vagas" class="hover:text-[#009639] transition-colors">Vagas de Emprego</a>
-        <a href="/curriculo" class="hover:text-[#009639] transition-colors">Criador de Currículos</a>
-        <a href="/simulador-entrevista" class="hover:text-[#009639] transition-colors">Simulador de Entrevista</a>
-        <a href="/blog" class="hover:text-[#009639] transition-colors">Blog & Dicas</a>
-      </nav>
-
-      <!-- Botão Voltar ao Catálogo -->
-      <div class="flex items-center gap-2">
-        <a href="/" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 transition-colors">
-          <i data-lucide="arrow-left" class="w-4 h-4"></i>
-          <span class="hidden sm:inline">Ver Todos os Cursos</span>
-          <span class="sm:hidden">Catálogo</span>
-        </a>
-      </div>
-    </div>
-  </header>
+  <?php
+    $vptActiveNav = 'cursos';
+    $vptHeaderSublabel = 'Cursos Gratuitos';
+    include __DIR__ . '/includes/header-publico.php';
+  ?>
 
   <!-- Miolo Principal da Página -->
   <main id="main-content" tabindex="-1" class="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
@@ -587,25 +552,25 @@ foreach ($faqs as $faqItem) {
       <div class="lg:col-span-8 space-y-6 sm:space-y-8">
         
         <!-- Header do Curso -->
-        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xs">
+        <div class="bg-white rounded-xl p-6 sm:p-8 border border-slate-200 shadow-xs">
           
           <!-- Badges de Categoria e Instituição -->
-          <div class="flex flex-wrap items-center gap-2.5 mb-4">
-            <span class="inline-flex items-center px-3 py-1 rounded-lg text-xs font-bold border-2 <?= $providerColor ?>">
+          <div class="flex flex-wrap items-center gap-2 mb-4">
+            <span class="inline-flex items-center px-3 py-1 rounded-lg text-xs font-semibold border <?= $providerColor ?>">
               <?= $providerTag ?>
             </span>
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200">
-              <i data-lucide="tag" class="w-3.5 h-3.5 text-slate-400"></i>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200">
+              <i data-lucide="tag" class="w-3.5 h-3.5 text-slate-500"></i>
               <?= $category ?>
             </span>
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold <?= $certMeta['pageBadgeClasses'] ?>">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold <?= $certMeta['pageBadgeClasses'] ?>">
               <i data-lucide="<?= $certMeta['badgeIcon'] ?>" class="w-3.5 h-3.5"></i>
               <?= htmlspecialchars($certMeta['pageBadgeLabel'], ENT_QUOTES, 'UTF-8') ?>
             </span>
           </div>
 
           <!-- Título do Curso -->
-          <h1 class="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 leading-tight mb-4 tracking-tight">
+          <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 leading-tight mb-4 tracking-tight">
             <?= $title ?>
           </h1>
 
@@ -783,22 +748,22 @@ foreach ($faqs as $faqItem) {
         <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xs">
           <div class="flex items-center justify-between mb-6 gap-3 flex-wrap">
             <div>
-              <h2 class="text-xl sm:text-2xl font-black text-slate-900 flex items-center gap-2">
-                <i data-lucide="layers" class="w-5 h-5 text-[#009639]"></i>
+              <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+                <i data-lucide="layers" class="w-5 h-5 text-[#008031]"></i>
                 <span>Ementa do Curso</span>
               </h2>
               <p class="text-xs sm:text-sm text-slate-500 mt-1">Conteúdo programático conferido para esta formação:</p>
             </div>
-            <span class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-50 text-[#00702a] border border-emerald-200">
+            <span class="text-xs font-semibold px-3 py-1 rounded-lg bg-emerald-50 text-[#00702a] border border-emerald-200 tabular-nums">
               <?= count($syllabus) ?> Módulos
             </span>
           </div>
 
           <div class="space-y-4">
             <?php foreach ($syllabus as $idx => $mod): ?>
-              <div class="border border-slate-200 rounded-2xl p-5 hover:border-emerald-300 transition-colors bg-slate-50/50">
-                <div class="flex items-start gap-3.5">
-                  <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#009639] to-[#005e24] text-white font-black text-sm flex items-center justify-center flex-shrink-0 shadow-xs">
+              <div class="border border-slate-200 rounded-xl p-4 sm:p-5 bg-slate-50/50">
+                <div class="flex items-start gap-3">
+                  <div class="w-8 h-8 rounded-lg bg-[#008031] text-white font-semibold text-sm flex items-center justify-center flex-shrink-0 tabular-nums">
                     <?= $mod['number'] ?? ($idx + 1) ?>
                   </div>
                   <div class="flex-1">
@@ -826,9 +791,9 @@ foreach ($faqs as $faqItem) {
         </div>
         <?php else: ?>
         <!-- Detalhes do Curso (Somente dados factuais disponíveis na base, sem prometer ementa ausente) -->
-        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xs">
+        <div class="bg-white rounded-xl p-6 sm:p-8 border border-slate-200 shadow-xs">
           <div class="mb-5">
-            <h2 class="text-xl sm:text-2xl font-black text-slate-900 flex items-center gap-2">
+            <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2">
               <i data-lucide="info" class="w-5 h-5 text-[#002776]"></i>
               <span>Detalhes do Curso</span>
             </h2>
@@ -976,23 +941,23 @@ foreach ($faqs as $faqItem) {
         </div>
 
         <!-- Seção de Alavancagem no Currículo (Dicas ATS) -->
-        <div class="bg-gradient-to-br from-emerald-50 via-white to-blue-50 rounded-3xl p-6 sm:p-8 border border-emerald-200 shadow-xs">
+        <div class="bg-slate-50 rounded-xl p-6 sm:p-8 border border-slate-200 shadow-xs">
           <div class="flex items-start gap-4 mb-4">
-            <div class="w-12 h-12 rounded-2xl bg-[#009639] text-white flex items-center justify-center flex-shrink-0 shadow-md">
-              <i data-lucide="file-check-2" class="w-6 h-6"></i>
+            <div class="w-10 h-10 rounded-lg bg-[#008031] text-white flex items-center justify-center flex-shrink-0">
+              <i data-lucide="file-check-2" class="w-5 h-5"></i>
             </div>
             <div>
-              <h2 class="text-xl font-black text-slate-900 leading-tight">Como Destacar Este Curso no seu Currículo</h2>
+              <h2 class="text-xl font-bold text-slate-900 leading-tight">Como Destacar Este Curso no seu Currículo</h2>
               <p class="text-xs sm:text-sm text-slate-600 mt-1">Dicas estratégicas para ser aprovado nos softwares de recrutamento (ATS da Gupy, Kenoby e Vagas):</p>
             </div>
           </div>
 
-          <div class="bg-white rounded-2xl p-5 border border-emerald-200 text-xs sm:text-sm text-slate-700 space-y-4 mb-6">
+          <div class="bg-white rounded-xl p-5 border border-slate-200 text-xs sm:text-sm text-slate-700 space-y-4 mb-6">
             <div>
-              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 block mb-1">Texto pronto para a seção "Cursos e Certificações":</span>
-              <div class="p-3 bg-slate-50 rounded-xl border border-dashed border-slate-300 font-mono text-xs text-slate-800 leading-relaxed select-all flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-slate-600 block mb-1.5">Texto pronto para a seção "Cursos e Certificações":</span>
+              <div class="p-3 bg-slate-50 rounded-lg border border-dashed border-slate-300 font-mono text-xs text-slate-800 leading-relaxed select-all flex items-center justify-between gap-2">
                 <span>• <?= $title ?> — <?= $provider ?> (Carga Horária: <?= $workload ?>h)</span>
-                <button id="copy-cv-text-btn" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-100 hover:bg-emerald-200 text-emerald-800 transition-colors flex-shrink-0">
+                <button id="copy-cv-text-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 hover:bg-emerald-100 text-[#00702a] border border-emerald-200 transition-colors flex-shrink-0">
                   Copiar
                 </button>
               </div>
@@ -1002,10 +967,10 @@ foreach ($faqs as $faqItem) {
             <?php $cleanAtsKeywords = vptStripOfficialTags(is_array($d['resumeTips']['atsKeywords'] ?? null) ? $d['resumeTips']['atsKeywords'] : []); ?>
             <?php if (!empty($cleanAtsKeywords)): ?>
               <div>
-                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 block mb-1.5">Palavras-chave essenciais para incluir no CV:</span>
-                <div class="flex flex-wrap gap-1.5">
+                <span class="text-xs font-semibold text-slate-600 block mb-1.5">Palavras-chave essenciais para incluir no CV:</span>
+                <div class="flex flex-wrap gap-2">
                   <?php foreach ($cleanAtsKeywords as $kw): ?>
-                    <span class="px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-blue-50 text-blue-800 border border-blue-200">
+                    <span class="px-2.5 py-0.5 rounded-md text-xs font-medium bg-slate-50 text-slate-700 border border-slate-200">
                       #<?= htmlspecialchars($kw, ENT_QUOTES, 'UTF-8') ?>
                     </span>
                   <?php endforeach; ?>
@@ -1013,25 +978,25 @@ foreach ($faqs as $faqItem) {
               </div>
             <?php endif; ?>
 
-            <div class="p-3 bg-amber-50/70 rounded-xl border border-amber-200 text-xs text-amber-900 leading-relaxed">
-              <strong>💡 Dica para Entrevista:</strong> <?= htmlspecialchars($d['resumeTips']['interviewTip'] ?? "Enfatize aos recrutadores como a carga horária de {$workload}h pelo {$provider} contribuiu para sua capacidade técnica e postura profissional.", ENT_QUOTES, 'UTF-8') ?>
+            <div class="p-3 bg-amber-50 rounded-lg border border-amber-200 text-xs text-amber-950 leading-relaxed">
+              <strong>Dica para entrevista:</strong> <?= htmlspecialchars($d['resumeTips']['interviewTip'] ?? "Enfatize aos recrutadores como a carga horária de {$workload}h pelo {$provider} contribuiu para sua capacidade técnica e postura profissional.", ENT_QUOTES, 'UTF-8') ?>
             </div>
           </div>
 
           <div class="flex flex-wrap items-center gap-3">
-            <a href="/curriculo" class="px-5 py-3 rounded-xl font-bold text-xs sm:text-sm bg-[#009639] hover:bg-emerald-700 text-white shadow-md transition-all flex items-center gap-2">
+            <a href="/curriculo" class="px-5 py-3 rounded-lg font-semibold text-xs sm:text-sm bg-[#008031] hover:bg-[#006827] text-white transition-colors flex items-center gap-2">
               <i data-lucide="file-text" class="w-4 h-4"></i>
               <span>Criar Currículo Grátis com Este Curso</span>
             </a>
-            <a href="/simulador-entrevista" class="px-5 py-3 rounded-xl font-bold text-xs sm:text-sm bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 transition-all flex items-center gap-2">
-              <i data-lucide="mic" class="w-4 h-4 text-blue-600"></i>
+            <a href="/simulador-entrevista" class="px-5 py-3 rounded-lg font-semibold text-xs sm:text-sm bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 transition-colors flex items-center gap-2">
+              <i data-lucide="mic" class="w-4 h-4 text-[#002776]"></i>
               <span>Simular Entrevista com Inteligência Artificial</span>
             </a>
           </div>
         </div>
 
         <!-- Sobre a Instituição Ofertante -->
-        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xs">
+        <div class="bg-white rounded-xl p-6 sm:p-8 border border-slate-200 shadow-xs">
           <div class="flex items-center gap-2 text-xs font-bold text-emerald-700 uppercase tracking-wider mb-2">
             <i data-lucide="building" class="w-4 h-4"></i>
             <span>Instituição Ofertante</span>
@@ -1148,15 +1113,15 @@ foreach ($faqs as $faqItem) {
       <div class="lg:col-span-4">
         
         <!-- Card Fixo de Inscrição Oficial (O LINK ESTÁ DENTRO DA PÁGINA!) -->
-        <div class="sticky top-24 z-20 bg-white rounded-3xl p-6 sm:p-7 border-2 border-emerald-500/60 shadow-xl shadow-emerald-900/10">
+        <div class="sticky top-24 z-20 bg-white rounded-xl p-6 border border-slate-200 shadow-xs">
           
           <div class="mb-4">
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-black uppercase tracking-wider bg-emerald-50 text-[#00702a] border border-emerald-200 mb-2">
-              <span class="w-2 h-2 rounded-full bg-[#009639] animate-pulse"></span>
-              Inscrições Abertas
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold bg-emerald-50 text-[#00702a] border border-emerald-200 mb-2">
+              <span class="w-2 h-2 rounded-full bg-[#008031]"></span>
+              Inscrições abertas
             </span>
             <div class="flex items-baseline gap-2">
-              <span class="text-2xl sm:text-3xl font-black text-[#009639]">
+              <span class="text-2xl font-bold text-[#008031]">
                 <?= htmlspecialchars($certMeta['sidebarHeadline'], ENT_QUOTES, 'UTF-8') ?>
               </span>
             </div>
@@ -1170,10 +1135,10 @@ foreach ($faqs as $faqItem) {
             href="<?= $courseUrl ?>" 
             target="_blank" 
             rel="noopener noreferrer" 
-            class="touch-target w-full py-4 px-6 rounded-2xl font-black text-sm text-center bg-gradient-to-r from-[#009639] via-[#008031] to-[#005e24] hover:from-[#008031] hover:to-[#00471b] text-white shadow-lg shadow-emerald-700/30 active:scale-95 transition-all flex items-center justify-center gap-2.5 mb-3 cursor-pointer group"
+            class="touch-target w-full py-3.5 px-5 rounded-lg font-semibold text-sm text-center bg-[#008031] hover:bg-[#006827] text-white transition-colors flex items-center justify-center gap-2 mb-3 cursor-pointer"
           >
             <span>Acessar no site da instituição</span>
-            <i data-lucide="external-link" class="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform"></i>
+            <i data-lucide="external-link" class="w-4 h-4"></i>
           </a>
 
           <!-- Instruções de Acesso -->
@@ -1294,76 +1259,24 @@ foreach ($faqs as $faqItem) {
   </main>
 
   <!-- Sticky Bottom Bar Especial para Dispositivos Móveis (O LINK ESTÁ DENTRO DA PÁGINA!) -->
-  <div class="lg:hidden sticky bottom-0 z-40 bg-white/95 backdrop-blur-md border-t-2 border-slate-200 p-3 shadow-2xl flex items-center justify-between gap-3">
+  <div class="lg:hidden sticky bottom-0 z-40 bg-white border-t border-slate-200 p-3 shadow-xs flex items-center justify-between gap-3">
     <div class="min-w-0 flex-1">
-      <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">Curso de <?= $providerTag ?></span>
-      <strong class="text-xs font-black text-slate-900 truncate block"><?= $title ?></strong>
+      <span class="text-xs font-medium text-slate-500 block">Curso de <?= $providerTag ?></span>
+      <strong class="text-xs font-bold text-slate-900 truncate block"><?= $title ?></strong>
     </div>
     <a 
       href="<?= $courseUrl ?>" 
       target="_blank" 
       rel="noopener noreferrer" 
-      class="touch-target px-5 py-3 rounded-xl font-black text-xs bg-gradient-to-r from-[#009639] via-[#008031] to-[#005e24] text-white shadow-md flex items-center justify-center gap-1.5 flex-shrink-0 active:scale-95 transition-all"
+      class="touch-target px-4 py-3 rounded-lg font-semibold text-xs bg-[#008031] hover:bg-[#006827] text-white flex items-center justify-center gap-1.5 flex-shrink-0 transition-colors"
     >
       <span>Acessar Curso</span>
       <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
     </a>
   </div>
 
-  <!-- Rodapé Oficial do Portal -->
-  <footer class="bg-slate-900 text-slate-300 pt-12 pb-24 lg:pb-8 border-t-4 border-[#009639] text-xs">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-10">
-        <div class="md:col-span-2 space-y-3">
-          <div class="flex items-center gap-2">
-            <img src="/assets/logo-icon.png" alt="Logo Você Pode Tudo" class="w-8 h-8 object-contain">
-            <span class="text-lg font-black text-white">Você<span class="text-[#009639]">Pode</span><span class="text-[#ffcc29]">Tudo</span></span>
-          </div>
-          <p class="text-slate-400 text-xs leading-relaxed max-w-sm">
-            Portal brasileiro independente de capacitação profissional e empregabilidade. Curadoria gratuita de cursos oferecidos por instituições públicas e privadas.
-          </p>
-          <p class="text-slate-400 text-xs">
-            Contato: <a href="mailto:contato@vocepodetudo.com" class="text-emerald-400 hover:underline">contato@vocepodetudo.com</a>
-          </p>
-        </div>
-        <div>
-          <h4 class="text-white font-bold text-sm mb-3">Links Rápidos</h4>
-          <ul class="space-y-2">
-            <li><a href="/" class="hover:text-white transition-colors">Todos os Cursos</a></li>
-            <li><a href="/vagas" class="hover:text-white transition-colors">Mural de Vagas</a></li>
-            <li><a href="/curriculo" class="hover:text-white transition-colors">Gerador de Currículo</a></li>
-            <li><a href="/simulador-entrevista" class="hover:text-white transition-colors">Simulador de Entrevista</a></li>
-            <li><a href="/blog" class="hover:text-white transition-colors">Blog</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4 class="text-white font-bold text-sm mb-3">Transparência & Legal</h4>
-          <ul class="space-y-2">
-            <li><a href="/sobre" class="hover:text-white transition-colors">Sobre o Projeto</a></li>
-            <li><a href="/politica-editorial" class="hover:text-white transition-colors">Política Editorial</a></li>
-            <li><a href="/politica-privacidade" class="hover:text-white transition-colors">Privacidade (LGPD)</a></li>
-            <li><a href="/termos-de-uso" class="hover:text-white transition-colors">Termos de Uso</a></li>
-            <li><a href="/contato" class="hover:text-white transition-colors">Fale Conosco</a></li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- Declaração Oficial de Independência Institucional e Curadoria -->
-      <div class="my-6 p-4 rounded-2xl bg-slate-800/80 border border-slate-700 text-[11px] text-slate-400 leading-relaxed">
-        <p class="font-bold text-slate-200 mb-1 flex items-center gap-1.5">
-          <i data-lucide="shield-alert" class="w-4 h-4 text-[#ffcc29]"></i>
-          <span>Aviso de Independência Institucional & Isenção de Vínculos</span>
-        </p>
-        <p>
-          O <strong>Você Pode Tudo (vocepodetudo.com)</strong> é um portal brasileiro de utilidade pública e curadoria independente. <strong>Não somos uma instituição de ensino, não comercializamos vagas e não emitimos certificados em nosso nome.</strong> Todas as marcas, logotipos e nomes de instituições mencionadas (como Fundação Bradesco, Sebrae, MEC / Aprenda Mais, Escola Virtual Gov, Microsoft, Cisco, SENAI, FGV, etc.) pertencem exclusivamente aos seus respectivos titulares de direitos. A menção a tais entidades tem caráter estritamente informativo e de utilidade pública, não implicando parceria comercial, patrocínio societário ou endosso recíproco. O acesso oficial, matrícula e emissão de certificados ocorrem unicamente dentro das plataformas externas de cada instituição responsável.
-        </p>
-      </div>
-
-      <div class="pt-6 border-t border-slate-800 text-center text-slate-500 text-[11px]">
-        <p>© <?= date('Y') ?> Você Pode Tudo. Todos os direitos reservados. Feito com excelência para todos os brasileiros.</p>
-      </div>
-    </div>
-  </footer>
+  <?php include __DIR__ . '/includes/footer-publico.php'; ?>
+  <script defer src="/src/shared-shell.js?v=5.41.0"></script>
 
   <!-- Script de Inicialização dos Ícones e Interações -->
   <script>

@@ -22,12 +22,12 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-icon.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
   <link rel="manifest" href="./manifest.json">
-  <meta name="theme-color" content="#005e24">
+  <meta name="theme-color" content="#009639">
 
   <!-- Tailwind CSS Pré-compilado (Performance Máxima) -->
-  <link rel="stylesheet" href="/src/tailwind.css?v=5.40.0">
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.41.0">
   <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <link rel="stylesheet" href="/src/style.css?v=5.40.0">
+  <link rel="stylesheet" href="/src/style.css?v=5.41.0">
   <!-- Google AdSense Oficial -->
     <script>
     window.dataLayer = window.dataLayer || [];
@@ -62,6 +62,7 @@
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
 </head>
 <body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col transition-colors">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#ffcc29] focus:text-slate-950 focus:font-black focus:rounded-xl focus:shadow-2xl focus:outline-none focus:ring-4 focus:ring-blue-600">Ir para o conteúdo principal</a>
   
   <!-- Top Utility Bar Nacional -->
   <div class="bg-gradient-to-r from-[#005e24] via-[#008031] to-[#005e24] text-white py-1.5 px-4 text-xs font-semibold border-b-2 border-[#ffcc29]">
@@ -168,7 +169,7 @@
   </div>
   
 
-  <main class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 w-full">
+  <main id="main-content" tabindex="-1" class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 w-full">
     
     <!-- Hero Banner SEO -->
     <section class="bg-gradient-to-br from-[#005e24] via-[#00471b] to-[#091a42] rounded-3xl p-6 sm:p-10 text-white shadow-xl border-4 border-[#ffcc29] relative overflow-hidden mb-10">
@@ -218,11 +219,11 @@
         <div class="flex items-center justify-between gap-2 mb-3">
           <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-50 text-[#00702a] border border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/60">
             <i data-lucide="check-circle" class="w-3 h-3 text-[#009639]"></i>
-            <span>Microsoft Learn Brasil</span>
+            <span>Microsoft Learn</span>
           </span>
           <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400 flex items-center gap-1">
             <i data-lucide="clock" class="w-3 h-3"></i>
-            <span>10h</span>
+            <span>20h</span>
           </span>
         </div>
         <h3 class="text-base font-black text-slate-900 dark:text-white leading-snug group-hover:text-[#009639] transition-colors mb-2">
@@ -246,11 +247,11 @@
         <div class="flex items-center justify-between gap-2 mb-3">
           <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-50 text-[#00702a] border border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/60">
             <i data-lucide="check-circle" class="w-3 h-3 text-[#009639]"></i>
-            <span>Fundação Bradesco (Escola Virtual)</span>
+            <span>Fundação Bradesco</span>
           </span>
           <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400 flex items-center gap-1">
             <i data-lucide="clock" class="w-3 h-3"></i>
-            <span>10h</span>
+            <span>30h</span>
           </span>
         </div>
         <h3 class="text-base font-black text-slate-900 dark:text-white leading-snug group-hover:text-[#009639] transition-colors mb-2">
@@ -278,7 +279,7 @@
           </span>
           <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400 flex items-center gap-1">
             <i data-lucide="clock" class="w-3 h-3"></i>
-            <span>10h</span>
+            <span>25h</span>
           </span>
         </div>
         <h3 class="text-base font-black text-slate-900 dark:text-white leading-snug group-hover:text-[#009639] transition-colors mb-2">
@@ -306,7 +307,7 @@
           </span>
           <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400 flex items-center gap-1">
             <i data-lucide="clock" class="w-3 h-3"></i>
-            <span>10h</span>
+            <span>30h</span>
           </span>
         </div>
         <h3 class="text-base font-black text-slate-900 dark:text-white leading-snug group-hover:text-[#009639] transition-colors mb-2">
@@ -334,7 +335,7 @@
           </span>
           <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400 flex items-center gap-1">
             <i data-lucide="clock" class="w-3 h-3"></i>
-            <span>10h</span>
+            <span>25h</span>
           </span>
         </div>
         <h3 class="text-base font-black text-slate-900 dark:text-white leading-snug group-hover:text-[#009639] transition-colors mb-2">
@@ -362,7 +363,7 @@
           </span>
           <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400 flex items-center gap-1">
             <i data-lucide="clock" class="w-3 h-3"></i>
-            <span>10h</span>
+            <span>72h</span>
           </span>
         </div>
         <h3 class="text-base font-black text-slate-900 dark:text-white leading-snug group-hover:text-[#009639] transition-colors mb-2">
@@ -390,7 +391,7 @@
           </span>
           <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400 flex items-center gap-1">
             <i data-lucide="clock" class="w-3 h-3"></i>
-            <span>10h</span>
+            <span>15h</span>
           </span>
         </div>
         <h3 class="text-base font-black text-slate-900 dark:text-white leading-snug group-hover:text-[#009639] transition-colors mb-2">
@@ -414,23 +415,23 @@
         <div class="flex items-center justify-between gap-2 mb-3">
           <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-50 text-[#00702a] border border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/60">
             <i data-lucide="check-circle" class="w-3 h-3 text-[#009639]"></i>
-            <span>CIEE + Google</span>
+            <span>IFRS (Instituto Federal do RS)</span>
           </span>
           <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400 flex items-center gap-1">
             <i data-lucide="clock" class="w-3 h-3"></i>
-            <span>10h</span>
+            <span>60h</span>
           </span>
         </div>
         <h3 class="text-base font-black text-slate-900 dark:text-white leading-snug group-hover:text-[#009639] transition-colors mb-2">
-          Análise de Dados (Google)
+          Planilhas Google: Planilha Eletrônica
         </h3>
         <p class="text-xs text-slate-600 dark:text-slate-300 font-medium leading-relaxed mb-4 line-clamp-3">
-          Fundamentos de análise de dados, planilhas, SQL, R, visualização e storytelling com dados, com bolsa de estudos gratuita.
+          Aprenda a criar e organizar planilhas eletrônicas gratuitas na nuvem, utilizando fórmulas, funções, filtros, gráficos e compartilhamento colaborativo.
         </p>
       </div>
 
       <div class="pt-3 border-t border-slate-100 dark:border-slate-700/60 flex items-center gap-2">
-        <a href="/curso/ciee-google-suporte-ti" class="flex-1 px-4 py-2.5 rounded-xl font-black text-xs bg-[#009639] hover:bg-emerald-700 text-white shadow-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer">
+        <a href="/curso/ifrs-planilhas-google-planilha-eletronica" class="flex-1 px-4 py-2.5 rounded-xl font-black text-xs bg-[#009639] hover:bg-emerald-700 text-white shadow-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer">
           <span>Ver Curso Completo</span>
           <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
         </a>

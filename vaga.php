@@ -107,8 +107,8 @@ if (!$job) {
       <link rel="preconnect" href="https://fonts.googleapis.com">
       <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
       <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
-      <link rel="stylesheet" href="/src/tailwind.css?v=5.40.0">
-      <link rel="stylesheet" href="/src/style.css?v=5.40.0">
+      <link rel="stylesheet" href="/src/tailwind.css?v=5.41.0">
+      <link rel="stylesheet" href="/src/style.css?v=5.41.0">
       <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     </head>
     <body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col justify-between antialiased">
@@ -422,7 +422,7 @@ header('Cache-Control: public, max-age=300, stale-while-revalidate=600');
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
   <link rel="apple-touch-icon" href="/assets/icon-192.png">
   <link rel="manifest" href="/manifest.json">
-  <meta name="theme-color" content="#003819">
+  <meta name="theme-color" content="#009639">
 
   <!-- Fonte Oficial Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -431,8 +431,8 @@ header('Cache-Control: public, max-age=300, stale-while-revalidate=600');
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
 
   <!-- Tailwind CSS & Estilos -->
-  <link rel="stylesheet" href="/src/tailwind.css?v=5.40.0">
-  <link rel="stylesheet" href="/src/style.css?v=5.40.0">
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.41.0">
+  <link rel="stylesheet" href="/src/style.css?v=5.41.0">
   <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
   <!-- Consent Mode v2 & Banner LGPD antes do AdSense -->
@@ -467,33 +467,11 @@ header('Cache-Control: public, max-age=300, stale-while-revalidate=600');
     </div>
   </div>
 
-  <!-- Cabeçalho Principal -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-2xs">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      <a href="/" class="flex items-center gap-2.5 group" aria-label="Você Pode Tudo — Página Inicial">
-        <img src="/assets/logo-icon.png" alt="Logotipo Você Pode Tudo" width="36" height="36" class="h-8 sm:h-9 w-auto object-contain">
-        <div class="flex flex-col">
-          <span class="text-base sm:text-lg font-black tracking-tight leading-none text-[#002776]">
-            Você<span class="text-[#009639]">Pode</span><span class="text-[#d97706]">Tudo</span>
-          </span>
-          <span class="text-[9px] font-bold text-slate-500 uppercase tracking-widest mt-0.5">Mural de Vagas</span>
-        </div>
-      </a>
-
-      <nav class="hidden md:flex items-center gap-5 text-sm font-bold text-slate-700" aria-label="Navegação Principal">
-        <a href="/" class="hover:text-[#009639] transition-colors">Cursos Grátis</a>
-        <a href="/vagas" class="text-[#002776] font-extrabold">Mural de Vagas</a>
-        <a href="/curriculo" class="hover:text-[#009639] transition-colors">Criador de Currículos</a>
-        <a href="/simulador-entrevista" class="hover:text-[#009639] transition-colors">Simulador STAR</a>
-        <a href="/blog" class="hover:text-[#009639] transition-colors">Blog</a>
-      </nav>
-
-      <a href="/vagas" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 transition-colors">
-        <i data-lucide="arrow-left" class="w-4 h-4"></i>
-        <span>Voltar às Vagas</span>
-      </a>
-    </div>
-  </header>
+  <?php
+    $vptActiveNav = 'vagas';
+    $vptHeaderSublabel = 'Mural de Vagas';
+    include __DIR__ . '/includes/header-publico.php';
+  ?>
 
   <main id="main-content" class="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
 
@@ -729,22 +707,8 @@ header('Cache-Control: public, max-age=300, stale-while-revalidate=600');
 
   </main>
 
-  <footer class="bg-white border-t border-slate-200 py-8 mt-12 text-xs text-slate-600">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
-      <div>
-        <strong class="text-slate-900">Você Pode Tudo</strong> — Curadoria pública de cursos gratuitos e oportunidades profissionais.
-      </div>
-      <div class="flex flex-wrap items-center justify-center gap-4 font-semibold">
-        <a href="/sobre" class="hover:text-[#002776]">Quem Somos</a>
-        <a href="/politica-editorial" class="hover:text-[#002776]">Política Editorial</a>
-        <a href="/contato" class="hover:text-[#002776]">Contato</a>
-        <a href="/politica-privacidade" class="hover:text-[#002776]">Privacidade</a>
-        <a href="/politica-de-cookies" class="hover:text-[#002776]">Cookies</a>
-        <a href="/termos-de-uso" class="hover:text-[#002776]">Termos de Uso</a>
-        <a href="/lgpd" class="hover:text-[#002776]">LGPD</a>
-      </div>
-    </div>
-  </footer>
+  <?php include __DIR__ . '/includes/footer-publico.php'; ?>
+  <script defer src="/src/shared-shell.js?v=5.41.0"></script>
 
   <script>
     document.addEventListener('DOMContentLoaded', function() {

@@ -22,12 +22,12 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-icon.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
   <link rel="manifest" href="./manifest.json">
-  <meta name="theme-color" content="#005e24">
+  <meta name="theme-color" content="#009639">
 
   <!-- Tailwind CSS Pré-compilado (Performance Máxima) -->
-  <link rel="stylesheet" href="/src/tailwind.css?v=5.40.0">
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.41.0">
   <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <link rel="stylesheet" href="/src/style.css?v=5.40.0">
+  <link rel="stylesheet" href="/src/style.css?v=5.41.0">
 
   <!-- Schema.org Dados Estruturados -->
   <script type="application/ld+json">
@@ -61,6 +61,7 @@
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
 </head>
 <body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col transition-colors">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#ffcc29] focus:text-slate-950 focus:font-black focus:rounded-xl focus:shadow-2xl focus:outline-none focus:ring-4 focus:ring-blue-600">Ir para o conteúdo principal</a>
   
   <!-- Top Utility Bar Nacional -->
   <div class="bg-gradient-to-r from-[#005e24] via-[#008031] to-[#005e24] text-white py-1.5 px-4 text-xs font-semibold border-b-2 border-[#ffcc29]">
@@ -145,7 +146,7 @@
   </header>
 
   <!-- Conteúdo Principal -->
-  <main class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full space-y-10">
+  <main id="main-content" tabindex="-1" class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full space-y-10">
     
     <!-- Hero Section -->
     <section class="bg-gradient-to-br from-blue-900 via-[#002776] to-slate-900 text-white rounded-3xl p-6 sm:p-10 shadow-xl relative overflow-hidden">
@@ -195,7 +196,7 @@
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         
-        <!-- Curso 1: Gestão Financeira (Sebrae) -->
+        <!-- Curso 1: Gestão Financeira e Controle de Fluxo de Caixa (Sebrae) -->
         <article class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
           <div class="space-y-3">
             <div class="flex items-center justify-between">
@@ -203,130 +204,130 @@
               <span class="text-xs font-bold text-slate-500">Carga: 20h</span>
             </div>
             <h3 class="text-base font-black text-slate-900 dark:text-white leading-snug">
-              Gestão Financeira & Fluxo de Caixa
+              Gestão Financeira e Controle de Fluxo de Caixa
             </h3>
             <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-              Domine as ferramentas fundamentais de controle financeiro, planejamento de receitas, fluxo de caixa e capital de giro para empresas e comércios.
+              Controle diário de receitas e despesas, formação do preço de venda, ponto de equilíbrio financeiro e planejamento operacional para lucrar com segurança.
             </p>
           </div>
           <div class="pt-5 mt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
             <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400">100% Gratuito</span>
-            <a href="/curso/lideranca-sebrae" class="px-3.5 py-1.5 rounded-xl bg-[#002776] text-white text-xs font-black hover:bg-blue-900 transition-colors inline-flex items-center gap-1">
-              <span>Acessar no Sebrae</span>
-              <i data-lucide="arrow-right" class="w-3 h-3"></i>
-            </a>
-          </div>
-        </article>
-
-        <!-- Curso 2: Administração Estratégica (Fundação Bradesco) -->
-        <article class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
-          <div class="space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="px-2.5 py-1 rounded-md text-[10px] font-black uppercase bg-rose-100 text-rose-800">Fundação Bradesco</span>
-              <span class="text-xs font-bold text-slate-500">Carga: 15h</span>
-            </div>
-            <h3 class="text-base font-black text-slate-900 dark:text-white leading-snug">
-              Introdução à Administração & Negócios
-            </h3>
-            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-              Compreenda as funções administrativas de planejamento, organização, liderança e controle aplicadas às empresas modernas no mercado brasileiro.
-            </p>
-          </div>
-          <div class="pt-5 mt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
-            <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400">100% Gratuito</span>
-            <a href="/curso/administracao-fgv" class="px-3.5 py-1.5 rounded-xl bg-rose-700 text-white text-xs font-black hover:bg-rose-800 transition-colors inline-flex items-center gap-1">
+            <a href="/curso/sebrae-gestao-financeira-caixa" class="px-3.5 py-1.5 rounded-xl bg-[#002776] text-white text-xs font-black hover:bg-blue-900 transition-colors inline-flex items-center gap-1">
               <span>Ver Curso Completo</span>
               <i data-lucide="arrow-right" class="w-3 h-3"></i>
             </a>
           </div>
         </article>
 
-        <!-- Curso 3: Empreendedorismo de Sucesso (Sebrae) -->
+        <!-- Curso 2: Fundamentos de Administração (FGV) -->
         <article class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
           <div class="space-y-3">
             <div class="flex items-center justify-between">
-              <span class="px-2.5 py-1 rounded-md text-[10px] font-black uppercase bg-blue-100 text-blue-800">Sebrae</span>
-              <span class="text-xs font-bold text-slate-500">Carga: 25h</span>
+              <span class="px-2.5 py-1 rounded-md text-[10px] font-black uppercase bg-blue-100 text-blue-900">FGV</span>
+              <span class="text-xs font-bold text-slate-500">Carga: 40h</span>
             </div>
             <h3 class="text-base font-black text-slate-900 dark:text-white leading-snug">
-              Iniciando um Pequeno Grande Negócio
+              Fundamentos de Administração
             </h3>
             <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-              Passo a passo prático para transformar uma ideia em negócio viável, análise de mercado, perfil do consumidor e precificação de produtos e serviços.
+              Compreenda as funções administrativas de planejamento, organização, direção e controle aplicadas às empresas modernas no mercado brasileiro.
             </p>
           </div>
           <div class="pt-5 mt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
             <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400">100% Gratuito</span>
-            <a href="/curso/lideranca-sebrae" class="px-3.5 py-1.5 rounded-xl bg-[#002776] text-white text-xs font-black hover:bg-blue-900 transition-colors inline-flex items-center gap-1">
-              <span>Acessar no Sebrae</span>
+            <a href="/curso/administracao-fgv" class="px-3.5 py-1.5 rounded-xl bg-[#002776] text-white text-xs font-black hover:bg-blue-900 transition-colors inline-flex items-center gap-1">
+              <span>Ver Curso Completo</span>
               <i data-lucide="arrow-right" class="w-3 h-3"></i>
             </a>
           </div>
         </article>
 
-        <!-- Curso 4: Gestão de Pessoas e Liderança (Enap Gov.br) -->
+        <!-- Curso 3: Liderança e Gestão de Pessoas (Sebrae) -->
         <article class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
           <div class="space-y-3">
             <div class="flex items-center justify-between">
-              <span class="px-2.5 py-1 rounded-md text-[10px] font-black uppercase bg-emerald-100 text-emerald-800">Escola Virtual Gov.br</span>
+              <span class="px-2.5 py-1 rounded-md text-[10px] font-black uppercase bg-blue-100 text-blue-800">Sebrae</span>
+              <span class="text-xs font-bold text-slate-500">Carga: 8h</span>
+            </div>
+            <h3 class="text-base font-black text-slate-900 dark:text-white leading-snug">
+              Liderança e Gestão de Pessoas
+            </h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+              Desenvolva competências de liderança, motivação de equipes, delegação eficaz, feedback construtivo e clima organizacional saudável.
+            </p>
+          </div>
+          <div class="pt-5 mt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+            <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400">100% Gratuito</span>
+            <a href="/curso/lideranca-sebrae" class="px-3.5 py-1.5 rounded-xl bg-[#002776] text-white text-xs font-black hover:bg-blue-900 transition-colors inline-flex items-center gap-1">
+              <span>Ver Curso Completo</span>
+              <i data-lucide="arrow-right" class="w-3 h-3"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- Curso 4: Gestão Ágil de Projetos com Scrum (EV.G) -->
+        <article class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-md text-[10px] font-black uppercase bg-emerald-100 text-emerald-800">Escola Virtual de Governo (EV.G)</span>
               <span class="text-xs font-bold text-slate-500">Carga: 30h</span>
             </div>
             <h3 class="text-base font-black text-slate-900 dark:text-white leading-snug">
-              Liderança e Gestão de Equipes
+              Gestão Ágil de Projetos com Scrum
             </h3>
             <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-              Aprenda metodologias de comunicação não-violenta, resolução construtiva de conflitos, engajamento e feedback para equipes de alta performance.
+              Metodologias ágeis na prática: papéis de Product Owner e Scrum Master, sprints, cerimônias e artefatos para entregas contínuas de valor em equipes.
             </p>
           </div>
           <div class="pt-5 mt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
             <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400">100% Gratuito</span>
-            <a href="/curso/networking-efetivo" class="px-3.5 py-1.5 rounded-xl bg-[#005e24] text-white text-xs font-black hover:bg-emerald-800 transition-colors inline-flex items-center gap-1">
-              <span>Acessar no Gov.br</span>
+            <a href="/curso/evg-gestao-agil-scrum" class="px-3.5 py-1.5 rounded-xl bg-[#005e24] text-white text-xs font-black hover:bg-emerald-800 transition-colors inline-flex items-center gap-1">
+              <span>Ver Curso Completo</span>
               <i data-lucide="arrow-right" class="w-3 h-3"></i>
             </a>
           </div>
         </article>
 
-        <!-- Curso 5: Marketing Digital para Empresas (Sebrae) -->
+        <!-- Curso 5: Gestão de Projetos (FGV) -->
         <article class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
           <div class="space-y-3">
             <div class="flex items-center justify-between">
-              <span class="px-2.5 py-1 rounded-md text-[10px] font-black uppercase bg-blue-100 text-blue-800">Sebrae</span>
-              <span class="text-xs font-bold text-slate-500">Carga: 15h</span>
+              <span class="px-2.5 py-1 rounded-md text-[10px] font-black uppercase bg-blue-100 text-blue-900">FGV</span>
+              <span class="text-xs font-bold text-slate-500">Carga: 30h</span>
             </div>
             <h3 class="text-base font-black text-slate-900 dark:text-white leading-snug">
-              Marketing Digital para Pequenos Negócios
+              Gestão de Projetos
             </h3>
             <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-              Como atrair clientes pelas redes sociais, posicionamento no Google Meu Negócio, atendimento via WhatsApp Business e conversão em vendas.
+              Ciclo de vida de projetos, escopo, cronograma, custos, riscos e indicadores de desempenho para atuar em áreas administrativas e corporativas.
             </p>
           </div>
           <div class="pt-5 mt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
             <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400">100% Gratuito</span>
-            <a href="/curso/lideranca-sebrae" class="px-3.5 py-1.5 rounded-xl bg-[#002776] text-white text-xs font-black hover:bg-blue-900 transition-colors inline-flex items-center gap-1">
-              <span>Acessar no Sebrae</span>
+            <a href="/curso/gestao-projetos-fgv" class="px-3.5 py-1.5 rounded-xl bg-[#002776] text-white text-xs font-black hover:bg-blue-900 transition-colors inline-flex items-center gap-1">
+              <span>Ver Curso Completo</span>
               <i data-lucide="arrow-right" class="w-3 h-3"></i>
             </a>
           </div>
         </article>
 
-        <!-- Curso 6: Ética e Postura no Ambiente de Trabalho (Bradesco) -->
+        <!-- Curso 6: Comunicação no Ambiente de Trabalho (EV.G) -->
         <article class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
           <div class="space-y-3">
             <div class="flex items-center justify-between">
-              <span class="px-2.5 py-1 rounded-md text-[10px] font-black uppercase bg-rose-100 text-rose-800">Fundação Bradesco</span>
+              <span class="px-2.5 py-1 rounded-md text-[10px] font-black uppercase bg-emerald-100 text-emerald-800">Escola Virtual de Governo (EV.G)</span>
               <span class="text-xs font-bold text-slate-500">Carga: 10h</span>
             </div>
             <h3 class="text-base font-black text-slate-900 dark:text-white leading-snug">
-              Comunicação Empresarial & Postura Profissional
+              Comunicação no Ambiente de Trabalho
             </h3>
             <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-              Redação de e-mails profissionais, etiqueta corporativa em reuniões e desenvolvimento de inteligência emocional para o crescimento na carreira.
+              Redação de e-mails profissionais, etiqueta corporativa em reuniões, escuta ativa e comunicação assertiva para o crescimento na carreira.
             </p>
           </div>
           <div class="pt-5 mt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
             <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400">100% Gratuito</span>
-            <a href="/curso/comunicacao-profissional" class="px-3.5 py-1.5 rounded-xl bg-rose-700 text-white text-xs font-black hover:bg-rose-800 transition-colors inline-flex items-center gap-1">
+            <a href="/curso/comunicacao-profissional" class="px-3.5 py-1.5 rounded-xl bg-[#005e24] text-white text-xs font-black hover:bg-emerald-800 transition-colors inline-flex items-center gap-1">
               <span>Ver Curso Completo</span>
               <i data-lucide="arrow-right" class="w-3 h-3"></i>
             </a>
@@ -348,8 +349,10 @@
         </p>
         <form id="newsletter-form-adm" class="flex flex-col sm:flex-row gap-2 max-w-md mx-auto">
           <input 
+            id="newsletter-email-adm"
             type="email" 
             required 
+            aria-label="Seu melhor e-mail para receber cursos de Administração"
             placeholder="Digite seu melhor e-mail..." 
             class="px-4 py-2.5 rounded-xl text-xs bg-white text-slate-900 placeholder-slate-400 focus:outline-none flex-1"
           >
@@ -360,6 +363,7 @@
             Quero Receber
           </button>
         </form>
+        <div id="newsletter-feedback-adm" class="hidden text-xs font-bold pt-1" role="status" aria-live="polite"></div>
       </div>
     </section>
 
@@ -444,6 +448,36 @@
         mobileDrawer.classList.toggle('hidden');
       });
     }
+
+    // Inscrição Newsletter Administração
+    document.getElementById('newsletter-form-adm')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const input = document.getElementById('newsletter-email-adm');
+      const feedback = document.getElementById('newsletter-feedback-adm');
+      const email = input?.value.trim();
+      if (!email) return;
+
+      try {
+        const res = await fetch('api/newsletter.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, source: 'cursos_administracao' })
+        });
+        const data = await res.json();
+        if (feedback) {
+          feedback.classList.remove('hidden');
+          feedback.className = res.ok && data.success ? 'text-xs font-bold text-amber-300 pt-1' : 'text-xs font-bold text-rose-200 pt-1';
+          feedback.textContent = data.message || 'Cadastro realizado com sucesso!';
+        }
+        if (res.ok && data.success && input) input.value = '';
+      } catch (err) {
+        if (feedback) {
+          feedback.classList.remove('hidden');
+          feedback.className = 'text-xs font-bold text-rose-200 pt-1';
+          feedback.textContent = 'Erro ao processar inscrição. Tente novamente.';
+        }
+      }
+    });
   </script>
   <script src="./src/cookie-banner.js?v=4.83.0"></script>
   <!-- VLibras Widget Oficial (Componente Único) -->

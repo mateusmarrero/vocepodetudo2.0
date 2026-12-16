@@ -515,12 +515,12 @@
     scopeEl.querySelectorAll('.quick-publish-action-btn').forEach(btn => {
       btn.addEventListener('click', async (e) => {
         if (state.userRole === 'viewer') {
-          alert('Visualizadores não possuem permissão para alterar artigos.');
+          showToast('Visualizadores não possuem permissão para alterar artigos.', 'error');
           return;
         }
         const id = Number(e.currentTarget.dataset.id);
         const post = state.blog.find(p => Number(p.id) === id);
-        if (!confirm(`Deseja publicar o artigo "${post ? post.title : 'selecionado'}" IMEDIATAMENTE no portal?`)) return;
+        if (!(await window.vptConfirm(`Deseja publicar o artigo "${post ? post.title : 'selecionado'}" IMEDIATAMENTE no portal?`, 'Publicar artigo'))) return;
 
         try {
           const res = await fetch(`${API_BASE}/blog.php?action=quick_schedule`, {
@@ -566,7 +566,7 @@
     scopeEl.querySelectorAll('.toggle-admin-blog-btn').forEach(btn => {
       btn.addEventListener('click', async (e) => {
         if (state.userRole === 'viewer') {
-          alert('Visualizadores não possuem permissão para alterar artigos.');
+          showToast('Visualizadores não possuem permissão para alterar artigos.', 'error');
           return;
         }
         const id = Number(e.currentTarget.dataset.id);
@@ -596,12 +596,12 @@
     scopeEl.querySelectorAll('.delete-admin-blog-btn').forEach(btn => {
       btn.addEventListener('click', async (e) => {
         if (state.userRole === 'viewer') {
-          alert('Visualizadores não possuem permissão para excluir artigos.');
+          showToast('Visualizadores não possuem permissão para excluir artigos.', 'error');
           return;
         }
         const id = Number(e.currentTarget.dataset.id);
         const title = e.currentTarget.dataset.title;
-        if (!confirm(`Tem certeza de que deseja excluir o artigo "${title}" permanentemente?`)) return;
+        if (!(await window.vptConfirm(`Tem certeza de que deseja excluir o artigo "${title}" permanentemente?`, 'Excluir artigo', 'danger'))) return;
 
         try {
           const res = await fetch(`${API_BASE}/blog.php?action=delete`, {
@@ -638,7 +638,7 @@
 
         const articleUrl = `https://vocepodetudo.com/artigo/${encodeURIComponent(post.slug || post.id)}`;
         const confirmMsg = `Deseja enviar uma Notificação Push para todos os inscritos do Você Pode Tudo sobre este artigo?\n\nTítulo: "${post.title}"\nLink: ${articleUrl}`;
-        if (!confirm(confirmMsg)) return;
+        if (!(await window.vptConfirm(confirmMsg, 'Enviar notificação push'))) return;
 
         try {
           const token = state.token || localStorage.getItem('vpt_admin_token') || sessionStorage.getItem('vpt_auth_token');
@@ -1174,9 +1174,9 @@
 
     if (btnLink) {
       btnLink.addEventListener('mousedown', (e) => e.preventDefault());
-      btnLink.addEventListener('click', () => {
+      btnLink.addEventListener('click', async () => {
         if (!visualEl) return;
-        const url = prompt('Informe a URL do link (https://... ou /caminho):', 'https://');
+        const url = await window.vptPrompt('Informe a URL do link (https://... ou /caminho):', 'https://', 'Inserir link');
         if (!url) return;
         const cleanUrl = url.trim();
         if (!/^https?:\/\//i.test(cleanUrl) && !cleanUrl.startsWith('/')) {
@@ -1338,7 +1338,7 @@
         const id = Number(document.getElementById('admin-blog-reschedule-id')?.value);
         const newDate = document.getElementById('admin-blog-reschedule-new-date')?.value;
         if (!id || !newDate) {
-          alert('Por favor, selecione uma nova data e hora.');
+          showToast('Por favor, selecione uma nova data e hora.', 'error');
           return;
         }
 
@@ -1857,7 +1857,7 @@
       }
 
       if (actionType === 'delete') {
-        if (!confirm(`Tem certeza que deseja excluir permanentemente ${ids.length} artigo(s) selecionados?`)) return;
+        if (!(await window.vptConfirm(`Tem certeza que deseja excluir permanentemente ${ids.length} artigo(s) selecionados?`, 'Excluir artigos em lote', 'danger'))) return;
       }
 
       try {
@@ -1910,7 +1910,7 @@
         ? `Deseja disparar Notificação Push aos inscritos para o artigo selecionado "${firstPost.title}"?`
         : `Deseja disparar Notificação Push aos inscritos anunciando o destaque "${firstPost.title}" e mais ${count - 1} novos artigos?`;
 
-      if (!confirm(confirmMsg)) return;
+      if (!(await window.vptConfirm(confirmMsg, 'Disparar notificação push'))) return;
 
       const articleUrl = `https://vocepodetudo.com/artigo/${encodeURIComponent(firstPost.slug || firstPost.id)}`;
       const title = count === 1 ? `Novo Artigo: ${firstPost.title}` : `Novos Artigos no Blog Você Pode Tudo (${count} publicações)`;
@@ -1936,13 +1936,13 @@
         showToast('Erro de comunicação ao enviar push.', 'error');
       }
     });
-    document.getElementById('btn-bulk-reset-views')?.addEventListener('click', () => {
+    document.getElementById('btn-bulk-reset-views')?.addEventListener('click', async () => {
       const ids = Array.from(state.selectedBlogIds || []);
       if (ids.length === 0) {
         showToast('Nenhum artigo selecionado.', 'warning');
         return;
       }
-      if (!confirm(`Deseja realmente ZERAR a contagem de cliques de ${ids.length} artigo(s) selecionado(s)? Esta ação não pode ser desfeita.`)) return;
+      if (!(await window.vptConfirm(`Deseja realmente ZERAR a contagem de cliques de ${ids.length} artigo(s) selecionado(s)? Esta ação não pode ser desfeita.`, 'Zerar cliques', 'danger'))) return;
       executeBlogBulkAction('reset_views');
     });
 
@@ -2242,7 +2242,7 @@
         }
 
         if (state.userRole === 'viewer') {
-          alert('Visualizadores não possuem permissão para salvar artigos.');
+          showToast('Visualizadores não possuem permissão para salvar artigos.', 'error');
           return;
         }
 

@@ -35,10 +35,10 @@
   <link rel="apple-touch-icon" sizes="192x192" href="/assets/icon-192.png">
   <link rel="apple-touch-icon" sizes="512x512" href="/assets/icon-512.png">
   <link rel="manifest" href="./manifest.json">
-  <meta name="theme-color" content="#002776">
+  <meta name="theme-color" content="#009639">
 
   <!-- Tailwind CSS Pré-compilado (Performance Máxima) -->
-  <link rel="stylesheet" href="/src/tailwind.css?v=5.40.0">
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.41.0">
 
   <!-- Lucide Icons -->
   <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
@@ -47,7 +47,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
 
   <!-- Estilos Globais -->
-  <link rel="stylesheet" href="/src/style.css?v=5.40.0">
+  <link rel="stylesheet" href="/src/style.css?v=5.41.0">
 
   <!-- Dados Estruturados Schema.org -->
   <script type="application/ld+json">
@@ -462,6 +462,7 @@
             class="w-full p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 text-slate-900 dark:text-white text-sm focus:border-emerald-500 focus:bg-white dark:focus:bg-slate-800 focus:outline-hidden transition-all resize-none placeholder-slate-400"
             placeholder="Digite aqui como você responderia na entrevista de emprego..."
           ></textarea>
+          <p id="sim-inline-alert" role="status" aria-live="polite" class="hidden mt-2 text-xs font-bold text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 rounded-xl px-3 py-2"></p>
         </div>
 
         <!-- Botões de Ação -->

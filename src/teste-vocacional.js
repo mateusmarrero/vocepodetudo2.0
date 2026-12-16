@@ -69,11 +69,52 @@
 
     if (restartBtn) {
       restartBtn.addEventListener('click', () => {
-        if (confirm('Deseja reiniciar o teste e responder novamente?')) {
+        showTvConfirmModal('Deseja reiniciar o teste e responder novamente?', () => {
           restartQuiz();
-        }
+        });
       });
     }
+  }
+
+  function showTvConfirmModal(message, onConfirm) {
+    let modal = document.getElementById('tv-confirm-modal');
+    if (!modal) {
+      modal = document.createElement('div');
+      modal.id = 'tv-confirm-modal';
+      modal.setAttribute('role', 'dialog');
+      modal.setAttribute('aria-modal', 'true');
+      modal.setAttribute('aria-labelledby', 'tv-confirm-title');
+      modal.className = 'fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 hidden';
+      modal.innerHTML = `
+        <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-5 shadow-2xl border border-slate-200 dark:border-slate-700 space-y-4">
+          <h3 id="tv-confirm-title" class="text-sm font-black text-slate-900 dark:text-white">Reiniciar teste vocacional</h3>
+          <p id="tv-confirm-message" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+          <div class="flex items-center justify-end gap-2 pt-2">
+            <button type="button" id="tv-confirm-cancel" class="px-3.5 py-2 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 cursor-pointer">Cancelar</button>
+            <button type="button" id="tv-confirm-ok" class="px-3.5 py-2 rounded-xl text-xs font-black text-white bg-[#009639] hover:bg-[#007a2e] cursor-pointer">Reiniciar</button>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(modal);
+    }
+    const msgEl = document.getElementById('tv-confirm-message');
+    const cancelBtn = document.getElementById('tv-confirm-cancel');
+    const okBtn = document.getElementById('tv-confirm-ok');
+    const previousFocus = document.activeElement;
+    if (msgEl) msgEl.textContent = message;
+    modal.classList.remove('hidden');
+
+    const close = () => {
+      modal.classList.add('hidden');
+      document.removeEventListener('keydown', onKeyDown);
+      if (previousFocus && typeof previousFocus.focus === 'function') previousFocus.focus();
+    };
+    const onKeyDown = (e) => { if (e.key === 'Escape') close(); };
+    document.addEventListener('keydown', onKeyDown);
+    cancelBtn.onclick = close;
+    okBtn.onclick = () => { close(); if (typeof onConfirm === 'function') onConfirm(); };
+    modal.onclick = (e) => { if (e.target === modal) close(); };
+    cancelBtn.focus();
   }
 
   function restartQuiz() {

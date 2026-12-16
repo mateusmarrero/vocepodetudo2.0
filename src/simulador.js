@@ -1264,9 +1264,18 @@
         const answerInput = document.getElementById('sim-user-answer');
         const text = answerInput ? answerInput.value.trim() : '';
 
+        const alertBox = document.getElementById('sim-inline-alert');
         if (text.length < 15) {
-          alert('Por favor, elabore sua resposta com pelo menos uma frase completa antes de solicitar a avaliação do RH.');
+          if (alertBox) {
+            alertBox.textContent = 'Por favor, elabore sua resposta com pelo menos uma frase completa antes de solicitar a avaliação do RH.';
+            alertBox.classList.remove('hidden');
+          }
+          if (answerInput) answerInput.focus();
           return;
+        }
+        if (alertBox) {
+          alertBox.textContent = '';
+          alertBox.classList.add('hidden');
         }
 
         // Para o cronômetro durante a leitura do feedback

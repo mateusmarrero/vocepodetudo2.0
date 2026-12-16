@@ -67,7 +67,7 @@
       "name": "Criar Currículo Grátis",
       "short_name": "Currículo",
       "description": "Gerador de currículo profissional em PDF",
-      "url": "/curriculo.html",
+      "url": "/curriculo",
       "icons": [
         {
           "src": "./assets/icon-192.png",

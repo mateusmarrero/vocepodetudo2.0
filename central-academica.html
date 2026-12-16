@@ -39,11 +39,11 @@
   <link rel="icon" type="image/png" sizes="512x512" href="/assets/icon-512.png">
   <link rel="apple-touch-icon" sizes="192x192" href="/assets/icon-192.png">
   <link rel="manifest" href="./manifest.json">
-  <meta name="theme-color" content="#002776">
+  <meta name="theme-color" content="#009639">
 
   <!-- Tailwind CSS Pré-compilado (Performance Máxima) -->
-  <link rel="stylesheet" href="/src/tailwind.css?v=5.40.0">
-  <link rel="stylesheet" href="/src/style.css?v=5.40.0">
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.41.0">
+  <link rel="stylesheet" href="/src/style.css?v=5.41.0">
 
   <!-- Lucide Icons -->
   <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
@@ -78,6 +78,7 @@
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col font-sans">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#ffcc29] focus:text-slate-950 focus:font-black focus:rounded-xl focus:shadow-2xl focus:outline-none focus:ring-4 focus:ring-blue-600">Ir para o conteúdo principal</a>
 
   <!-- Barra Superior de Utilidades -->
   <aside class="bg-gradient-to-r from-[#002776] via-[#003da5] to-[#002776] text-white border-b-2 border-[#ffcc29] text-xs py-1.5 px-3 select-none relative z-30">
@@ -144,7 +145,7 @@
   </header>
 
   <!-- Conteúdo Principal do Hub -->
-  <main class="max-w-7xl mx-auto px-4 py-10 flex-1 w-full space-y-12">
+  <main id="main-content" tabindex="-1" class="max-w-7xl mx-auto px-4 py-10 flex-1 w-full space-y-12">
     
     <!-- SEÇÃO 1: Ferramentas Acadêmicas Principais -->
     <section>

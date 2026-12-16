@@ -43,7 +43,9 @@
       document.execCommand('copy');
       showToast('Texto copiado para a área de transferência!');
     } catch (e) {
-      prompt('Copie o texto abaixo:', text);
+      if (typeof window.vptPrompt === 'function') {
+        window.vptPrompt('Copie o texto abaixo:', text, 'Copiar texto');
+      }
     }
     document.body.removeChild(ta);
   }
@@ -373,7 +375,7 @@ document.addEventListener("DOMContentLoaded", () => { setupNewsletterBroadcastFe
 
     document.getElementById('btn-msg-delete')?.addEventListener('click', async () => {
       if (!selectedMessageId) return;
-      if (!confirm('Deseja realmente excluir esta mensagem permanentemente?')) return;
+      if (!(await window.vptConfirm('Deseja realmente excluir esta mensagem permanentemente?', 'Excluir mensagem', 'danger'))) return;
       try {
         const token = getMessagesAdminToken();
         const res = await fetch(`${API_BASE}/contact.php?action=delete`, {
@@ -538,7 +540,7 @@ document.addEventListener("DOMContentLoaded", () => { setupNewsletterBroadcastFe
   };
 
   window.deleteAdminRating = async function(id) {
-    if (!confirm('Deseja excluir esta avaliação?')) return;
+    if (!(await window.vptConfirm('Deseja excluir esta avaliação?', 'Excluir avaliação', 'danger'))) return;
     try {
       const token = state.token || localStorage.getItem('vpt_admin_token') || sessionStorage.getItem('vpt_admin_token');
       const res = await fetch(`${API_BASE}/ratings.php?action=delete`, {
@@ -708,7 +710,7 @@ document.addEventListener("DOMContentLoaded", () => { setupNewsletterBroadcastFe
   };
 
   window.deleteAdminBanner = async function(id) {
-    if (!confirm('Deseja excluir este banner permanentemente?')) return;
+    if (!(await window.vptConfirm('Deseja excluir este banner permanentemente?', 'Excluir banner', 'danger'))) return;
     try {
       const token = state.token || localStorage.getItem('vpt_admin_token') || sessionStorage.getItem('vpt_admin_token');
       const res = await fetch(`${API_BASE}/banners.php?action=delete`, {
@@ -907,7 +909,7 @@ document.addEventListener("DOMContentLoaded", () => { setupNewsletterBroadcastFe
 
     // Limpar e Recarregar Caches
     document.getElementById('btn-clear-system-cache')?.addEventListener('click', async () => {
-      if (!confirm('Deseja purgar e regenerar todos os arquivos de cache do sistema?')) return;
+      if (!(await window.vptConfirm('Deseja purgar e regenerar todos os arquivos de cache do sistema?', 'Purgar caches', 'danger'))) return;
       try {
         const token = state.token || localStorage.getItem('vpt_admin_token') || sessionStorage.getItem('vpt_admin_token');
         const res = await fetch(`${API_BASE}/backup.php?action=clear_cache`, {
@@ -940,13 +942,12 @@ document.addEventListener("DOMContentLoaded", () => { setupNewsletterBroadcastFe
 
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(pitch).then(() => {
-        if (typeof showToast === 'function') showToast('Apresentação rápida (pitch) copiada para a área de transferência!', 'success');
-        else alert('Apresentação rápida copiada!');
+        showToast('Apresentação rápida (pitch) copiada para a área de transferência!', 'success');
       }).catch(() => {
-        alert('Apresentação copiada com sucesso!');
+        copyTextToClipboard(pitch);
       });
     } else {
-      alert('Apresentação copiada com sucesso!');
+      copyTextToClipboard(pitch);
     }
   };
 
@@ -1070,13 +1071,12 @@ document.addEventListener("DOMContentLoaded", () => { setupNewsletterBroadcastFe
     const val = previewArea ? previewArea.value : '';
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(val).then(() => {
-        if (typeof showToast === 'function') showToast('Proposta comercial copiada com sucesso! Pronto para colar no WhatsApp ou E-mail.', 'success');
-        else alert('Proposta copiada com sucesso!');
+        showToast('Proposta comercial copiada com sucesso! Pronto para colar no WhatsApp ou E-mail.', 'success');
       }).catch(() => {
-        alert('Proposta copiada com sucesso!');
+        copyTextToClipboard(val);
       });
     } else {
-      alert('Proposta copiada com sucesso!');
+      copyTextToClipboard(val);
     }
   };
 

@@ -1,9 +1,9 @@
 /**
- * Service Worker - Você Pode Tudo PWA (v5.40.4)
+ * Service Worker - Você Pode Tudo PWA (v5.41.0)
  * Resiliente, seguro e com expurgo ativo de cache.
  */
 
-const CACHE_NAME = 'vocepodetudo-pwa-v5.40.4';
+const CACHE_NAME = 'vocepodetudo-pwa-v5.41.0';
 
 const PRECACHE_ASSETS = [
   '/',
@@ -18,6 +18,7 @@ const PRECACHE_ASSETS = [
   '/ja-te-contaram-pcd-empresas',
   '/midia-kit',
   '/404.html',
+  '/offline.html',
   '/sobre',
   '/contato',
   '/src/cookie-banner.js',
@@ -101,10 +102,12 @@ self.addEventListener('fetch', (event) => {
           return res;
         })
         .catch(() => {
-          return caches.match(request).then((cached) => {
+          return caches.match(request, { ignoreSearch: true }).then((cached) => {
             if (cached) return cached;
-            if (url.pathname.includes('curriculo')) return caches.match('/curriculo.html');
-            return caches.match('/index.html');
+            if (url.pathname.includes('curriculo')) {
+              return caches.match('/curriculo').then((cv) => cv || caches.match('/offline.html'));
+            }
+            return caches.match('/offline.html');
           });
         })
     );

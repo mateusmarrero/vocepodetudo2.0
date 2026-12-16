@@ -146,8 +146,162 @@
     }, 3800);
   }
 
+  function openAccessibleDialog(options = {}) {
+    const {
+      mode = 'alert',
+      title = mode === 'confirm' ? 'Confirmar ação' : (mode === 'prompt' ? 'Informar dados' : 'Aviso'),
+      message = '',
+      defaultValue = '',
+      placeholder = '',
+      confirmText = mode === 'confirm' ? 'Confirmar' : 'OK',
+      cancelText = 'Cancelar',
+      tone = 'primary'
+    } = options;
+
+    return new Promise((resolve) => {
+      const previousActive = document.activeElement;
+      const existing = document.getElementById('vpt-accessible-dialog-overlay');
+      if (existing) existing.remove();
+
+      const overlay = document.createElement('div');
+      overlay.id = 'vpt-accessible-dialog-overlay';
+      overlay.className = 'fixed inset-0 z-[100] bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4';
+
+      const dialog = document.createElement('div');
+      dialog.setAttribute('role', 'dialog');
+      dialog.setAttribute('aria-modal', 'true');
+      dialog.setAttribute('aria-labelledby', 'vpt-dialog-title');
+      dialog.setAttribute('aria-describedby', 'vpt-dialog-message');
+      dialog.className = 'bg-white rounded-3xl shadow-2xl border border-slate-200 max-w-md w-full p-6 space-y-4 animate-fade-in';
+
+      const titleEl = document.createElement('h3');
+      titleEl.id = 'vpt-dialog-title';
+      titleEl.className = 'text-base font-black text-slate-900';
+      titleEl.textContent = title;
+
+      const msgEl = document.createElement('p');
+      msgEl.id = 'vpt-dialog-message';
+      msgEl.className = 'text-xs font-medium text-slate-600 whitespace-pre-line leading-relaxed';
+      msgEl.textContent = message;
+
+      dialog.appendChild(titleEl);
+      dialog.appendChild(msgEl);
+
+      let inputEl = null;
+      if (mode === 'prompt') {
+        inputEl = document.createElement('input');
+        inputEl.type = 'text';
+        inputEl.value = defaultValue || '';
+        inputEl.placeholder = placeholder || '';
+        inputEl.setAttribute('aria-label', title);
+        inputEl.className = 'w-full px-3.5 py-2.5 rounded-xl text-xs bg-slate-50 border-2 border-slate-200 focus:outline-none focus:border-[#002776] focus:bg-white text-slate-900 font-bold';
+        dialog.appendChild(inputEl);
+      }
+
+      const actions = document.createElement('div');
+      actions.className = 'flex items-center justify-end gap-2 pt-2';
+
+      let cancelBtn = null;
+      if (mode !== 'alert') {
+        cancelBtn = document.createElement('button');
+        cancelBtn.type = 'button';
+        cancelBtn.className = 'px-4 py-2 rounded-xl text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors cursor-pointer';
+        cancelBtn.textContent = cancelText;
+        actions.appendChild(cancelBtn);
+      }
+
+      const confirmBtn = document.createElement('button');
+      confirmBtn.type = 'button';
+      const btnTone = tone === 'danger'
+        ? 'bg-rose-600 hover:bg-rose-700 text-white'
+        : 'bg-[#002776] hover:bg-blue-900 text-white';
+      confirmBtn.className = `px-4 py-2 rounded-xl text-xs font-black ${btnTone} transition-colors cursor-pointer`;
+      confirmBtn.textContent = confirmText;
+      actions.appendChild(confirmBtn);
+
+      dialog.appendChild(actions);
+      overlay.appendChild(dialog);
+      document.body.appendChild(overlay);
+
+      const cleanup = (result) => {
+        document.removeEventListener('keydown', onKeyDown, true);
+        overlay.remove();
+        if (previousActive && typeof previousActive.focus === 'function') {
+          try { previousActive.focus(); } catch (_) {}
+        }
+        resolve(result);
+      };
+
+      const onConfirm = () => {
+        if (mode === 'prompt') cleanup(inputEl ? inputEl.value : '');
+        else if (mode === 'confirm') cleanup(true);
+        else cleanup();
+      };
+
+      const onCancel = () => {
+        if (mode === 'prompt') cleanup(null);
+        else if (mode === 'confirm') cleanup(false);
+        else cleanup();
+      };
+
+      const onKeyDown = (e) => {
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          e.stopPropagation();
+          onCancel();
+          return;
+        }
+        if (e.key === 'Tab') {
+          const focusables = [inputEl, cancelBtn, confirmBtn].filter(Boolean);
+          if (focusables.length === 0) return;
+          const idx = focusables.indexOf(document.activeElement);
+          if (e.shiftKey) {
+            if (idx <= 0) {
+              e.preventDefault();
+              focusables[focusables.length - 1].focus();
+            }
+          } else if (idx === -1 || idx >= focusables.length - 1) {
+            e.preventDefault();
+            focusables[0].focus();
+          }
+        }
+      };
+
+      document.addEventListener('keydown', onKeyDown, true);
+      overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) onCancel();
+      });
+      if (cancelBtn) cancelBtn.addEventListener('click', onCancel);
+      confirmBtn.addEventListener('click', onConfirm);
+      if (inputEl) {
+        inputEl.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            onConfirm();
+          }
+        });
+      }
+
+      setTimeout(() => {
+        if (inputEl) {
+          inputEl.focus();
+          inputEl.select();
+        } else {
+          confirmBtn.focus();
+        }
+      }, 10);
+    });
+  }
+
+  const vptAlert = (message, title = 'Aviso') => openAccessibleDialog({ mode: 'alert', title, message });
+  const vptConfirm = (message, title = 'Confirmar ação', tone = 'primary') => openAccessibleDialog({ mode: 'confirm', title, message, tone });
+  const vptPrompt = (message, defaultValue = '', title = 'Informar dados') => openAccessibleDialog({ mode: 'prompt', title, message, defaultValue });
+
   // Namespace compartilhado para os módulos em src/admin/
   window.showToast = showToast;
+  window.vptAlert = vptAlert;
+  window.vptConfirm = vptConfirm;
+  window.vptPrompt = vptPrompt;
   window.VPTAdmin = {
     API_BASE,
     SECURITY,
@@ -155,6 +309,10 @@
     escapeHTML,
     escapeHtml: escapeHTML,
     showToast,
+    openAccessibleDialog,
+    vptAlert,
+    vptConfirm,
+    vptPrompt,
     downloadWithAuth,
     sanitizeUrl,
     openBlogViewsModal,
@@ -835,42 +993,23 @@
       }
     } catch (err) {
       console.warn('Erro ao obter analytics:', err);
-      // Fallback gracioso com valores padrão
+      // Fallback honesto sem dados inventados
       renderAnalyticsUI({
         summary: {
-          home_views: 1250,
-          tracks_views: 480,
-          courses_clicked: 340,
-          career_tests_count: 215,
-          favorites_count: 85,
-          total_students: 42
+          home_views: 0,
+          tracks_views: 0,
+          course_clicks: 0,
+          career_tests_count: 0,
+          total_favorites: 0,
+          total_students: 0
         },
-        locations_brazil_states: [
-          { uf: 'SP', name: 'São Paulo', count: 480, percent: 38.4 },
-          { uf: 'RJ', name: 'Rio de Janeiro', count: 210, percent: 16.8 },
-          { uf: 'MG', name: 'Minas Gerais', count: 185, percent: 14.8 },
-          { uf: 'BA', name: 'Bahia', count: 95, percent: 7.6 },
-          { uf: 'RS', name: 'Rio Grande do Sul', count: 80, percent: 6.4 },
-          { uf: 'PR', name: 'Paraná', count: 70, percent: 5.6 }
-        ],
-        locations_brazil_cities: [
-          { city: 'São Paulo', count: 320 },
-          { city: 'Rio de Janeiro', count: 160 },
-          { city: 'Belo Horizonte', count: 110 },
-          { city: 'Salvador', count: 75 },
-          { city: 'Curitiba', count: 55 }
-        ],
-        locations_world: [
-          { country: 'Brasil', count: 1180, percent: 94.4 },
-          { country: 'Portugal', count: 45, percent: 3.6 },
-          { country: 'Estados Unidos', count: 25, percent: 2.0 }
-        ],
-        top_courses: [
-          { rank: 1, title: 'Python para Iniciantes', provider: 'Fundação Bradesco', category: 'Tecnologia', clicks: 88 },
-          { rank: 2, title: 'Assistente Administrativo', provider: 'Governo Federal', category: 'Administração', clicks: 76 },
-          { rank: 3, title: 'Fundamentos de Cibersegurança', provider: 'Hackers do Bem / Cisco', category: 'Tecnologia', clicks: 64 },
-          { rank: 4, title: 'Excel do Básico ao Avançado', provider: 'Fundação Bradesco', category: 'Administração', clicks: 58 }
-        ]
+        locations_brazil_states: [],
+        locations_brazil_cities: [],
+        locations_world: [],
+        top_courses: [],
+        device_summary: null,
+        peak_hours: null,
+        traffic_series: null
       });
     }
   }
@@ -886,11 +1025,14 @@
     const elFavs = document.getElementById('kpi-favorites-count');
     const elStudents = document.getElementById('kpi-students-count');
 
+    const courseClicks = Number(summary.course_clicks ?? summary.courses_clicked) || 0;
+    const totalFavorites = Number(summary.total_favorites ?? summary.favorites_count) || 0;
+
     if (elHome) elHome.textContent = (summary.home_views || 0).toLocaleString('pt-BR');
     if (elTracks) elTracks.textContent = (summary.tracks_views || 0).toLocaleString('pt-BR');
-    if (elClicks) elClicks.textContent = (summary.courses_clicked || 0).toLocaleString('pt-BR');
+    if (elClicks) elClicks.textContent = courseClicks.toLocaleString('pt-BR');
     if (elTests) elTests.textContent = (summary.career_tests_count || 0).toLocaleString('pt-BR');
-    if (elFavs) elFavs.textContent = (summary.favorites_count || 0).toLocaleString('pt-BR');
+    if (elFavs) elFavs.textContent = totalFavorites.toLocaleString('pt-BR');
     if (elStudents) elStudents.textContent = (summary.total_students || 0).toLocaleString('pt-BR');
 
     // Badges do Header
@@ -1064,7 +1206,7 @@
     renderTrafficRealtimeChart(data);
 
     // Atualizar Mídia Kit Visual
-    renderMediaKitUI(summary);
+    renderMediaKitUI(summary, data);
     renderQuizAnalyticsUI(data);
   }
 
@@ -1124,47 +1266,73 @@
     }
 
     const summary = data.summary || {};
-    const totalViews = Math.max(Number(summary.home_views) || 0, 150);
-    const totalClicks = Math.max(Number(summary.courses_clicked) || 0, 18);
-    const ctr = ((totalClicks / totalViews) * 100).toFixed(1);
+    const totalViews = Number(summary.home_views) || 0;
+    const totalClicks = Number(summary.course_clicks ?? summary.courses_clicked) || 0;
+    const ctr = totalViews > 0 ? ((totalClicks / totalViews) * 100).toFixed(1) : null;
 
     // Atualiza indicadores de apoio
     const ctrEl = document.getElementById('chart-stat-ctr');
-    if (ctrEl) ctrEl.textContent = ctr + '%';
+    if (ctrEl) ctrEl.textContent = ctr !== null ? (ctr.replace('.', ',') + '%') : 'Sem dados suficientes';
 
+    const peakHoursEl = document.getElementById('chart-stat-peak-hours');
+    const peakHoursSubEl = document.getElementById('chart-stat-peak-hours-sub');
+    if (peakHoursEl) {
+      if (data.peak_hours && data.peak_hours.label) {
+        peakHoursEl.textContent = data.peak_hours.label;
+        if (peakHoursSubEl) peakHoursSubEl.textContent = `${Number(data.peak_hours.views || 0).toLocaleString('pt-BR')} acessos na janela`;
+      } else {
+        peakHoursEl.textContent = 'Sem dados suficientes';
+        if (peakHoursSubEl) peakHoursSubEl.textContent = 'Aguardando eventos reais';
+      }
+    }
+
+    const devicesStatEl = document.getElementById('chart-stat-devices');
+    const devicesStatSubEl = document.getElementById('chart-stat-devices-sub');
+    if (devicesStatEl) {
+      if (data.device_summary && data.device_summary.total > 0) {
+        devicesStatEl.textContent = `${data.device_summary.smartphone_percent}% Smartphones`;
+        if (devicesStatSubEl) devicesStatSubEl.textContent = `${data.device_summary.desktop_percent}% Desktop / Notebooks`;
+      } else {
+        devicesStatEl.textContent = 'Sem dados suficientes';
+        if (devicesStatSubEl) devicesStatSubEl.textContent = 'Aguardando telemetria';
+      }
+    }
+
+    const seriesMap = data.traffic_series || {};
+    const activeSeries = seriesMap[currentTrafficPeriod];
     let labels = [];
     let viewsData = [];
     let clicksData = [];
-    let peakValue = 0;
 
-    if (currentTrafficPeriod === '24h') {
+    if (activeSeries && Array.isArray(activeSeries.labels)) {
+      labels = activeSeries.labels;
+      viewsData = (activeSeries.views || []).map(v => Number(v) || 0);
+      clicksData = (activeSeries.clicks || []).map(c => Number(c) || 0);
+    } else if (currentTrafficPeriod === '24h') {
       labels = ['00h', '02h', '04h', '06h', '08h', '10h', '12h', '14h', '16h', '18h', '20h', '22h'];
-      const hourWeights = [0.02, 0.01, 0.01, 0.03, 0.06, 0.09, 0.12, 0.11, 0.10, 0.15, 0.19, 0.11];
-      const factor = totalViews / 25;
-      viewsData = hourWeights.map(w => Math.max(1, Math.round(w * factor * 1.6 + 2)));
-      const clickFactor = totalClicks / 25;
-      clicksData = hourWeights.map(w => Math.max(0, Math.round(w * clickFactor * 1.6)));
-      peakValue = Math.max(...viewsData);
+      viewsData = labels.map(() => 0);
+      clicksData = labels.map(() => 0);
     } else if (currentTrafficPeriod === '7d') {
       labels = ['Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado', 'Domingo'];
-      const dayWeights = [0.16, 0.18, 0.17, 0.16, 0.13, 0.10, 0.10];
-      const factor = totalViews / 4;
-      viewsData = dayWeights.map(w => Math.round(w * factor));
-      const clickFactor = totalClicks / 4;
-      clicksData = dayWeights.map(w => Math.max(1, Math.round(w * clickFactor)));
-      peakValue = Math.max(...viewsData);
+      viewsData = labels.map(() => 0);
+      clicksData = labels.map(() => 0);
     } else {
       labels = ['Semana 1', 'Semana 2', 'Semana 3', 'Semana 4 (Atual)'];
-      const weekWeights = [0.22, 0.24, 0.26, 0.28];
-      viewsData = weekWeights.map(w => Math.round(w * totalViews));
-      clicksData = weekWeights.map(w => Math.max(2, Math.round(w * totalClicks)));
-      peakValue = Math.max(...viewsData);
+      viewsData = labels.map(() => 0);
+      clicksData = labels.map(() => 0);
     }
+
+    const hasSeriesData = viewsData.some(v => v > 0) || clicksData.some(c => c > 0);
+    const peakValue = viewsData.length ? Math.max(...viewsData) : 0;
 
     const peakEl = document.getElementById('chart-stat-peak');
     if (peakEl) {
-      const suffix = currentTrafficPeriod === '24h' ? 'acessos/h' : (currentTrafficPeriod === '7d' ? 'acessos/dia' : 'acessos/sem');
-      peakEl.textContent = peakValue.toLocaleString('pt-BR') + ' ' + suffix;
+      if (!hasSeriesData) {
+        peakEl.textContent = 'Sem dados suficientes';
+      } else {
+        const suffix = currentTrafficPeriod === '24h' ? 'acessos/2h' : (currentTrafficPeriod === '7d' ? 'acessos/dia' : 'acessos/sem');
+        peakEl.textContent = peakValue.toLocaleString('pt-BR') + ' ' + suffix;
+      }
     }
 
     const ctx = canvas.getContext('2d');
@@ -1294,7 +1462,7 @@
   }
 
   // 5.2 Mídia Kit para Anunciantes
-  function renderMediaKitUI(summary) {
+  function renderMediaKitUI(summary, data) {
     const elAuditDate = document.getElementById('mediakit-audit-date');
     if (elAuditDate) {
       const now = new Date();
@@ -1307,9 +1475,22 @@
     const mkStudents = document.getElementById('mk-students-total');
 
     if (mkViews) mkViews.textContent = (summary.home_views || 0).toLocaleString('pt-BR');
-    if (mkClicks) mkClicks.textContent = (summary.courses_clicked || 0).toLocaleString('pt-BR');
+    if (mkClicks) mkClicks.textContent = (Number(summary.course_clicks ?? summary.courses_clicked) || 0).toLocaleString('pt-BR');
     if (mkTests) mkTests.textContent = (summary.career_tests_count || 0).toLocaleString('pt-BR');
     if (mkStudents) mkStudents.textContent = (summary.total_students || 0).toLocaleString('pt-BR');
+
+    const mkMobile = document.getElementById('mediakit-device-mobile');
+    const mkDesktop = document.getElementById('mediakit-device-desktop');
+    const devSummary = data?.device_summary;
+    if (mkMobile) {
+      if (devSummary && devSummary.total > 0) {
+        mkMobile.textContent = `${devSummary.mobile_percent}% Mobile`;
+        if (mkDesktop) mkDesktop.textContent = `${devSummary.desktop_percent}% Desktop`;
+      } else {
+        mkMobile.textContent = 'Sem dados suficientes';
+        if (mkDesktop) mkDesktop.textContent = 'Aguardando telemetria';
+      }
+    }
   }
 
   // 5.3 Testes Vocacionais com Ranking em Ordem Ascendente
@@ -1331,18 +1512,10 @@
 
     let areasList = data.career_test_areas_ascending;
 
-    // Fallback caso ainda não haja dados no banco
+    // Fallback honesto caso ainda não haja dados no banco
     if (!areasList || areasList.length === 0) {
-      areasList = [
-        { order: 1, key: 'educacao', title: 'Educação e Desenvolvimento Humano', count: 12, percent: 5.6 },
-        { order: 2, key: 'tecnicos', title: 'Atividades Técnicas e Práticas', count: 18, percent: 8.4 },
-        { order: 3, key: 'gestao', title: 'Gestão e Organização', count: 22, percent: 10.2 },
-        { order: 4, key: 'atendimento', title: 'Atendimento ao Cliente e Comunicação', count: 25, percent: 11.6 },
-        { order: 5, key: 'empreendedorismo', title: 'Empreendedorismo e Vendas', count: 30, percent: 14.0 },
-        { order: 6, key: 'design', title: 'Design, Criatividade e Produção', count: 32, percent: 14.9 },
-        { order: 7, key: 'administracao', title: 'Administração e Rotinas de Escritório', count: 36, percent: 16.7 },
-        { order: 8, key: 'tecnologia', title: 'Tecnologia e Informática', count: 40, percent: 18.6 }
-      ];
+      container.innerHTML = '<div class="text-xs text-slate-400 py-6 text-center">Sem dados suficientes — nenhum teste vocacional concluído registrado ainda.</div>';
+      return;
     }
 
     container.innerHTML = areasList.map(a => {
@@ -1569,7 +1742,7 @@
       btn.addEventListener('click', async () => {
         const id = btn.getAttribute('data-id');
         const course = state.courses.find(c => c.id === id);
-        if (!confirm(`Tem certeza de que deseja desativar o curso "${course?.title || id}" do catálogo?`)) {
+        if (!(await vptConfirm(`Tem certeza de que deseja desativar o curso "${course?.title || id}" do catálogo?`, 'Desativar curso', 'danger'))) {
           return;
         }
 
@@ -1757,7 +1930,7 @@
           return;
         }
 
-        if (!confirm(`Deseja testar a conectividade dos links dos ${courses.length} cursos exibidos? O teste será feito em segundo plano.`)) {
+        if (!(await vptConfirm(`Deseja testar a conectividade dos links dos ${courses.length} cursos exibidos? O teste será feito em segundo plano.`, 'Testar conectividade'))) {
           return;
         }
 
@@ -2090,7 +2263,7 @@
     tbody.querySelectorAll('.toggle-admin-job-btn').forEach(btn => {
       btn.addEventListener('click', async (e) => {
         if (state.userRole === 'viewer') {
-          alert('Visualizadores não possuem permissão para alterar o status de vagas.');
+          showToast('Visualizadores não possuem permissão para alterar o status de vagas.', 'error');
           return;
         }
         const id = Number(e.currentTarget.dataset.id);
@@ -2122,12 +2295,12 @@
     tbody.querySelectorAll('.delete-admin-job-btn').forEach(btn => {
       btn.addEventListener('click', async (e) => {
         if (state.userRole === 'viewer') {
-          alert('Visualizadores não possuem permissão para excluir vagas.');
+          showToast('Visualizadores não possuem permissão para excluir vagas.', 'error');
           return;
         }
         const id = Number(e.currentTarget.dataset.id);
         const title = e.currentTarget.dataset.title || 'esta vaga';
-        if (!confirm(`Tem certeza de que deseja excluir a oportunidade "${title}"?`)) return;
+        if (!(await vptConfirm(`Tem certeza de que deseja excluir a oportunidade "${title}"?`, 'Excluir vaga', 'danger'))) return;
 
         try {
           const res = await fetch(`${API_BASE}/jobs.php?action=delete`, {
@@ -2224,7 +2397,7 @@
     if (btnSync) {
       btnSync.addEventListener('click', async () => {
         if (state.userRole === 'viewer') {
-          alert('Visualizadores possuem apenas permissão de leitura.');
+          showToast('Visualizadores possuem apenas permissão de leitura.', 'error');
           return;
         }
 
@@ -2292,7 +2465,7 @@
         e.preventDefault();
 
         if (state.userRole === 'viewer') {
-          alert('Visualizadores possuem apenas permissão de leitura.');
+          showToast('Visualizadores possuem apenas permissão de leitura.', 'error');
           return;
         }
 
@@ -2527,7 +2700,7 @@
           navigator.clipboard.writeText(secret).then(() => {
             showToast('Chave secreta copiada com sucesso!', 'success');
           }).catch(() => {
-            alert('Chave: ' + secret);
+            vptAlert('Chave: ' + secret, 'Chave Secreta 2FA');
           });
         }
       });
@@ -2897,7 +3070,7 @@
     // Função de envio / salvamento
     async function saveAnnouncementSettings(customActive = null) {
       if (state.userRole === 'viewer') {
-        alert('Seu perfil de Visualizador possui permissão apenas de leitura. A edição de avisos é exclusiva de Administradores.');
+        showToast('Seu perfil de Visualizador possui permissão apenas de leitura. A edição de avisos é exclusiva de Administradores.', 'error');
         return false;
       }
 
@@ -2979,7 +3152,7 @@
     // Botão rápido de desativação na aba de Aviso
     if (quickDisableBtn) {
       quickDisableBtn.addEventListener('click', async () => {
-        if (confirm('Deseja realmente desativar e ocultar o aviso do topo no portal?')) {
+        if (await vptConfirm('Deseja realmente desativar e ocultar o aviso do topo no portal?', 'Desativar aviso', 'danger')) {
           if (toggle) toggle.checked = false;
           await saveAnnouncementSettings(false);
         }
@@ -2993,7 +3166,7 @@
         const actionMsg = nextState 
           ? 'Deseja ativar o aviso no topo do portal com a mensagem atual?' 
           : 'Deseja desativar o aviso do topo agora?';
-        if (confirm(actionMsg)) {
+        if (await vptConfirm(actionMsg, 'Alterar aviso do topo')) {
           if (toggle) toggle.checked = nextState;
           await saveAnnouncementSettings(nextState);
         }
@@ -3177,7 +3350,7 @@
         if (approveBtn) {
           const id = approveBtn.getAttribute('data-id');
           if (!id) return;
-          if (confirm('Deseja realmente aprovar e publicar este curso no catálogo oficial?')) {
+          if (await vptConfirm('Deseja realmente aprovar e publicar este curso no catálogo oficial?', 'Aprovar curso')) {
             await handleApproveCuration(id);
           }
         } else if (editBtn) {
@@ -3895,7 +4068,7 @@
         renderResumeModal(data.resume);
       }
     } catch (err) {
-      alert(err.message || 'Erro ao abrir visualização.');
+      showToast(err.message || 'Erro ao abrir visualização.', 'error');
     }
   }
 
@@ -4067,10 +4240,10 @@
   async function deleteResumePrompt(id, name) {
     if (!state.token) return;
     if (state.userRole === 'viewer') {
-      alert('Seu perfil de Visualizador possui permissão apenas de leitura. Operações de exclusão não são permitidas.');
+      showToast('Seu perfil de Visualizador possui permissão apenas de leitura. Operações de exclusão não são permitidas.', 'error');
       return;
     }
-    if (!confirm(`Tem certeza de que deseja excluir o currículo de "${name}"? Esta ação removerá o registro permanentemente.`)) {
+    if (!(await vptConfirm(`Tem certeza de que deseja excluir o currículo de "${name}"? Esta ação removerá o registro permanentemente.`, 'Excluir currículo', 'danger'))) {
       return;
     }
 
@@ -4082,7 +4255,7 @@
       if (!res.ok) throw new Error('Falha ao excluir o currículo.');
       const data = await res.json();
       if (data && data.success) {
-        alert('Currículo excluído com sucesso.');
+        showToast('Currículo excluído com sucesso.', 'success');
         const modal = document.getElementById('admin-resume-modal');
         if (modal && !modal.classList.contains('hidden')) {
           modal.classList.add('hidden');
@@ -4090,7 +4263,7 @@
         fetchResumesData(state.resumesPage);
       }
     } catch (err) {
-      alert(err.message || 'Erro ao excluir currículo.');
+      showToast(err.message || 'Erro ao excluir currículo.', 'error');
     }
   }
 

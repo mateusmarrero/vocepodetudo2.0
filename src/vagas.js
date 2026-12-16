@@ -113,35 +113,6 @@
     }
   }
 
-  
-  function createJobInFeedAdHtml(index) {
-    return `
-      <div class="col-span-1 md:col-span-2 lg:col-span-1 bg-gradient-to-br from-slate-50 to-blue-50/40 dark:from-slate-800 dark:to-slate-800/90 rounded-2xl p-6 border border-dashed border-blue-200 dark:border-slate-700 shadow-sm flex flex-col justify-between items-center text-center relative overflow-hidden min-h-[300px]">
-        <div class="w-full flex items-center justify-between text-[11px] text-slate-400 uppercase tracking-widest font-black mb-2">
-          <span>Oportunidade Patrocinada</span>
-          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-500"></i>
-        </div>
-        <div class="w-full flex-1 flex flex-col items-center justify-center py-2">
-          <ins class="adsbygoogle"
-               style="display:block; text-align:center; min-width:250px; min-height:280px;"
-               data-ad-layout="in-article"
-               data-ad-format="fluid"
-               data-ad-client="ca-pub-9421145457118515"
-               data-ad-slot="1234567890"></ins>
-          <div class="ad-fallback text-xs text-slate-500 dark:text-slate-400 font-semibold mt-2 max-w-xs">
-            Prepare seu currículo com cursos gratuitos certificados pelo MEC no Você Pode Tudo!
-          </div>
-        </div>
-        <div class="w-full pt-3 border-t border-slate-200/60 dark:border-slate-700/60 flex items-center justify-center gap-2">
-          <a href="curriculo" class="inline-flex items-center gap-1.5 text-xs font-black text-[#002776] dark:text-blue-400 hover:underline">
-            <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
-            <span>Criar Currículo Grátis</span>
-          </a>
-        </div>
-      </div>
-    `;
-  }
-
   // ============================================================================
   // GOOGLE FOR JOBS (SCHEMA.ORG / JOBPOSTING) - ESTRUTURAÇÃO OFICIAL DE DADOS
   // ============================================================================

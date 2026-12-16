@@ -121,14 +121,14 @@
   <!-- Favicon & PWA -->
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-icon.png">
   <link rel="manifest" href="./manifest.json">
-  <meta name="theme-color" content="#005e24">
+  <meta name="theme-color" content="#009639">
 
   <!-- Tailwind CSS Pré-compilado (Performance Máxima) -->
-  <link rel="stylesheet" href="/src/tailwind.css?v=5.40.0">
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.41.0">
 
   <!-- Lucide Icons -->
   <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <link rel="stylesheet" href="/src/style.css?v=5.40.0">
+  <link rel="stylesheet" href="/src/style.css?v=5.41.0">
 
   <!-- Google AdSense Oficial -->
     <script>
@@ -174,105 +174,237 @@
   </aside>
 
   <!-- Header -->
-  <header class="bg-white/95 dark:bg-slate-900/95 backdrop-blur-md sticky top-0 z-40 border-b border-slate-200 dark:border-slate-800 transition-colors">
-    <div class="max-w-7xl mx-auto px-4 py-3.5 flex items-center justify-between">
-      <a href="/" class="flex items-center gap-3 group">
-        <img 
-          src="/assets/logo-icon.png" 
-          alt="Logo Oficial Você Pode Tudo" 
-          width="36" 
-          height="36" 
-          decoding="async" 
+    <!-- Cabeçalho Principal Padronizado -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 shadow-2xs w-full max-w-full">
+    <div class="max-w-7xl mx-auto px-3 sm:px-5 h-16 flex items-center justify-between gap-3 w-full min-w-0">
+
+      <!-- Lado Esquerdo: Marca / Logo -->
+      <a href="/" class="flex items-center gap-2 group flex-shrink-0" aria-label="Você Pode Tudo — Página Inicial">
+        <img
+          src="/assets/logo-icon.png"
+          alt="Logo Você Pode Tudo"
+          width="36"
+          height="36"
+          fetchpriority="high"
+          decoding="async"
           class="h-8 sm:h-9 w-auto object-contain drop-shadow-xs group-hover:scale-105 transition-transform flex-shrink-0"
         >
         <div>
-          <span class="text-lg font-black tracking-tight text-slate-900 dark:text-white">Você<span class="text-[#009639]">Pode</span><span class="text-[#d97706]">Tudo</span></span>
-          <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Recursos & Downloads</span>
+          <span class="text-base sm:text-lg font-bold tracking-tight text-[#002776] dark:text-white flex items-center gap-1 leading-tight">
+            Você<span class="text-[#008031] dark:text-emerald-400">Pode</span><span class="text-[#b45309] dark:text-amber-400">Tudo</span>
+          </span>
+          <span class="hidden sm:block text-xs text-slate-500 dark:text-slate-400 font-medium leading-tight">
+            Downloads Gratuitos
+          </span>
         </div>
       </a>
 
-      <nav class="hidden md:flex items-center gap-3.5 text-xs font-bold text-slate-600 dark:text-slate-300">
-        <a href="/" class="hover:text-emerald-600 transition-colors">Cursos</a>
-        <a href="vagas" class="hover:text-emerald-600 transition-colors">Vagas</a>
-        <a href="downloads" class="hover:text-blue-600 transition-colors text-blue-600 dark:text-blue-400 font-black flex items-center gap-1">
-          <i data-lucide="download" class="w-3.5 h-3.5"></i>
-          <span>Downloads</span>
-        </a>
-        <a href="calculadora-trabalhista" class="hover:text-emerald-600 transition-colors">Calculadoras</a>
-        <a href="sobre" class="hover:text-emerald-600 transition-colors font-bold text-slate-800 dark:text-slate-200">Quem Somos</a>
-        <a href="contato" class="hover:text-emerald-600 transition-colors font-bold text-slate-800 dark:text-slate-200">Contato</a>
-        <a href="blog" class="hover:text-emerald-600 transition-colors">Blog</a>
-        <a href="curriculo" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs transition-colors shadow-xs">Criar Currículo</a>
-      </nav>
-      <button 
-        type="button" 
-        id="btn-mobile-nav-toggle"
-        class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer"
-        aria-label="Abrir Menu de Navegação"
-      >
-        <i data-lucide="menu" class="w-5 h-5"></i>
-      </button>
-    </div>
-  </header>
+      <!-- Navegação Principal Enxuta -->
+      <nav class="hidden lg:flex items-center gap-1 flex-shrink-0" aria-label="Navegação Principal">
+        <a href="/" class="inline-flex items-center px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 dark:text-slate-200 hover:text-[#009639] hover:bg-slate-100 dark:hover:bg-slate-800 transition-all whitespace-nowrap"><span>Cursos</span></a>
+        <a href="/blog" class="inline-flex items-center px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 dark:text-slate-200 hover:text-[#009639] hover:bg-slate-100 dark:hover:bg-slate-800 transition-all whitespace-nowrap"><span>Blog</span></a>
+        <a href="/curriculo" class="inline-flex items-center px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 dark:text-slate-200 hover:text-[#009639] hover:bg-slate-100 dark:hover:bg-slate-800 transition-all whitespace-nowrap"><span>Currículo</span></a>
+        <a href="/vagas" class="inline-flex items-center px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 dark:text-slate-200 hover:text-[#009639] hover:bg-slate-100 dark:hover:bg-slate-800 transition-all whitespace-nowrap"><span>Vagas</span></a>
 
-  <!-- Gaveta Mobile (Drawer) -->
-  <aside id="mobile-nav-drawer" class="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs hidden transition-opacity">
-    <div class="fixed top-0 right-0 h-full w-4/5 max-w-xs bg-white dark:bg-slate-900 shadow-2xl p-5 flex flex-col justify-between overflow-y-auto">
-      <div>
-        <div class="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800">
-          <div class="flex items-center gap-2">
-            <img src="/assets/logo-icon.png" alt="Logo Você Pode Tudo" class="h-7 w-auto">
-            <span class="text-sm font-black text-slate-900 dark:text-white">Você Pode Tudo</span>
-          </div>
-          <button type="button" id="btn-close-mobile-drawer" class="p-1 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white cursor-pointer" aria-label="Fechar menu">
-            <i data-lucide="x" class="w-5 h-5"></i>
+        <!-- Menu Secundário Recolhido -->
+        <div class="nav-cascata">
+          <button
+            type="button"
+            id="nav-dropdown-cursos-btn"
+            class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-[#002776] dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer whitespace-nowrap"
+            aria-expanded="false"
+            aria-haspopup="true"
+          >
+            <span>Mais</span>
+            <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 nav-cascata-arrow transition-transform"></i>
           </button>
+          <div class="nav-cascata-menu w-64">
+            <div class="bg-white dark:bg-slate-900 rounded-xl shadow-xl border border-slate-200 dark:border-slate-700 p-1.5 space-y-0.5 text-xs">
+              <a href="/teste-vocacional" class="w-full text-left px-3 py-2 rounded-lg font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-[#002776] flex items-center gap-2">
+                <i data-lucide="target" class="w-3.5 h-3.5 text-[#009639]"></i>
+                <span>Teste Vocacional</span>
+              </a>
+              <a href="/simulador-entrevista" class="w-full text-left px-3 py-2 rounded-lg font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-[#002776] flex items-center gap-2">
+                <i data-lucide="mic" class="w-3.5 h-3.5 text-blue-600"></i>
+                <span>Simulador de Entrevista</span>
+              </a>
+              <a href="/calculadora-trabalhista" class="w-full text-left px-3 py-2 rounded-lg font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-[#002776] flex items-center gap-2">
+                <i data-lucide="calculator" class="w-3.5 h-3.5 text-slate-600 dark:text-slate-300"></i>
+                <span>Calculadoras Trabalhistas</span>
+              </a>
+              <a href="/central-academica" class="w-full text-left px-3 py-2 rounded-lg font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-[#002776] flex items-center gap-2">
+                <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-[#002776] dark:text-blue-400"></i>
+                <span>Central Acadêmica (ABNT &amp; Lattes)</span>
+              </a>
+              <a href="/downloads" class="w-full text-left px-3 py-2 rounded-lg font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-[#002776] flex items-center gap-2">
+                <i data-lucide="download" class="w-3.5 h-3.5 text-[#009639]"></i>
+                <span>Downloads Gratuitos</span>
+              </a>
+              <a href="/ja-te-contaram-pcd" class="w-full text-left px-3 py-2 rounded-lg font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-sky-700 flex items-center gap-2">
+                <i data-lucide="handshake" class="w-3.5 h-3.5 text-sky-600"></i>
+                <span>Já Te Contaram PcD?</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Lado Direito Enxuto -->
+      <div class="flex items-center gap-1.5 flex-shrink-0">
+        <!-- Botão Modo Claro / Escuro -->
+        <button
+          type="button"
+          id="btn-dark-mode-toggle"
+          class="inline-flex items-center justify-center gap-1.5 px-2.5 h-9 rounded-lg text-xs font-bold text-slate-700 hover:text-amber-600 bg-slate-100 hover:bg-slate-200 border border-slate-200 dark:bg-slate-800 dark:text-amber-300 dark:border-slate-700 dark:hover:bg-slate-700 transition-all cursor-pointer shadow-2xs flex-shrink-0 whitespace-nowrap"
+          title="Alternar Modo Claro / Escuro"
+          aria-label="Alternar Modo Claro ou Escuro"
+        >
+          <i data-lucide="moon" id="dark-mode-icon" class="w-3.5 h-3.5 text-slate-700 dark:text-amber-300 flex-shrink-0"></i>
+          <span id="dark-mode-label" class="sr-only">Escuro</span>
+        </button>
+
+        <a
+          href="/"
+          class="hidden sm:inline-flex items-center gap-1.5 px-3 h-9 rounded-lg text-xs font-bold text-white bg-[#009639] hover:bg-[#007a2f] transition-all shadow-2xs whitespace-nowrap"
+        >
+          <span>Explorar Cursos</span>
+        </a>
+
+        <!-- Botão Menu Mobile (Hambúrguer Compacto) -->
+        <button
+          id="mobile-nav-toggle-btn"
+          type="button"
+          class="lg:hidden p-2 rounded-lg text-slate-700 dark:text-slate-200 hover:text-[#009639] hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer"
+          aria-label="Abrir Menu Principal"
+          aria-expanded="false"
+          aria-controls="mobile-nav-drawer"
+        >
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Menu Gaveta Mobile com Accordions Recolhíveis -->
+    <div id="mobile-nav-drawer" class="hidden lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md px-3 py-2.5 shadow-lg animate-fade-in">
+      <div class="space-y-1.5">
+
+        <a
+          href="/ja-te-contaram-pcd"
+          class="w-full flex items-center justify-between p-3 rounded-lg bg-[#002776] hover:bg-[#001a4e] text-white font-semibold text-xs transition-colors cursor-pointer mb-2"
+        >
+          <div class="flex items-center gap-2">
+            <i data-lucide="handshake" class="w-4 h-4 text-[#ffcc29]"></i>
+            <span>Já Te Contaram PcD?</span>
+          </div>
+          <span class="text-xs font-medium bg-white/15 text-white px-2 py-0.5 rounded-md">Parceiro</span>
+        </a>
+
+        <a
+          href="https://chat.whatsapp.com/FN9jb73jdKs1UYq0BbIC3j"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full flex items-center justify-between p-3 rounded-lg bg-[#008031] hover:bg-[#006827] text-white font-semibold text-xs transition-colors cursor-pointer mb-2"
+          title="Entrar no Grupo do WhatsApp"
+        >
+          <div class="flex items-center gap-2">
+            <svg class="w-4 h-4 fill-current text-white flex-shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+            <span>Grupo VIP WhatsApp</span>
+          </div>
+          <span class="text-xs font-medium bg-white/15 text-white px-2 py-0.5 rounded-md">Entrar</span>
+        </a>
+
+        <!-- Accordion Mobile 1: Cursos & Formação -->
+        <div class="nav-mobile-accordion is-expanded border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden">
+          <button type="button" class="nav-mobile-accordion-trigger w-full flex items-center justify-between p-2.5 bg-slate-50 dark:bg-slate-800 text-xs font-bold text-slate-800 dark:text-slate-100 cursor-pointer">
+            <div class="flex items-center gap-2">
+              <i data-lucide="book-open" class="w-4 h-4 text-[#009639]"></i>
+              <span>Cursos &amp; Formação</span>
+            </div>
+            <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 nav-mobile-accordion-arrow"></i>
+          </button>
+          <div class="nav-mobile-accordion-content p-2 bg-white dark:bg-slate-900 space-y-1">
+            <a href="/" class="w-full flex items-center justify-between p-2 rounded-lg text-xs font-bold text-left bg-emerald-50 dark:bg-emerald-950/40 text-[#009639] dark:text-emerald-300">
+              <span>Catálogo Geral de Cursos</span>
+              <span class="text-[9px] font-black bg-emerald-200 dark:bg-emerald-800 text-emerald-900 dark:text-emerald-100 px-1 py-0.5 rounded">538</span>
+            </a>
+            <a href="/teste-vocacional" class="w-full flex items-center justify-between p-2 rounded-lg text-xs font-bold text-left text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800">
+              <span>Teste Vocacional &amp; Perfil</span>
+              <span class="text-[9px] font-black bg-amber-100 text-amber-900 px-1 py-0.5 rounded">Grátis</span>
+            </a>
+          </div>
         </div>
 
-        <nav class="mt-4 space-y-1.5 text-xs font-bold text-slate-700 dark:text-slate-300">
-          <a href="/" class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">
-            <i data-lucide="graduation-cap" class="w-4 h-4 text-[#009639]"></i>
-            <span>Cursos Gratuitos</span>
-          </a>
-          <a href="vagas" class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">
-            <i data-lucide="briefcase" class="w-4 h-4 text-[#002776]"></i>
-            <span>Mural de Vagas</span>
-          </a>
-          <a href="downloads" class="flex items-center gap-2.5 p-2 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-blue-800 dark:text-blue-300">
-            <i data-lucide="download" class="w-4 h-4 text-blue-600"></i>
-            <span>Central de Downloads (Grátis)</span>
-          </a>
-          <a href="curriculo" class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">
-            <i data-lucide="file-check-2" class="w-4 h-4 text-[#009639]"></i>
-            <span>Criador de Currículos</span>
-          </a>
-          <a href="calculadora-trabalhista" class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">
-            <i data-lucide="calculator" class="w-4 h-4 text-emerald-600"></i>
-            <span>Calculadoras CLT</span>
-          </a>
-          <a href="blog" class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">
-            <i data-lucide="book-open" class="w-4 h-4 text-amber-600"></i>
-            <span>Blog & Dicas</span>
-          </a>
-          
-          <div class="border-t border-slate-200 dark:border-slate-800 pt-2 space-y-1">
-            <a href="sobre" class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-emerald-50 dark:hover:bg-emerald-950/40 text-[#00702a] dark:text-emerald-400 font-black">
-              <i data-lucide="users" class="w-4 h-4"></i>
-              <span>Quem Somos (Sobre Nós)</span>
+        <!-- Accordion Mobile 2: Carreira & Ferramentas -->
+        <div class="nav-mobile-accordion border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden">
+          <button type="button" class="nav-mobile-accordion-trigger w-full flex items-center justify-between p-2.5 bg-slate-50 dark:bg-slate-800 text-xs font-bold text-slate-800 dark:text-slate-100 cursor-pointer">
+            <div class="flex items-center gap-2">
+              <i data-lucide="briefcase" class="w-4 h-4 text-[#002776] dark:text-blue-400"></i>
+              <span>Carreira &amp; Ferramentas</span>
+            </div>
+            <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 nav-mobile-accordion-arrow"></i>
+          </button>
+          <div class="nav-mobile-accordion-content p-2 bg-white dark:bg-slate-900 space-y-1">
+            <a href="/curriculo" class="w-full flex items-center justify-between p-2 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 text-xs font-bold text-[#00702a] dark:text-emerald-300">
+              <span>Criador de Currículos em PDF</span>
+              <span class="text-[9px] font-black bg-[#ffdf00] text-slate-950 px-1 py-0.5 rounded">12 Modelos</span>
             </a>
-            <a href="contato" class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-blue-50 dark:hover:bg-blue-950/40 text-[#002776] dark:text-blue-400 font-black">
-              <i data-lucide="mail" class="w-4 h-4"></i>
-              <span>Fale Conosco & Ouvidoria</span>
+            <a href="/vagas" class="w-full flex items-center justify-between p-2 rounded-lg bg-blue-50 dark:bg-blue-950/40 text-xs font-bold text-[#002776] dark:text-blue-300">
+              <span>Mural de Vagas &amp; Estágios</span>
+            </a>
+            <a href="/blog" class="w-full flex items-center justify-between p-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200">
+              <span>Blog &amp; Dicas de Entrevista</span>
+            </a>
+            <a href="/simulador-entrevista" class="w-full flex items-center justify-between p-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200">
+              <span>Simulador de Entrevista STAR</span>
+            </a>
+            <a href="/calculadora-trabalhista" class="w-full flex items-center justify-between p-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200">
+              <span>Calculadora Trabalhista CLT</span>
+            </a>
+            <a href="/downloads" class="w-full flex items-center justify-between p-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200">
+              <span>Downloads Gratuitos</span>
             </a>
           </div>
-        </nav>
-      </div>
+        </div>
 
-      <div class="pt-4 border-t border-slate-200 dark:border-slate-800 text-[11px] text-slate-500 text-center">
-        <span>Você Pode Tudo © 2026</span>
+        <!-- Accordion Mobile 3: Central Acadêmica -->
+        <div class="nav-mobile-accordion border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden">
+          <button type="button" class="nav-mobile-accordion-trigger w-full flex items-center justify-between p-2.5 bg-slate-50 dark:bg-slate-800 text-xs font-bold text-slate-800 dark:text-slate-100 cursor-pointer">
+            <div class="flex items-center gap-2">
+              <i data-lucide="graduation-cap" class="w-4 h-4 text-[#002776] dark:text-blue-400"></i>
+              <span>Central Acadêmica</span>
+            </div>
+            <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 nav-mobile-accordion-arrow"></i>
+          </button>
+          <div class="nav-mobile-accordion-content p-2 bg-white dark:bg-slate-900 space-y-1">
+            <a href="/central-academica" class="w-full flex items-center justify-between p-2 rounded-lg bg-blue-50 dark:bg-blue-950/40 text-xs font-bold text-[#002776] dark:text-blue-300">
+              <span>Hub Central Acadêmica</span>
+            </a>
+            <a href="/gerador-referencias-abnt" class="w-full flex items-center justify-between p-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200">
+              <span>Gerador de Referências ABNT</span>
+            </a>
+            <a href="/assistente-curriculo-lattes" class="w-full flex items-center justify-between p-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200">
+              <span>Assistente Currículo Lattes</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Atalho Rápido Modo Claro / Escuro no Menu Mobile -->
+        <button
+          id="mobile-dark-mode-toggle"
+          type="button"
+          class="w-full flex items-center justify-between p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 cursor-pointer transition-colors"
+        >
+          <div class="flex items-center gap-2">
+            <span id="mobile-dark-mode-icon-wrap" class="inline-flex items-center justify-center"><i data-lucide="moon" id="mobile-dark-mode-icon" class="w-4 h-4 text-amber-500"></i></span>
+            <span id="mobile-dark-mode-text">Mudar para Modo Escuro</span>
+          </div>
+          <span class="text-xs font-medium px-2 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">Alternar</span>
+        </button>
+
       </div>
     </div>
-  </aside>
+  </header>
 
   <!-- Conteúdo Principal -->
   <main id="main-content" tabindex="-1" class="flex-1 max-w-7xl w-full mx-auto px-4 py-8 space-y-8">
@@ -1098,81 +1230,99 @@
   </main>
 
   <!-- Rodapé Institucional em 4 Colunas Modernas -->
-  <footer class="bg-slate-900 text-slate-300 border-t border-slate-800 pt-12 pb-8 mt-14 transition-colors">
+    <footer class="bg-white dark:bg-slate-900 border-t-2 border-slate-200 dark:border-slate-800 pt-12 pb-8 mt-12 transition-colors">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-slate-800">
-        
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 pb-10 border-b border-slate-200 dark:border-slate-800">
+
         <!-- Coluna 1: Sobre o Projeto -->
-        <div class="space-y-3">
-          <div class="flex items-center gap-2.5">
-            <img src="/assets/logo-icon.png" alt="Você Pode Tudo" width="36" height="36" loading="lazy" decoding="async" class="w-9 h-9 object-contain drop-shadow-sm">
+        <div class="lg:col-span-2 space-y-3">
+          <div class="flex items-center gap-3">
+            <img src="/assets/logo-icon.png" alt="Você Pode Tudo" width="40" height="40" loading="lazy" decoding="async" class="w-10 h-auto object-contain drop-shadow-sm">
             <div>
-              <span class="text-base font-black text-white leading-tight block">Você<span class="text-[#009639]">Pode</span><span class="text-[#ffcc29]">Tudo</span></span>
-              <span class="text-[9px] uppercase font-bold text-slate-400 tracking-wider">Downloads & Recursos</span>
+              <span class="text-lg font-black text-[#002776] dark:text-white leading-tight block">Você Pode Tudo</span>
+              <span class="text-[10px] uppercase font-bold text-slate-500 dark:text-slate-400 tracking-wider">Conhecimento ao seu alcance</span>
             </div>
           </div>
-          <p class="text-xs text-slate-400 leading-relaxed font-normal">
-            Modelos de currículo ATS, planilhas financeiras, checklists de entrevista e aplicativos 100% gratuitos para acelerar sua carreira.
+          <p class="text-xs text-slate-600 dark:text-slate-300 max-w-sm font-medium leading-relaxed">
+            Iniciativa aberta de utilidade pública que reúne <span data-stat="total-courses">538</span> cursos gratuitos (<span data-stat="free-certs">527</span> com certificado gratuito) de <span data-stat="total-institutions">55</span> instituições, além de mural de vagas e ferramentas de carreira.
           </p>
-          <div class="pt-1">
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[10px] font-bold bg-slate-800 text-emerald-400 border border-slate-700">
-              <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
-              <span>Conformidade com a LGPD</span>
-            </span>
+          <div class="flex items-center gap-2 pt-1 flex-wrap">
+            <a href="https://chat.whatsapp.com/FN9jb73jdKs1UYq0BbIC3j" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#15803d] hover:bg-[#166534] text-white font-black text-xs shadow-xs transition-all" title="Entrar no Grupo do WhatsApp">
+              <svg class="w-3.5 h-3.5 fill-current text-white flex-shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+              <span>Grupo VIP WhatsApp</span>
+            </a>
           </div>
         </div>
 
-        <!-- Coluna 2: Produto -->
-        <div class="space-y-3">
-          <h4 class="text-xs font-black uppercase tracking-wider text-[#ffcc29] flex items-center gap-1.5">
-            <i data-lucide="layers" class="w-3.5 h-3.5"></i>
-            <span>Produto</span>
-          </h4>
-          <ul class="space-y-2 text-xs font-medium">
-            <li><a href="funcionalidades" class="hover:text-white transition-colors">Funcionalidades</a></li>
-            <li><a href="como-funciona" class="hover:text-white transition-colors">Como Funciona</a></li>
-            <li><a href="parcerias" class="hover:text-white transition-colors">Parcerias</a></li>
-          </ul>
-        </div>
-
-        <!-- Coluna 3: Recursos -->
-        <div class="space-y-3">
-          <h4 class="text-xs font-black uppercase tracking-wider text-[#ffcc29] flex items-center gap-1.5">
-            <i data-lucide="folder" class="w-3.5 h-3.5"></i>
-            <span>Recursos</span>
-          </h4>
-          <ul class="space-y-2 text-xs font-medium">
-            <li><a href="recursos" class="hover:text-white transition-colors">Todos os recursos</a></li>
-            <li><a href="blog" class="hover:text-white transition-colors">Blog</a></li>
-            <li><a href="central-de-ajuda" class="hover:text-white transition-colors">Central de Ajuda</a></li>
-            <li><a href="downloads" class="text-emerald-400 font-bold hover:text-white transition-colors">Downloads Gratuitos</a></li>
-          </ul>
-        </div>
-
-        <!-- Coluna 4: Legal -->
-        <div class="space-y-3">
-          <h4 class="text-xs font-black uppercase tracking-wider text-[#ffcc29] flex items-center gap-1.5">
-            <i data-lucide="shield" class="w-3.5 h-3.5"></i>
-            <span>Legal</span>
-          </h4>
-          <ul class="space-y-2 text-xs font-medium">
-            <li><a href="termos-de-servico" class="hover:text-white transition-colors">Termos de Serviço</a></li>
-            <li><a href="politica-privacidade" class="hover:text-white transition-colors">Política de Privacidade</a></li>
-            <li><a href="politica-de-cookies" class="hover:text-white transition-colors">Política de Cookies</a></li>
-            <li><a href="lgpd" class="hover:text-white transition-colors">LGPD</a></li>
-          </ul>
-        </div>
-
-      </div>
-
-      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 text-center sm:text-left">
+        <!-- Coluna 2: Institucional & Produto -->
         <div>
-          <span>© 2026 Você Pode Tudo. Todos os direitos reservados.</span>
-          <span class="block text-[11px] text-slate-500 mt-0.5">Central independente de recursos e downloads gratuitos.</span>
+          <h3 class="text-xs font-black uppercase tracking-wider text-slate-900 dark:text-white mb-3.5">Institucional</h3>
+          <ul class="space-y-2.5 text-xs font-semibold text-slate-600 dark:text-slate-300">
+            <li><a href="/sobre" class="hover:text-[#002776] dark:hover:text-white transition-colors">Quem Somos</a></li>
+            <li><a href="/politica-editorial" class="hover:text-[#002776] dark:hover:text-white transition-colors">Política Editorial &amp; Equipe</a></li>
+            <li><a href="/contato" class="hover:text-[#002776] dark:hover:text-white transition-colors">Fale Conosco</a></li>
+            <li><a href="/parcerias" class="hover:text-[#002776] dark:hover:text-white transition-colors">Parcerias</a></li>
+            <li><a href="/midia-kit" class="hover:text-[#002776] dark:hover:text-white transition-colors">Mídia Kit</a></li>
+            <li><a href="/ja-te-contaram-pcd" class="hover:text-sky-700 font-bold text-sky-800 dark:text-sky-400 transition-colors flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-sky-500"></span>Já Te Contaram PcD?</a></li>
+          </ul>
         </div>
+
+        <!-- Coluna 3: Ferramentas & Conteúdo -->
+        <div>
+          <h3 class="text-xs font-black uppercase tracking-wider text-slate-900 dark:text-white mb-3.5">Ferramentas &amp; Conteúdo</h3>
+          <ul class="space-y-2.5 text-xs font-semibold text-slate-600 dark:text-slate-300">
+            <li><a href="/curriculo" class="hover:text-[#002776] dark:hover:text-white transition-colors">Criador de Currículo ATS</a></li>
+            <li><a href="/simulador-entrevista" class="hover:text-[#002776] dark:hover:text-white transition-colors">Simulador de Entrevista STAR</a></li>
+            <li><a href="/calculadora-trabalhista" class="hover:text-[#002776] dark:hover:text-white transition-colors">Calculadora Trabalhista CLT</a></li>
+            <li><a href="/central-academica" class="hover:text-[#002776] font-bold text-[#002776] dark:text-blue-400 transition-colors">Central Acadêmica (ABNT &amp; Lattes)</a></li>
+            <li><a href="/blog" class="hover:text-[#002776] dark:hover:text-white transition-colors">Blog de Carreira</a></li>
+            <li><a href="/downloads" class="hover:text-[#002776] dark:hover:text-white transition-colors">Downloads Gratuitos</a></li>
+          </ul>
+        </div>
+
+        <!-- Coluna 4: Legal & Privacidade -->
+        <div>
+          <h3 class="text-xs font-black uppercase tracking-wider text-slate-900 dark:text-white mb-3.5">Legal &amp; Privacidade</h3>
+          <ul class="space-y-2.5 text-xs font-semibold text-slate-600 dark:text-slate-300">
+            <li><a href="/politica-privacidade" class="hover:text-[#002776] dark:hover:text-white transition-colors">Política de Privacidade</a></li>
+            <li><a href="/politica-de-cookies" class="hover:text-[#002776] dark:hover:text-white transition-colors">Política de Cookies</a></li>
+            <li><a href="/termos-de-uso" class="hover:text-[#002776] dark:hover:text-white transition-colors">Termos de Uso</a></li>
+            <li><a href="/lgpd" class="hover:text-[#002776] dark:hover:text-white transition-colors">Conformidade LGPD</a></li>
+            <li><a href="/exclusao-de-dados" class="hover:text-[#002776] dark:hover:text-white transition-colors">Exclusão de Dados</a></li>
+          </ul>
+        </div>
+
       </div>
 
+      <!-- Declaração de Independência Institucional e Curadoria -->
+      <div class="my-6 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
+        <p class="font-bold text-slate-800 dark:text-slate-100 mb-1 flex items-center gap-1.5">
+          <i data-lucide="shield-alert" class="w-4 h-4 text-[#009639]"></i>
+          <span>Aviso de Independência Institucional &amp; Isenção de Vínculos</span>
+        </p>
+        <p>
+          O <strong>Você Pode Tudo (vocepodetudo.com)</strong> é um portal brasileiro de utilidade pública e curadoria independente de oportunidades educacionais e profissionais. <strong>Não somos uma instituição de ensino, não comercializamos vagas e não emitimos certificados em nosso nome.</strong> Todas as marcas, logotipos e nomes de instituições mencionadas (como Fundação Bradesco, Sebrae, MEC / Aprenda Mais, Escola Virtual Gov, Microsoft, Cisco, SENAI, FGV, etc.) pertencem exclusivamente aos seus respectivos titulares de direitos. A menção a tais entidades tem caráter estritamente informativo e de utilidade pública, não implicando parceria comercial, patrocínio societário ou endosso recíproco. O acesso à página da instituição, matrícula e eventual emissão de certificado ocorrem unicamente dentro das plataformas externas de cada instituição responsável.
+        </p>
+      </div>
+
+      <!-- Barra Inferior -->
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400 font-medium text-center sm:text-left">
+        <div>
+          © 2026 Você Pode Tudo (vocepodetudo.com) — Em conformidade com a LGPD (Lei nº 13.709/2018).
+        </div>
+        <div class="flex items-center gap-3 text-xs font-bold text-slate-600 dark:text-slate-300 flex-wrap justify-center sm:justify-end">
+          <a href="/como-funciona" class="hover:underline hover:text-[#002776] dark:hover:text-white">Como Funciona</a>
+          <span>•</span>
+          <a href="/central-de-ajuda" class="hover:underline hover:text-[#002776] dark:hover:text-white">Central de Ajuda</a>
+          <span>•</span>
+          <a href="/contato" class="hover:underline hover:text-[#002776] dark:hover:text-white">Fale Conosco</a>
+          <span>•</span>
+          <a href="/politica-editorial" class="hover:underline flex items-center gap-1 hover:text-[#002776] dark:hover:text-white">
+            <i data-lucide="book-open-check" class="w-3.5 h-3.5 text-slate-400"></i>
+            <span>Diretrizes Editoriais</span>
+          </a>
+        </div>
+      </div>
     </div>
   </footer>
 
@@ -1212,7 +1362,7 @@
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
 </head>
         <body>
-          <h1>[SEU NOME COMPLETO]</h1>
+          <div style="font-size:16pt;font-weight:bold;color:#002776;margin-bottom:4pt;">[SEU NOME COMPLETO]</div>
           <div class='contato'>Cidade, Estado | (XX) 9XXXX-XXXX | seuemail@email.com | linkedin.com/in/seuperfil</div>
           
           <h2>Objetivo Profissional</h2>
@@ -1240,6 +1390,7 @@
             <li><strong>[Nome do Curso Gratuito com Certificado]</strong> — [Instituição, ex: Fundação Bradesco / EV.G] (Carga horária: XX horas)</li>
             <li><strong>Informática & Produtividade</strong> — Portal Você Pode Tudo</li>
           </ul>
+  <script defer src="/src/shared-shell.js?v=5.41.0"></script>
 </body></html>
       `;
       triggerDownload(docHtml, 'modelo_curriculo_ats_vocepodetudo.doc', 'application/msword;charset=utf-8');
@@ -1314,7 +1465,7 @@ h2 { color: #009639; margin-top: 24pt; font-size: 14pt; }
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
 </head>
 <body>
-<h1>MODELOS DE CARTA DE APRESENTAÇÃO PROFISSIONAL</h1>
+<div style="font-size:15pt;font-weight:bold;color:#002776;border-bottom:2px solid #009639;padding-bottom:6px;margin-bottom:10px;">MODELOS DE CARTA DE APRESENTAÇÃO PROFISSIONAL</div>
 <p><em>Curadoria Oficial Você Pode Tudo (vocepodetudo.com)</em></p>
 
 <h2>MODELO 1: PROFISSIONAL EM BUSCA DE RECOLOCAÇÃO / EXPERIENTE</h2>
@@ -1335,6 +1486,7 @@ h2 { color: #009639; margin-top: 24pt; font-size: 14pt; }
 <p>Cordialmente,<br><strong>[Seu Nome Completo]</strong><br>[Telefone com DDD] | [Seu E-mail]</p>
 </div>
 
+  <script defer src="/src/shared-shell.js?v=5.41.0"></script>
 </body></html>`;
       const blob = new Blob(['\ufeff' + docContent], { type: 'application/msword;charset=utf-8' });
       const url = URL.createObjectURL(blob);
@@ -1390,7 +1542,7 @@ Domingo;Descanso Ativo;Revisão Leve ou Planejamento Semanal;60;60;0;-;Planejame
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
 </head>
         <body>
-          <h1>CONTRATO DE PRESTAÇÃO DE SERVIÇOS</h1>
+          <div style="font-size:14pt;font-weight:bold;text-align:center;text-transform:uppercase;margin-bottom:16pt;">CONTRATO DE PRESTAÇÃO DE SERVIÇOS</div>
           
           <p><span class='clausula'>CONTRATADA:</span> [NOME DO SEU NEGÓCIO OU SEU NOME COMPLETO], inscrito no CNPJ/CPF nº [00.000.000/0001-00], com sede/endereço em [Cidade/Estado].</p>
           <p><span class='clausula'>CONTRATANTE:</span> [NOME DO CLIENTE OU EMPRESA], inscrito no CPF/CNPJ nº [000.000.000-00], com endereço em [Cidade/Estado].</p>
@@ -1413,7 +1565,8 @@ Domingo;Descanso Ativo;Revisão Leve ou Planejamento Semanal;60;60;0;-;Planejame
 
           <p style='margin-top: 40pt;'>____________________________________________<br>CONTRATADA: [Seu Nome / MEI]</p>
           <p style='margin-top: 30pt;'>____________________________________________<br>CONTRATANTE: [Nome do Cliente]</p>
-        </body></html>
+          <script defer src="/src/shared-shell.js?v=5.41.0"></script>
+</body></html>
       `;
       triggerDownload(contratoHtml, 'modelo_contrato_prestacao_servicos_mei.doc', 'application/msword;charset=utf-8');
     });
@@ -1561,5 +1714,6 @@ Domingo;Descanso Ativo;Revisão Leve ou Planejamento Semanal;60;60;0;-;Planejame
 
   <!-- VLibras Widget Oficial (Componente Único) -->
   <script defer src="/src/vlibras.js?v=5.39.6"></script>
+  <script defer src="/src/shared-shell.js?v=5.41.0"></script>
 </body>
 </html>

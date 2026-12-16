@@ -12,6 +12,81 @@
   const STORAGE_KEY = 'vpt_curriculo_draft_v1';
   const STORAGE_SETTINGS_KEY = 'vpt_curriculo_settings_v1';
 
+  // Avisos inline acessíveis (aria-live="polite") e modal leve de confirmação
+  let noticeTimer = null;
+  function showNotice(message, type = 'info') {
+    let container = document.getElementById('cv-inline-notice');
+    if (!container) {
+      container = document.createElement('div');
+      container.id = 'cv-inline-notice';
+      container.setAttribute('role', 'status');
+      container.setAttribute('aria-live', 'polite');
+      container.className = 'fixed bottom-4 right-4 z-[60] max-w-sm px-4 py-3 rounded-xl shadow-xl border text-xs font-bold transition-all duration-200 flex items-center gap-2';
+      document.body.appendChild(container);
+    }
+    const palette = {
+      success: 'bg-emerald-900 text-white border-emerald-700',
+      error: 'bg-rose-900 text-white border-rose-700',
+      info: 'bg-slate-900 text-white border-slate-700'
+    };
+    container.className = `fixed bottom-4 right-4 z-[60] max-w-sm px-4 py-3 rounded-xl shadow-xl border text-xs font-bold transition-all duration-200 flex items-center gap-2 ${palette[type] || palette.info}`;
+    container.textContent = message;
+    container.classList.remove('hidden');
+    clearTimeout(noticeTimer);
+    noticeTimer = setTimeout(() => {
+      container.classList.add('hidden');
+    }, 4500);
+  }
+
+  function showConfirmModal(message, onConfirm) {
+    let modal = document.getElementById('cv-confirm-modal');
+    if (!modal) {
+      modal = document.createElement('div');
+      modal.id = 'cv-confirm-modal';
+      modal.setAttribute('role', 'dialog');
+      modal.setAttribute('aria-modal', 'true');
+      modal.setAttribute('aria-labelledby', 'cv-confirm-title');
+      modal.className = 'fixed inset-0 z-[70] bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 hidden';
+      modal.innerHTML = `
+        <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border border-slate-200 space-y-4">
+          <h3 id="cv-confirm-title" class="text-sm font-black text-slate-900">Confirmar ação</h3>
+          <p id="cv-confirm-message" class="text-xs text-slate-600 leading-relaxed"></p>
+          <div class="flex items-center justify-end gap-2 pt-2">
+            <button type="button" id="cv-confirm-cancel" class="px-3.5 py-2 rounded-xl text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 cursor-pointer">Cancelar</button>
+            <button type="button" id="cv-confirm-ok" class="px-3.5 py-2 rounded-xl text-xs font-black text-white bg-rose-600 hover:bg-rose-700 cursor-pointer">Confirmar</button>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(modal);
+    }
+
+    const msgEl = document.getElementById('cv-confirm-message');
+    const cancelBtn = document.getElementById('cv-confirm-cancel');
+    const okBtn = document.getElementById('cv-confirm-ok');
+    const previousFocus = document.activeElement;
+    if (msgEl) msgEl.textContent = message;
+    modal.classList.remove('hidden');
+
+    const close = () => {
+      modal.classList.add('hidden');
+      document.removeEventListener('keydown', onKeyDown);
+      if (previousFocus && typeof previousFocus.focus === 'function') previousFocus.focus();
+    };
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') close();
+    };
+    document.addEventListener('keydown', onKeyDown);
+    cancelBtn.onclick = close;
+    okBtn.onclick = () => {
+      close();
+      if (typeof onConfirm === 'function') onConfirm();
+    };
+    modal.onclick = (e) => {
+      if (e.target === modal) close();
+    };
+    cancelBtn.focus();
+  }
+
   // Estado Inicial dos Dados do Currículo
   const initialCurriculoData = {
     // Etapa 1: Contato
@@ -1624,14 +1699,14 @@
   }
 
   function clearAllData() {
-    if (confirm('Tem certeza de que deseja apagar todos os dados preenchidos deste currículo? Esta ação não pode ser desfeita.')) {
+    showConfirmModal('Tem certeza de que deseja apagar todos os dados preenchidos deste currículo? Esta ação não pode ser desfeita.', () => {
       localStorage.removeItem(STORAGE_KEY);
       state.curriculo = structuredClone(initialCurriculoData);
       renderCurrentStep();
       updateLivePreview();
       updateAuditView();
-      alert('Dados limpos com sucesso.');
-    }
+      showNotice('Dados limpos com sucesso.', 'success');
+    });
   }
 
   function exportAsJson() {
@@ -1666,9 +1741,9 @@
         renderCurrentStep();
         updateLivePreview();
         updateAuditView();
-        alert('Currículo importado com sucesso!');
+        showNotice('Currículo importado com sucesso!', 'success');
       } catch (err) {
-        alert('Erro ao importar arquivo JSON. Certifique-se de que é um arquivo válido exportado anteriormente.');
+        showNotice('Erro ao importar arquivo JSON. Certifique-se de que é um arquivo válido exportado anteriormente.', 'error');
       }
     };
     reader.readAsText(file);
@@ -1770,7 +1845,7 @@
         exportBtn.disabled = false;
         exportBtn.innerHTML = originalText;
       }
-      alert('Abrindo caixa de diálogo de impressão. Selecione a opção "Salvar como PDF" no destino para salvar seu currículo.');
+      showNotice('Abrindo caixa de diálogo de impressão. Selecione a opção "Salvar como PDF" no destino para salvar seu currículo.', 'info');
       window.print();
     }
   }
@@ -1904,7 +1979,7 @@
               Recomendado para lojas de roupas, comércio, vendas, recepção e atendimento.
             </p>
             <div class="flex items-center gap-2 flex-wrap">
-              <label class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-50 text-[#00702a] hover:bg-emerald-100 border border-emerald-200 cursor-pointer inline-flex items-center gap-1.5 transition-colors shadow-2xs focus-within:ring-2 focus-within:ring-[#009639]">
+              <label for="input-foto" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-50 text-[#00702a] hover:bg-emerald-100 border border-emerald-200 cursor-pointer inline-flex items-center gap-1.5 transition-colors shadow-2xs focus-within:ring-2 focus-within:ring-[#009639]">
                 <i data-lucide="${d.foto ? 'refresh-cw' : 'camera'}" class="w-3.5 h-3.5" aria-hidden="true"></i>
                 <span>${d.foto ? 'Trocar Foto' : 'Adicionar Foto'}</span>
                 <input type="file" id="input-foto" accept="image/png, image/jpeg, image/webp" class="sr-only" onchange="window.cvApp.handlePhotoUpload(this)">
@@ -1924,6 +1999,7 @@
           <input 
             type="text" 
             id="input-nome" 
+            autocomplete="name"
             value="${escapeHtml(d.nome)}" 
             placeholder="Ex: Carlos Eduardo de Oliveira" 
             class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#009B3A] focus:ring-2 focus:ring-[#009B3A]/20 outline-none"
@@ -1937,6 +2013,7 @@
             <input 
               type="text" 
               id="input-cidade" 
+              autocomplete="address-level2"
               value="${escapeHtml(d.cidade)}" 
               placeholder="Ex: São Paulo" 
               class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#009B3A] focus:ring-2 focus:ring-[#009B3A]/20 outline-none"
@@ -1948,6 +2025,8 @@
             <input 
               type="text" 
               id="input-estado" 
+              autocomplete="address-level1"
+              spellcheck="false"
               value="${escapeHtml(d.estado)}" 
               placeholder="Ex: SP" 
               maxlength="2"
@@ -1963,6 +2042,9 @@
             <input 
               type="tel" 
               id="input-telefone" 
+              autocomplete="tel"
+              inputmode="tel"
+              spellcheck="false"
               value="${escapeHtml(d.telefone)}" 
               placeholder="Ex: (11) 98765-4321" 
               class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#009B3A] focus:ring-2 focus:ring-[#009B3A]/20 outline-none"
@@ -1974,6 +2056,8 @@
             <input 
               type="email" 
               id="input-email" 
+              autocomplete="email"
+              spellcheck="false"
               value="${escapeHtml(d.email)}" 
               placeholder="Ex: carlos.oliveira@email.com" 
               class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-[#009B3A] focus:ring-2 focus:ring-[#009B3A]/20 outline-none"
@@ -1993,6 +2077,9 @@
               <input 
                 type="url" 
                 id="input-linkedin" 
+                autocomplete="url"
+                inputmode="url"
+                spellcheck="false"
                 value="${escapeHtml(d.linkedin)}" 
                 placeholder="linkedin.com/in/seu-perfil" 
                 class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs focus:border-[#009B3A] outline-none"
@@ -2004,6 +2091,9 @@
               <input 
                 type="url" 
                 id="input-portfolio" 
+                autocomplete="url"
+                inputmode="url"
+                spellcheck="false"
                 value="${escapeHtml(d.portfolio)}" 
                 placeholder="seusite.com.br" 
                 class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs focus:border-[#009B3A] outline-none"
@@ -2015,6 +2105,9 @@
               <input 
                 type="url" 
                 id="input-github" 
+                autocomplete="url"
+                inputmode="url"
+                spellcheck="false"
                 value="${escapeHtml(d.github)}" 
                 placeholder="github.com/usuario" 
                 class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs focus:border-[#009B3A] outline-none"
@@ -2232,16 +2325,16 @@
                 <span class="text-xs font-extrabold text-slate-800">Experiência #${index + 1}</span>
                 <div class="flex items-center gap-1">
                   ${index > 0 ? `
-                    <button type="button" class="p-1 text-slate-400 hover:text-slate-700" onclick="window.cvApp.moveExperience(${index}, -1)" title="Mover para cima">
+                    <button type="button" class="p-1 text-slate-400 hover:text-slate-700" onclick="window.cvApp.moveExperience(${index}, -1)" title="Mover para cima" aria-label="Mover experiência ${index + 1} para cima">
                       <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
                     </button>
                   ` : ''}
                   ${index < d.experiencias.length - 1 ? `
-                    <button type="button" class="p-1 text-slate-400 hover:text-slate-700" onclick="window.cvApp.moveExperience(${index}, 1)" title="Mover para baixo">
+                    <button type="button" class="p-1 text-slate-400 hover:text-slate-700" onclick="window.cvApp.moveExperience(${index}, 1)" title="Mover para baixo" aria-label="Mover experiência ${index + 1} para baixo">
                       <i data-lucide="arrow-down" class="w-3.5 h-3.5"></i>
                     </button>
                   ` : ''}
-                  <button type="button" class="p-1 text-rose-500 hover:text-rose-700" onclick="window.cvApp.removeExperience(${index})" title="Remover experiência">
+                  <button type="button" class="p-1 text-rose-500 hover:text-rose-700" onclick="window.cvApp.removeExperience(${index})" title="Remover experiência" aria-label="Remover experiência ${index + 1}">
                     <i data-lucide="trash-2" class="w-4 h-4"></i>
                   </button>
                 </div>
@@ -2249,9 +2342,11 @@
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Empresa / Organização</label>
+                  <label for="exp-empresa-${index}" class="block text-[11px] font-bold text-slate-700 mb-0.5">Empresa / Organização</label>
                   <input 
                     type="text" 
+                    id="exp-empresa-${index}"
+                    autocomplete="organization"
                     value="${escapeHtml(exp.empresa)}" 
                     placeholder="Ex: Magazine Luiza, Padaria Estrela..." 
                     class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs focus:border-[#009B3A] outline-none"
@@ -2259,9 +2354,11 @@
                   >
                 </div>
                 <div>
-                  <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Cargo / Função</label>
+                  <label for="exp-cargo-${index}" class="block text-[11px] font-bold text-slate-700 mb-0.5">Cargo / Função</label>
                   <input 
                     type="text" 
+                    id="exp-cargo-${index}"
+                    autocomplete="organization-title"
                     value="${escapeHtml(exp.cargo)}" 
                     placeholder="Ex: Operador de Caixa / Atendente..." 
                     class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs focus:border-[#009B3A] outline-none"
@@ -2272,9 +2369,10 @@
 
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Data Início</label>
+                  <label for="exp-inicio-${index}" class="block text-[11px] font-bold text-slate-700 mb-0.5">Data Início</label>
                   <input 
                     type="text" 
+                    id="exp-inicio-${index}"
                     value="${escapeHtml(exp.dataInicio)}" 
                     placeholder="Ex: Jan/2022 ou 2022" 
                     class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs focus:border-[#009B3A] outline-none"
@@ -2282,9 +2380,10 @@
                   >
                 </div>
                 <div>
-                  <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Data Término</label>
+                  <label for="exp-termino-${index}" class="block text-[11px] font-bold text-slate-700 mb-0.5">Data Término</label>
                   <input 
                     type="text" 
+                    id="exp-termino-${index}"
                     value="${escapeHtml(exp.dataTermino)}" 
                     placeholder="Ex: Mar/2024" 
                     ${exp.atual ? 'disabled' : ''}
@@ -2293,9 +2392,10 @@
                   >
                 </div>
                 <div class="flex items-center pt-4">
-                  <label class="inline-flex items-center gap-1.5 cursor-pointer text-xs font-bold text-slate-700">
+                  <label for="exp-atual-${index}" class="inline-flex items-center gap-1.5 cursor-pointer text-xs font-bold text-slate-700">
                     <input 
                       type="checkbox" 
+                      id="exp-atual-${index}"
                       ${exp.atual ? 'checked' : ''}
                       class="rounded text-[#009B3A] focus:ring-[#009B3A]"
                       onchange="window.cvApp.updateExperienceField(${index}, 'atual', this.checked)"
@@ -2306,8 +2406,9 @@
               </div>
 
               <div>
-                <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Descrição das Atividades Principais</label>
+                <label for="exp-desc-${index}" class="block text-[11px] font-bold text-slate-700 mb-0.5">Descrição das Atividades Principais</label>
                 <textarea 
+                  id="exp-desc-${index}"
                   rows="2" 
                   placeholder="Descreva o que você realizava no dia a dia..." 
                   class="w-full p-2.5 rounded-lg border border-slate-300 text-xs focus:border-[#009B3A] outline-none"
@@ -2316,9 +2417,10 @@
               </div>
 
               <div>
-                <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Resultados Alcançados ou Diferenciais (Opcional)</label>
+                <label for="exp-resultados-${index}" class="block text-[11px] font-bold text-slate-700 mb-0.5">Resultados Alcançados ou Diferenciais (Opcional)</label>
                 <input 
                   type="text" 
+                  id="exp-resultados-${index}"
                   value="${escapeHtml(exp.resultados || '')}" 
                   placeholder="Ex: Redução de 20% no tempo de atendimento ou destaque do mês" 
                   class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs focus:border-[#009B3A] outline-none"
@@ -2364,16 +2466,17 @@
             <div class="p-4 bg-white border border-slate-200 rounded-xl shadow-sm space-y-3">
               <div class="flex justify-between items-center border-b border-slate-100 pb-2">
                 <span class="text-xs font-extrabold text-slate-800">Formação #${index + 1}</span>
-                <button type="button" class="p-1 text-rose-500 hover:text-rose-700" onclick="window.cvApp.removeEducation(${index})" title="Remover formação">
+                <button type="button" class="p-1 text-rose-500 hover:text-rose-700" onclick="window.cvApp.removeEducation(${index})" title="Remover formação" aria-label="Remover formação ${index + 1}">
                   <i data-lucide="trash-2" class="w-4 h-4"></i>
                 </button>
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Instituição de Ensino</label>
+                  <label for="edu-instituicao-${index}" class="block text-[11px] font-bold text-slate-700 mb-0.5">Instituição de Ensino</label>
                   <input 
                     type="text" 
+                    id="edu-instituicao-${index}"
                     value="${escapeHtml(f.instituicao)}" 
                     placeholder="Ex: E.E. Santos Dumont, Senai, USP, Anhembi..." 
                     class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs focus:border-[#009B3A] outline-none"
@@ -2381,9 +2484,10 @@
                   >
                 </div>
                 <div>
-                  <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Curso / Nível</label>
+                  <label for="edu-curso-${index}" class="block text-[11px] font-bold text-slate-700 mb-0.5">Curso / Nível</label>
                   <input 
                     type="text" 
+                    id="edu-curso-${index}"
                     value="${escapeHtml(f.curso)}" 
                     placeholder="Ex: Ensino Médio Completo / Administração..." 
                     class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs focus:border-[#009B3A] outline-none"
@@ -2394,8 +2498,9 @@
 
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Grau</label>
+                  <label for="edu-grau-${index}" class="block text-[11px] font-bold text-slate-700 mb-0.5">Grau</label>
                   <select 
+                    id="edu-grau-${index}"
                     class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs focus:border-[#009B3A] outline-none bg-white"
                     onchange="window.cvApp.updateEducationField(${index}, 'grau', this.value)"
                   >
@@ -2407,8 +2512,9 @@
                   </select>
                 </div>
                 <div>
-                  <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Status</label>
+                  <label for="edu-status-${index}" class="block text-[11px] font-bold text-slate-700 mb-0.5">Status</label>
                   <select 
+                    id="edu-status-${index}"
                     class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs focus:border-[#009B3A] outline-none bg-white"
                     onchange="window.cvApp.updateEducationField(${index}, 'status', this.value)"
                   >
@@ -2418,9 +2524,11 @@
                   </select>
                 </div>
                 <div>
-                  <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Ano Conclusão / Previsão</label>
+                  <label for="edu-conclusao-${index}" class="block text-[11px] font-bold text-slate-700 mb-0.5">Ano Conclusão / Previsão</label>
                   <input 
                     type="text" 
+                    id="edu-conclusao-${index}"
+                    inputmode="numeric"
                     value="${escapeHtml(f.dataConclusao || '')}" 
                     placeholder="Ex: 2023 ou Dez/2025" 
                     class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs focus:border-[#009B3A] outline-none"
@@ -2515,15 +2623,16 @@
             <div class="p-3.5 bg-white border border-slate-200 rounded-xl shadow-sm space-y-2.5">
               <div class="flex justify-between items-center border-b border-slate-100 pb-1.5">
                 <span class="text-xs font-bold text-slate-800">Curso #${index + 1}</span>
-                <button type="button" class="p-1 text-rose-500 hover:text-rose-700" onclick="window.cvApp.removeCourse(${index})" title="Remover curso">
+                <button type="button" class="p-1 text-rose-500 hover:text-rose-700" onclick="window.cvApp.removeCourse(${index})" title="Remover curso" aria-label="Remover curso ${index + 1}">
                   <i data-lucide="trash-2" class="w-4 h-4"></i>
                 </button>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <div>
-                  <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Nome do Curso</label>
+                  <label for="course-nome-${index}" class="block text-[11px] font-bold text-slate-700 mb-0.5">Nome do Curso</label>
                   <input 
                     type="text" 
+                    id="course-nome-${index}"
                     value="${escapeHtml(c.nome)}" 
                     placeholder="Ex: Excel do Básico ao Avançado" 
                     class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs focus:border-[#009B3A] outline-none"
@@ -2531,9 +2640,10 @@
                   >
                 </div>
                 <div>
-                  <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Instituição / Plataforma</label>
+                  <label for="course-inst-${index}" class="block text-[11px] font-bold text-slate-700 mb-0.5">Instituição / Plataforma</label>
                   <input 
                     type="text" 
+                    id="course-inst-${index}"
                     value="${escapeHtml(c.instituicao)}" 
                     placeholder="Ex: Fundação Bradesco, SENAI..." 
                     class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs focus:border-[#009B3A] outline-none"
@@ -2543,9 +2653,11 @@
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <div>
-                  <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Carga Horária (horas)</label>
+                  <label for="course-horas-${index}" class="block text-[11px] font-bold text-slate-700 mb-0.5">Carga Horária (horas)</label>
                   <input 
                     type="number" 
+                    id="course-horas-${index}"
+                    inputmode="numeric"
                     value="${c.cargaHoraria || ''}" 
                     placeholder="Ex: 40" 
                     class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs focus:border-[#009B3A] outline-none"
@@ -2553,9 +2665,11 @@
                   >
                 </div>
                 <div>
-                  <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Ano de Conclusão</label>
+                  <label for="course-ano-${index}" class="block text-[11px] font-bold text-slate-700 mb-0.5">Ano de Conclusão</label>
                   <input 
                     type="text" 
+                    id="course-ano-${index}"
+                    inputmode="numeric"
                     value="${escapeHtml(c.anoConclusao || '')}" 
                     placeholder="Ex: 2024" 
                     class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs focus:border-[#009B3A] outline-none"
@@ -2656,7 +2770,7 @@
             ` : d.habilidades.map((h, index) => `
               <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-white border border-slate-300 text-slate-800 text-xs font-bold rounded-lg shadow-2xs">
                 <span>${escapeHtml(h.nome)}</span>
-                <button type="button" class="text-slate-400 hover:text-rose-500 font-black cursor-pointer" onclick="window.cvApp.removeSkill(${index})">×</button>
+                <button type="button" class="text-slate-400 hover:text-rose-500 font-black cursor-pointer" onclick="window.cvApp.removeSkill(${index})" aria-label="Remover habilidade ${escapeHtml(h.nome)}">×</button>
               </span>
             `).join('')}
           </div>
@@ -2735,16 +2849,17 @@
             <div class="p-4 bg-white border border-slate-200 rounded-xl shadow-sm space-y-3">
               <div class="flex justify-between items-center border-b border-slate-100 pb-2">
                 <span class="text-xs font-extrabold text-slate-800">Item #${index + 1}</span>
-                <button type="button" class="p-1 text-rose-500 hover:text-rose-700" onclick="window.cvApp.removeProject(${index})">
+                <button type="button" class="p-1 text-rose-500 hover:text-rose-700" onclick="window.cvApp.removeProject(${index})" title="Remover projeto" aria-label="Remover projeto ${index + 1}">
                   <i data-lucide="trash-2" class="w-4 h-4"></i>
                 </button>
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Título do Projeto / Atividade</label>
+                  <label for="proj-titulo-${index}" class="block text-[11px] font-bold text-slate-700 mb-0.5">Título do Projeto / Atividade</label>
                   <input 
                     type="text" 
+                    id="proj-titulo-${index}"
                     value="${escapeHtml(p.titulo)}" 
                     placeholder="Ex: Trabalho Voluntário na Cruz Vermelha" 
                     class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs focus:border-[#009B3A] outline-none"
@@ -2752,8 +2867,9 @@
                   >
                 </div>
                 <div>
-                  <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Tipo</label>
+                  <label for="proj-tipo-${index}" class="block text-[11px] font-bold text-slate-700 mb-0.5">Tipo</label>
                   <select 
+                    id="proj-tipo-${index}"
                     class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs focus:border-[#009B3A] outline-none bg-white"
                     onchange="window.cvApp.updateProjectField(${index}, 'tipo', this.value)"
                   >
@@ -2766,8 +2882,9 @@
               </div>
 
               <div>
-                <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Descrição</label>
+                <label for="proj-desc-${index}" class="block text-[11px] font-bold text-slate-700 mb-0.5">Descrição</label>
                 <textarea 
+                  id="proj-desc-${index}"
                   rows="2" 
                   placeholder="Explique o que você fez e qual foi o resultado..." 
                   class="w-full p-2.5 rounded-lg border border-slate-300 text-xs focus:border-[#009B3A] outline-none"
@@ -2776,9 +2893,13 @@
               </div>
 
               <div>
-                <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Link / Evidência (Opcional)</label>
+                <label for="proj-link-${index}" class="block text-[11px] font-bold text-slate-700 mb-0.5">Link / Evidência (Opcional)</label>
                 <input 
                   type="url" 
+                  id="proj-link-${index}"
+                  autocomplete="url"
+                  inputmode="url"
+                  spellcheck="false"
                   value="${escapeHtml(p.link || '')}" 
                   placeholder="https://..." 
                   class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs focus:border-[#009B3A] outline-none"
@@ -3241,7 +3362,7 @@
     renderCurrentStep();
     updateLivePreview();
     updateAuditView();
-    alert('Exemplo profissional (' + (area === 'saude' ? 'Área da Saúde' : 'Administração') + ') carregado com sucesso! Você pode editar qualquer informação nas etapas.');
+    showNotice('Exemplo profissional (' + (area === 'saude' ? 'Área da Saúde' : 'Administração') + ') carregado com sucesso! Você pode editar qualquer informação nas etapas.', 'success');
   }
 
   function updateAuditView() {
@@ -3485,7 +3606,7 @@ E-mail: ${email}`;
   function fallbackCopy(textarea) {
     textarea.select();
     document.execCommand('copy');
-    alert('Texto da carta copiado para a área de transferência!');
+    showNotice('Texto da carta copiado para a área de transferência!', 'success');
   }
 
   function downloadCoverLetterTxt() {
@@ -3512,7 +3633,7 @@ E-mail: ${email}`;
 
     // Seletor ou fallback de biblioteca html2pdf
     if (typeof window.html2pdf === 'undefined') {
-      alert('Biblioteca de PDF indisponível no momento. Use a opção Baixar .TXT.');
+      showNotice('Biblioteca de PDF indisponível no momento. Use a opção Baixar .TXT.', 'error');
       return;
     }
 
@@ -3568,7 +3689,7 @@ E-mail: ${email}`;
     }).catch(err => {
       console.error('Erro ao gerar PDF da carta:', err);
       container.remove();
-      alert('Não foi possível gerar o PDF. Recomendamos copiar o texto ou baixar em .TXT.');
+      showNotice('Não foi possível gerar o PDF. Recomendamos copiar o texto ou baixar em .TXT.', 'error');
     });
   }
 
@@ -3580,14 +3701,14 @@ E-mail: ${email}`;
 
     // Validação de tipo de arquivo de imagem
     if (!file.type.match(/^image\/(jpeg|png|webp|jpg)$/i)) {
-      alert('Por favor, selecione uma imagem válida (JPG, PNG ou WebP).');
+      showNotice('Por favor, selecione uma imagem válida (JPG, PNG ou WebP).', 'error');
       input.value = '';
       return;
     }
 
     // Limite de 8MB antes da compressão
     if (file.size > 8 * 1024 * 1024) {
-      alert('A foto selecionada é muito grande. Escolha uma foto de até 8MB.');
+      showNotice('A foto selecionada é muito grande. Escolha uma foto de até 8MB.', 'error');
       input.value = '';
       return;
     }
@@ -3630,11 +3751,11 @@ E-mail: ${email}`;
           }
         } catch (err) {
           console.error('[Foto] Erro ao processar:', err);
-          alert('Erro ao processar imagem no navegador.');
+          showNotice('Erro ao processar imagem no navegador.', 'error');
         }
       };
       img.onerror = function() {
-        alert('Não foi possível ler a imagem selecionada.');
+        showNotice('Não foi possível ler a imagem selecionada.', 'error');
       };
       img.src = e.target.result;
     };
@@ -3822,7 +3943,7 @@ E-mail: ${email}`;
       saveToLocalStorage();
       renderCurrentStep();
       updateLivePreview();
-      alert(`Curso "${title}" adicionado ao seu currículo com sucesso!`);
+      showNotice(`Curso "${title}" adicionado ao seu currículo com sucesso!`, 'success');
     },
     removeCourse(index) {
       state.curriculo.cursos.splice(index, 1);

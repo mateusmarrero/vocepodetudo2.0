@@ -49,8 +49,8 @@
   <meta name="apple-mobile-web-app-title" content="Você Pode Tudo">
 
   <!-- Tailwind CSS Pré-compilado (Performance Máxima) -->
-  <link rel="stylesheet" href="/src/tailwind.css?v=5.40.0">
-  <link rel="stylesheet" href="/src/style.css?v=5.40.0">
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.41.0">
+  <link rel="stylesheet" href="/src/style.css?v=5.41.0">
 
   <!-- Lucide Icons (Versão Fixada para Integridade e Segurança) -->
   <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
@@ -213,10 +213,10 @@
           <img src="/assets/logo-icon.png" alt="Logo Você Pode Tudo" class="h-8 sm:h-11 w-auto object-contain">
         </a>
         <div class="min-w-0">
-          <span class="text-sm sm:text-xl font-black text-[#002776] leading-tight flex items-center gap-1 sm:gap-1.5 truncate">
+          <h1 class="text-sm sm:text-xl font-black text-[#002776] leading-tight flex items-center gap-1 sm:gap-1.5 truncate">
             <span class="hidden sm:inline">Criador de </span><span class="text-[#009639]">Currículos</span>
             <span class="hidden sm:inline-block px-1.5 py-0.5 text-[9px] font-black bg-[#ffdf00] text-slate-900 rounded uppercase flex-shrink-0">Grátis</span>
-          </span>
+          </h1>
           <span class="hidden sm:block text-[11px] text-slate-500 font-bold truncate">
             Seu próximo emprego pode começar com um bom currículo
           </span>
@@ -503,6 +503,7 @@
             class="p-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 cursor-pointer"
             onclick="window.print()"
             title="Imprimir diretamente"
+            aria-label="Imprimir currículo"
           >
             <i data-lucide="printer" class="w-4 h-4"></i>
           </button>
@@ -521,13 +522,13 @@
   </main>
 
   <!-- MODAL: GALERIA COMPLETA COM OS 12 MODELOS -->
-  <div id="gallery-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 hidden">
+  <div id="gallery-modal" role="dialog" aria-modal="true" aria-labelledby="gallery-modal-title" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 hidden">
     <div class="bg-white rounded-3xl max-w-5xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden animate-fadeIn">
       
       <!-- Cabeçalho do Modal -->
       <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
         <div>
-          <h3 class="text-base sm:text-lg font-black text-slate-900 flex items-center gap-2">
+          <h3 id="gallery-modal-title" class="text-base sm:text-lg font-black text-slate-900 flex items-center gap-2">
             <i data-lucide="layout-grid" class="w-5 h-5 text-[#009B3A]"></i>
             <span>Escolha entre os 12 Modelos Profissionais</span>
           </h3>
@@ -564,7 +565,7 @@
   </div>
 
   <!-- Modal da Carta de Apresentação Inteligente -->
-  <div id="cover-letter-modal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 hidden">
+  <div id="cover-letter-modal" role="dialog" aria-modal="true" aria-labelledby="cover-letter-modal-title" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 hidden">
     <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-slate-200 flex flex-col max-h-[90vh] overflow-hidden animate-fade-in-up">
       <!-- Cabeçalho do Modal -->
       <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
@@ -573,7 +574,7 @@
             <i data-lucide="mail-check" class="w-5 h-5"></i>
           </div>
           <div>
-            <h3 class="text-base font-black text-slate-900 leading-tight">Carta de Apresentação Profissional</h3>
+            <h3 id="cover-letter-modal-title" class="text-base font-black text-slate-900 leading-tight">Carta de Apresentação Profissional</h3>
             <p class="text-xs text-slate-500 font-semibold">Gerada automaticamente com base no seu currículo</p>
           </div>
         </div>
@@ -662,14 +663,14 @@
   <!-- SEÇÃO INFORMATIVA DE SEO E ORIENTAÇÕES PROFISSIONAIS -->
   <section class="max-w-7xl mx-auto px-4 py-10 mt-6 border-t border-slate-200 text-slate-700 space-y-6">
     <div class="text-center max-w-3xl mx-auto">
-      <h1 class="text-xl sm:text-2xl font-black text-[#002776]">Como Criar um Currículo Profissional de Destaque</h1>
+      <h2 class="text-xl sm:text-2xl font-black text-[#002776]">Como Criar um Currículo Profissional de Destaque</h2>
       <p class="text-xs sm:text-sm text-slate-600 mt-1">Dicas práticas desenvolvidas pela equipe do Você Pode Tudo para ajudar você a conquistar sua próxima vaga.</p>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4">
       <div class="p-5 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-2">
         <div class="w-8 h-8 rounded-lg bg-emerald-100 text-[#00702a] flex items-center justify-center font-black">1</div>
-        <h2 class="text-sm font-bold text-slate-900">Seja Objetivo e Direto</h2>
+        <h3 class="text-sm font-bold text-slate-900">Seja Objetivo e Direto</h3>
         <p class="text-xs text-slate-600 leading-relaxed">
           Recrutadores passam em média 6 a 10 segundos na primeira triagem de um currículo. Destaque logo no topo seu objetivo profissional e suas principais competências.
         </p>

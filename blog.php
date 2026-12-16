@@ -412,20 +412,20 @@ $ssrStatePayload = [
   <link rel="apple-touch-icon" sizes="192x192" href="/assets/icon-192.png">
   <link rel="apple-touch-icon" sizes="512x512" href="/assets/icon-512.png">
   <link rel="manifest" href="/manifest.json">
-  <meta name="theme-color" content="#005e24">
+  <meta name="theme-color" content="#009639">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Você Pode Tudo">
 
   <!-- Tailwind CSS Pré-compilado (Performance Máxima) -->
-  <link rel="stylesheet" href="/src/tailwind.css?v=5.40.0">
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.41.0">
 
   <!-- Lucide Icons -->
   <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
   <!-- Estilos Globais -->
-  <link rel="stylesheet" href="/src/style.css?v=5.40.0">
+  <link rel="stylesheet" href="/src/style.css?v=5.41.0">
 
   <style>
     /* Estilos Ricos de Leitura para o Conteúdo do Artigo */
@@ -601,166 +601,11 @@ $ssrStatePayload = [
     </div>
   </aside>
 
-  <!-- Cabeçalho Principal -->
-  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 shadow-2xs transition-colors w-full max-w-full">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-3">
-      
-      <!-- Marca Você Pode Tudo / Blog de Carreira -->
-      <div class="flex items-center gap-3">
-        <a href="/" class="flex items-center gap-2" aria-label="Você Pode Tudo">
-          <img src="/assets/logo-icon.png" alt="Logo Você Pode Tudo" class="h-9 sm:h-11 w-auto object-contain">
-        </a>
-        <div>
-          <span class="text-base sm:text-xl font-black text-[#005e24] dark:text-emerald-400 leading-tight flex items-center gap-1.5">
-            Blog de <span class="text-[#002776] dark:text-blue-400">Carreira</span>
-            <span class="px-1.5 py-0.2 text-[9px] font-black bg-[#ffdf00] text-slate-900 rounded uppercase">Dicas</span>
-          </span>
-          <span class="hidden sm:block text-[11px] text-slate-500 dark:text-slate-400 font-bold">
-            Orientações Práticas para Conquistar sua Vaga
-          </span>
-        </div>
-      </div>
-
-      <!-- Ações do Cabeçalho -->
-      <div class="flex items-center gap-1.5 sm:gap-2">
-        <a 
-          href="/" 
-          class="hidden md:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-black text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer"
-          title="Ver catálogo oficial de cursos gratuitos"
-        >
-          <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-[#009639]"></i>
-          <span class="hidden lg:inline">Cursos Gratuitos</span>
-          <span class="lg:hidden">Cursos</span>
-        </a>
-
-        <a 
-          href="simulador-entrevista" 
-          class="hidden xl:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-black text-[#002776] dark:text-blue-200 bg-blue-50 dark:bg-blue-950/60 hover:bg-blue-100 border border-blue-200 dark:border-blue-800 transition-all cursor-pointer shadow-2xs"
-          title="Treinar para entrevistas de emprego com perguntas reais de RH"
-        >
-          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-slate-500"></i>
-          <span>Simulador</span>
-        </a>
-
-        <a 
-          href="teste-vocacional" 
-          class="hidden lg:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-black text-amber-900 dark:text-amber-200 bg-amber-50 dark:bg-amber-950/60 hover:bg-amber-100 border border-amber-200 dark:border-amber-800 transition-all cursor-pointer shadow-2xs"
-          title="Descobrir seu perfil profissional e trilhas de aprendizagem"
-        >
-          <i data-lucide="compass" class="w-3.5 h-3.5 text-amber-600"></i>
-          <span>Vocacional</span>
-        </a>
-
-        <a 
-          href="curriculo" 
-          class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-black text-[#002776] dark:text-blue-300 bg-blue-50 dark:bg-blue-950/60 hover:bg-blue-100 dark:hover:bg-blue-900/60 border border-blue-300/60 dark:border-blue-700 transition-all cursor-pointer shadow-2xs"
-          title="Criar currículo profissional para se candidatar às vagas"
-        >
-          <i data-lucide="file-check-2" class="w-3.5 h-3.5 text-[#002776] dark:text-blue-400"></i>
-          <span class="hidden lg:inline">Criar Currículo</span>
-          <span class="lg:hidden">Currículo</span>
-        </a>
-
-        <a 
-          href="vagas" 
-          class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-black text-white bg-[#002776] hover:bg-blue-900 border border-blue-400/40 transition-all cursor-pointer shadow-2xs"
-          title="Ver vagas abertas de estágio, jovem aprendiz e júnior"
-        >
-          <i data-lucide="briefcase" class="w-3.5 h-3.5 text-[#ffdf00]"></i>
-          <span class="hidden xl:inline">Mural de Vagas</span>
-          <span class="xl:hidden">Vagas</span>
-        </a>
-
-        <a 
-          href="blog" 
-          class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-black text-white bg-[#005e24] shadow-2xs cursor-default flex-shrink-0"
-          title="Você está na página do Blog"
-        >
-          <i data-lucide="book-open" class="w-3.5 h-3.5 text-[#ffdf00]"></i>
-          <span>Blog</span>
-          <span class="w-2 h-2 rounded-full bg-[#ffdf00] animate-pulse"></span>
-        </a>
-
-        <button 
-          type="button" 
-          id="btn-dark-mode-toggle"
-          class="inline-flex items-center justify-center w-8 h-8 rounded-lg text-slate-700 dark:text-slate-300 hover:text-amber-500 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition-all cursor-pointer shadow-2xs flex-shrink-0"
-          title="Alternar Modo Escuro / Claro"
-          aria-label="Alternar Modo Noturno"
-        >
-          <i data-lucide="moon" id="dark-mode-icon" class="w-4 h-4 text-slate-700 dark:text-amber-400"></i>
-        </button>
-
-        <button 
-          type="button" 
-          id="btn-mobile-nav-toggle"
-          class="sm:hidden inline-flex items-center justify-center w-8 h-8 rounded-lg text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 transition-all cursor-pointer flex-shrink-0"
-          aria-label="Abrir Menu"
-        >
-          <i data-lucide="menu" class="w-4 h-4"></i>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- Gaveta Mobile (Mobile Drawer) -->
-  <aside id="mobile-nav-drawer" class="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs hidden transition-opacity">
-    <div class="fixed top-0 right-0 h-full w-4/5 max-w-xs bg-white dark:bg-slate-900 shadow-2xl p-5 flex flex-col justify-between overflow-y-auto">
-      <div>
-        <div class="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800">
-          <div class="flex items-center gap-2">
-            <img src="/assets/logo-icon.png" alt="Logo Você Pode Tudo" class="h-7 w-auto">
-            <span class="text-sm font-black text-slate-900 dark:text-white">Você Pode Tudo</span>
-          </div>
-          <button type="button" id="btn-close-mobile-drawer" aria-label="Fechar menu" class="p-1 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white cursor-pointer">
-            <i data-lucide="x" class="w-5 h-5"></i>
-          </button>
-        </div>
-
-        <nav class="mt-4 space-y-1.5 text-xs font-bold text-slate-700 dark:text-slate-300">
-          <a href="/" class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">
-            <i data-lucide="graduation-cap" class="w-4 h-4 text-[#009639]"></i>
-            <span>Catálogo de Cursos Gratuitos</span>
-          </a>
-          <a href="vagas" class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">
-            <i data-lucide="briefcase" class="w-4 h-4 text-[#002776]"></i>
-            <span>Mural de Vagas & Estágios</span>
-          </a>
-          <a href="downloads" class="flex items-center gap-2.5 p-2 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-blue-800 dark:text-blue-300">
-            <i data-lucide="download" class="w-4 h-4 text-blue-600"></i>
-            <span>Central de Downloads Gratuitos</span>
-          </a>
-          <a href="curriculo" class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">
-            <i data-lucide="file-check-2" class="w-4 h-4 text-[#009639]"></i>
-            <span>Criador de Currículos PDF</span>
-          </a>
-          <a href="calculadora-trabalhista" class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">
-            <i data-lucide="calculator" class="w-4 h-4 text-emerald-600"></i>
-            <span>Calculadoras CLT 2026</span>
-          </a>
-          <a href="blog" class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">
-            <i data-lucide="book-open" class="w-4 h-4 text-amber-600"></i>
-            <span>Blog & Dicas de Carreira</span>
-          </a>
-          
-          <div class="border-t border-slate-200 dark:border-slate-800 pt-2 space-y-1">
-            <a href="sobre" class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-emerald-50 dark:hover:bg-emerald-950/40 text-[#00702a] dark:text-emerald-400 font-black">
-              <i data-lucide="users" class="w-4 h-4"></i>
-              <span>Quem Somos (Sobre o Projeto)</span>
-            </a>
-            <a href="contato" class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-blue-50 dark:hover:bg-blue-950/40 text-[#002776] dark:text-blue-400 font-black">
-              <i data-lucide="mail" class="w-4 h-4"></i>
-              <span>Fale Conosco & Ouvidoria</span>
-            </a>
-          </div>
-        </nav>
-      </div>
-
-      <div class="pt-4 border-t border-slate-200 dark:border-slate-800 text-[11px] text-slate-500 text-center">
-        <span>Você Pode Tudo © 2026</span>
-      </div>
-    </div>
-  </aside>
+  <?php
+    $vptActiveNav = 'blog';
+    $vptHeaderSublabel = 'Blog de Carreira';
+    include __DIR__ . '/includes/header-publico.php';
+  ?>
 
   <!-- Conteúdo Principal -->
   <main id="main-content" tabindex="-1" class="max-w-7xl mx-auto px-3 sm:px-6 py-6 sm:py-8 flex-1 w-full">
@@ -1145,69 +990,8 @@ $ssrStatePayload = [
   <!-- Toast de Notificações -->
   <div id="toast" class="fixed bottom-6 right-6 z-50 transform transition-all duration-300 translate-y-24 opacity-0 flex items-center gap-2 px-4 py-3 rounded-2xl shadow-2xl text-xs font-black text-white bg-[#009639]"></div>
 
-  <!-- Rodapé Institucional -->
-  <footer class="bg-slate-900 text-slate-300 border-t border-slate-800 pt-12 pb-8 mt-14 transition-colors">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-10 border-b border-slate-800">
-        
-        <div class="space-y-3">
-          <div class="flex items-center gap-2.5">
-            <img src="/assets/logo-icon.png" alt="Você Pode Tudo" width="36" height="36" loading="lazy" decoding="async" class="w-9 h-9 object-contain drop-shadow-sm">
-            <div>
-              <span class="text-base font-black text-white leading-tight block">Você<span class="text-[#009639]">Pode</span><span class="text-[#ffcc29]">Tudo</span></span>
-              <span class="text-[9px] uppercase font-bold text-slate-400 tracking-wider">Blog & Dicas</span>
-            </div>
-          </div>
-          <p class="text-xs text-slate-400 leading-relaxed font-normal">
-            <?= count($allPublishedPosts) ?> artigos práticos sobre mercado de trabalho, preparação para entrevistas, primeiros passos em TI e direitos trabalhistas.
-          </p>
-          <div class="pt-1">
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[10px] font-bold bg-slate-800 text-emerald-400 border border-slate-700">
-              <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
-              <span>Conformidade com a LGPD</span>
-            </span>
-          </div>
-        </div>
-
-        <div class="space-y-3">
-          <h4 class="text-xs font-black uppercase tracking-wider text-[#ffcc29] flex items-center gap-1.5">
-            <i data-lucide="folder" class="w-3.5 h-3.5"></i>
-            <span>Recursos</span>
-          </h4>
-          <ul class="space-y-2 text-xs font-medium">
-            <li><a href="recursos" class="hover:text-white transition-colors">Todos os recursos</a></li>
-            <li><a href="blog" class="hover:text-white transition-colors">Blog</a></li>
-            <li><a href="central-de-ajuda" class="hover:text-white transition-colors">Central de Ajuda</a></li>
-            <li><a href="downloads" class="hover:text-white transition-colors">Downloads Gratuitos</a></li>
-            <li><a href="ja-te-contaram-pcd" class="hover:text-white transition-colors text-sky-400 font-bold flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>Já Te Contaram PcD?</a></li>
-          </ul>
-        </div>
-
-        <div class="space-y-3">
-          <h4 class="text-xs font-black uppercase tracking-wider text-[#ffcc29] flex items-center gap-1.5">
-            <i data-lucide="shield" class="w-3.5 h-3.5"></i>
-            <span>Legal</span>
-          </h4>
-          <ul class="space-y-2 text-xs font-medium">
-            <li><a href="termos-de-servico" class="hover:text-white transition-colors">Termos de Serviço</a></li>
-            <li><a href="politica-privacidade" class="hover:text-white transition-colors">Política de Privacidade</a></li>
-            <li><a href="politica-de-cookies" class="hover:text-white transition-colors">Política de Cookies</a></li>
-            <li><a href="lgpd" class="hover:text-white transition-colors">LGPD</a></li>
-          </ul>
-        </div>
-
-      </div>
-
-      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 text-center sm:text-left">
-        <div>
-          <span>© 2026 Você Pode Tudo. Todos os direitos reservados.</span>
-          <span class="block text-[11px] text-slate-500 mt-0.5">Conteúdos editoriais independentes com foco em educação e empregabilidade.</span>
-        </div>
-      </div>
-
-    </div>
-  </footer>
+  <?php include __DIR__ . '/includes/footer-publico.php'; ?>
+  <script defer src="/src/shared-shell.js?v=5.41.0"></script>
 
   <!-- Banner Flutuante PWA -->
   <div id="pwa-install-banner" class="fixed bottom-20 left-4 right-20 sm:bottom-6 sm:left-6 sm:right-auto sm:max-w-xs z-30 bg-slate-900/95 dark:bg-slate-950/95 backdrop-blur-md text-white p-2.5 sm:p-3 rounded-2xl shadow-xl border border-slate-700/80 hidden animate-fade-in flex items-center justify-between gap-2.5">

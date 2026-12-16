@@ -204,9 +204,9 @@ if (!$post) {
       <title><?= htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8') ?></title>
       <meta name="robots" content="noindex, follow">
   <!-- Tailwind CSS Pré-compilado (Performance Máxima) -->
-  <link rel="stylesheet" href="/src/tailwind.css?v=5.40.0">
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.41.0">
       <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-      <link rel="stylesheet" href="/src/style.css?v=5.40.0">
+      <link rel="stylesheet" href="/src/style.css?v=5.41.0">
     </head>
     <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between antialiased">
   <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#ffcc29] focus:text-slate-950 focus:font-black focus:rounded-xl focus:shadow-2xl focus:outline-none focus:ring-4 focus:ring-blue-600">Ir para o conteúdo principal</a>
@@ -660,7 +660,7 @@ if ($isPreview) {
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
   <link rel="apple-touch-icon" sizes="192x192" href="/assets/icon-192.png">
   <link rel="manifest" href="/manifest.json">
-  <meta name="theme-color" content="#005e24">
+  <meta name="theme-color" content="#009639">
 
   <!-- Resource Hints & Fonte Oficial Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -669,13 +669,13 @@ if ($isPreview) {
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
 
   <!-- Tailwind CSS Pré-compilado (Performance Máxima) -->
-  <link rel="stylesheet" href="/src/tailwind.css?v=5.40.0">
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.41.0">
 
   <!-- Lucide Icons -->
   <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
   <!-- Estilos Globais -->
-  <link rel="stylesheet" href="/src/style.css?v=5.40.0">
+  <link rel="stylesheet" href="/src/style.css?v=5.41.0">
 
   <!-- Estilos Ricos de Leitura Tipográfica e Impressão -->
   <style>
@@ -1069,41 +1069,11 @@ if ($isPreview) {
     </div>
   </aside>
 
-  <!-- Cabeçalho Principal -->
-  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b-4 border-[#009639] shadow-xs">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-4">
-      <a href="/" class="flex items-center gap-2.5 group" title="Página Inicial do Você Pode Tudo">
-        <img src="/assets/logo-icon.png" alt="Logo Oficial Você Pode Tudo" width="36" height="36" class="h-8 sm:h-9 w-auto object-contain drop-shadow-xs group-hover:scale-105 transition-transform flex-shrink-0">
-        <div class="flex flex-col">
-          <span class="text-base sm:text-lg font-black tracking-tight leading-none text-slate-900 group-hover:text-[#009639] transition-colors">
-            Você<span class="text-[#009639]">Pode</span><span class="text-[#d97706]">Tudo</span>
-          </span>
-          <span class="text-[9px] uppercase font-bold tracking-wider text-slate-400">
-            Cursos & Oportunidades
-          </span>
-        </div>
-      </a>
-
-      <nav class="hidden md:flex items-center gap-4 text-sm font-bold text-slate-700">
-        <a href="/" class="hover:text-emerald-700 transition-colors">Cursos Grátis</a>
-        <a href="/vagas" class="hover:text-emerald-700 transition-colors">Vagas Abertas</a>
-        <a href="/curriculo" class="hover:text-emerald-700 transition-colors">Criador de Currículos</a>
-        <a href="/simulador-entrevista" class="hover:text-emerald-700 transition-colors">Simulador STAR</a>
-        <a href="/calculadora-trabalhista" class="hover:text-emerald-700 transition-colors">Calculadora CLT</a>
-        <a href="/blog" class="text-emerald-700 font-black flex items-center gap-1">
-          <i data-lucide="book-open" class="w-4 h-4"></i>
-          <span>Blog</span>
-        </a>
-      </nav>
-
-      <div class="flex items-center gap-2">
-        <a href="/blog" class="px-3.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs transition-colors flex items-center gap-1.5">
-          <i data-lucide="compass" class="w-3.5 h-3.5"></i>
-          <span class="hidden sm:inline">Mais Artigos</span>
-        </a>
-      </div>
-    </div>
-  </header>
+  <?php
+    $vptActiveNav = 'blog';
+    $vptHeaderSublabel = 'Blog de Carreira';
+    include __DIR__ . '/includes/header-publico.php';
+  ?>
 
   <!-- Conteúdo Principal do Artigo -->
   <main id="main-content" tabindex="-1" class="flex-1 py-8 px-4 sm:px-6">
@@ -1486,82 +1456,8 @@ if ($isPreview) {
 
   </main>
 
-  <!-- Rodapé Oficial do Portal Você Pode Tudo -->
-  <footer class="bg-slate-900 text-slate-300 pt-12 pb-24 md:pb-12 border-t-4 border-[#009639]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6">
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-8 border-b border-slate-800">
-        <div>
-          <div class="flex items-center gap-2.5 mb-4">
-            <img src="/assets/logo-icon.png" alt="Você Pode Tudo" width="36" height="36" loading="lazy" decoding="async" class="w-9 h-9 object-contain drop-shadow-sm">
-            <div>
-              <span class="text-base font-black text-white leading-tight block">Você<span class="text-[#009639]">Pode</span><span class="text-[#ffcc29]">Tudo</span></span>
-              <span class="text-[9px] uppercase font-bold text-slate-400 tracking-wider">Cursos & Carreiras</span>
-            </div>
-          </div>
-          <p class="text-xs text-slate-400 leading-relaxed mb-4">
-            Plataforma 100% gratuita de capacitação profissional, vagas de emprego, gerador de currículos ATS, simulador de entrevistas e orientações de carreira.
-          </p>
-          <div class="flex items-center gap-2">
-            <a href="https://chat.whatsapp.com/FN9jb73jdKs1UYq0BbIC3j" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-[#25D366] text-white text-xs font-bold flex items-center gap-1.5 hover:opacity-90">
-              <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
-              <span>Comunidade no WhatsApp</span>
-            </a>
-          </div>
-        </div>
-
-        <div>
-          <h4 class="text-xs font-black uppercase text-white tracking-wider mb-3">Ferramentas Gratuitas</h4>
-          <ul class="text-xs space-y-2 text-slate-400">
-            <li><a href="/curriculo" class="hover:text-emerald-400 transition-colors">Criador de Currículos ATS</a></li>
-            <li><a href="/simulador-entrevista" class="hover:text-emerald-400 transition-colors">Simulador de Entrevistas STAR</a></li>
-            <li><a href="/calculadora-trabalhista" class="hover:text-emerald-400 transition-colors">Calculadora Trabalhista CLT</a></li>
-            <li><a href="/vagas" class="hover:text-emerald-400 transition-colors">Mural de Vagas Atualizado</a></li>
-            <li><a href="/downloads" class="hover:text-emerald-400 transition-colors">Modelos de Currículo para Download</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h5 class="text-xs font-black uppercase text-white tracking-wider mb-3">Categorias do Blog</h5>
-          <ul class="text-xs space-y-2 text-slate-400">
-            <li><a href="/blog?cat=primeiro_emprego" class="hover:text-emerald-400 transition-colors">Carreira & Primeiro Emprego</a></li>
-            <li><a href="/blog?cat=entrevistas" class="hover:text-emerald-400 transition-colors">Perguntas de Entrevista de RH</a></li>
-            <li><a href="/blog?cat=curriculo_linkedin" class="hover:text-emerald-400 transition-colors">Dicas para Currículo Perfeito</a></li>
-            <li><a href="/blog?cat=estudos" class="hover:text-emerald-400 transition-colors">Cursos Gratuitos com Certificado</a></li>
-            <li><a href="/blog?cat=direitos" class="hover:text-emerald-400 transition-colors">Direitos do Trabalhador</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h5 class="text-xs font-black uppercase text-white tracking-wider mb-3">Institucional</h5>
-          <ul class="text-xs space-y-2 text-slate-400">
-            <li><a href="/sobre" class="hover:text-emerald-400 transition-colors">Quem Somos</a></li>
-            <li><a href="/contato" class="hover:text-emerald-400 transition-colors">Fale Conosco</a></li>
-            <li><a href="/politica-privacidade" class="hover:text-emerald-400 transition-colors">Política de Privacidade</a></li>
-            <li><a href="/termos-de-uso" class="hover:text-emerald-400 transition-colors">Termos de Uso</a></li>
-            <li><a href="/sitemap.xml" class="hover:text-emerald-400 transition-colors">Mapa do Site (XML)</a></li>
-          </ul>
-        </div>
-      </div>
-
-            <!-- Declaração Oficial de Independência Institucional e Curadoria -->
-      <div class="my-6 p-4 rounded-2xl bg-slate-800/80 border border-slate-700 text-[11px] text-slate-400 leading-relaxed">
-        <p class="font-bold text-slate-200 mb-1 flex items-center gap-1.5">
-          <i data-lucide="shield-alert" class="w-4 h-4 text-[#ffcc29]"></i>
-          <span>Aviso de Independência Institucional & Isenção de Vínculos</span>
-        </p>
-        <p>
-          O <strong>Você Pode Tudo (vocepodetudo.com)</strong> é um portal brasileiro de utilidade pública e curadoria independente. <strong>Não somos uma instituição de ensino, não comercializamos vagas e não emitimos certificados em nosso nome.</strong> Todas as marcas, logotipos e nomes de instituições mencionadas pertencem exclusivamente aos seus respectivos titulares de direitos. A menção a tais entidades tem caráter estritamente informativo e de utilidade pública, não implicando parceria comercial, patrocínio societário ou endosso recíproco. O acesso oficial, matrícula e emissão de certificados ocorrem unicamente dentro das plataformas externas de cada instituição responsável.
-        </p>
-      </div>
-
-<div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 text-center sm:text-left">
-        <div>
-          <span>© 2026 Você Pode Tudo. Todos os direitos reservados.</span>
-          <span class="block text-[11px] text-slate-500 mt-0.5">Conteúdos editoriais independentes com foco em educação e empregabilidade.</span>
-        </div>
-      </div>
-    </div>
-  </footer>
+  <?php include __DIR__ . '/includes/footer-publico.php'; ?>
+  <script defer src="/src/shared-shell.js?v=5.41.0"></script>
 
   <!-- Barra de Navegação Inferior Mobile -->
   <nav 

@@ -16,7 +16,7 @@
   <link rel="icon" type="image/png" href="/assets/logo-icon.png">
   
   <!-- Tailwind CSS Pré-compilado (Performance Máxima) -->
-  <link rel="stylesheet" href="/src/tailwind.css?v=5.40.0">
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.41.0">
 
   <!-- Lucide Icons (Versão Fixada para Integridade e Segurança) -->
   <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
@@ -27,7 +27,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
   <!-- Estilos Globais do Portal Você Pode Tudo -->
-  <link rel="stylesheet" href="/src/style.css?v=5.40.0">
+  <link rel="stylesheet" href="/src/style.css?v=5.41.0">
 
   <style>
     body {
@@ -305,7 +305,7 @@
       <div id="admin-mobile-nav-drawer" class="hidden md:hidden bg-white border-b-2 border-slate-300 shadow-2xl px-3 py-3 max-h-[78vh] overflow-y-auto animate-fade-in custom-scrollbar z-30 relative">
         <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-100">
           <span class="text-[11px] font-black uppercase text-slate-400 tracking-wider">Módulos Administrativos</span>
-          <span class="text-[10px] font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">13 seções</span>
+          <span class="text-[10px] font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">20 seções</span>
         </div>
 
         <nav class="space-y-3" id="admin-mobile-nav-list">
@@ -573,6 +573,23 @@
                   <i data-lucide="check" class="w-3.5 h-3.5 mobile-tab-check hidden"></i>
                 </div>
               </button>
+
+              <!-- Redes Sociais Móvel -->
+              <button 
+                type="button"
+                data-target-tab="tab-btn-social"
+                data-target-section="section-social"
+                onclick="if(window.switchAdminTab){window.switchAdminTab(this.getAttribute('data-target-tab'),this.getAttribute('data-target-section'))}" class="admin-mobile-tab-item w-full flex items-center justify-between p-2.5 rounded-xl text-xs font-bold transition-all text-slate-700 hover:bg-slate-50 cursor-pointer"
+              >
+                <div class="flex items-center gap-2.5">
+                  <i data-lucide="share-2" class="w-4 h-4 text-emerald-600"></i>
+                  <span>Redes Sociais</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-full text-[9px] font-black bg-emerald-100 text-emerald-800 uppercase">3x/dia</span>
+                  <i data-lucide="check" class="w-3.5 h-3.5 mobile-tab-check hidden"></i>
+                </div>
+              </button>
               <!-- Mensagens Fale Conosco Móvel -->
               <button 
                 type="button"
@@ -588,6 +605,20 @@
                   <span id="badge-unread-messages-mobile" class="hidden px-2 py-0.5 rounded-full text-[10px] font-black bg-rose-600 text-white">0</span>
                   <i data-lucide="check" class="w-3.5 h-3.5 mobile-tab-check hidden"></i>
                 </div>
+              </button>
+
+              <!-- Avaliações Móvel -->
+              <button 
+                type="button"
+                data-target-tab="tab-btn-ratings"
+                data-target-section="section-ratings"
+                onclick="if(window.switchAdminTab){window.switchAdminTab(this.getAttribute('data-target-tab'),this.getAttribute('data-target-section'))}" class="admin-mobile-tab-item w-full flex items-center justify-between p-2.5 rounded-xl text-xs font-bold transition-all text-slate-700 hover:bg-slate-50 cursor-pointer"
+              >
+                <div class="flex items-center gap-2.5">
+                  <i data-lucide="star" class="w-4 h-4 text-amber-500"></i>
+                  <span>Avaliações</span>
+                </div>
+                <i data-lucide="check" class="w-3.5 h-3.5 mobile-tab-check hidden"></i>
               </button>
 
               <!-- Log de Auditoria Móvel -->
@@ -830,6 +861,26 @@
                 <i data-lucide="inbox" class="w-4 h-4 text-blue-600 pointer-events-none"></i>
                 <span class="pointer-events-none">Mensagens</span>
                 <span id="badge-unread-messages" class="hidden px-1.5 py-0.2 rounded-full text-[10px] font-black bg-rose-600 text-white pointer-events-none">0</span>
+              </button>
+              <button 
+                id="tab-btn-ratings" 
+                data-perm-module="ratings"
+                class="tab-nav-btn px-2.5 py-1.5 rounded-xl text-slate-700 hover:text-[#002776] hover:bg-white flex items-center gap-1.5 cursor-pointer transition-all"
+                onclick="if(window.switchAdminTab){window.switchAdminTab('tab-btn-ratings','section-ratings')}"
+                title="Moderação de Avaliações dos Cursos"
+              >
+                <i data-lucide="star" class="w-4 h-4 text-amber-500 pointer-events-none"></i>
+                <span class="pointer-events-none">Avaliações</span>
+              </button>
+              <button 
+                id="tab-btn-audit" 
+                data-perm-module="audit"
+                class="tab-nav-btn px-2.5 py-1.5 rounded-xl text-slate-700 hover:text-[#002776] hover:bg-white flex items-center gap-1.5 cursor-pointer transition-all"
+                onclick="if(window.switchAdminTab){window.switchAdminTab('tab-btn-audit','section-audit')}"
+                title="Histórico e Log de Auditoria"
+              >
+                <i data-lucide="shield-alert" class="w-4 h-4 text-slate-600 pointer-events-none"></i>
+                <span class="pointer-events-none">Auditoria</span>
               </button>
               <button 
                 id="tab-btn-system" 
@@ -1095,20 +1146,20 @@
 
             <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
               <span class="text-[10px] uppercase font-bold text-slate-400 block">CTR Médio (Cliques/Views)</span>
-              <strong id="chart-stat-ctr" class="text-base font-black text-[#009639] block mt-0.5">3,4%</strong>
-              <span class="text-[9px] text-emerald-700 font-bold">Alta intenção de estudo</span>
+              <strong id="chart-stat-ctr" class="text-base font-black text-[#009639] block mt-0.5">Sem dados suficientes</strong>
+              <span class="text-[9px] text-emerald-700 font-bold">Conversão real do catálogo</span>
             </div>
 
             <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
               <span class="text-[10px] uppercase font-bold text-slate-400 block">Horário de Pico</span>
-              <strong class="text-base font-black text-amber-700 block mt-0.5">19h00 às 22h00</strong>
-              <span class="text-[9px] text-slate-500 font-medium">Período noturno de estudantes</span>
+              <strong id="chart-stat-peak-hours" class="text-base font-black text-amber-700 block mt-0.5">Sem dados suficientes</strong>
+              <span id="chart-stat-peak-hours-sub" class="text-[9px] text-slate-500 font-medium">Aguardando eventos reais</span>
             </div>
 
             <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
               <span class="text-[10px] uppercase font-bold text-slate-400 block">Origem de Dispositivos</span>
-              <strong class="text-base font-black text-[#002776] block mt-0.5">78% Smartphones</strong>
-              <span class="text-[9px] text-[#002776] font-medium">22% Desktop / Notebooks</span>
+              <strong id="chart-stat-devices" class="text-base font-black text-[#002776] block mt-0.5">Sem dados suficientes</strong>
+              <span id="chart-stat-devices-sub" class="text-[9px] text-[#002776] font-medium">Aguardando telemetria</span>
             </div>
           </div>
 
@@ -1379,14 +1430,14 @@
               </span>
               <input 
                 type="text" 
-                id="courses-search-input" 
+                id="courses-search-input" aria-label="Buscar por curso, instituição ou tecnologia" 
                 placeholder="Buscar por curso, instituição ou tecnologia..." 
                 class="w-full pl-9 pr-3 py-2 rounded-xl text-xs bg-slate-50 border border-slate-300 font-bold text-slate-900 focus:outline-none focus:border-[#009639]"
               >
             </div>
 
             <!-- Filtro de Categoria -->
-            <select id="courses-filter-category" class="w-full sm:w-48 py-2 px-3 rounded-xl text-xs bg-slate-50 border border-slate-300 font-bold text-slate-800 focus:outline-none">
+            <select id="courses-filter-category" aria-label="Filtrar cursos por categoria" class="w-full sm:w-48 py-2 px-3 rounded-xl text-xs bg-slate-50 border border-slate-300 font-bold text-slate-800 focus:outline-none">
               <option value="all">Todas as Áreas</option>
               <option value="tecnologia">Tecnologia</option>
               <option value="administracao">Administração</option>
@@ -1399,7 +1450,7 @@
             </select>
 
             <!-- Filtro de Status -->
-            <select id="courses-filter-status" class="w-full sm:w-36 py-2 px-3 rounded-xl text-xs bg-slate-50 border border-slate-300 font-bold text-slate-800 focus:outline-none">
+            <select id="courses-filter-status" aria-label="Filtrar cursos por status" class="w-full sm:w-36 py-2 px-3 rounded-xl text-xs bg-slate-50 border border-slate-300 font-bold text-slate-800 focus:outline-none">
               <option value="all">Todos Status</option>
               <option value="active">Apenas Ativos</option>
               <option value="inactive">Pausados</option>
@@ -1643,7 +1694,7 @@
             </span>
             <input 
               type="text" 
-              id="search-resumes-input" 
+              id="search-resumes-input" aria-label="Buscar currículos por candidato, cargo, e-mail, telefone ou cidade" 
               placeholder="Buscar por candidato, cargo desejado, e-mail, telefone ou cidade..." 
               class="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-[#002776] bg-slate-50/50"
             />
@@ -1651,7 +1702,7 @@
 
           <div class="flex items-center gap-2 flex-wrap">
             <select 
-              id="filter-resumes-template" 
+              id="filter-resumes-template" aria-label="Filtrar currículos por modelo" 
               class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#002776] bg-slate-50/50 text-slate-700 cursor-pointer"
             >
               <option value="all">Todos os Modelos</option>
@@ -1670,7 +1721,7 @@
             </select>
 
             <select 
-              id="filter-resumes-photo" 
+              id="filter-resumes-photo" aria-label="Filtrar currículos por foto" 
               class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#002776] bg-slate-50/50 text-slate-700 cursor-pointer"
             >
               <option value="all">Foto: Todas</option>
@@ -1775,7 +1826,7 @@
           </span>
           <input 
             type="text" 
-            id="students-search-input" 
+            id="students-search-input" aria-label="Buscar alunos por nome, e-mail ou objetivo" 
             placeholder="Buscar por nome, e-mail ou objetivo..." 
             class="w-full pl-9 pr-3 py-2 rounded-xl text-xs bg-white border border-slate-300 font-bold text-slate-900 focus:outline-none focus:border-[#002776] shadow-sm"
           >
@@ -1874,7 +1925,7 @@
             </span>
             <input 
               type="text" 
-              id="admin-jobs-search-input" 
+              id="admin-jobs-search-input" aria-label="Buscar vagas por cargo ou empresa" 
               placeholder="Buscar por cargo ou empresa..." 
               class="w-full pl-8 pr-3 py-1.5 rounded-xl text-xs bg-slate-50 border border-slate-200 font-medium text-slate-900 focus:outline-none focus:border-blue-600"
             >
@@ -1882,7 +1933,7 @@
 
           <div class="flex items-center gap-2 w-full sm:w-auto">
             <select 
-              id="admin-jobs-filter-type" 
+              id="admin-jobs-filter-type" aria-label="Filtrar vagas por tipo" 
               class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-50 border border-slate-200 text-slate-700 focus:outline-none"
             >
               <option value="all">Todos os Contratos</option>
@@ -1893,7 +1944,7 @@
             </select>
 
             <select 
-              id="admin-jobs-filter-status" 
+              id="admin-jobs-filter-status" aria-label="Filtrar vagas por status" 
               class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-50 border border-slate-200 text-slate-700 focus:outline-none"
             >
               <option value="all">Todos os Status</option>
@@ -2153,7 +2204,7 @@
             </span>
             <input 
               type="text" 
-              id="admin-blog-search-input" 
+              id="admin-blog-search-input" aria-label="Buscar artigos por título, tema ou autor" 
               placeholder="Buscar por título, tema ou autor..." 
               class="w-full pl-8 pr-3 py-1.5 rounded-xl text-xs bg-slate-50 border border-slate-200 font-medium text-slate-900 focus:outline-none focus:border-emerald-600"
             >
@@ -2162,7 +2213,7 @@
           <div class="flex items-center gap-2 w-full md:w-auto flex-wrap">
             <!-- Filtro de Mês de Agendamento -->
             <select 
-              id="admin-blog-filter-month" 
+              id="admin-blog-filter-month" aria-label="Filtrar artigos por mês" 
               class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-50 border border-slate-200 text-slate-700 focus:outline-none"
             >
               <option value="all">📅 Todos os Meses</option>
@@ -2175,7 +2226,7 @@
 
             <!-- Filtro de Categoria -->
             <select 
-              id="admin-blog-filter-category" 
+              id="admin-blog-filter-category" aria-label="Filtrar artigos por categoria" 
               class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-50 border border-slate-200 text-slate-700 focus:outline-none"
             >
               <option value="all">Todas as Categorias</option>
@@ -2194,7 +2245,7 @@
 
             <!-- Filtro de Status -->
             <select 
-              id="admin-blog-filter-status" 
+              id="admin-blog-filter-status" aria-label="Filtrar artigos por status" 
               class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-50 border border-slate-200 text-slate-700 focus:outline-none"
             >
               <option value="all">Todos os Status</option>
@@ -2205,7 +2256,7 @@
 
             <!-- Ordenação por Cliques / Data -->
             <select 
-              id="admin-blog-filter-order" 
+              id="admin-blog-filter-order" aria-label="Ordenar artigos por visualizações ou data" 
               class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-blue-50 border border-blue-200 text-[#002776] focus:outline-none cursor-pointer"
               title="Ordenar artigos por visualizações ou data"
             >
@@ -2299,7 +2350,7 @@
               <thead class="bg-slate-50 text-slate-600 font-black border-b border-slate-200">
                 <tr>
                   <th class="py-3 px-3 w-8 text-center">
-                    <input type="checkbox" id="admin-blog-check-all" class="rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer" title="Selecionar Todos">
+                    <input type="checkbox" id="admin-blog-check-all" aria-label="Selecionar todos os artigos" class="rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer" title="Selecionar Todos">
                   </th>
                   <th class="py-3 px-3">Artigo & Resumo</th>
                   <th class="py-3 px-3">Categoria</th>
@@ -2544,8 +2595,8 @@
               </div>
               <div class="p-3.5 rounded-2xl bg-slate-50/70 border border-slate-200">
                 <span class="text-[10px] font-bold text-slate-500 block">Acesso via Mobile</span>
-                <strong class="text-lg font-black text-slate-800">78% Mobile</strong>
-                <span class="text-[9px] text-[#002776] font-bold block">22% Desktop</span>
+                <strong id="mediakit-device-mobile" class="text-lg font-black text-slate-800">Sem dados suficientes</strong>
+                <span id="mediakit-device-desktop" class="text-[9px] text-[#002776] font-bold block">Aguardando telemetria</span>
               </div>
             </div>
           </div>
@@ -2795,39 +2846,39 @@
                 <label class="block font-bold text-slate-700 mb-1.5">Selecione os Espaços Incluídos na Proposta:</label>
                 <div class="space-y-2 bg-slate-50 p-3.5 rounded-2xl border border-slate-200 max-h-56 overflow-y-auto">
                   <label class="flex items-center gap-2 cursor-pointer hover:bg-white p-1 rounded-lg transition-colors">
-                    <input type="checkbox" id="chk-banner-topo" onchange="window.updateProposalPreview()" checked class="rounded text-[#009639] focus:ring-[#009639]">
+                    <input type="checkbox" id="chk-banner-topo" aria-label="Incluir Super Leaderboard Topo na proposta" onchange="window.updateProposalPreview()" checked class="rounded text-[#009639] focus:ring-[#009639]">
                     <span class="text-xs text-slate-700">Banner Super Leaderboard Topo (R$ 850,00/mês)</span>
                   </label>
                   <label class="flex items-center gap-2 cursor-pointer hover:bg-white p-1 rounded-lg transition-colors">
-                    <input type="checkbox" id="chk-card-nativo" onchange="window.updateProposalPreview()" checked class="rounded text-[#009639] focus:ring-[#009639]">
+                    <input type="checkbox" id="chk-card-nativo" aria-label="Incluir Card Patrocinado Nativo na proposta" onchange="window.updateProposalPreview()" checked class="rounded text-[#009639] focus:ring-[#009639]">
                     <span class="text-xs text-slate-700">Card Patrocinado Nativo In-Feed (R$ 650,00/mês)</span>
                   </label>
                   <label class="flex items-center gap-2 cursor-pointer hover:bg-white p-1 rounded-lg transition-colors">
-                    <input type="checkbox" id="chk-halfpage" onchange="window.updateProposalPreview()" class="rounded text-[#009639] focus:ring-[#009639]">
+                    <input type="checkbox" id="chk-halfpage" aria-label="Incluir Half-Page Lateral na proposta" onchange="window.updateProposalPreview()" class="rounded text-[#009639] focus:ring-[#009639]">
                     <span class="text-xs text-slate-700">Half-Page Lateral no Blog 300x600 (R$ 750,00/mês)</span>
                   </label>
                   <label class="flex items-center gap-2 cursor-pointer hover:bg-white p-1 rounded-lg transition-colors">
-                    <input type="checkbox" id="chk-billboard" onchange="window.updateProposalPreview()" class="rounded text-[#009639] focus:ring-[#009639]">
+                    <input type="checkbox" id="chk-billboard" aria-label="Incluir Billboard Editorial na proposta" onchange="window.updateProposalPreview()" class="rounded text-[#009639] focus:ring-[#009639]">
                     <span class="text-xs text-slate-700">Billboard Intertítulo 970x250 (R$ 800,00/mês)</span>
                   </label>
                   <label class="flex items-center gap-2 cursor-pointer hover:bg-white p-1 rounded-lg transition-colors">
-                    <input type="checkbox" id="chk-naming-cv" onchange="window.updateProposalPreview()" class="rounded text-[#009639] focus:ring-[#009639]">
+                    <input type="checkbox" id="chk-naming-cv" aria-label="Incluir Naming Rights do Criador de Currículos na proposta" onchange="window.updateProposalPreview()" class="rounded text-[#009639] focus:ring-[#009639]">
                     <span class="text-xs text-slate-700">Naming Rights do Criador de Currículos + Selo no PDF (R$ 1.500,00/mês)</span>
                   </label>
                   <label class="flex items-center gap-2 cursor-pointer hover:bg-white p-1 rounded-lg transition-colors">
-                    <input type="checkbox" id="chk-patrocinio-ia" onchange="window.updateProposalPreview()" class="rounded text-[#009639] focus:ring-[#009639]">
+                    <input type="checkbox" id="chk-patrocinio-ia" aria-label="Incluir patrocínio do Simulador de Entrevistas IA na proposta" onchange="window.updateProposalPreview()" class="rounded text-[#009639] focus:ring-[#009639]">
                     <span class="text-xs text-slate-700">Patrocínio Oficial do Simulador de IA (R$ 1.200,00/mês)</span>
                   </label>
                   <label class="flex items-center gap-2 cursor-pointer hover:bg-white p-1 rounded-lg transition-colors">
-                    <input type="checkbox" id="chk-patrocinio-calc" onchange="window.updateProposalPreview()" class="rounded text-[#009639] focus:ring-[#009639]">
+                    <input type="checkbox" id="chk-patrocinio-calc" aria-label="Incluir patrocínio das Calculadoras Trabalhistas na proposta" onchange="window.updateProposalPreview()" class="rounded text-[#009639] focus:ring-[#009639]">
                     <span class="text-xs text-slate-700">Patrocínio da Calculadora CLT/PJ (R$ 700,00/mês)</span>
                   </label>
                   <label class="flex items-center gap-2 cursor-pointer hover:bg-white p-1 rounded-lg transition-colors">
-                    <input type="checkbox" id="chk-push-alunos" onchange="window.updateProposalPreview()" class="rounded text-[#009639] focus:ring-[#009639]">
+                    <input type="checkbox" id="chk-push-alunos" aria-label="Incluir Push Notification Segmentada na proposta" onchange="window.updateProposalPreview()" class="rounded text-[#009639] focus:ring-[#009639]">
                     <span class="text-xs text-slate-700">Disparo de Push Notification para Alunos (R$ 450,00/disparo)</span>
                   </label>
                   <label class="flex items-center gap-2 cursor-pointer hover:bg-white p-1 rounded-lg transition-colors">
-                    <input type="checkbox" id="chk-publieditorial" onchange="window.updateProposalPreview()" class="rounded text-[#009639] focus:ring-[#009639]">
+                    <input type="checkbox" id="chk-publieditorial" aria-label="Incluir Publieditorial no Blog na proposta" onchange="window.updateProposalPreview()" class="rounded text-[#009639] focus:ring-[#009639]">
                     <span class="text-xs text-slate-700">1 Publieditorial Assinado com Link Dofollow Perpétuo (R$ 1.250,00 único)</span>
                   </label>
                 </div>
@@ -3131,17 +3182,17 @@
             <div class="flex items-center justify-between border-b border-slate-100 pb-3">
               <h3 class="text-sm font-black text-slate-900">Facebook (Página)</h3>
               <label class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 cursor-pointer">
-                <input type="checkbox" id="social-fb-enabled" class="rounded border-slate-300 text-[#009639]">
+                <input type="checkbox" id="social-fb-enabled" aria-label="Ativar autopost no Facebook" class="rounded border-slate-300 text-[#009639]">
                 <span>Ativo</span>
               </label>
             </div>
             <div>
               <label class="block text-[11px] font-bold text-slate-600 mb-1">ID da Página (Page ID)</label>
-              <input type="text" id="social-fb-page-id" placeholder="Ex: 109876543210123" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-emerald-500">
+              <input type="text" id="social-fb-page-id" aria-label="ID da página do Facebook" placeholder="Ex: 109876543210123" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-emerald-500">
             </div>
             <div>
               <label class="block text-[11px] font-bold text-slate-600 mb-1">Page Access Token (Meta Graph API)</label>
-              <input type="password" id="social-fb-token" placeholder="Cole o token de página permanente..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-emerald-500">
+              <input type="password" id="social-fb-token" aria-label="Token de acesso da página do Facebook" placeholder="Cole o token de página permanente..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-emerald-500">
               <p id="social-fb-token-status" class="text-[10px] text-slate-400 mt-1"></p>
             </div>
           </div>
@@ -3151,17 +3202,17 @@
             <div class="flex items-center justify-between border-b border-slate-100 pb-3">
               <h3 class="text-sm font-black text-slate-900">Instagram (Profissional)</h3>
               <label class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 cursor-pointer">
-                <input type="checkbox" id="social-ig-enabled" class="rounded border-slate-300 text-[#009639]">
+                <input type="checkbox" id="social-ig-enabled" aria-label="Ativar autopost no Instagram" class="rounded border-slate-300 text-[#009639]">
                 <span>Ativo</span>
               </label>
             </div>
             <div>
               <label class="block text-[11px] font-bold text-slate-600 mb-1">Instagram Business ID (IG User ID)</label>
-              <input type="text" id="social-ig-user-id" placeholder="Ex: 17841400000000000" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-emerald-500">
+              <input type="text" id="social-ig-user-id" aria-label="ID da conta comercial do Instagram" placeholder="Ex: 17841400000000000" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-emerald-500">
             </div>
             <div>
               <label class="block text-[11px] font-bold text-slate-600 mb-1">Access Token (opcional se igual ao Facebook)</label>
-              <input type="password" id="social-ig-token" placeholder="Deixe vazio para usar o token do Facebook" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-emerald-500">
+              <input type="password" id="social-ig-token" aria-label="Token de acesso do Instagram" placeholder="Deixe vazio para usar o token do Facebook" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-emerald-500">
               <p id="social-ig-token-status" class="text-[10px] text-slate-400 mt-1"></p>
             </div>
           </div>
@@ -3171,17 +3222,17 @@
             <div class="flex items-center justify-between border-b border-slate-100 pb-3">
               <h3 class="text-sm font-black text-slate-900">LinkedIn (Perfil / Página)</h3>
               <label class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 cursor-pointer">
-                <input type="checkbox" id="social-li-enabled" class="rounded border-slate-300 text-[#009639]">
+                <input type="checkbox" id="social-li-enabled" aria-label="Ativar autopost no LinkedIn" class="rounded border-slate-300 text-[#009639]">
                 <span>Ativo</span>
               </label>
             </div>
             <div>
               <label class="block text-[11px] font-bold text-slate-600 mb-1">Author URN (Pessoa ou Empresa)</label>
-              <input type="text" id="social-li-urn" placeholder="urn:li:person:... ou urn:li:organization:..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-emerald-500">
+              <input type="text" id="social-li-urn" aria-label="URN do perfil ou organização no LinkedIn" placeholder="urn:li:person:... ou urn:li:organization:..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-emerald-500">
             </div>
             <div>
               <label class="block text-[11px] font-bold text-slate-600 mb-1">OAuth2 Access Token (w_member_social / w_organization_social)</label>
-              <input type="password" id="social-li-token" placeholder="Cole o Access Token do LinkedIn..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-emerald-500">
+              <input type="password" id="social-li-token" aria-label="Token de acesso do LinkedIn" placeholder="Cole o Access Token do LinkedIn..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-emerald-500">
               <p id="social-li-token-status" class="text-[10px] text-slate-400 mt-1"></p>
             </div>
           </div>
@@ -3462,7 +3513,7 @@
                 <div class="flex items-center gap-2 max-w-md">
                   <input 
                     type="password" 
-                    id="2fa-disable-password-input" 
+                    id="2fa-disable-password-input" aria-label="Senha atual para desativar 2FA" 
                     placeholder="Sua senha atual" 
                     class="flex-1 px-3.5 py-2 rounded-xl text-xs bg-white border border-slate-300 font-bold focus:outline-none focus:border-rose-500"
                   >
@@ -3848,7 +3899,7 @@
                 </span>
               </div>
               <label class="relative inline-flex items-center cursor-pointer">
-                <input type="checkbox" id="announcement-active-toggle" class="sr-only peer">
+                <input type="checkbox" id="announcement-active-toggle" aria-label="Ativar ou desativar aviso do topo" class="sr-only peer">
                 <div class="w-14 h-7 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[3px] after:left-[4px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5.5 after:w-5.5 after:transition-all peer-checked:bg-[#009639]"></div>
               </label>
             </div>
@@ -4010,7 +4061,7 @@
             <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
             <input 
               type="text" 
-              id="input-search-messages" 
+              id="input-search-messages" aria-label="Buscar mensagens por nome, e-mail ou assunto" 
               placeholder="Buscar por nome, email ou assunto..." 
               class="w-full pl-9 pr-3 py-2 rounded-xl text-xs bg-slate-50 border border-slate-200 font-medium text-slate-900 focus:outline-none focus:border-[#002776]"
             >
@@ -4153,7 +4204,7 @@
               <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
               <input 
                 type="text" 
-                id="input-search-ratings" 
+                id="input-search-ratings" aria-label="Filtrar avaliações por curso ou aluno" 
                 placeholder="Filtrar por curso ou aluno..." 
                 class="w-full pl-9 pr-3 py-1.5 rounded-xl text-xs bg-white border border-slate-200 font-medium text-slate-900 focus:outline-none focus:border-[#002776]"
               >
@@ -4308,7 +4359,7 @@
               <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
               <input 
                 type="text" 
-                id="input-search-audit" 
+                id="input-search-audit" aria-label="Buscar registros de auditoria por usuário, ação ou detalhe" 
                 placeholder="Buscar por usuário, ação ou detalhe..." 
                 class="w-full pl-9 pr-3 py-1.5 rounded-xl text-xs bg-white border border-slate-200 font-medium text-slate-900 focus:outline-none focus:border-[#002776]"
               >
@@ -4439,8 +4490,8 @@
               </div>
             </div>
             <div>
-              <div class="text-2xl font-black text-slate-900">LCP 0.9s</div>
-              <span class="text-[10px] text-emerald-600 font-bold block mt-0.5">CLS: 0.01 • FID: &lt;10ms</span>
+              <div class="text-lg font-black text-slate-900">Sem dados suficientes</div>
+              <span class="text-[10px] text-slate-500 font-bold block mt-0.5">Medição CrUX/RUM pendente</span>
             </div>
           </div>
 
@@ -4820,14 +4871,14 @@ Sitemap: https://vocepodetudo.com/sitemap.xml</pre>
               <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
               <input
                 type="text"
-                id="input-search-users"
+                id="input-search-users" aria-label="Buscar usuários por login, nome ou e-mail"
                 placeholder="Buscar por login, nome ou e-mail..."
                 class="w-full pl-9 pr-3 py-2 rounded-xl text-xs bg-white border border-slate-200 font-medium text-slate-900 focus:outline-none focus:border-[#002776]"
               >
             </div>
             <div class="flex items-center gap-2">
               <select
-                id="filter-users-status"
+                id="filter-users-status" aria-label="Filtrar usuários por status"
                 class="px-3 py-2 rounded-xl text-xs bg-white border border-slate-200 font-bold text-slate-700 focus:outline-none focus:border-[#002776]"
               >
                 <option value="all">Todos os Status</option>
@@ -4928,15 +4979,15 @@ Sitemap: https://vocepodetudo.com/sitemap.xml</pre>
         <!-- Opções de Governança -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
           <label class="flex items-center gap-2.5 text-xs font-bold text-slate-800 cursor-pointer">
-            <input type="checkbox" id="user-form-active" checked class="w-4 h-4 rounded text-[#009639]">
+            <input type="checkbox" id="user-form-active" aria-label="Usuário ativo" checked class="w-4 h-4 rounded text-[#009639]">
             <span>Conta Ativa (pode acessar)</span>
           </label>
           <label class="flex items-center gap-2.5 text-xs font-bold text-slate-800 cursor-pointer">
-            <input type="checkbox" id="user-form-must-change" class="w-4 h-4 rounded text-[#002776]">
+            <input type="checkbox" id="user-form-must-change" aria-label="Exigir troca de senha no próximo login" class="w-4 h-4 rounded text-[#002776]">
             <span>Exigir troca de senha no login</span>
           </label>
           <label id="user-form-invalidate-wrap" class="hidden flex items-center gap-2.5 text-xs font-bold text-amber-800 cursor-pointer">
-            <input type="checkbox" id="user-form-invalidate" class="w-4 h-4 rounded text-amber-600">
+            <input type="checkbox" id="user-form-invalidate" aria-label="Encerrar sessões ativas do usuário" class="w-4 h-4 rounded text-amber-600">
             <span>Encerrar sessões ativas ao salvar</span>
           </label>
         </div>
@@ -5359,7 +5410,7 @@ Sitemap: https://vocepodetudo.com/sitemap.xml</pre>
           </span>
           <input 
             type="text" 
-            id="institutions-search-input" 
+            id="institutions-search-input" aria-label="Buscar instituições por nome ou categoria" 
             placeholder="Buscar por instituição ou categoria..." 
             class="w-full pl-8 pr-3 py-1.5 rounded-xl text-xs bg-slate-50 border border-slate-300 font-bold text-slate-900 focus:outline-none focus:border-[#002776]"
           >
@@ -5492,7 +5543,7 @@ Sitemap: https://vocepodetudo.com/sitemap.xml</pre>
 
         <div class="flex items-center gap-2 pt-1">
           <label class="relative inline-flex items-center cursor-pointer">
-            <input type="checkbox" id="admin-job-active" checked class="sr-only peer">
+            <input type="checkbox" id="admin-job-active" aria-label="Vaga ativa no mural" checked class="sr-only peer">
             <div class="w-9 h-5 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#009639]"></div>
           </label>
           <span class="font-bold text-slate-700">Vaga Ativa no Portal</span>
@@ -5613,7 +5664,7 @@ Sitemap: https://vocepodetudo.com/sitemap.xml</pre>
             <label for="admin-blog-cover-image" class="block font-black text-slate-700 mb-1">Imagem de Capa (Upload ou URL)</label>
             <div class="flex items-center gap-2">
               <input type="text" id="admin-blog-cover-image" placeholder="https://... ou /assets/blog/..." class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-slate-300 font-medium text-slate-900 focus:outline-none">
-              <input type="file" id="admin-blog-cover-file" accept="image/jpeg,image/png,image/webp" class="hidden">
+              <input type="file" id="admin-blog-cover-file" aria-label="Enviar imagem de capa do artigo" accept="image/jpeg,image/png,image/webp" class="hidden">
               <button type="button" id="btn-upload-blog-cover" class="px-3 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 font-black text-[11px] flex items-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer">
                 <i data-lucide="image-plus" class="w-3.5 h-3.5"></i>
                 <span>Enviar Imagem</span>
@@ -5640,7 +5691,7 @@ Sitemap: https://vocepodetudo.com/sitemap.xml</pre>
           <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
             <label for="admin-blog-content" class="block font-black text-slate-700">Conteúdo Completo do Artigo *</label>
             <div class="flex items-center gap-2">
-              <input type="file" id="admin-blog-content-image-file" accept="image/jpeg,image/png,image/webp" class="hidden">
+              <input type="file" id="admin-blog-content-image-file" aria-label="Enviar imagem para o conteúdo do artigo" accept="image/jpeg,image/png,image/webp" class="hidden">
               <button type="button" id="btn-upload-blog-content-image" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-black text-[11px] inline-flex items-center gap-1.5 transition-colors cursor-pointer">
                 <i data-lucide="image" class="w-3.5 h-3.5"></i>
                 <span>Inserir Imagem no Artigo</span>
@@ -5655,7 +5706,7 @@ Sitemap: https://vocepodetudo.com/sitemap.xml</pre>
           <div id="admin-blog-wp-wrapper" class="rounded-2xl border border-slate-300 overflow-hidden bg-white focus-within:border-emerald-600 transition-colors">
             <!-- Barra de Ferramentas estilo WordPress -->
             <div id="admin-blog-wp-toolbar" class="flex flex-wrap items-center gap-1 p-2 bg-slate-50 border-b border-slate-200 text-slate-700">
-              <select id="wp-format-block" title="Estilo de bloco / Título" class="px-2 py-1 rounded-lg border border-slate-300 bg-white text-[11px] font-bold text-slate-800 focus:outline-none cursor-pointer">
+              <select id="wp-format-block" aria-label="Estilo de bloco ou título do editor" title="Estilo de bloco / Título" class="px-2 py-1 rounded-lg border border-slate-300 bg-white text-[11px] font-bold text-slate-800 focus:outline-none cursor-pointer">
                 <option value="P">Parágrafo</option>
                 <option value="H2">Título 2 (H2)</option>
                 <option value="H3">Título 3 (H3)</option>
@@ -5672,7 +5723,7 @@ Sitemap: https://vocepodetudo.com/sitemap.xml</pre>
 
               <label title="Cor do texto" class="vpt-wp-tool px-1.5 py-0.5 rounded-lg border border-transparent hover:bg-slate-200/70 inline-flex items-center gap-1 cursor-pointer">
                 <span class="text-[11px] font-black">A</span>
-                <input type="color" id="wp-text-color" value="#0f172a" class="w-4 h-4 p-0 border-0 bg-transparent cursor-pointer">
+                <input type="color" id="wp-text-color" aria-label="Cor do texto no editor" value="#0f172a" class="w-4 h-4 p-0 border-0 bg-transparent cursor-pointer">
               </label>
 
               <span class="w-px h-5 bg-slate-300 mx-0.5"></span>
@@ -5748,7 +5799,7 @@ Sitemap: https://vocepodetudo.com/sitemap.xml</pre>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
           <div class="flex items-center gap-2">
             <label class="relative inline-flex items-center cursor-pointer">
-              <input type="checkbox" id="admin-blog-published" checked class="sr-only peer">
+              <input type="checkbox" id="admin-blog-published" aria-label="Publicar artigo imediatamente" checked class="sr-only peer">
               <div class="w-9 h-5 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#009639]"></div>
             </label>
             <span class="font-bold text-slate-700">Artigo Publicado no Portal</span>
@@ -5756,7 +5807,7 @@ Sitemap: https://vocepodetudo.com/sitemap.xml</pre>
 
           <div class="flex items-center gap-2 p-2.5 rounded-xl bg-sky-50/70 border border-sky-200">
             <label class="relative inline-flex items-center cursor-pointer flex-shrink-0">
-              <input type="checkbox" id="admin-blog-show-pcd" class="sr-only peer">
+              <input type="checkbox" id="admin-blog-show-pcd" aria-label="Exibir selo PcD no artigo" class="sr-only peer">
               <div class="w-9 h-5 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-sky-600"></div>
             </label>
             <div class="leading-tight">
@@ -5949,7 +6000,7 @@ Sitemap: https://vocepodetudo.com/sitemap.xml</pre>
 
         <div>
           <label class="block font-black text-slate-700 mb-1.5">Arquivo CSV (.csv):</label>
-          <input type="file" id="admin-blog-import-file-input" accept=".csv" class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-black file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100 cursor-pointer border border-slate-200 rounded-2xl p-2 bg-slate-50">
+          <input type="file" id="admin-blog-import-file-input" aria-label="Selecionar arquivo CSV para importar artigos" accept=".csv" class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-black file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100 cursor-pointer border border-slate-200 rounded-2xl p-2 bg-slate-50">
         </div>
 
         <div id="admin-blog-import-msg" class="hidden text-xs font-bold p-3 rounded-xl"></div>
@@ -6071,7 +6122,7 @@ Sitemap: https://vocepodetudo.com/sitemap.xml</pre>
   </div>
 
   <!-- Toast Notification Flutuante -->
-  <div id="admin-toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none flex items-center gap-2 px-4 py-3 rounded-2xl shadow-2xl text-xs font-black text-white"></div>
+  <div id="admin-toast" role="status" aria-live="polite" aria-atomic="true" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none flex items-center gap-2 px-4 py-3 rounded-2xl shadow-2xl text-xs font-black text-white"></div>
 
   <!-- SCRIPT CENTRAL DA ADMINISTRAÇÃO (com Cache-Busting v=5.40.0) -->
   <script defer src="./src/course-cert.js?v=5.40.0"></script>
@@ -6183,11 +6234,11 @@ Sitemap: https://vocepodetudo.com/sitemap.xml</pre>
         <input type="hidden" id="reply-msg-id" value="">
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Destinatário</label>
-          <input type="text" id="reply-msg-to" readonly class="w-full px-3 py-2 rounded-xl text-xs bg-slate-100 border border-slate-200 text-slate-700 font-bold">
+          <input type="text" id="reply-msg-to" aria-label="Destinatário da resposta" readonly class="w-full px-3 py-2 rounded-xl text-xs bg-slate-100 border border-slate-200 text-slate-700 font-bold">
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Mensagem de Resposta</label>
-          <textarea id="reply-msg-text" required rows="5" placeholder="Digite sua resposta aqui..." class="w-full px-3 py-2 rounded-xl text-xs bg-slate-50 border border-slate-300 text-slate-900 font-medium focus:outline-none focus:border-[#002776]"></textarea>
+          <textarea id="reply-msg-text" aria-label="Texto da resposta da mensagem" required rows="5" placeholder="Digite sua resposta aqui..." class="w-full px-3 py-2 rounded-xl text-xs bg-slate-50 border border-slate-300 text-slate-900 font-medium focus:outline-none focus:border-[#002776]"></textarea>
         </div>
         <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
           <button type="button" id="btn-cancel-reply" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100 cursor-pointer">Cancelar</button>
@@ -6217,24 +6268,24 @@ Sitemap: https://vocepodetudo.com/sitemap.xml</pre>
         <input type="hidden" id="banner-id" value="0">
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Título da Campanha</label>
-          <input type="text" id="banner-title" required placeholder="Ex: Bolsas de Estudo 2026" class="w-full px-3 py-2 rounded-xl text-xs bg-slate-50 border border-slate-300 font-bold text-slate-900 focus:outline-none focus:border-[#002776]">
+          <input type="text" id="banner-title" aria-label="Título do banner" required placeholder="Ex: Bolsas de Estudo 2026" class="w-full px-3 py-2 rounded-xl text-xs bg-slate-50 border border-slate-300 font-bold text-slate-900 focus:outline-none focus:border-[#002776]">
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Nome do Anunciante / Marca</label>
-          <input type="text" id="banner-advertiser" required placeholder="Ex: Faculdade Parceira" class="w-full px-3 py-2 rounded-xl text-xs bg-slate-50 border border-slate-300 font-bold text-slate-900 focus:outline-none focus:border-[#002776]">
+          <input type="text" id="banner-advertiser" aria-label="Nome do anunciante do banner" required placeholder="Ex: Faculdade Parceira" class="w-full px-3 py-2 rounded-xl text-xs bg-slate-50 border border-slate-300 font-bold text-slate-900 focus:outline-none focus:border-[#002776]">
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">URL da Imagem do Banner</label>
-          <input type="url" id="banner-image-url" required placeholder="https://... ou assets/..." class="w-full px-3 py-2 rounded-xl text-xs bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-[#002776]">
+          <input type="url" id="banner-image-url" aria-label="URL da imagem do banner" required placeholder="https://... ou assets/..." class="w-full px-3 py-2 rounded-xl text-xs bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-[#002776]">
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Link de Destino ao Clicar</label>
-          <input type="url" id="banner-target-url" required placeholder="https://parceiro.com.br/inscrição" class="w-full px-3 py-2 rounded-xl text-xs bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-[#002776]">
+          <input type="url" id="banner-target-url" aria-label="URL de destino do banner" required placeholder="https://parceiro.com.br/inscrição" class="w-full px-3 py-2 rounded-xl text-xs bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-[#002776]">
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Posição</label>
-            <select id="banner-position" class="w-full px-3 py-2 rounded-xl text-xs bg-slate-50 border border-slate-300 font-bold text-slate-900 focus:outline-none focus:border-[#002776]">
+            <select id="banner-position" aria-label="Posição de exibição do banner" class="w-full px-3 py-2 rounded-xl text-xs bg-slate-50 border border-slate-300 font-bold text-slate-900 focus:outline-none focus:border-[#002776]">
               <option value="home_top">Topo da Home</option>
               <option value="sidebar">Barra Lateral</option>
               <option value="footer">Rodapé</option>
@@ -6242,7 +6293,7 @@ Sitemap: https://vocepodetudo.com/sitemap.xml</pre>
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Status</label>
-            <select id="banner-status" class="w-full px-3 py-2 rounded-xl text-xs bg-slate-50 border border-slate-300 font-bold text-slate-900 focus:outline-none focus:border-[#002776]">
+            <select id="banner-status" aria-label="Status do banner" class="w-full px-3 py-2 rounded-xl text-xs bg-slate-50 border border-slate-300 font-bold text-slate-900 focus:outline-none focus:border-[#002776]">
               <option value="active">Ativo (Publicado)</option>
               <option value="paused">Pausado (Rascunho)</option>
             </select>
@@ -6251,11 +6302,11 @@ Sitemap: https://vocepodetudo.com/sitemap.xml</pre>
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Data Início</label>
-            <input type="date" id="banner-start-date" class="w-full px-3 py-2 rounded-xl text-xs bg-slate-50 border border-slate-300 text-slate-900">
+            <input type="date" id="banner-start-date" aria-label="Data de início do banner" class="w-full px-3 py-2 rounded-xl text-xs bg-slate-50 border border-slate-300 text-slate-900">
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Data Término</label>
-            <input type="date" id="banner-end-date" class="w-full px-3 py-2 rounded-xl text-xs bg-slate-50 border border-slate-300 text-slate-900">
+            <input type="date" id="banner-end-date" aria-label="Data de término do banner" class="w-full px-3 py-2 rounded-xl text-xs bg-slate-50 border border-slate-300 text-slate-900">
           </div>
         </div>
 

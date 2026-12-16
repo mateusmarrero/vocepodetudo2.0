@@ -551,7 +551,9 @@
       });
     }
 
-    if (window.lucide) window.lucide.createIcons();
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) window.lucide.createIcons();
+    });
   </script>
   <!-- Barra de Navegação Inferior Mobile (Estilo Aplicativo Nativo) -->
   <nav 

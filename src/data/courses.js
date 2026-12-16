@@ -635,7 +635,7 @@ const localCourses = [
     "level": "Iniciante",
     "tags": [
       "Duolingo",
-      "outros",
+      "Geral",
       "Iniciante"
     ],
     "featured": true,
@@ -2996,7 +2996,7 @@ const localCourses = [
     "level": "Iniciante",
     "tags": [
       "CIEE - Saber Virtual",
-      "outros",
+      "Geral",
       "Iniciante"
     ],
     "featured": false,
@@ -3875,7 +3875,7 @@ const localCourses = [
     "level": "Iniciante",
     "tags": [
       "Instituto Federal",
-      "outros",
+      "Geral",
       "Iniciante"
     ],
     "featured": false,
@@ -4025,7 +4025,7 @@ const localCourses = [
     "level": "Iniciante",
     "tags": [
       "FGV Online",
-      "outros",
+      "Geral",
       "Iniciante"
     ],
     "featured": false,
@@ -4963,7 +4963,7 @@ const localCourses = [
     "level": "Intermediário",
     "tags": [
       "Instituto Federal",
-      "outros",
+      "Geral",
       "Intermediário"
     ],
     "featured": false,
@@ -5271,7 +5271,7 @@ const localCourses = [
     "level": "Iniciante",
     "tags": [
       "Duolingo",
-      "outros",
+      "Geral",
       "Iniciante"
     ],
     "featured": false,
@@ -5392,7 +5392,7 @@ const localCourses = [
     "level": "Iniciante",
     "tags": [
       "CIEE - Saber Virtual",
-      "outros",
+      "Geral",
       "Iniciante"
     ],
     "featured": false,

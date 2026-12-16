@@ -969,87 +969,87 @@
     <!-- Visualização Principal de Catálogo de Cursos -->
     <div id="catalog-view">
 
-      <!-- Hub de Ações Rápidas: 4 Cards de Superfície Clara -->
+      <!-- Hub de Ações Rápidas: 4 Cards de Ferramentas em Destaque -->
       <section class="mb-8" aria-label="Ferramentas Principais em Destaque">
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
 
           <!-- Card 1: Criador de Currículos -->
-          <article id="curriculo-home-banner" class="bg-white dark:bg-slate-800/95 rounded-2xl p-4 border border-slate-200/90 dark:border-slate-700/80 shadow-xs hover:shadow-md hover:border-emerald-500/40 transition-all flex flex-col justify-between gap-3 group">
-            <div class="flex items-start gap-3">
-              <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-[#00702a] dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/60 flex items-center justify-center flex-shrink-0">
-                <i data-lucide="file-check-2" class="w-5 h-5"></i>
+          <article id="curriculo-home-banner" class="bg-gradient-to-br from-white via-white to-emerald-50/70 dark:from-slate-800 dark:via-slate-800 dark:to-emerald-950/30 rounded-2xl p-4 sm:p-5 border border-emerald-200/90 dark:border-emerald-800/60 border-t-4 border-t-[#009639] shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-emerald-400 transition-[transform,box-shadow,border-color] flex flex-col justify-between gap-4 group">
+            <div class="flex items-start gap-3.5">
+              <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-[#009639] to-[#00702a] text-white shadow-sm flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform">
+                <i data-lucide="file-check-2" class="w-5 h-5" aria-hidden="true"></i>
               </div>
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5 flex-wrap">
-                  <h2 class="text-sm font-bold text-slate-900 dark:text-white leading-tight">Criador de Currículos</h2>
-                  <span class="text-[9px] font-bold text-[#00702a] bg-emerald-50 dark:bg-emerald-950/60 px-1.5 py-0.5 rounded border border-emerald-200/70 uppercase">12 Modelos</span>
+                  <h2 class="text-base font-black text-slate-900 dark:text-white leading-tight">Criador de Currículos</h2>
+                  <span class="text-[9px] font-black text-white bg-[#00702a] px-2 py-0.5 rounded-full uppercase tracking-wide">12 Modelos</span>
                 </div>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-snug">Modelos ATS modernos em PDF A4 sem cadastro.</p>
+                <p class="text-xs text-slate-600 dark:text-slate-300 mt-1.5 leading-snug font-medium">Modelos ATS modernos em PDF A4 sem cadastro.</p>
               </div>
             </div>
-            <a href="curriculo" class="inline-flex items-center justify-between w-full pt-2.5 border-t border-slate-100 dark:border-slate-700/60 text-xs font-bold text-[#00702a] dark:text-emerald-400 group-hover:underline">
+            <a href="curriculo" class="inline-flex items-center justify-between w-full px-3.5 py-2.5 rounded-xl bg-emerald-100/80 dark:bg-emerald-950/60 text-xs font-black text-[#00702a] dark:text-emerald-300 group-hover:bg-[#00702a] group-hover:text-white transition-colors">
               <span>Criar Currículo Grátis</span>
-              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" aria-hidden="true"></i>
             </a>
           </article>
 
           <!-- Card 2: Mural de Vagas -->
-          <article id="vagas-home-banner" class="bg-white dark:bg-slate-800/95 rounded-2xl p-4 border border-slate-200/90 dark:border-slate-700/80 shadow-xs hover:shadow-md hover:border-blue-500/40 transition-all flex flex-col justify-between gap-3 group">
-            <div class="flex items-start gap-3">
-              <div class="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-[#002776] dark:text-blue-300 border border-blue-200/70 dark:border-blue-800/60 flex items-center justify-center flex-shrink-0">
-                <i data-lucide="briefcase" class="w-5 h-5"></i>
+          <article id="vagas-home-banner" class="bg-gradient-to-br from-white via-white to-blue-50/70 dark:from-slate-800 dark:via-slate-800 dark:to-blue-950/30 rounded-2xl p-4 sm:p-5 border border-blue-200/90 dark:border-blue-800/60 border-t-4 border-t-[#002776] shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-blue-400 transition-[transform,box-shadow,border-color] flex flex-col justify-between gap-4 group">
+            <div class="flex items-start gap-3.5">
+              <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-[#002776] to-blue-800 text-white shadow-sm flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform">
+                <i data-lucide="briefcase" class="w-5 h-5" aria-hidden="true"></i>
               </div>
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5 flex-wrap">
-                  <h2 class="text-sm font-bold text-slate-900 dark:text-white leading-tight">Mural de Vagas</h2>
-                  <span class="text-[9px] font-bold text-[#002776] bg-blue-50 dark:bg-blue-950/60 px-1.5 py-0.5 rounded border border-blue-200/70 uppercase">Abertas</span>
+                  <h2 class="text-base font-black text-slate-900 dark:text-white leading-tight">Mural de Vagas</h2>
+                  <span class="text-[9px] font-black text-white bg-[#002776] px-2 py-0.5 rounded-full uppercase tracking-wide">Abertas</span>
                 </div>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-snug">Estágio, Jovem Aprendiz e oportunidades Júnior.</p>
+                <p class="text-xs text-slate-600 dark:text-slate-300 mt-1.5 leading-snug font-medium">Estágio, Jovem Aprendiz e oportunidades Júnior.</p>
               </div>
             </div>
-            <a href="vagas" class="inline-flex items-center justify-between w-full pt-2.5 border-t border-slate-100 dark:border-slate-700/60 text-xs font-bold text-[#002776] dark:text-blue-400 group-hover:underline">
+            <a href="vagas" class="inline-flex items-center justify-between w-full px-3.5 py-2.5 rounded-xl bg-blue-100/80 dark:bg-blue-950/60 text-xs font-black text-[#002776] dark:text-blue-300 group-hover:bg-[#002776] group-hover:text-white transition-colors">
               <span>Ver Vagas Abertas</span>
-              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" aria-hidden="true"></i>
             </a>
           </article>
 
           <!-- Card 3: Teste Vocacional -->
-          <article id="career-test-home-card" class="bg-white dark:bg-slate-800/95 rounded-2xl p-4 border border-slate-200/90 dark:border-slate-700/80 shadow-xs hover:shadow-md hover:border-amber-500/40 transition-all flex flex-col justify-between gap-3 group">
-            <div class="flex items-start gap-3">
-              <div class="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/60 flex items-center justify-center flex-shrink-0">
-                <i data-lucide="target" class="w-5 h-5"></i>
+          <article id="career-test-home-card" class="bg-gradient-to-br from-white via-white to-amber-50/80 dark:from-slate-800 dark:via-slate-800 dark:to-amber-950/25 rounded-2xl p-4 sm:p-5 border border-amber-200/90 dark:border-amber-800/60 border-t-4 border-t-[#d97706] shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-amber-400 transition-[transform,box-shadow,border-color] flex flex-col justify-between gap-4 group">
+            <div class="flex items-start gap-3.5">
+              <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-amber-500 to-amber-700 text-white shadow-sm flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform">
+                <i data-lucide="target" class="w-5 h-5" aria-hidden="true"></i>
               </div>
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5 flex-wrap">
-                  <h2 class="text-sm font-bold text-slate-900 dark:text-white leading-tight">Teste Vocacional</h2>
-                  <span class="text-[9px] font-bold text-amber-800 bg-amber-50 dark:bg-amber-950/60 px-1.5 py-0.5 rounded border border-amber-200/70 uppercase">12 Perguntas</span>
+                  <h2 class="text-base font-black text-slate-900 dark:text-white leading-tight">Teste Vocacional</h2>
+                  <span class="text-[9px] font-black text-slate-950 bg-[#ffcc29] px-2 py-0.5 rounded-full uppercase tracking-wide">12 Perguntas</span>
                 </div>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-snug">Descubra seu perfil e receba uma trilha ideal.</p>
+                <p class="text-xs text-slate-600 dark:text-slate-300 mt-1.5 leading-snug font-medium">Descubra seu perfil e receba uma trilha ideal.</p>
               </div>
             </div>
-            <button id="start-career-test-home-btn" type="button" class="inline-flex items-center justify-between w-full pt-2.5 border-t border-slate-100 dark:border-slate-700/60 text-xs font-bold text-amber-800 dark:text-amber-300 hover:underline cursor-pointer text-left">
+            <button id="start-career-test-home-btn" type="button" class="inline-flex items-center justify-between w-full px-3.5 py-2.5 rounded-xl bg-amber-100/90 dark:bg-amber-950/60 text-xs font-black text-amber-900 dark:text-amber-300 group-hover:bg-[#b45309] group-hover:text-white transition-colors cursor-pointer text-left">
               <span>Fazer Teste Gratuito</span>
-              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" aria-hidden="true"></i>
             </button>
           </article>
 
           <!-- Card 4: Blog de Carreira -->
-          <article id="blog-home-banner" class="bg-white dark:bg-slate-800/95 rounded-2xl p-4 border border-slate-200/90 dark:border-slate-700/80 shadow-xs hover:shadow-md hover:border-emerald-500/40 transition-all flex flex-col justify-between gap-3 group">
-            <div class="flex items-start gap-3">
-              <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-[#00702a] dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/60 flex items-center justify-center flex-shrink-0">
-                <i data-lucide="book-open" class="w-5 h-5"></i>
+          <article id="blog-home-banner" class="bg-gradient-to-br from-white via-white to-teal-50/70 dark:from-slate-800 dark:via-slate-800 dark:to-teal-950/30 rounded-2xl p-4 sm:p-5 border border-emerald-200/90 dark:border-emerald-800/60 border-t-4 border-t-[#00702a] shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-emerald-400 transition-[transform,box-shadow,border-color] flex flex-col justify-between gap-4 group">
+            <div class="flex items-start gap-3.5">
+              <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-[#00702a] to-teal-700 text-white shadow-sm flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform">
+                <i data-lucide="book-open" class="w-5 h-5" aria-hidden="true"></i>
               </div>
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5 flex-wrap">
-                  <h2 class="text-sm font-bold text-slate-900 dark:text-white leading-tight">Blog de Carreira</h2>
-                  <span class="text-[9px] font-bold text-[#00702a] bg-emerald-50 dark:bg-emerald-950/60 px-1.5 py-0.5 rounded border border-emerald-200/70 uppercase">Artigos</span>
+                  <h2 class="text-base font-black text-slate-900 dark:text-white leading-tight">Blog de Carreira</h2>
+                  <span class="text-[9px] font-black text-white bg-emerald-700 px-2 py-0.5 rounded-full uppercase tracking-wide">Artigos</span>
                 </div>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-snug">Guias de currículo ATS, entrevistas e direitos CLT.</p>
+                <p class="text-xs text-slate-600 dark:text-slate-300 mt-1.5 leading-snug font-medium">Guias de currículo ATS, entrevistas e direitos CLT.</p>
               </div>
             </div>
-            <a href="blog" class="inline-flex items-center justify-between w-full pt-2.5 border-t border-slate-100 dark:border-slate-700/60 text-xs font-bold text-[#00702a] dark:text-emerald-400 group-hover:underline">
+            <a href="blog" class="inline-flex items-center justify-between w-full px-3.5 py-2.5 rounded-xl bg-emerald-100/80 dark:bg-emerald-950/60 text-xs font-black text-[#00702a] dark:text-emerald-300 group-hover:bg-[#00702a] group-hover:text-white transition-colors">
               <span>Explorar Artigos</span>
-              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" aria-hidden="true"></i>
             </a>
           </article>
 
@@ -1218,7 +1218,7 @@
               id="sort-select" 
               class="w-full bg-slate-50 border border-slate-200/90 text-slate-800 rounded-xl px-3 py-2 text-xs font-semibold focus:border-[#009639] focus:bg-white focus:outline-none transition-colors shadow-2xs"
             >
-              <option value="recommended">Recomendados</option>
+              <option value="recommended">Recomendados (destaque, nota, A-Z)</option>
               <option value="rating">Melhor Avaliados</option>
               <option value="workload-asc">Menor Carga Horária</option>
               <option value="workload-desc">Maior Carga Horária</option>

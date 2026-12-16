@@ -795,7 +795,7 @@ $ssrStatePayload = [
               id="blog-search-input" 
               aria-label="Buscar artigos do blog"
               value="<?= blogEscape($activeQuery) ?>"
-              placeholder="Buscar artigo por tema (ex.: currículo, entrevista, LinkedIn, jovem aprendiz)..." 
+              placeholder="Buscar artigo (ex.: currículo, LinkedIn)" 
               class="w-full pl-10 pr-4 py-2.5 rounded-xl text-xs sm:text-sm bg-white/95 dark:bg-slate-900/90 text-slate-900 dark:text-white font-medium placeholder-slate-400 border border-white/20 shadow-inner focus:outline-none focus:ring-2 focus:ring-[#ffcc29]"
             >
           </div>

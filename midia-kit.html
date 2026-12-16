@@ -98,8 +98,8 @@
 
   <!-- Cabeçalho Institucional / Barra de Navegação -->
   <header class="bg-white/95 backdrop-blur-md sticky top-0 z-40 border-b border-slate-200 shadow-xs no-print">
-    <div class="max-w-7xl mx-auto px-4 py-3.5 flex items-center justify-between">
-      <a href="/" class="flex items-center gap-3 group">
+    <div class="max-w-7xl mx-auto px-3 sm:px-4 py-3 flex items-center justify-between gap-3">
+      <a href="/" class="flex items-center gap-2.5 sm:gap-3 group flex-shrink-0">
         <img 
           src="/assets/logo-icon.png" 
           alt="Logo Oficial Você Pode Tudo" 
@@ -109,23 +109,23 @@
           class="h-8 sm:h-9 w-auto object-contain drop-shadow-xs group-hover:scale-105 transition-transform flex-shrink-0"
         >
         <div>
-          <span class="text-lg font-black tracking-tight text-slate-900">Você<span class="text-[#009639]">Pode</span><span class="text-[#d97706]">Tudo</span></span>
-          <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Mídia Kit Oficial 2026</span>
+          <span class="text-base sm:text-lg font-black tracking-tight text-slate-900 whitespace-nowrap">Você<span class="text-[#009639]">Pode</span><span class="text-[#d97706]">Tudo</span></span>
+          <span class="block text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-slate-500 whitespace-nowrap">Mídia Kit Oficial 2026</span>
         </div>
       </a>
 
       <!-- Navegação Interna do Mídia Kit -->
-      <nav class="hidden lg:flex items-center gap-5 text-xs font-bold text-slate-600">
+      <nav class="hidden xl:flex items-center gap-4 text-xs font-bold text-slate-600 whitespace-nowrap">
         <a href="#metricas" class="hover:text-[#009639] transition-colors">Audiência & KPIs</a>
         <a href="#perfil" class="hover:text-[#009639] transition-colors">Perfil do Público</a>
         <a href="#formatos" class="hover:text-[#009639] transition-colors">Formatos IAB</a>
-        <a href="#naming-rights" class="hover:text-[#009639] transition-colors">Patrocínio de Ferramentas</a>
-        <a href="#modelos" class="hover:text-[#009639] transition-colors">Modelos & Investimento</a>
-        <a href="#brand-safety" class="hover:text-[#009639] transition-colors">Brand Safety & LGPD</a>
+        <a href="#naming-rights" class="hover:text-[#009639] transition-colors">Patrocínio</a>
+        <a href="#modelos" class="hover:text-[#009639] transition-colors">Investimento</a>
+        <a href="#brand-safety" class="hover:text-[#009639] transition-colors">Brand Safety</a>
       </nav>
 
       <!-- Botões de Ação Imediata -->
-      <div class="flex items-center gap-2.5">
+      <div class="flex items-center gap-2 flex-shrink-0">
         <button 
           id="btn-print-dossier" 
           type="button"
@@ -148,10 +148,11 @@
 
         <a 
           href="#contato" 
-          class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#002776] hover:bg-blue-900 text-white text-xs font-black transition-all shadow-sm"
+          class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl bg-[#002776] hover:bg-blue-900 text-white text-xs font-black transition-all shadow-sm whitespace-nowrap flex-shrink-0"
         >
           <i data-lucide="mail" class="w-3.5 h-3.5 text-[#ffdf00]"></i>
-          <span>Falar com Comercial</span>
+          <span class="sm:hidden">Comercial</span>
+          <span class="hidden sm:inline">Falar com Comercial</span>
         </a>
       </div>
     </div>
@@ -1745,7 +1746,7 @@
   <!-- Botão Flutuante de Contato Comercial -->
   <aside 
     id="floating-whatsapp"
-    class="fixed bottom-6 right-6 z-50 flex items-center gap-2 no-print"
+    class="hidden sm:flex fixed bottom-5 right-5 z-40 items-center gap-2 no-print"
   >
     <a 
       id="whatsapp-direct-link"

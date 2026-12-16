@@ -86,7 +86,10 @@
   function filterCourseTags(tags) {
     if (!Array.isArray(tags)) return [];
     return tags
-      .map(function (t) { return String(t || '').trim(); })
+      .map(function (t) {
+        var s = String(t || '').trim();
+        return /^outros$/i.test(s) ? 'Geral' : s;
+      })
       .filter(function (t) {
         if (!t) return false;
         if (/^oficial$/i.test(t)) return false;

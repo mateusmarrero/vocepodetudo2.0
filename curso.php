@@ -233,7 +233,9 @@ $title = htmlspecialchars((string)$course['title'], ENT_QUOTES, 'UTF-8');
 $provider = htmlspecialchars((string)$course['provider'], ENT_QUOTES, 'UTF-8');
 $providerTag = htmlspecialchars((string)($course['providerTag'] ?? $course['provider']), ENT_QUOTES, 'UTF-8');
 $providerColor = htmlspecialchars((string)($course['providerColor'] ?? 'bg-slate-100 text-slate-800 border-slate-300 font-black'), ENT_QUOTES, 'UTF-8');
-$category = htmlspecialchars((string)($course['categoryName'] ?? $course['category'] ?? 'Tecnologia'), ENT_QUOTES, 'UTF-8');
+$rawCategoryLabel = (string)($course['categoryName'] ?? $course['category'] ?? 'Tecnologia');
+if (strtolower($rawCategoryLabel) === 'outros') { $rawCategoryLabel = 'Geral'; }
+$category = htmlspecialchars(mb_strtoupper(mb_substr($rawCategoryLabel, 0, 1, 'UTF-8'), 'UTF-8') . mb_substr($rawCategoryLabel, 1, null, 'UTF-8'), ENT_QUOTES, 'UTF-8');
 $description = htmlspecialchars((string)$course['description'], ENT_QUOTES, 'UTF-8');
 $workload = (int)($course['workloadHours'] ?? 20);
 $level = htmlspecialchars((string)($course['level'] ?? 'Iniciante'), ENT_QUOTES, 'UTF-8');

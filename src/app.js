@@ -652,7 +652,12 @@
       if (state.sortBy === 'name') return (a.title || '').localeCompare(b.title || '', 'pt-BR');
       if (a.featured && !b.featured) return -1;
       if (!a.featured && b.featured) return 1;
-      return (b.rating || 0) - (a.rating || 0);
+      // Critério fixo e estável: destaque > nota > ordem alfabética > id
+      const byRating = (b.rating || 0) - (a.rating || 0);
+      if (byRating !== 0) return byRating;
+      const byTitle = (a.title || '').localeCompare(b.title || '', 'pt-BR');
+      if (byTitle !== 0) return byTitle;
+      return String(a.id).localeCompare(String(b.id));
     });
   }
 
@@ -1451,7 +1456,7 @@
           <div class="flex items-center justify-between gap-2 mb-2">
             <div class="flex items-center gap-2 min-w-0">
               <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider truncate">
-                ${escapeHTML(course.categoryName || course.category || 'Curso Gratuito')}
+                ${escapeHTML(course.categoryName || ((course.category || 'Curso Gratuito').charAt(0).toUpperCase() + (course.category || 'Curso Gratuito').slice(1)))}
               </span>
             </div>
             
@@ -2004,7 +2009,7 @@
         badges = `
           <div class="inline-flex items-center gap-1.5 flex-wrap">
             ${hasSearch ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-300">Busca: "${escapeHTML(activeSearch)}"</span>` : ''}
-            ${hasCategory ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-100 text-[#00702a] border border-emerald-300">Área: ${escapeHTML(state.activeCategory)}</span>` : ''}
+            ${hasCategory ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-100 text-[#00702a] border border-emerald-300">Área: ${escapeHTML(((window.PORTAL_DATA && window.PORTAL_DATA.categories || []).find(c => c.id === state.activeCategory) || {}).name || (state.activeCategory.charAt(0).toUpperCase() + state.activeCategory.slice(1)))}</span>` : ''}
             ${hasProvider ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-blue-100 text-blue-900 border border-blue-300">${escapeHTML(state.selectedProvider)}</span>` : ''}
             <button id="clear-all-filters-btn" type="button" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-600 border border-slate-300 hover:border-rose-300 transition-colors cursor-pointer" title="Limpar todos os filtros">
               <i data-lucide="x" class="w-3 h-3"></i>

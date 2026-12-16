@@ -28,7 +28,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "paid_optional",
     "institutionId": "ita-coursera",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "fgv-relacoes-de-consumo-cdc",
@@ -59,7 +60,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "fgv",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "fgv-ciencia-de-dados-fundamentos",
@@ -90,7 +92,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "fgv",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "sebrae-gestao-financeira-caixa",
@@ -121,7 +124,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "sebrae",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "sebrae-mkt-digital-pequenos-negocios",
@@ -153,7 +157,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "sebrae",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "evg-gestao-agil-scrum",
@@ -185,7 +190,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "escola-virtual-de-governo-ev-g",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "mte-microsoft-azure-ia-900",
@@ -216,7 +222,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "escola-do-trabalhador-4-0-mte-microsoft",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "mte-microsoft-letramento-digital",
@@ -247,7 +254,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "escola-do-trabalhador-4-0-mte-microsoft",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ev-python-basico",
@@ -278,7 +286,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "fundacao-bradesco",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "proa-proprofissao",
@@ -308,7 +317,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "proa",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "oracle-one-tech",
@@ -339,7 +349,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "oracle-one-university",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "marketing-digital",
@@ -369,7 +380,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "google-atelie-digital",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ingles-basico",
@@ -399,7 +411,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "none",
     "institutionId": "duolingo",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "hdb-formacao-completa",
@@ -431,7 +444,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "hackers-do-bem-rnp-mcti",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "cv-python3",
@@ -462,7 +476,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "curso-em-video",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "canvas-negocio",
@@ -492,7 +507,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "sebrae",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "usp-python",
@@ -523,7 +539,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "paid_optional",
     "institutionId": "usp-acesso-aberto",
-    "verifiedAt": "2026-12-15"
+    "verifiedAt": "2026-12-15",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "unasus-idoso",
@@ -554,7 +571,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "una-sus",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "senar-ia-agro",
@@ -585,7 +603,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "senar-ead",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "santander-tech-ia",
@@ -616,7 +635,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "santander-open-academy",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "oracle-oci-foundations",
@@ -647,7 +667,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "oracle-one-university",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ms-powerbi",
@@ -678,7 +699,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "microsoft-learn",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ms-ia-generativa",
@@ -709,7 +731,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "microsoft-learn",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "linkedin-profissional",
@@ -740,7 +763,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "santander-open-academy",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ifrs-redacao-enem",
@@ -771,7 +795,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ifrs-ingles-1",
@@ -802,7 +827,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "html-css",
@@ -832,7 +858,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "curso-em-video",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "hdb-nivelamento",
@@ -863,7 +890,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "hackers-do-bem-rnp-mcti",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "google-marketing-digital",
@@ -894,7 +922,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "google-atelie-digital",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "google-ia-generativa",
@@ -925,7 +954,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "google-atelie-digital",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "gestao-projetos-fgv",
@@ -955,7 +985,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "fgv",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "fb-logica",
@@ -986,7 +1017,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "fundacao-bradesco",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "fb-excel-completo",
@@ -1017,7 +1049,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "fundacao-bradesco",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "evg-lgpd",
@@ -1048,7 +1081,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "escola-virtual-de-governo-ev-g",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "dio-bootcamps",
@@ -1079,7 +1113,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "dio-digital-innovation-one",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "curriculo-ats",
@@ -1110,7 +1145,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "fundacao-bradesco",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "cisco-python-essentials",
@@ -1141,7 +1177,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "cisco-networking-academy",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "cisco-ciberseguranca",
@@ -1172,7 +1209,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "cisco-networking-academy",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "bcb-financas-pessoais",
@@ -1203,7 +1241,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "banco-central-do-brasil",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "aws-cloud-practitioner",
@@ -1234,7 +1273,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aws-skill-builder",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "recode-transforma-futuros",
@@ -1264,7 +1304,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "recode",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "poca-primeiros-socorros",
@@ -1295,7 +1336,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "poca-ufscar",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "logica-programacao",
@@ -1325,7 +1367,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "curso-em-video",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "libras-basico",
@@ -1355,7 +1398,8 @@
     "curator": "Moises Souza — Especialista em Empregabilidade & Inclusão | CEO Já Te Contaram PcD?",
     "certificateStatus": "free",
     "institutionId": "ines-gov-br",
-    "verifiedAt": "2026-12-15"
+    "verifiedAt": "2026-12-15",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "hackers-nivelamento",
@@ -1385,7 +1429,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "hackers-do-bem-rnp-mcti",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "excel-basico",
@@ -1415,7 +1460,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "fundacao-bradesco",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "avamec-tecnologia-educacao",
@@ -1446,7 +1492,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "avamec-mec",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "word-basico",
@@ -1476,7 +1523,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "fundacao-bradesco",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "voitto-white-belt-lean-seis-sigma",
@@ -1507,7 +1555,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "voitto-educacao",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "unasus-dignidade-menstrual",
@@ -1537,7 +1586,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "una-sus",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "unasus-atencao-saude-populacoes-indigenas",
@@ -1569,7 +1619,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "una-sus",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "senai-cursos-online",
@@ -1599,7 +1650,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "senai",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "senac-primeiros-socorros",
@@ -1629,7 +1681,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "senac",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "sebrae-vender-online",
@@ -1659,7 +1712,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "sebrae",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "sebrae-preco-venda",
@@ -1689,7 +1743,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "sebrae",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "sebrae-neuromarketing",
@@ -1719,7 +1774,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "sebrae",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "sebrae-fluxo-caixa",
@@ -1749,7 +1805,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "sebrae",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "redes-cisco",
@@ -1779,7 +1836,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "cisco-networking-academy",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "qualifica-sp-empreenda",
@@ -1809,7 +1867,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "qualifica-sp-governo-de-sp",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "producao-video",
@@ -1839,7 +1898,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "cursa",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "preparacao-entrevistas",
@@ -1869,7 +1929,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "fundacao-bradesco",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "orango-ia-desvendando",
@@ -1899,7 +1960,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "senac",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "orango-design-iniciantes",
@@ -1929,7 +1991,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "senac",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "javascript-basico",
@@ -1959,7 +2022,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "curso-em-video",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ios-programacao-web",
@@ -1989,7 +2053,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ios-instituto-da-oportunidade-social",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ios-dados-ia",
@@ -2019,7 +2084,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ios-instituto-da-oportunidade-social",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "internet-email",
@@ -2049,7 +2115,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "escola-virtual-de-governo-ev-g",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ifsp-banco-dados",
@@ -2079,7 +2146,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifsp-cursos-mooc",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "hackers-especializado",
@@ -2109,7 +2177,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "hackers-do-bem-rnp-mcti",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "gestao-pequenos-negocios",
@@ -2139,7 +2208,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "sebrae",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "financas-pessoais",
@@ -2169,7 +2239,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "banco-central-do-brasil",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "evg-seguranca-paciente-qualidade-saude",
@@ -2201,7 +2272,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "escola-virtual-de-governo-ev-g",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "evg-seguranca-informacao-todos",
@@ -2230,7 +2302,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "escola-virtual-de-governo-ev-g",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "evg-ia-generativa-microsoft",
@@ -2259,7 +2332,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "escola-virtual-de-governo-ev-g",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "etiqueta-corporativa",
@@ -2289,7 +2363,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "sebrae",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "et40-produtividade-microsoft-365",
@@ -2321,7 +2396,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "escola-do-trabalhador-4-0-mte-microsoft",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "et40-letramento-digital-basico",
@@ -2353,7 +2429,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "escola-do-trabalhador-4-0-mte-microsoft",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "et40-fluencia-ia-copilot",
@@ -2385,7 +2462,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "escola-do-trabalhador-4-0-mte-microsoft",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "et40-computacao-nuvem-azure",
@@ -2417,7 +2495,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "escola-do-trabalhador-4-0-mte-microsoft",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "et40-ciberseguranca-mundo-trabalho",
@@ -2449,7 +2528,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "escola-do-trabalhador-4-0-mte-microsoft",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "et40-analise-dados-excel-powerbi",
@@ -2481,7 +2561,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "escola-do-trabalhador-4-0-mte-microsoft",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "einstein-protocolos-atendimento-avc",
@@ -2513,7 +2594,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "hospital-albert-einstein",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "dsa-power-bi-business-intelligence",
@@ -2545,7 +2627,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "data-science-academy-dsa",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "dsa-fundamentos-linguagem-python",
@@ -2577,7 +2660,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "data-science-academy-dsa",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "dsa-fundamentos-engenharia-dados",
@@ -2609,7 +2693,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "data-science-academy-dsa",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "dsa-fundamentos-data-science-ia",
@@ -2640,7 +2725,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "data-science-academy-dsa",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "deploy-cloud",
@@ -2670,7 +2756,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aws-skill-builder",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ciee-libras-usp",
@@ -2700,7 +2787,8 @@
     "curator": "Moises Souza — Especialista em Empregabilidade & Inclusão | CEO Já Te Contaram PcD?",
     "certificateStatus": "free",
     "institutionId": "ciee-saber-virtual",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ciee-lgpd",
@@ -2730,7 +2818,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ciee-saber-virtual",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ciee-gramatica-pratica",
@@ -2760,7 +2849,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ciee-saber-virtual",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "banco-dados-sql",
@@ -2790,7 +2880,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "curso-em-video",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "avasus-suporte-basico-vida-urgencia",
@@ -2822,7 +2913,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "avasus-ministerio-da-saude-ufrn",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "aprendamais-saude-coletiva-epidemiologia",
@@ -2854,7 +2946,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aprenda-mais-mec",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "aprendamais-desenvolvimento-saude-crianca",
@@ -2885,7 +2978,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aprenda-mais-mec",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "alimentacao-saudavel",
@@ -2915,7 +3009,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "escola-virtual-de-governo-ev-g",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "administracao-fgv",
@@ -2945,7 +3040,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "fgv",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "windows-basico",
@@ -2975,7 +3071,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "fundacao-bradesco",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "unasus-saude-digital",
@@ -3005,7 +3102,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "una-sus",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "unasus-infecciosas",
@@ -3036,7 +3134,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "una-sus",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "tecnologia-assistiva",
@@ -3066,7 +3165,8 @@
     "curator": "Moises Souza — Especialista em Empregabilidade & Inclusão | CEO Já Te Contaram PcD?",
     "certificateStatus": "free",
     "institutionId": "escola-virtual-de-governo-ev-g",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "sebrae-mei",
@@ -3097,7 +3197,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "sebrae",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "sebrae-marketing-primeiros-passos",
@@ -3127,7 +3228,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "sebrae",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "sebrae-gestao-financeira",
@@ -3157,7 +3259,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "sebrae",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "sebrae-dropshipping",
@@ -3187,7 +3290,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "sebrae",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "sebrae-customer-success",
@@ -3217,7 +3321,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "sebrae",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "saude-mental",
@@ -3247,7 +3352,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "fiocruz",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "recode-fluencia-ia",
@@ -3277,7 +3383,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "recode",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "react-basico",
@@ -3307,7 +3414,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "dio-digital-innovation-one",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "qualifica-sp-primeiro-emprego",
@@ -3337,7 +3445,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "qualifica-sp-governo-de-sp",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "powerpoint-basico",
@@ -3367,7 +3476,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "fundacao-bradesco",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "power-bi",
@@ -3397,7 +3507,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "microsoft-learn",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "poca-saude-mental",
@@ -3428,7 +3539,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "poca-ufscar",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "planejamento-carreira",
@@ -3458,7 +3570,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "none",
     "institutionId": "fundacao-estudar",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "orango-personagens",
@@ -3488,7 +3601,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "senac",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "orango-cresca-on-line",
@@ -3518,7 +3632,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "senac",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "oracle-java-explorer",
@@ -3549,7 +3664,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "oracle-one-university",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ios-ciberseguranca",
@@ -3579,7 +3695,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ios-instituto-da-oportunidade-social",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ifsp-ia-educacao",
@@ -3609,7 +3726,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifsp-cursos-mooc",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ifrs-portugues-adicional",
@@ -3639,7 +3757,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "hackers-basico",
@@ -3669,7 +3788,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "hackers-do-bem-rnp-mcti",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "git-github",
@@ -3699,7 +3819,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "curso-em-video",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "formalizacao-mei",
@@ -3729,7 +3850,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "none",
     "institutionId": "gov-br",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "financas-empreendedor",
@@ -3759,7 +3881,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "sebrae",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "escrita-profissional",
@@ -3789,7 +3912,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "fgv",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "escolavirtual-libras",
@@ -3819,7 +3943,8 @@
     "curator": "Moises Souza — Especialista em Empregabilidade & Inclusão | CEO Já Te Contaram PcD?",
     "certificateStatus": "free",
     "institutionId": "escola-virtual-de-governo-ev-g",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "desenho",
@@ -3849,7 +3974,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "cursa",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "cv-javascript",
@@ -3880,7 +4006,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "curso-em-video",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "cv-git",
@@ -3911,7 +4038,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "curso-em-video",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "comunicacao-profissional",
@@ -3941,7 +4069,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "escola-virtual-de-governo-ev-g",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ciee-google-dados",
@@ -3971,7 +4100,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ciee-google",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ciee-diversidade",
@@ -4001,7 +4131,8 @@
     "curator": "Moises Souza — Especialista em Empregabilidade & Inclusão | CEO Já Te Contaram PcD?",
     "certificateStatus": "free",
     "institutionId": "ciee-saber-virtual",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ciee-como-falar-bem",
@@ -4031,7 +4162,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ciee-saber-virtual",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "vendas-atendimento",
@@ -4061,7 +4193,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "sebrae",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "validacao-ideia",
@@ -4091,7 +4224,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "sebrae",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "unasus-autocuidado-literacia",
@@ -4121,7 +4255,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "una-sus",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "trabalho-equipe",
@@ -4151,7 +4286,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "fundacao-bradesco",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "senar-irrigacao",
@@ -4182,7 +4318,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "senar-ead",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "seguranca-digital",
@@ -4212,7 +4349,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "escola-virtual-de-governo-ev-g",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "sebrae-startups",
@@ -4242,7 +4380,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "sebrae",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "sebrae-canva",
@@ -4272,7 +4411,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "sebrae",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "sebrae-atendimento-inclusivo",
@@ -4302,7 +4442,8 @@
     "curator": "Moises Souza — Especialista em Empregabilidade & Inclusão | CEO Já Te Contaram PcD?",
     "certificateStatus": "free",
     "institutionId": "sebrae",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "proa-plataforma",
@@ -4332,7 +4473,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "proa",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "primeiros-socorros",
@@ -4362,7 +4504,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "cruz-vermelha-brasileira",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "portfolio-digital",
@@ -4393,7 +4536,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "orango-vender-redes",
@@ -4423,7 +4567,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "senac",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "orango-scrum-kanban",
@@ -4453,7 +4598,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "senac",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "orango-design-grafico",
@@ -4483,7 +4629,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "senac",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "networking-efetivo",
@@ -4514,7 +4661,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "escola-virtual-de-governo-ev-g",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ms-cybersecurity",
@@ -4545,7 +4693,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "microsoft-learn",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ms-azure-fundamentals",
@@ -4576,7 +4725,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "microsoft-learn",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "lideranca-sebrae",
@@ -4606,7 +4756,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "sebrae",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ios-suporte-ti",
@@ -4636,7 +4787,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ios-instituto-da-oportunidade-social",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ifsp-java-logica",
@@ -4666,7 +4818,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifsp-cursos-mooc",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ifrs-matematica",
@@ -4697,7 +4850,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ifrs-ingles-6",
@@ -4727,7 +4881,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ifrs-espanhol-1",
@@ -4758,7 +4913,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ifrs-banco-dados",
@@ -4789,7 +4945,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "fotografia",
@@ -4819,7 +4976,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "cursa",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "fgv-relacoes-inter",
@@ -4850,7 +5008,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "fgv",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "fgv-gestao-projetos",
@@ -4881,7 +5040,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "fgv",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "fb-seguranca-info",
@@ -4912,7 +5072,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "fundacao-bradesco",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "fb-html-css",
@@ -4943,7 +5104,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "fundacao-bradesco",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "fb-comunicacao-escrita",
@@ -4974,7 +5136,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "fundacao-bradesco",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "evg-etica",
@@ -5005,7 +5168,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "escola-virtual-de-governo-ev-g",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "espanhol-basico",
@@ -5035,7 +5199,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "none",
     "institutionId": "duolingo",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "educacao-financeira",
@@ -5065,7 +5230,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "banco-central-do-brasil",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "direitos-trabalhistas",
@@ -5095,7 +5261,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "escola-virtual-de-governo-ev-g",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "cisco-redes",
@@ -5126,7 +5293,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "cisco-networking-academy",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ciee-producao-textos",
@@ -5156,7 +5324,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ciee-saber-virtual",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ciee-processos-seletivos",
@@ -5186,7 +5355,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ciee-saber-virtual",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ciee-google-suporte-ti",
@@ -5216,7 +5386,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ciee-google",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ciee-feedback",
@@ -5246,7 +5417,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ciee-saber-virtual",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ciee-accountability",
@@ -5276,7 +5448,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ciee-saber-virtual",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "carreira-dev",
@@ -5306,7 +5479,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "dio-digital-innovation-one",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "b3-investimentos",
@@ -5337,7 +5511,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "b3-educacao-bolsa-do-brasil",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "api-rest",
@@ -5367,7 +5542,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "dio-digital-innovation-one",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "senai-seguranca",
@@ -5398,7 +5574,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "senai",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "evg-gestao-tempo",
@@ -5429,7 +5606,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "escola-virtual-de-governo-ev-g",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "carta-apresentacao",
@@ -5460,7 +5638,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "fundacao-bradesco",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "unasus-cuidados-paliativos-aps",
@@ -5492,7 +5671,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "una-sus",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "anvisa-biosseguranca-controle-infeccao",
@@ -5524,7 +5704,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "escola-virtual-de-governo-ev-g",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "avasus-atencao-saude-mulher-prenatal",
@@ -5556,7 +5737,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "avasus-ministerio-da-saude-ufrn",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "fiocruz-vigilancia-epidemiologica-imunizacoes",
@@ -5588,7 +5770,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "fiocruz",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "unasus-acolhimento-recepcao-unidades-saude",
@@ -5620,7 +5803,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "una-sus",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "poca-farmacologia-uso-racional-medicamentos",
@@ -5652,7 +5836,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "poca-ufscar",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "aprendamais-biosseguranca-estetica",
@@ -5685,7 +5870,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aprenda-mais-mec",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "sebrae-atendimento-gestao-salao-beleza",
@@ -5718,7 +5904,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "sebrae",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "poca-cuidados-pele-cosmetologia",
@@ -5751,7 +5938,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "poca-ufscar",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "evg-boas-praticas-higiene-beleza",
@@ -5784,7 +5972,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "escola-virtual-de-governo-ev-g",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ifrs-tecnicas-maquiagem-produtos",
@@ -5817,7 +6006,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "aprendamais-drenagem-massoterapia-estetica",
@@ -5850,7 +6040,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aprenda-mais-mec",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "kultivi-design-sobrancelhas-visagismo",
@@ -5883,7 +6074,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "kultivi",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "sebrae-marketing-vendas-beleza-estetica",
@@ -5916,7 +6108,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "sebrae",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "fiap-on-big-data-analytics",
@@ -5948,7 +6141,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "fiap-on",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "fiap-on-blockchain-advanced",
@@ -5980,7 +6174,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "fiap-on",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "fiap-on-business-intelligence",
@@ -6012,7 +6207,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "fiap-on",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "fiap-on-cloud-computing-data-science",
@@ -6044,7 +6240,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "fiap-on",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "fiap-on-cybersecurity",
@@ -6076,7 +6273,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "fiap-on",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "fiap-on-customer-experience-management",
@@ -6108,7 +6306,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "fiap-on",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "fiap-on-design-grafico",
@@ -6140,7 +6339,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "fiap-on",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "fiap-on-design-thinking",
@@ -6172,7 +6372,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "fiap-on",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "fiap-on-devops-agile-culture",
@@ -6204,7 +6405,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "fiap-on",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "fiap-on-gestao-infraestrutura-ti",
@@ -6236,7 +6438,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "fiap-on",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "fiap-on-gestao-financeira-empresas",
@@ -6268,7 +6471,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "fiap-on",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "fiap-on-inteligencia-artificial-computacional",
@@ -6300,7 +6504,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "fiap-on",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "fiap-on-leadership-communication",
@@ -6332,7 +6537,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "fiap-on",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "fiap-on-linux-fundamentos",
@@ -6364,7 +6570,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "fiap-on",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "fiap-on-java-fundamentos",
@@ -6396,7 +6603,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "fiap-on",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "fiap-on-marketing-social-media",
@@ -6428,7 +6636,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "fiap-on",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "fiap-on-mobile-marketing",
@@ -6460,7 +6669,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "fiap-on",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "fiap-on-python",
@@ -6492,7 +6702,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "fiap-on",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "fiap-on-solucoes-tecnologicas-emergentes",
@@ -6524,7 +6735,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "fiap-on",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "fiap-on-user-experience-ux",
@@ -6556,7 +6768,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "fiap-on",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "evg-sei-usar-4",
@@ -6588,7 +6801,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "escola-virtual-de-governo-ev-g",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "evg-nova-lei-licitacoes-14133",
@@ -6620,7 +6834,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "escola-virtual-de-governo-ev-g",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "evg-analise-dados-tomada-decisao",
@@ -6652,7 +6867,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "escola-virtual-de-governo-ev-g",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "evg-gestao-conflitos-negociacao",
@@ -6684,7 +6900,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "escola-virtual-de-governo-ev-g",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "evg-design-politicas-publicas",
@@ -6716,7 +6933,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "escola-virtual-de-governo-ev-g",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "evg-ia-simplificar-dia-a-dia",
@@ -6748,7 +6966,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "escola-virtual-de-governo-ev-g",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "evg-boas-praticas-manipulacao-alimentos",
@@ -6780,7 +6999,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "escola-virtual-de-governo-ev-g",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "sicoob-educacao-financeira",
@@ -6811,7 +7031,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "instituto-sicoob",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "unova-contas-a-pagar-e-receber",
@@ -6843,7 +7064,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "paid_optional",
     "institutionId": "unova-cursos",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "unova-analise-de-balancos",
@@ -6875,7 +7097,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "paid_optional",
     "institutionId": "unova-cursos",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "primecursos-contabilidade-e-financas",
@@ -6906,7 +7129,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "paid_optional",
     "institutionId": "prime-cursos",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "fgv-financas-e-economia-empresarial",
@@ -6937,7 +7161,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "fgv",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "infomoney-acoes-e-dividendos",
@@ -6969,7 +7194,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "none",
     "institutionId": "infomoney-b3",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "einstein-primeiros-socorros-sbv",
@@ -7001,7 +7227,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "hospital-albert-einstein",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "einstein-biosseguranca-infeccoes",
@@ -7032,7 +7259,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "hospital-albert-einstein",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "gupy-recrutamento-selecao-estrategico",
@@ -7064,7 +7292,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "gupy-academy-rh",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "solides-departamento-pessoal-pratica",
@@ -7096,7 +7325,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "escola-de-pessoas-solides",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "kultivi-ingles-completo-fluencia",
@@ -7128,7 +7358,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "kultivi",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "kultivi-espanhol-mercado-trabalho",
@@ -7160,7 +7391,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "kultivi",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "cruzeiro-do-sul-empreendedorismo-pequenos-negocios",
@@ -7192,7 +7424,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "cruzeiro-do-sul-virtual",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "senar-gestao-sustentavel-agronegocio",
@@ -7224,7 +7457,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "senar-ead",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "curso-1793380965-213",
@@ -7251,7 +7485,8 @@
     "imageUrl": "https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&w=600&q=80",
     "certificateStatus": "paid_optional",
     "institutionId": "ginead",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "auto_fe6f7de1",
@@ -7280,7 +7515,8 @@
     "imageUrl": "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=600&q=80",
     "certificateStatus": "free",
     "institutionId": "escola-virtual-de-governo-ev-g",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "auto_ead05550",
@@ -7309,7 +7545,8 @@
     "imageUrl": "https://images.unsplash.com/photo-1618401471353-b98afee0b2eb?auto=format&fit=crop&w=600&q=80",
     "certificateStatus": "free",
     "institutionId": "escola-virtual-de-governo-ev-g",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "auto_500b24a9",
@@ -7338,7 +7575,8 @@
     "imageUrl": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=600&q=80",
     "certificateStatus": "free",
     "institutionId": "microsoft-learn",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "auto_44990119",
@@ -7367,7 +7605,8 @@
     "imageUrl": "https://images.unsplash.com/photo-1533750516457-a7f992034fec?auto=format&fit=crop&w=600&q=80",
     "certificateStatus": "free",
     "institutionId": "sebrae",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "aeb-professor-globe-observer",
@@ -7399,7 +7638,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aeb-escola-virtual-gov-br",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "aeb-cientista-globe",
@@ -7430,7 +7670,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aeb-escola-virtual-gov-br",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "aeb-protocolo-arvores",
@@ -7461,7 +7702,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aeb-escola-virtual-gov-br",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "aeb-programacao-algoritmos-python",
@@ -7493,7 +7735,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aeb-escola-virtual-gov-br",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "aeb-minicurso-fibra-optica-geoplano",
@@ -7525,7 +7768,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aeb-escola-virtual-gov-br",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "aeb-minicurso-celulas-solares-circuito",
@@ -7557,7 +7801,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aeb-escola-virtual-gov-br",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "aeb-minicurso-arduino",
@@ -7589,7 +7834,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aeb-escola-virtual-gov-br",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "aeb-linguagens-de-programacao",
@@ -7620,7 +7866,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aeb-escola-virtual-gov-br",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "aeb-introducao-oceanografia-fisica",
@@ -7651,7 +7898,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aeb-escola-virtual-gov-br",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "aeb-introducao-meteorologia",
@@ -7682,7 +7930,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aeb-escola-virtual-gov-br",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "aeb-vamos-fazer-ciencia-agua-pedosfera",
@@ -7714,7 +7963,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aeb-escola-virtual-gov-br",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "aeb-narrativas-visuais-com-ia",
@@ -7745,7 +7995,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aeb-escola-virtual-gov-br",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "aeb-engenharia-produto-aeroespacial",
@@ -7776,7 +8027,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aeb-escola-virtual-gov-br",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "aeb-curso-de-astronomia",
@@ -7807,7 +8059,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aeb-escola-virtual-gov-br",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "aeb-misterios-do-universo",
@@ -7838,7 +8091,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aeb-escola-virtual-gov-br",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "aeb-sensoriamento-remoto",
@@ -7869,7 +8123,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aeb-escola-virtual-gov-br",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "aeb-astronomia-basica-libras-audiodescricao",
@@ -7901,7 +8156,8 @@
     "curator": "Moises Souza — Curadoria Inclusiva & Parceira",
     "certificateStatus": "free",
     "institutionId": "aeb-escola-virtual-gov-br",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "aeb-maturidade-tecnologica-metricas",
@@ -7933,7 +8189,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aeb-escola-virtual-gov-br",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "aeb-voo-universo-foguetes",
@@ -7964,7 +8221,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aeb-escola-virtual-gov-br",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "aeb-introducao-nanossatelites",
@@ -7995,7 +8253,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aeb-escola-virtual-gov-br",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "aeb-fisica-foguetes-espaco-gravidade",
@@ -8027,7 +8286,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aeb-escola-virtual-gov-br",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "aeb-fisica-foguetes-conceitos-iniciais",
@@ -8058,7 +8318,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aeb-escola-virtual-gov-br",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "aeb-introducao-propulsao-espacial",
@@ -8089,7 +8350,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aeb-escola-virtual-gov-br",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "aeb-introducao-astronautica-analoga",
@@ -8120,7 +8382,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aeb-escola-virtual-gov-br",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "aeb-experimentacao-lancamento-foguetes",
@@ -8152,7 +8415,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aeb-escola-virtual-gov-br",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "aeb-satelites",
@@ -8183,7 +8447,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aeb-escola-virtual-gov-br",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "aeb-viagens-espaciais-sonho-realidade",
@@ -8214,7 +8479,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aeb-escola-virtual-gov-br",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "aeb-trajetoria-orcamentaria-setor-espacial",
@@ -8245,7 +8511,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aeb-escola-virtual-gov-br",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "aeb-historia-setor-espacial",
@@ -8276,7 +8543,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aeb-escola-virtual-gov-br",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "aeb-geopolitica-aeroespacial",
@@ -8307,7 +8575,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aeb-escola-virtual-gov-br",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "aeb-direito-espacial-basico",
@@ -8338,7 +8607,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aeb-escola-virtual-gov-br",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "aeb-aprendizagem-projetos-gamificacao",
@@ -8370,7 +8640,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aeb-escola-virtual-gov-br",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "aeb-storytelling-sala-aula-invertida",
@@ -8402,7 +8673,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aeb-escola-virtual-gov-br",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "aeb-gestao-projetos-aeroespaciais",
@@ -8433,7 +8705,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aeb-escola-virtual-gov-br",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "aeb-seguranca-defesa-espaco-exterior",
@@ -8464,7 +8737,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aeb-escola-virtual-gov-br",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "aeb-metodologias-ativas-ciencias-aeroespaciais",
@@ -8495,7 +8769,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aeb-escola-virtual-gov-br",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "aeb-saude-autossuficiencia-espacos-analogos",
@@ -8527,7 +8802,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aeb-escola-virtual-gov-br",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-conhecendo-o-ifrs",
@@ -8558,7 +8834,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-agente-de-desenvolvimento-socioambiental",
@@ -8591,7 +8868,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-agente-de-gestao-de-residuos-solidos",
@@ -8624,7 +8902,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-alimentacao-nutricao-e-saude-infantil",
@@ -8657,7 +8936,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-altas-habilidades-superdotacao-no-brasil-percurs",
@@ -8689,7 +8969,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-altas-habilidades-superdotacao-conceitos",
@@ -8722,7 +9003,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-biologia",
@@ -8753,7 +9035,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-burnout-reconhecimento-prevencao-e-cuidado",
@@ -8785,7 +9068,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-coronavirus-conceitos-e-cuidados",
@@ -8817,7 +9101,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-cuidado-saude-e-desenvolvimento-na-infancia",
@@ -8850,7 +9135,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-cuidador-de-idoso",
@@ -8883,7 +9169,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-cuidador-infantil",
@@ -8916,7 +9203,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-cuidados-na-infancia-conceitos-iniciais",
@@ -8949,7 +9237,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-educacao-ambiental",
@@ -8982,7 +9271,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-epidemiologia",
@@ -9015,7 +9305,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-exercitando-a-paternidade-cuidado-e-autocuidado",
@@ -9046,7 +9337,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-existe-o-aquecimento-global",
@@ -9079,7 +9371,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-geologia-ambiental",
@@ -9112,7 +9405,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-gerenciamento-de-residuos",
@@ -9145,7 +9439,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-objetivos-de-desenvolvimento-sustentavel-ods",
@@ -9177,7 +9472,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-planejamento-ambiental",
@@ -9210,7 +9506,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-primeiros-socorros-para-profissionais-de-saude",
@@ -9243,7 +9540,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-promocao-da-saude-e-organizacao-do-trabalho-comu",
@@ -9276,7 +9574,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-protecao-e-resiliencia-da-populacao-idosa-em-sit",
@@ -9309,7 +9608,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-psicologia-aplicada-a-reabilitacao",
@@ -9342,7 +9642,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-psicologia-do-trabalho",
@@ -9373,7 +9674,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-reciclador",
@@ -9406,7 +9708,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-saude-comunitaria-e-promocao-da-saude",
@@ -9439,7 +9742,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-saude-ocupacional",
@@ -9472,7 +9776,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-sustentabilidade-ambiental-social-e-economica",
@@ -9505,7 +9810,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-vigilancia-e-promocao-em-saude",
@@ -9538,7 +9844,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-educacao-financeira",
@@ -9571,7 +9878,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-estatistica-conceitos-e-representacoes",
@@ -9604,7 +9912,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-estatistica-medidas-de-posicao-e-dispersao",
@@ -9636,7 +9945,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-funcoes-matematicas-aplicadas-a-area-da-saude-i",
@@ -9668,7 +9978,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-matematica-em-diferentes-contextos-parte-1",
@@ -9699,7 +10010,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-matematica-em-diferentes-contextos-parte-2",
@@ -9730,7 +10042,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-matematica-em-diferentes-contextos-parte-3",
@@ -9761,7 +10074,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-matematica-financeira",
@@ -9794,7 +10108,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-operacionalizacao-de-valores-monetarios",
@@ -9827,7 +10142,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-probabilidade-conceitos-iniciais",
@@ -9860,7 +10176,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-quimica",
@@ -9891,7 +10208,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-sistemas-de-unidades-conversoes-e-analise-dimens",
@@ -9924,7 +10242,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-acesso-a-informacao-cientifica-e-tecnologica",
@@ -9957,7 +10276,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-era-vargas-1930-1945",
@@ -9990,7 +10310,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-filosofia-i",
@@ -10021,7 +10342,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-geografia-e-bncc-do-pensamento-espacial-as-prati",
@@ -10054,7 +10376,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-geografia-e-geopolitica-na-atualidade",
@@ -10086,7 +10409,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-geografia-i",
@@ -10119,7 +10443,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-geografia-ii",
@@ -10152,7 +10477,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-historia-da-africa-pre-colonial",
@@ -10185,7 +10511,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-historia-da-america-astecas-maias-incas-e-tupis",
@@ -10216,7 +10543,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-historia-do-brasil",
@@ -10247,7 +10575,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-historia-do-rio-grande-do-sul",
@@ -10280,7 +10609,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-historia-geral",
@@ -10311,7 +10641,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-sociologia",
@@ -10342,7 +10673,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-alfabetizacao-e-letramento",
@@ -10375,7 +10707,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-aprendizagem-significativa",
@@ -10406,7 +10739,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-assistente-de-secretaria-escolar",
@@ -10439,7 +10773,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-assistente-escolar",
@@ -10472,7 +10807,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-autismo-em-sala-de-aula-estrategias-de-inclusao",
@@ -10505,7 +10841,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-auxiliar-pedagogico",
@@ -10538,7 +10875,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-como-usar-o-laboratorio-de-informatica-nas-aulas",
@@ -10570,7 +10908,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-cuidado-e-desenvolvimento-na-educacao-infantil",
@@ -10603,7 +10942,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-cuidador-de-estudantes-com-autismo-no-ambiente-e",
@@ -10635,7 +10975,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-cultura-digital-e-educacao-midiatica",
@@ -10668,7 +11009,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-didatica",
@@ -10701,7 +11043,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-direitos-humanos-diversidade-e-inclusao-educacio",
@@ -10734,7 +11077,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-educacao-brasileira",
@@ -10767,7 +11111,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-educacao-de-jovens-e-adultos-integrada-a-educaca",
@@ -10800,7 +11145,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-educacao-profissional-e-o-novo-ensino-medio",
@@ -10832,7 +11178,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-extensao-para-estudantes",
@@ -10865,7 +11212,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-gestao-de-documentos-e-organizacao-escolar",
@@ -10898,7 +11246,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-gestao-em-educacao-escolar",
@@ -10931,7 +11280,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-gestor-escolar",
@@ -10964,7 +11314,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-introducao-a-organizacao-das-nacoes-unidas-e-as",
@@ -10997,7 +11348,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-monitor-de-transporte-escolar",
@@ -11030,7 +11382,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-organizacao-do-trabalho-escolar",
@@ -11063,7 +11416,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-personalizacao-do-ensino-a-partir-de-metodologia",
@@ -11096,7 +11450,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-pesquisa-em-sala-de-aula-na-educacao-basica",
@@ -11129,7 +11484,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-possibilidades-para-a-fabricacao-digital-de-recu",
@@ -11162,7 +11518,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-projetos-educacionais-e-interdisciplinares",
@@ -11193,7 +11550,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-psicologia-da-aprendizagem",
@@ -11226,7 +11584,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-tecnologia-assistiva-no-contexto-educacional",
@@ -11259,7 +11618,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-abordagens-pedagogicas-modernas-na-educacao-a-di",
@@ -11290,7 +11650,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-acessibilidade-de-materiais-didaticos-em-ambient",
@@ -11323,7 +11684,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-acompanhamento-de-alunos-na-ead-com-moodle",
@@ -11353,7 +11715,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ifrs-avaliacao-na-educacao-a-distancia",
@@ -11386,7 +11749,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-criacao-de-videoaulas-na-educacao-a-distancia",
@@ -11419,7 +11783,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-cursos-online-abertos-e-massivos-teoria-e-pratic",
@@ -11452,7 +11817,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-cursos-regulares-presenciais-com-carga-horaria-a",
@@ -11485,7 +11851,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-docencia-e-avaliacao-na-graduacao-ead-como-plane",
@@ -11518,7 +11885,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-educacao-a-distancia",
@@ -11551,7 +11919,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-ensino-e-aprendizagem-na-ead",
@@ -11584,7 +11953,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-gamificacao-no-moodle-na-educacao-a-distancia",
@@ -11617,7 +11987,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-implementacao-e-gestao-de-cursos-de-graduacao-ea",
@@ -11650,7 +12021,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-marco-regulatorio-da-graduacao-ead-fundamentos",
@@ -11683,7 +12055,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-mediacao-pedagogica-na-educacao-a-distancia",
@@ -11716,7 +12089,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-moodle-basico-para-professores",
@@ -11749,7 +12123,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-o-uso-de-aplicativos-web-na-construcao-de-materi",
@@ -11781,7 +12156,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-planejamento-de-disciplinas-com-carga-horaria-de",
@@ -11813,7 +12189,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-qualidade-de-cursos-em-educacao-a-distancia",
@@ -11846,7 +12223,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-repositorios-de-materiais-didaticos-digitais-e-d",
@@ -11879,7 +12257,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-tecnicas-de-escrita-para-educacao-a-distancia",
@@ -11912,7 +12291,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-administracao-estrategica",
@@ -11945,7 +12325,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-administracao-financeira",
@@ -11978,7 +12359,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-administracao-fundamentos",
@@ -12011,7 +12393,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-agente-de-desenvolvimento-cooperativista",
@@ -12044,7 +12427,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-almoxarife",
@@ -12077,7 +12461,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-assistente-administrativo",
@@ -12110,7 +12495,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-assistente-administrativo-no-servico-publico",
@@ -12143,7 +12529,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-assistente-de-contabilidade",
@@ -12176,7 +12563,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-assistente-de-logistica",
@@ -12209,7 +12597,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-assistente-de-recursos-humanos",
@@ -12242,7 +12631,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-assistente-de-servicos-em-comercio-exterior",
@@ -12275,7 +12665,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-assistente-de-tesouraria",
@@ -12308,7 +12699,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-assistente-financeiro",
@@ -12341,7 +12733,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-atendimento-comunicacao-e-praticas-administrativ",
@@ -12374,7 +12767,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-comunicacao-e-atendimento-ao-cliente",
@@ -12407,7 +12801,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-contabilidade-publica",
@@ -12440,7 +12835,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-contratos",
@@ -12472,7 +12868,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-convenios",
@@ -12505,7 +12902,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-cooperativismo-governanca-e-gestao-coletiva",
@@ -12537,7 +12935,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-direito-administrativo",
@@ -12570,7 +12969,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-direito-nocoes",
@@ -12603,7 +13003,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-etica-no-servico-publico",
@@ -12636,7 +13037,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-financas-pessoais",
@@ -12666,7 +13068,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ifrs-financas-publicas",
@@ -12698,7 +13101,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-financas-orcamento-e-controle-no-setor-publico",
@@ -12731,7 +13135,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-gerenciamento-de-equipes",
@@ -12764,7 +13169,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-gestao-administrativa-no-setor-publico",
@@ -12794,7 +13200,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ifrs-gestao-de-carreiras-e-participacao-em-processos",
@@ -12825,7 +13232,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-gestao-de-pessoas-e-relacoes-de-trabalho",
@@ -12858,7 +13266,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-gestao-de-pessoas-conceitos-e-processos",
@@ -12891,7 +13300,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-gestao-de-tempo-e-organizacao",
@@ -12924,7 +13334,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-gestor-de-microempresa",
@@ -12957,7 +13368,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-iniciacao-ao-servico-publico-nos-institutos-fede",
@@ -12990,7 +13402,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-licitacoes",
@@ -13023,7 +13436,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-lideranca-e-trabalho-em-equipe",
@@ -13056,7 +13470,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-logistica-operacional-e-gestao-de-estoques",
@@ -13089,7 +13504,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-logistica-reversa",
@@ -13120,7 +13536,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-logistica-estoques-e-distribuicao",
@@ -13153,7 +13570,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-marketing-digital-e-redes-sociais",
@@ -13186,7 +13604,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-marketing-publico",
@@ -13218,7 +13637,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-marketing-conceitos-e-estrategias",
@@ -13251,7 +13671,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-metodos-de-pesquisa-conceitos-introdutorios",
@@ -13284,7 +13705,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-microempreendedor-individual",
@@ -13317,7 +13739,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-operacoes-logisticas-e-cadeia-de-suprimentos",
@@ -13350,7 +13773,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-organizacao-sistemas-e-metodos",
@@ -13383,7 +13807,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-planejamento-e-execucao-na-gestao-publica-munici",
@@ -13416,7 +13841,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-planejamento-e-gestao-governamental",
@@ -13449,7 +13875,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-planejamento-financeiro",
@@ -13482,7 +13909,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-por-que-quando-e-como-construir-mapas-de-riscos",
@@ -13515,7 +13943,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-projetos-elaboracao-e-gestao",
@@ -13546,7 +13975,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-resolucao-de-conflitos-e-negociacao",
@@ -13579,7 +14009,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-rotinas-trabalhistas-e-organizacao-administrativ",
@@ -13612,7 +14043,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-secretario",
@@ -13645,7 +14077,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-secretario-extra-agosto",
@@ -13678,7 +14111,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-trilha-para-o-empreendedorismo-organizando-a-sua",
@@ -13710,7 +14144,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-vendedor",
@@ -13743,7 +14178,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-ensino-de-portugues-brasileiro-como-lingua-de-ac",
@@ -13774,7 +14210,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-espanhol-2",
@@ -13807,7 +14244,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-generos-textuais-academicos",
@@ -13840,7 +14278,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-ingles-3",
@@ -13873,7 +14312,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-ingles-4",
@@ -13906,7 +14346,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-ingles-5",
@@ -13939,7 +14380,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-ingles-7",
@@ -13972,7 +14414,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-ingles-8",
@@ -14004,7 +14447,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-ingles-9",
@@ -14037,7 +14481,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-ingles-10",
@@ -14070,7 +14515,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-ingles-11",
@@ -14103,7 +14549,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-ingles-12",
@@ -14136,7 +14583,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-ingles-13",
@@ -14169,7 +14617,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-ingles-14",
@@ -14202,7 +14651,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-libras-para-professores",
@@ -14235,7 +14685,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-libras-compreensao-basica",
@@ -14268,7 +14719,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-lingua-portuguesa-e-cultura-brasileira-para-estr",
@@ -14301,7 +14753,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-lingua-portuguesa-e-cultura-brasileira-para-est-10543",
@@ -14334,7 +14787,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-literatura",
@@ -14365,7 +14819,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-palavra-brincada-infancia-literatura-e-contacao",
@@ -14398,7 +14853,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-politicas-publicas-para-a-leitura-praticas-a-par",
@@ -14431,7 +14887,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-portugues-instrumental",
@@ -14462,7 +14919,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-administrador-de-banco-de-dados",
@@ -14494,7 +14952,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-apresentacoes-google",
@@ -14527,7 +14986,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-automacao-de-sistemas",
@@ -14560,7 +15020,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-banco-de-dados-oracle-pl-sql",
@@ -14593,7 +15054,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-bibliotecas-graficas-no-contexto-dos-jogos-digit",
@@ -14626,7 +15088,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-computacao-fundamentos",
@@ -14659,7 +15122,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-css3-estilizando-paginas-web-com-estilo",
@@ -14692,7 +15156,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-descoberta-de-conhecimento-em-bases-de-dados-fun",
@@ -14725,7 +15190,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-desenvolvimento-backend-com-php-poo-e-integracao",
@@ -14758,7 +15224,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-documentos-google-editor-de-textos",
@@ -14791,7 +15258,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-gestao-de-projetos-de-software-com-pmbok-guia-es",
@@ -14824,7 +15292,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-google-drive",
@@ -14857,7 +15326,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-html5-fundamentos-para-construcao-de-paginas-web",
@@ -14890,7 +15360,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-inkscape",
@@ -14923,7 +15394,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-instalador-e-reparador-de-redes-de-computadores",
@@ -14956,7 +15428,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-javascript-fundamentos-para-desenvolvimento-web",
@@ -14989,7 +15462,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-logica-de-programacao-comecando-a-desenvolver-se",
@@ -15021,7 +15495,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-logica-de-programacao-deixando-os-seus-programas",
@@ -15053,7 +15528,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-logica-de-programacao-multiplos-valores-e-modulo",
@@ -15085,7 +15561,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-node-js-introducao-ao-desenvolvimento-de-apis-mo",
@@ -15118,7 +15595,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-php-para-iniciantes-fundamentos-praticos-para-o",
@@ -15151,7 +15629,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-planilhas-google-planilha-eletronica",
@@ -15184,7 +15663,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-programacao-basica-com-java-i",
@@ -15217,7 +15697,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-programacao-basica-com-java-ii",
@@ -15250,7 +15731,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-programacao-basica-com-java-iii",
@@ -15283,7 +15765,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-programador-web",
@@ -15314,7 +15797,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-projeto-de-sistemas-web",
@@ -15347,7 +15831,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-raspberry-pi-basico-para-iot",
@@ -15380,7 +15865,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-raspberry-pi-e-aplicacoes",
@@ -15413,7 +15899,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-react-native-criacao-de-aplicativos-moveis-moder",
@@ -15446,7 +15933,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-react-construindo-single-page-applications-dinam",
@@ -15479,7 +15967,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-scrum-gerenciando-projetos-de-software-com-agili",
@@ -15512,7 +16001,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-windows-server-2016-active-directory",
@@ -15545,7 +16035,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-windows-server-2016-instalacao-e-administracao",
@@ -15578,7 +16069,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-impressao-3d-para-iniciantes",
@@ -15611,7 +16103,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-soldagem-com-eletrodo-revestido",
@@ -15644,7 +16137,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-tintas-industriais-tipos-aplicacoes-e-caracteriz",
@@ -15677,7 +16171,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-zelador",
@@ -15710,7 +16205,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-pre-ifrs-candidatos-para-os-cursos-tecnicos-inte",
@@ -15741,7 +16237,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ifrs-pre-ifrs-candidatos-para-os-cursos-tecnicos-subs",
@@ -15772,7 +16269,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ifrs-pre-ifrs-candidatos-para-os-cursos-superiores",
@@ -15803,7 +16301,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ifrs-agente-de-alimentacao-escolar",
@@ -15836,7 +16335,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-alimentacao-saudavel-e-sustentavel-na-escola",
@@ -15869,7 +16369,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-analise-sensorial",
@@ -15902,7 +16403,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-bebidas-conceitos-e-tipos",
@@ -15935,7 +16437,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-bolos-caseiros-tecnicas-essenciais",
@@ -15967,7 +16470,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-confeitaria",
@@ -15999,7 +16503,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-gastronomia-eventos",
@@ -16032,7 +16537,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-gastronomia-historia",
@@ -16064,7 +16570,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-higiene-e-controle-de-qualidade-de-alimentos",
@@ -16096,7 +16603,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-legislacao-de-alimentos",
@@ -16129,7 +16637,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-organizacao-de-estacao-de-trabalho-e-mise-en-pla",
@@ -16161,7 +16670,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-panificacao",
@@ -16194,7 +16704,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-assistente-de-producao-cultural",
@@ -16227,7 +16738,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-audiovisuais-arte-tecnica-e-linguagem",
@@ -16260,7 +16772,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-cerimonialista",
@@ -16293,7 +16806,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-eventos-e-gastronomia",
@@ -16325,7 +16839,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-eventos-conceitos",
@@ -16357,7 +16872,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-eventos-tipos",
@@ -16390,7 +16906,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-organizador-de-eventos",
@@ -16423,7 +16940,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-planejamento-cerimonial-e-gestao-de-eventos",
@@ -16455,7 +16973,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-planejamento-cerimonial-e-producao-de-eventos",
@@ -16487,7 +17006,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-tecnicas-fotograficas",
@@ -16520,7 +17040,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-agricultor-agroflorestal",
@@ -16553,7 +17074,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-agricultor-familiar",
@@ -16586,7 +17108,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-agricultura-e-desenvolvimento-rural-sustentavel",
@@ -16619,7 +17142,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-aquicultor",
@@ -16652,7 +17176,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-aspectos-reprodutivos-de-bovinos",
@@ -16685,7 +17210,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-auxiliar-de-agroecologia",
@@ -16718,7 +17244,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-fruticultor",
@@ -16751,7 +17278,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-poda-da-videira",
@@ -16781,7 +17309,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ifrs-viticultura-conceitos-basicos",
@@ -16814,7 +17343,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-agencias-de-viagem-e-turismo",
@@ -16847,7 +17377,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-agente-de-informacoes-turisticas",
@@ -16880,7 +17411,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-agente-de-recepcao-e-reservas-em-meios-de-hosped",
@@ -16913,7 +17445,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-camareira-em-meios-de-hospedagem",
@@ -16946,7 +17479,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-condutor-de-turismo-de-pesca-turmas-2026b",
@@ -16979,7 +17513,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-condutor-de-turismo-em-espacos-culturais-locais",
@@ -17012,7 +17547,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-geografia-e-turismo",
@@ -17045,7 +17581,8 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-operacoes-de-hotelaria-e-atendimento",
@@ -17078,6 +17615,7 @@
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "ifrs-instituto-federal-do-rs",
-    "verifiedAt": null
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   }
 ]

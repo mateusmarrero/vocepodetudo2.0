@@ -13035,48 +13035,7 @@
     "hasVerifiedSyllabus": false
   },
   "ifrs-tecnicas-maquiagem-produtos": {
-    "syllabus": [
-      {
-        "number": 1,
-        "title": "Fundamentos da Pele, Cabelo e Anatomia Aplicada",
-        "description": "Estruturas biológicas, identificação de tipos de pele e fios, condições dermatológicas comuns e condutas profissionais.",
-        "topics": [
-          "Tipologia cutânea e capilar",
-          "Fisiologia e renovação celular",
-          "Critérios de avaliação inicial"
-        ]
-      },
-      {
-        "number": 2,
-        "title": "Materiais, Ferramentas e Técnicas Passo a Passo",
-        "description": "Seleção adequada de cosméticos, produtos hipoalergênicos, manuseio seguro de instrumentos e aplicação prática.",
-        "topics": [
-          "Equipamentos profissionais essenciais",
-          "Técnicas de aplicação e modelagem",
-          "Tendências modernas de procedimentos"
-        ]
-      },
-      {
-        "number": 3,
-        "title": "Biossegurança, Higienização e Normas Sanitárias",
-        "description": "Desinfecção de bancadas, assepsia, descarte ecológico de resíduos e uso de descartáveis conforme as normas da Anvisa.",
-        "topics": [
-          "Esterilização e antissepsia",
-          "Uso de EPIs obrigatórios",
-          "Evitando contaminações cruzadas"
-        ]
-      },
-      {
-        "number": 4,
-        "title": "Atendimento ao Cliente, Precificação e Gestão do Negócio",
-        "description": "Como calcular custos de produtos, definir preço do serviço, encantar a cliente e divulgar os trabalhos nas redes sociais.",
-        "topics": [
-          "Precificação lucrativa de serviços",
-          "Fidelização e atendimento humanizado",
-          "Fotografia profissional e marketing no Instagram"
-        ]
-      }
-    ],
+    "syllabus": [],
     "learningOutcomes": [
       "Executar procedimentos com segurança e técnica padronizada",
       "Trabalhar em conformidade total com as normas da vigilância sanitária",
@@ -13147,7 +13106,7 @@
         "a": "Clique no botão de acesso nesta página para ir diretamente ao site de IFRS (Inst. Federal do RS), onde você realiza seu cadastro gratuito e inicia as aulas."
       }
     ],
-    "hasVerifiedSyllabus": true
+    "hasVerifiedSyllabus": false
   },
   "aprendamais-drenagem-massoterapia-estetica": {
     "syllabus": [],
@@ -25924,18 +25883,7 @@
     ]
   },
   "ifrs-acompanhamento-de-alunos-na-ead-com-moodle": {
-    "syllabus": [
-      {
-        "number": 1,
-        "title": "Fundamentos e Prática de Acompanhamento de Alunos na EaD com Moodle",
-        "description": "Curso gratuito oficial do IFRS (30h, modalidade online sem tutoria): aborda Acompanhamento de Alunos na EaD com Moodle com base prática e teórica. Emissão gratuita de certificado digital após conclusão e aproveitamento mínimo.",
-        "topics": [
-          "Conceitos centrais de Acompanhamento de Alunos na EaD com Moodle",
-          "Atividades e exercícios online",
-          "Avaliação final para certificação"
-        ]
-      }
-    ],
+    "syllabus": [],
     "learningOutcomes": [
       "Dominar os conceitos essenciais de Acompanhamento de Alunos na EaD com Moodle",
       "Aplicar o conhecimento no contexto profissional e acadêmico",
@@ -25973,7 +25921,7 @@
         "Certificado Gratuito"
       ]
     },
-    "hasVerifiedSyllabus": true,
+    "hasVerifiedSyllabus": false,
     "providerProfile": {
       "name": "IFRS (Inst. Federal do RS)",
       "description": "IFRS (Inst. Federal do RS) disponibiliza conteúdos educacionais gratuitos online.",
@@ -29451,18 +29399,7 @@
     ]
   },
   "ifrs-financas-pessoais": {
-    "syllabus": [
-      {
-        "number": 1,
-        "title": "Fundamentos e Prática de Finanças Pessoais",
-        "description": "Curso gratuito oficial do IFRS (30h, modalidade online sem tutoria): aborda Finanças Pessoais com base prática e teórica. Emissão gratuita de certificado digital após conclusão e aproveitamento mínimo.",
-        "topics": [
-          "Conceitos centrais de Finanças Pessoais",
-          "Atividades e exercícios online",
-          "Avaliação final para certificação"
-        ]
-      }
-    ],
+    "syllabus": [],
     "learningOutcomes": [
       "Dominar os conceitos essenciais de Finanças Pessoais",
       "Aplicar o conhecimento no contexto profissional e acadêmico",
@@ -29500,7 +29437,7 @@
         "Certificado Gratuito"
       ]
     },
-    "hasVerifiedSyllabus": true,
+    "hasVerifiedSyllabus": false,
     "providerProfile": {
       "name": "IFRS (Inst. Federal do RS)",
       "description": "IFRS (Inst. Federal do RS) disponibiliza conteúdos educacionais gratuitos online.",
@@ -29774,18 +29711,7 @@
     ]
   },
   "ifrs-gestao-administrativa-no-setor-publico": {
-    "syllabus": [
-      {
-        "number": 1,
-        "title": "Fundamentos e Prática de Gestão Administrativa no Setor Público",
-        "description": "Curso gratuito oficial do IFRS (130h, modalidade online sem tutoria): aborda Gestão Administrativa no Setor Público com base prática e teórica. Emissão gratuita de certificado digital após conclusão e aproveitamento mínimo.",
-        "topics": [
-          "Conceitos centrais de Gestão Administrativa no Setor Público",
-          "Atividades e exercícios online",
-          "Avaliação final para certificação"
-        ]
-      }
-    ],
+    "syllabus": [],
     "learningOutcomes": [
       "Dominar os conceitos essenciais de Gestão Administrativa no Setor Público",
       "Aplicar o conhecimento no contexto profissional e acadêmico",
@@ -29823,7 +29749,7 @@
         "Certificado Gratuito"
       ]
     },
-    "hasVerifiedSyllabus": true,
+    "hasVerifiedSyllabus": false,
     "providerProfile": {
       "name": "IFRS (Inst. Federal do RS)",
       "description": "IFRS (Inst. Federal do RS) disponibiliza conteúdos educacionais gratuitos online.",
@@ -37441,16 +37367,7 @@
     ]
   },
   "ifrs-pre-ifrs-candidatos-para-os-cursos-tecnicos-inte": {
-    "syllabus": [
-      {
-        "number": 1,
-        "title": "Prepare-se para o processo seletivo do IFRS através de diversos simulados!",
-        "description": "Estudo dirigido dos conteúdos: Prepare-se para o processo seletivo do IFRS através de diversos simulados!.",
-        "topics": [
-          "Prepare-se para o processo seletivo do IFRS através de diversos simulados!"
-        ]
-      }
-    ],
+    "syllabus": [],
     "learningOutcomes": [
       "Dominar os conceitos essenciais de Pré-IFRS: candidatos para os cursos Técnicos Integrado / Concomitante ao Ensino Médio",
       "Aplicar o conhecimento no contexto profissional e acadêmico",
@@ -37488,7 +37405,7 @@
         "Certificado Gratuito"
       ]
     },
-    "hasVerifiedSyllabus": true,
+    "hasVerifiedSyllabus": false,
     "providerProfile": {
       "name": "IFRS (Inst. Federal do RS)",
       "description": "IFRS (Inst. Federal do RS) disponibiliza conteúdos educacionais gratuitos online.",
@@ -37507,16 +37424,7 @@
     ]
   },
   "ifrs-pre-ifrs-candidatos-para-os-cursos-tecnicos-subs": {
-    "syllabus": [
-      {
-        "number": 1,
-        "title": "Prepare-se para o processo seletivo do IFRS através de diversos simulados!",
-        "description": "Estudo dirigido dos conteúdos: Prepare-se para o processo seletivo do IFRS através de diversos simulados!.",
-        "topics": [
-          "Prepare-se para o processo seletivo do IFRS através de diversos simulados!"
-        ]
-      }
-    ],
+    "syllabus": [],
     "learningOutcomes": [
       "Dominar os conceitos essenciais de Pré-IFRS: candidatos para os cursos Técnicos Subsequente ao Ensino Médio",
       "Aplicar o conhecimento no contexto profissional e acadêmico",
@@ -37554,7 +37462,7 @@
         "Certificado Gratuito"
       ]
     },
-    "hasVerifiedSyllabus": true,
+    "hasVerifiedSyllabus": false,
     "providerProfile": {
       "name": "IFRS (Inst. Federal do RS)",
       "description": "IFRS (Inst. Federal do RS) disponibiliza conteúdos educacionais gratuitos online.",
@@ -37573,16 +37481,7 @@
     ]
   },
   "ifrs-pre-ifrs-candidatos-para-os-cursos-superiores": {
-    "syllabus": [
-      {
-        "number": 1,
-        "title": "Prepare-se para o processo seletivo do IFRS através de diversos simulados!",
-        "description": "Estudo dirigido dos conteúdos: Prepare-se para o processo seletivo do IFRS através de diversos simulados!.",
-        "topics": [
-          "Prepare-se para o processo seletivo do IFRS através de diversos simulados!"
-        ]
-      }
-    ],
+    "syllabus": [],
     "learningOutcomes": [
       "Dominar os conceitos essenciais de Pré-IFRS: candidatos para os cursos Superiores",
       "Aplicar o conhecimento no contexto profissional e acadêmico",
@@ -37620,7 +37519,7 @@
         "Certificado Gratuito"
       ]
     },
-    "hasVerifiedSyllabus": true,
+    "hasVerifiedSyllabus": false,
     "providerProfile": {
       "name": "IFRS (Inst. Federal do RS)",
       "description": "IFRS (Inst. Federal do RS) disponibiliza conteúdos educacionais gratuitos online.",
@@ -40173,18 +40072,7 @@
     ]
   },
   "ifrs-poda-da-videira": {
-    "syllabus": [
-      {
-        "number": 1,
-        "title": "Fundamentos e Prática de Poda da Videira",
-        "description": "Curso gratuito oficial do IFRS (40h, modalidade online sem tutoria): aborda Poda da Videira com base prática e teórica. Emissão gratuita de certificado digital após conclusão e aproveitamento mínimo.",
-        "topics": [
-          "Conceitos centrais de Poda da Videira",
-          "Atividades e exercícios online",
-          "Avaliação final para certificação"
-        ]
-      }
-    ],
+    "syllabus": [],
     "learningOutcomes": [
       "Dominar os conceitos essenciais de Poda da Videira",
       "Aplicar o conhecimento no contexto profissional e acadêmico",
@@ -40222,7 +40110,7 @@
         "Certificado Gratuito"
       ]
     },
-    "hasVerifiedSyllabus": true,
+    "hasVerifiedSyllabus": false,
     "providerProfile": {
       "name": "IFRS (Inst. Federal do RS)",
       "description": "IFRS (Inst. Federal do RS) disponibiliza conteúdos educacionais gratuitos online.",

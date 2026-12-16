@@ -201,7 +201,7 @@
   </script>
 
   <!-- Tailwind CSS Pré-compilado (Performance Máxima) -->
-  <link rel="stylesheet" href="/src/tailwind.css?v=5.40.0">
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.40.4">
 
   <!-- Lucide Icons (Versão Fixada para Integridade e Segurança) -->
   <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
@@ -238,7 +238,7 @@
      crossorigin="anonymous"></script>
 
   <!-- Estilos Personalizados e Acessibilidade -->
-  <link rel="stylesheet" href="/src/style.css?v=5.40.0">
+  <link rel="stylesheet" href="/src/style.css?v=5.40.4">
 
   <!-- Google Rich Snippets: Schema.org Course Catalog -->
   <script type="application/ld+json">
@@ -346,18 +346,17 @@
   <!-- Banner de Comunicados & Avisos Globais do Portal (Dinâmico / Administrável) -->
   <aside 
     id="global-announcement-banner" 
-    class="hidden bg-gradient-to-r from-amber-500 via-[#ffcc29] to-amber-500 text-slate-950 px-3 py-2 text-xs font-black border-b-2 border-amber-600 shadow-xs relative z-30 animate-fade-in"
+    class="hidden bg-amber-50 text-amber-950 px-3 py-2 text-xs font-semibold border-b border-amber-300 relative z-30"
     role="alert"
     aria-label="Comunicado do Portal"
   >
     <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
       <div class="flex items-center gap-2 min-w-0 flex-1">
-        <span class="w-2 h-2 rounded-full bg-slate-950 animate-ping flex-shrink-0"></span>
-        <i data-lucide="bell-ring" id="announcement-icon" class="w-4 h-4 flex-shrink-0 text-slate-950"></i>
-        <p id="announcement-message" class="truncate font-black text-slate-950"></p>
-        <a id="announcement-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden underline text-slate-950 hover:text-blue-900 font-extrabold flex-shrink-0 flex items-center gap-0.5">
+        <i data-lucide="bell" id="announcement-icon" class="w-4 h-4 flex-shrink-0 text-amber-800"></i>
+        <p id="announcement-message" class="truncate font-semibold text-amber-950"></p>
+        <a id="announcement-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden underline text-amber-950 hover:text-[#002776] font-semibold flex-shrink-0 flex items-center gap-1">
           <span id="announcement-link-text">Saiba mais</span>
-          <i data-lucide="arrow-right" class="w-3 h-3"></i>
+          <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
         </a>
       </div>
       <button 
@@ -388,10 +387,10 @@
           class="h-8 sm:h-9 w-auto object-contain drop-shadow-xs group-hover:scale-105 transition-transform flex-shrink-0"
         >
         <div>
-          <span class="text-base sm:text-lg font-black tracking-tight text-[#002776] flex items-center gap-1 leading-tight">
-            Você<span class="text-[#009639]">Pode</span><span class="text-[#d97706]">Tudo</span>
+          <span class="text-base sm:text-lg font-bold tracking-tight text-[#002776] flex items-center gap-1 leading-tight">
+            Você<span class="text-[#008031]">Pode</span><span class="text-[#b45309]">Tudo</span>
           </span>
-          <span class="hidden sm:block text-[10px] text-slate-500 font-extrabold tracking-wider uppercase">
+          <span class="hidden sm:block text-xs text-slate-500 font-medium leading-tight">
             Cursos Gratuitos
           </span>
         </div>
@@ -648,13 +647,13 @@
         <a 
           href="ja-te-contaram-pcd" 
           id="nav-btn-pcd-mobile" 
-          class="w-full flex items-center justify-between p-2.5 rounded-xl bg-gradient-to-r from-sky-600 to-blue-700 text-white font-bold text-xs shadow-xs hover:shadow transition-all cursor-pointer mb-2"
+          class="w-full flex items-center justify-between p-3 rounded-lg bg-[#002776] hover:bg-[#001a4e] text-white font-semibold text-xs transition-colors cursor-pointer mb-2"
         >
           <div class="flex items-center gap-2">
-            <i data-lucide="handshake" class="w-4 h-4 text-[#ffdf00]"></i>
+            <i data-lucide="handshake" class="w-4 h-4 text-[#ffcc29]"></i>
             <span>Já Te Contaram PcD?</span>
           </div>
-          <span class="text-[9px] font-black bg-white/20 text-white px-2 py-0.5 rounded-full uppercase">Parceiro</span>
+          <span class="text-xs font-medium bg-white/15 text-white px-2 py-0.5 rounded-md">Parceiro</span>
         </a>
 
         <!-- Banner Grupo VIP WhatsApp no Menu Mobile -->
@@ -662,14 +661,14 @@
           href="https://chat.whatsapp.com/FN9jb73jdKs1UYq0BbIC3j" 
           target="_blank" 
           rel="noopener noreferrer" 
-          class="w-full flex items-center justify-between p-2.5 rounded-xl bg-gradient-to-r from-[#15803d] to-[#115e59] text-white font-bold text-xs shadow-sm hover:shadow transition-all cursor-pointer mb-2 active:scale-98"
+          class="w-full flex items-center justify-between p-3 rounded-lg bg-[#008031] hover:bg-[#006827] text-white font-semibold text-xs transition-colors cursor-pointer mb-2"
           title="Entrar no Grupo do WhatsApp"
         >
           <div class="flex items-center gap-2">
-            <svg class="w-3.5 h-3.5 fill-current text-white flex-shrink-0" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+            <svg class="w-4 h-4 fill-current text-white flex-shrink-0" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
             <span>Grupo VIP WhatsApp</span>
           </div>
-          <span class="text-[9px] font-black bg-white/20 text-white px-2 py-0.5 rounded-full uppercase">Entrar</span>
+          <span class="text-xs font-medium bg-white/15 text-white px-2 py-0.5 rounded-md">Entrar</span>
         </a>
 
 
@@ -875,7 +874,7 @@
             <span id="mobile-dark-mode-icon-wrap" class="inline-flex items-center justify-center"><i data-lucide="moon" id="mobile-dark-mode-icon" class="w-4 h-4 text-amber-500"></i></span>
             <span id="mobile-dark-mode-text">Mudar para Modo Escuro</span>
           </div>
-          <span class="text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-600">Alternar</span>
+          <span class="text-xs font-medium px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-600">Alternar</span>
         </button>
 
       </div>
@@ -883,23 +882,21 @@
   </header>
 
   <!-- Banner Hero Editorial Split -->
-  <section class="vpt-hero-surface relative py-10 sm:py-14 border-b border-slate-200/80 dark:border-slate-800 overflow-hidden">
-    <!-- Barra de acento institucional fina no topo -->
-    <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#009639] via-[#ffcc29] to-[#002776]"></div>
-
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+  <section class="vpt-hero-surface relative py-10 sm:py-12 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
 
       <!-- Coluna Esquerda: Proposta de Valor Editorial -->
-      <div class="lg:col-span-7 text-left space-y-5">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-[#00702a] dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/70">
-          <span class="inline-flex items-center gap-1 font-bold uppercase text-[10px] bg-[#002776] text-white px-2 py-0.5 rounded-full">
-            <i data-lucide="layers" class="w-3 h-3 text-[#ffcc29]"></i>
+      <div class="lg:col-span-7 text-left space-y-4">
+        <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-lg text-xs font-medium bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">
+          <span class="inline-flex items-center gap-1 font-semibold text-xs text-[#002776] dark:text-blue-300">
+            <i data-lucide="layers" class="w-3.5 h-3.5 text-[#008031]"></i>
             <span>Curadoria Independente</span>
           </span>
-          <span>Aulas gratuitas em todos • <span data-stat="free-certs">527</span> com certificado grátis</span>
+          <span class="text-slate-300 dark:text-slate-600" aria-hidden="true">•</span>
+          <span>Aulas gratuitas em todos • <span data-stat="free-certs" class="font-semibold tabular-nums">527</span> com certificado grátis</span>
         </div>
 
-        <h1 class="text-3xl sm:text-4xl lg:text-[2.65rem] font-extrabold text-slate-900 dark:text-white tracking-tight leading-[1.15]">
+        <h1 class="text-3xl sm:text-4xl lg:text-[2.5rem] font-bold text-slate-900 dark:text-white tracking-tight leading-[1.15]">
           Cursos online gratuitos com <span class="text-[#008031] dark:text-emerald-400">527 opções de certificado grátis</span> nas maiores instituições
         </h1>
 
@@ -907,55 +904,55 @@
           Reunimos e organizamos oportunidades verificadas da <strong class="text-slate-900 dark:text-white font-semibold">Fundação Bradesco, EV.G (Gov.br), Microsoft Learn, Oracle ONE, Hackers do Bem, Cisco, SENAI e USP</strong> para impulsionar sua carreira e empregabilidade.
         </p>
 
-        <div class="flex flex-wrap items-center gap-3 pt-1">
-          <a href="#catalog-view" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#008031] hover:bg-[#006827] text-white font-bold text-xs sm:text-sm shadow-sm transition-all active:scale-98">
-            <i data-lucide="compass" class="w-4 h-4 text-[#ffcc29]"></i>
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <a href="#catalog-view" class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#008031] hover:bg-[#006827] text-white font-semibold text-sm transition-colors">
+            <i data-lucide="compass" class="w-4 h-4"></i>
             <span>Explorar Catálogo Gratuito</span>
           </a>
-          <a href="/curriculo" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 font-bold text-xs sm:text-sm border border-slate-200/90 dark:border-slate-700 shadow-2xs transition-all">
+          <a href="/curriculo" class="inline-flex items-center gap-2 px-4 py-3 rounded-lg bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 font-semibold text-sm border border-slate-300 dark:border-slate-700 transition-colors">
             <i data-lucide="file-check-2" class="w-4 h-4 text-[#002776] dark:text-blue-400"></i>
             <span>Criar Currículo ATS</span>
           </a>
-          <a href="/blog" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-bold text-[#002776] dark:text-blue-300 hover:underline">
+          <a href="/blog" class="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-semibold text-[#002776] dark:text-blue-300 hover:underline">
             <span>Guias no Blog</span>
-            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
           </a>
         </div>
       </div>
 
       <!-- Coluna Direita: Painel Institucional de Indicadores -->
       <div class="lg:col-span-5">
-        <div class="bg-white/95 dark:bg-slate-900/90 rounded-2xl border border-slate-200/90 dark:border-slate-700/80 p-5 sm:p-6 shadow-sm space-y-4">
-          <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
-            <span class="text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
-              <i data-lucide="shield-check" class="w-4 h-4 text-[#009639]"></i>
-              <span>Indicadores da Curadoria Verificada</span>
+        <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700 p-5 shadow-xs space-y-4">
+          <div class="flex items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
+            <span class="text-xs font-semibold text-slate-700 dark:text-slate-200 flex items-center gap-2">
+              <i data-lucide="shield-check" class="w-4 h-4 text-[#008031]"></i>
+              <span>Indicadores da curadoria</span>
             </span>
-            <span id="stat-catalog-updated" class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/60 text-[#00702a] dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/60 tabular-nums">Catálogo: 15/12/2026</span>
+            <span id="stat-catalog-updated" class="text-xs font-medium px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 tabular-nums">Catálogo: 15/12/2026</span>
           </div>
 
           <div class="grid grid-cols-2 gap-3">
-            <div class="bg-slate-50/90 dark:bg-slate-800/70 rounded-xl p-3.5 border border-slate-100 dark:border-slate-700/60">
-              <div class="text-xl sm:text-2xl font-extrabold text-[#008031] dark:text-emerald-400 tabular-nums" id="stat-total-courses">538</div>
-              <div class="text-[11px] font-semibold text-slate-600 dark:text-slate-400 mt-0.5">Cursos Catalogados</div>
+            <div class="bg-slate-50 dark:bg-slate-800/70 rounded-lg p-3 border border-slate-200/80 dark:border-slate-700/60">
+              <div class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tabular-nums" id="stat-total-courses">538</div>
+              <div class="text-xs font-medium text-slate-600 dark:text-slate-400 mt-1">Cursos Catalogados</div>
             </div>
-            <div class="bg-slate-50/90 dark:bg-slate-800/70 rounded-xl p-3.5 border border-slate-100 dark:border-slate-700/60">
-              <div class="text-xl sm:text-2xl font-extrabold text-amber-700 dark:text-amber-400 tabular-nums" id="stat-free-certs">527 Cursos</div>
-              <div class="text-[11px] font-semibold text-slate-600 dark:text-slate-400 mt-0.5">Certificado Gratuito</div>
+            <div class="bg-slate-50 dark:bg-slate-800/70 rounded-lg p-3 border border-slate-200/80 dark:border-slate-700/60">
+              <div class="text-xl sm:text-2xl font-bold text-[#008031] dark:text-emerald-400 tabular-nums" id="stat-free-certs">527 Cursos</div>
+              <div class="text-xs font-medium text-slate-600 dark:text-slate-400 mt-1">Certificado Gratuito</div>
             </div>
-            <div class="bg-slate-50/90 dark:bg-slate-800/70 rounded-xl p-3.5 border border-slate-100 dark:border-slate-700/60">
-              <div class="text-xl sm:text-2xl font-extrabold text-[#002776] dark:text-blue-400 tabular-nums" id="stat-total-providers">55</div>
-              <div class="text-[11px] font-semibold text-slate-600 dark:text-slate-400 mt-0.5">Instituições</div>
+            <div class="bg-slate-50 dark:bg-slate-800/70 rounded-lg p-3 border border-slate-200/80 dark:border-slate-700/60">
+              <div class="text-xl sm:text-2xl font-bold text-[#002776] dark:text-blue-400 tabular-nums" id="stat-total-providers">55</div>
+              <div class="text-xs font-medium text-slate-600 dark:text-slate-400 mt-1">Instituições</div>
             </div>
-            <div class="bg-slate-50/90 dark:bg-slate-800/70 rounded-xl p-3.5 border border-slate-100 dark:border-slate-700/60">
-              <div class="text-xl sm:text-2xl font-extrabold text-[#008031] dark:text-emerald-400 tabular-nums">R$ 0,00</div>
-              <div class="text-[11px] font-semibold text-slate-600 dark:text-slate-400 mt-0.5">Aulas Grátis p/ Todos (527 c/ cert.)</div>
+            <div class="bg-slate-50 dark:bg-slate-800/70 rounded-lg p-3 border border-slate-200/80 dark:border-slate-700/60">
+              <div class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tabular-nums">R$ 0,00</div>
+              <div class="text-xs font-medium text-slate-600 dark:text-slate-400 mt-1">Aulas Grátis p/ Todos (527 c/ cert.)</div>
             </div>
           </div>
 
-          <div class="pt-1 flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+          <div class="pt-1 flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-slate-500 dark:text-slate-400">
             <span>Gov.br • Bradesco • Microsoft • USP • SENAI</span>
-            <span class="text-[#00702a] dark:text-emerald-400 font-bold">LDB 9.394/96</span>
+            <span class="text-slate-700 dark:text-slate-300 font-semibold">LDB 9.394/96</span>
           </div>
         </div>
       </div>
@@ -1068,16 +1065,16 @@
               <i data-lucide="history" class="w-3.5 h-3.5"></i>
             </div>
             <div>
-              <h3 class="text-xs font-black uppercase tracking-wider text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
-                <span>Continuar de Onde Parou</span>
-                <span class="text-[9px] font-black bg-emerald-100 text-[#00702a] px-1.5 py-0.5 rounded-full">Recentes</span>
+              <h3 class="text-sm font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
+                <span>Continuar de onde parou</span>
+                <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Recentes</span>
               </h3>
             </div>
           </div>
           <button 
             type="button" 
             id="clear-recent-courses-btn"
-            class="text-[10px] font-bold text-slate-400 hover:text-rose-600 transition-colors cursor-pointer flex items-center gap-1"
+            class="text-xs font-medium text-slate-500 hover:text-rose-600 transition-colors cursor-pointer flex items-center gap-1"
             title="Limpar histórico de cursos recentes"
           >
             <i data-lucide="trash-2" class="w-3 h-3"></i>
@@ -1112,11 +1109,11 @@
       <!-- Seção de Trilhas de Aprendizagem Rápidas -->
       <div class="mb-8">
         <div class="flex items-center justify-between mb-3">
-          <h2 class="text-xs sm:text-sm font-black uppercase tracking-wider text-[#002776] flex items-center gap-1.5">
-            <i data-lucide="compass" class="w-4 h-4 text-[#009639]"></i>
-            <span>Trilhas de Aprendizagem Guiadas</span>
+          <h2 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <i data-lucide="compass" class="w-4 h-4 text-[#008031]"></i>
+            <span>Trilhas de aprendizagem guiadas</span>
           </h2>
-          <button id="view-all-tracks-link" class="text-xs font-bold text-[#009639] hover:underline flex items-center gap-1 cursor-pointer">
+          <button id="view-all-tracks-link" class="text-xs font-semibold text-[#008031] hover:underline flex items-center gap-1 cursor-pointer">
             <span>Ver todas as 8 trilhas</span>
             <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
           </button>
@@ -1134,9 +1131,9 @@
       <!-- Barra de Categorias com Rolagem Horizontal -->
       <div class="mb-6">
         <div class="flex items-center justify-between mb-3">
-          <h2 class="text-xs sm:text-sm font-black uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
-            <i data-lucide="layers" class="w-4 h-4 text-[#009639]"></i>
-            <span>Escolha a Área de Estudo</span>
+          <h2 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <i data-lucide="layers" class="w-4 h-4 text-[#008031]"></i>
+            <span>Escolha a área de estudo</span>
           </h2>
         </div>
         <div 
@@ -1150,25 +1147,25 @@
       </div>
 
       <!-- Painel de Filtros Avançados (Certificados, Instituições, Carga Horária) -->
-      <div class="bg-white dark:bg-slate-800/90 border border-slate-200/90 dark:border-slate-700 rounded-2xl p-4 sm:p-5 mb-8 shadow-xs flex flex-col gap-4">
+      <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-4 sm:p-5 mb-8 shadow-xs flex flex-col gap-4">
         
         <!-- Filtro por Tipo de Certificado (Barra Superior em Pílulas) -->
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-700">
           <div class="flex items-center gap-2 flex-wrap" role="group" aria-label="Filtro de certificado">
-            <span class="text-xs font-black text-slate-700 flex items-center gap-1.5 mr-1">
-              <i data-lucide="award" class="w-4 h-4 text-[#009639]"></i>
+            <span class="text-xs font-semibold text-slate-700 dark:text-slate-200 flex items-center gap-1.5 mr-1">
+              <i data-lucide="award" class="w-4 h-4 text-[#008031]"></i>
               <span>Certificado:</span>
             </span>
-            <button id="filter-cert-all" aria-pressed="true" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-[#009639] text-white shadow-sm transition-all active:scale-95 whitespace-nowrap cursor-pointer">
+            <button id="filter-cert-all" aria-pressed="true" class="px-3 py-2 rounded-lg text-xs font-semibold bg-[#008031] text-white transition-colors whitespace-nowrap cursor-pointer">
               Todos (<span data-cert-count="all" class="tabular-nums">538</span>)
             </button>
-            <button id="filter-cert-free" aria-pressed="false" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition-all active:scale-95 whitespace-nowrap cursor-pointer">
-              ✓ Certificado Gratuito (<span data-cert-count="free" class="tabular-nums">527</span>)
+            <button id="filter-cert-free" aria-pressed="false" class="px-3 py-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition-colors whitespace-nowrap cursor-pointer">
+              Certificado Gratuito (<span data-cert-count="free" class="tabular-nums">527</span>)
             </button>
-            <button id="filter-cert-paid" aria-pressed="false" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition-all active:scale-95 whitespace-nowrap cursor-pointer">
+            <button id="filter-cert-paid" aria-pressed="false" class="px-3 py-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition-colors whitespace-nowrap cursor-pointer">
               Aulas Grátis • Cert. Pago (<span data-cert-count="paid_optional" class="tabular-nums">6</span>)
             </button>
-            <button id="filter-cert-audited" aria-pressed="false" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition-all active:scale-95 whitespace-nowrap cursor-pointer">
+            <button id="filter-cert-audited" aria-pressed="false" class="px-3 py-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition-colors whitespace-nowrap cursor-pointer">
               Sem Certificado (Ouvinte) (<span data-cert-count="none" class="tabular-nums">5</span>)
             </button>
           </div>
@@ -1385,17 +1382,17 @@
 
     <!-- Visualização Exclusiva de Trilhas de Aprendizagem (Roadmap Guiado) -->
     <section id="tracks-view" class="hidden mb-12 animate-fade-in" aria-label="Visualização de Trilhas de Aprendizagem">
-      <div class="bg-gradient-to-r from-[#002776] via-[#001a4e] to-[#00702a] rounded-3xl p-6 sm:p-10 text-white mb-8 shadow-xl border-4 border-[#ffcc29]">
+      <div class="bg-[#002776] rounded-xl p-6 sm:p-8 text-white mb-8 border border-slate-800">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div class="max-w-3xl">
-            <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-black bg-[#ffcc29] text-slate-950 mb-3 shadow-sm uppercase">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold bg-white/15 text-white mb-3">
               <i data-lucide="compass" class="w-3.5 h-3.5"></i>
               <span>Currículos Guiados e Estruturados</span>
             </span>
-            <h2 class="text-2xl sm:text-4xl font-black mb-3 text-white leading-tight">
-              Trilhas de Aprendizagem Guiadas 🚀
+            <h2 class="text-2xl sm:text-3xl font-bold mb-3 text-white leading-tight">
+              Trilhas de Aprendizagem Guiadas
             </h2>
-            <p class="text-sm sm:text-base text-blue-100 font-medium leading-relaxed">
+            <p class="text-sm sm:text-base text-blue-100 font-normal leading-relaxed">
               Roteiros completos organizados do primeiro passo até a conclusão da sua formação. Escolha sua meta e siga o caminho recomendado.
             </p>
           </div>
@@ -1403,10 +1400,10 @@
             <button 
               id="share-all-tracks-btn"
               type="button"
-              class="inline-flex items-center gap-2 px-4 py-3 rounded-xl font-black text-xs sm:text-sm bg-white/15 hover:bg-white/25 text-white border border-white/30 backdrop-blur-xs shadow-md transition-all cursor-pointer active:scale-95"
+              class="inline-flex items-center gap-2 px-4 py-3 rounded-lg font-semibold text-xs sm:text-sm bg-white/15 hover:bg-white/25 text-white border border-white/25 transition-colors cursor-pointer"
               aria-label="Compartilhar página de Trilhas de Aprendizagem Guiadas"
             >
-              <i data-lucide="share-2" class="w-4 h-4 text-[#ffcc29]"></i>
+              <i data-lucide="share-2" class="w-4 h-4"></i>
               <span>Compartilhar Trilhas</span>
             </button>
           </div>
@@ -1537,25 +1534,25 @@
     <section id="career-result-view" class="hidden mb-12 animate-fade-in" aria-label="Resultado do Teste de Perfil">
       
       <!-- Cabeçalho de Destaque do Resultado -->
-      <div class="bg-gradient-to-r from-[#002776] via-[#001a4e] to-[#00702a] rounded-3xl p-6 sm:p-10 text-white mb-8 shadow-xl border-4 border-[#ffcc29] relative overflow-hidden">
+      <div class="bg-[#002776] rounded-xl p-6 sm:p-8 text-white mb-8 border border-slate-800 relative overflow-hidden">
         <div class="max-w-3xl relative z-10">
-          <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-black bg-[#ffcc29] text-slate-950 mb-3 shadow-sm uppercase">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold bg-white/15 text-white mb-3">
             <i data-lucide="award" class="w-3.5 h-3.5"></i>
             <span>Resultado Personalizado</span>
           </div>
-          <h2 class="text-2xl sm:text-4xl font-black mb-3 text-white leading-tight">
-            Seu próximo passo começa aqui! 🎓
+          <h2 class="text-2xl sm:text-3xl font-bold mb-3 text-white leading-tight">
+            Seu próximo passo começa aqui
           </h2>
-          <p class="text-sm sm:text-base text-blue-100 font-medium leading-relaxed mb-6">
-            Com base nas suas respostas e preferências de aprendizado, preparamos uma orientação completa para você dar o próximo salto na sua carreira com cursos 100% gratuitos.
+          <p class="text-sm sm:text-base text-blue-100 font-normal leading-relaxed mb-6">
+            Com base nas suas respostas e preferências de aprendizado, preparamos uma orientação completa para você dar o próximo salto na sua carreira com cursos gratuitos.
           </p>
           <div class="flex items-center gap-3 flex-wrap">
             <button 
               id="result-scroll-to-courses-btn"
               type="button"
-              class="px-5 py-3 rounded-xl font-black text-xs sm:text-sm bg-[#ffcc29] text-slate-950 hover:bg-amber-300 transition-all shadow-md flex items-center gap-2 cursor-pointer"
+              class="px-5 py-3 rounded-lg font-semibold text-xs sm:text-sm bg-[#008031] text-white hover:bg-[#006827] transition-colors flex items-center gap-2 cursor-pointer"
             >
-              <i data-lucide="sparkles" class="w-4 h-4"></i>
+              <i data-lucide="compass" class="w-4 h-4"></i>
               <span>Ver Cursos Recomendados</span>
             </button>
             <button 
@@ -2699,11 +2696,11 @@
           </div>
           <div>
             <div class="flex items-center gap-2">
-              <h3 id="modal-analytics-title" class="text-base sm:text-lg font-black text-slate-900 leading-tight">
+              <h3 id="modal-analytics-title" class="text-base sm:text-lg font-bold text-slate-900 leading-tight">
                 Painel de Controle de Métricas & Acessos
               </h3>
-              <span class="inline-flex items-center gap-1 text-[10px] font-black uppercase px-2 py-0.5 rounded bg-emerald-100 text-[#00702a] border border-emerald-300">
-                <span class="w-1.5 h-1.5 rounded-full bg-[#009639] animate-pulse"></span>
+              <span class="inline-flex items-center gap-1.5 text-xs font-medium px-2 py-0.5 rounded-md bg-emerald-50 text-[#00702a] border border-emerald-200">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#008031]"></span>
                 <span>Tempo Real</span>
               </span>
             </div>
@@ -2817,17 +2814,17 @@
 
 
         <!-- GRÁFICO DE TRÁFEGO & AUDIÊNCIA EM TEMPO REAL (MODAL HOME) -->
-        <div class="bg-white rounded-3xl border-2 border-slate-200 shadow-sm p-4 sm:p-6 space-y-4">
+        <div class="bg-white rounded-xl border border-slate-200 shadow-xs p-4 sm:p-6 space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
             <div>
               <div class="flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
-                <span class="text-[10px] font-black uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+                <span class="w-2 h-2 rounded-full bg-[#008031]"></span>
+                <span class="text-xs font-semibold text-[#00702a] bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">
                   Tempo Real
                 </span>
-                <span class="text-[10px] font-mono text-slate-400">Stream Contínuo</span>
+                <span class="text-xs font-mono text-slate-500">Stream Contínuo</span>
               </div>
-              <h4 class="text-sm sm:text-base font-black text-slate-900 mt-1 flex items-center gap-2">
+              <h4 class="text-sm sm:text-base font-bold text-slate-900 mt-1 flex items-center gap-2">
                 <i data-lucide="trending-up" class="w-4 h-4 text-[#002776]"></i>
                 <span>Curva de Tráfego & Audiência em Tempo Real</span>
               </h4>

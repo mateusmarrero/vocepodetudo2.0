@@ -1,9 +1,9 @@
 /**
- * Service Worker - Você Pode Tudo PWA (v5.40.2)
+ * Service Worker - Você Pode Tudo PWA (v5.40.4)
  * Resiliente, seguro e com expurgo ativo de cache.
  */
 
-const CACHE_NAME = 'vocepodetudo-pwa-v5.40.3';
+const CACHE_NAME = 'vocepodetudo-pwa-v5.40.4';
 
 const PRECACHE_ASSETS = [
   '/',

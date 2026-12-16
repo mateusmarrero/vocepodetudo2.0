@@ -23,23 +23,13 @@ h1, h2, h3 {
   font-variant-numeric: tabular-nums;
 }
 
-/* Superfície Editorial para Hero com Textura Sutil */
+/* Superfície Editorial Limpa para Hero (Almanac / Unslop) */
 .vpt-hero-surface {
-  background-color: #ffffff;
-  background-image:
-    radial-gradient(ellipse 80% 60% at 12% 0%, rgba(0, 150, 57, 0.08), transparent 60%),
-    radial-gradient(ellipse 70% 55% at 92% 10%, rgba(0, 39, 118, 0.06), transparent 55%),
-    radial-gradient(rgba(0, 150, 57, 0.07) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 24px 24px;
+  background-color: #f8fafc;
 }
 
 html.dark .vpt-hero-surface {
   background-color: #0f172a;
-  background-image:
-    radial-gradient(ellipse 80% 60% at 12% 0%, rgba(16, 185, 129, 0.12), transparent 60%),
-    radial-gradient(ellipse 70% 55% at 92% 10%, rgba(59, 130, 246, 0.10), transparent 55%),
-    radial-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 24px 24px;
 }
 
 html.high-contrast .vpt-hero-surface {
@@ -132,15 +122,13 @@ html.high-contrast textarea {
 
 .course-card {
   align-self: start;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.02);
-  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease;
-  will-change: transform, box-shadow;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
   position: relative;
 }
 
 .course-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 18px 36px -10px rgba(0, 39, 118, 0.10), 0 8px 16px -6px rgba(0, 150, 57, 0.06);
+  box-shadow: 0 6px 16px -6px rgba(15, 23, 42, 0.10);
 }
 
 /* Espaçamento inferior mobile para a Barra de Navegação Inferior */

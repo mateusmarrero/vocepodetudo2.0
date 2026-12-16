@@ -697,11 +697,11 @@ foreach ($faqs as $faqItem) {
                     <td class="py-2.5 px-4"><?= htmlspecialchars($certMeta['tableCertCell'], ENT_QUOTES, 'UTF-8') ?></td>
                   </tr>
                   <?php if ($verifiedDateBr !== ''): ?>
-            <div class="flex items-center gap-2">
-              <i data-lucide="shield-check" class="w-4 h-4 text-[#009639] flex-shrink-0"></i>
-              <span>Link e condições verificados em <strong><?= htmlspecialchars($verifiedDateBr, ENT_QUOTES, 'UTF-8') ?></strong></span>
-            </div>
-            <?php endif; ?>
+                  <tr class="hover:bg-slate-50/50">
+                    <td class="py-2.5 px-4 font-bold text-slate-900">Verificação</td>
+                    <td class="py-2.5 px-4 font-semibold text-[#00702a]">Verificado em <?= htmlspecialchars($verifiedDateBr, ENT_QUOTES, 'UTF-8') ?></td>
+                  </tr>
+                  <?php endif; ?>
             <?php if ($certStatus === 'free'): ?>
                   <tr class="hover:bg-slate-50/50">
                     <td class="py-2.5 px-4 font-bold text-slate-900">Critério de Aprovação</td>
@@ -837,11 +837,17 @@ foreach ($faqs as $faqItem) {
             <?php endif; ?>
           </dl>
 
-          <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <p class="text-xs text-slate-600">Ainda não catalogamos os módulos detalhados deste curso. Acesse a página oficial para inscrição e conteúdo completo.</p>
+          <div class="rounded-2xl border-2 border-dashed border-blue-200 bg-blue-50/50 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1">
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-blue-100 text-[#002776]">
+                <i data-lucide="external-link" class="w-3 h-3" aria-hidden="true"></i>
+                Ementa na instituição
+              </span>
+              <p class="text-xs text-slate-700 leading-relaxed">Os módulos detalhados deste curso ainda não foram catalogados localmente. Consulte o conteúdo programático completo diretamente na página da instituição.</p>
+            </div>
             <a href="<?= $courseUrl ?>" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-black bg-[#002776] hover:bg-blue-900 text-white transition-colors shrink-0">
-              <span>Acessar página oficial (<?= $providerTag ?>)</span>
-              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              <span>Consultar ementa (<?= $providerTag ?>)</span>
+              <i data-lucide="external-link" class="w-3.5 h-3.5" aria-hidden="true"></i>
             </a>
           </div>
         </div>

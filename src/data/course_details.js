@@ -1015,7 +1015,7 @@
         </div>`
       : isVerifiedCourse
         ? `<div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/90 text-[11px] text-slate-600">Carregando módulos reais da ementa...</div>`
-        : '';
+        : `<div class="p-2.5 rounded-xl border border-dashed border-blue-200 bg-blue-50/50 text-[11px] text-slate-700 leading-snug"><strong class="text-[#002776]">Ementa na instituição:</strong> módulos completos disponíveis na página de ${escapeHtml(details.provider)}.</div>`;
 
     return `
       <div class="course-expanded-content text-left space-y-2 pt-2 border-t border-slate-200 text-slate-800">

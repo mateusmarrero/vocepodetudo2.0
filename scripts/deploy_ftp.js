@@ -227,7 +227,18 @@ async function deploy() {
     try { await client.send('MKD src/admin'); } catch (e) {}
     try { await client.send('MKD includes'); } catch (e) {}
 
-    for (const item of filesToUpload) {
+    // Ordem atômica de deploy: assets/dados (src/, api/, assets/) primeiro, index.html e sw.js por último
+    const deployPriority = (remotePath) => {
+      if (remotePath === 'index.html' || remotePath === 'sw.js') return 2;
+      if (/^(src|api|assets|includes|curadoria_pendente)\//.test(remotePath)) return 0;
+      return 1;
+    };
+    const orderedFilesToUpload = filesToUpload
+      .map((item, idx) => ({ item, idx, prio: deployPriority(item.remote) }))
+      .sort((a, b) => (a.prio - b.prio) || (a.idx - b.idx))
+      .map((entry) => entry.item);
+
+    for (const item of orderedFilesToUpload) {
       const localPath = path.resolve(projectRoot, item.local);
       if (fs.existsSync(localPath)) {
         process.stdout.write(`📤 Enviando ${item.local} -> ${item.remote}... `);

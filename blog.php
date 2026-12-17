@@ -589,6 +589,7 @@ $ssrStatePayload = [
         <a href="/central-academica" class="hidden sm:inline-flex hover:text-emerald-300 font-bold transition-colors items-center gap-1 whitespace-nowrap"><i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-[#ffdf00]"></i><span>Central Acadêmica</span></a>
         <span class="hidden sm:inline">•</span>
         <a href="downloads" class="hidden sm:inline-flex text-emerald-100 hover:text-[#ffdf00] transition-colors items-center gap-1 whitespace-nowrap"><i data-lucide="download" class="w-3.5 h-3.5" aria-hidden="true"></i><span>Downloads</span></a>
+        <span class="hidden sm:inline">•</span>
         <a href="sobre" class="hidden sm:inline text-emerald-100 hover:text-[#ffdf00] transition-colors whitespace-nowrap">Quem Somos</a>
         <span class="hidden sm:inline">•</span>
         <a href="contato" class="hidden sm:inline text-emerald-100 hover:text-[#ffdf00] transition-colors whitespace-nowrap">Fale Conosco</a>

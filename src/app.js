@@ -1211,7 +1211,7 @@
       if (!state.courseDetailsLoadingPromise) {
         state.courseDetailsLoadingPromise = new Promise((resolve) => {
           const s = document.createElement('script');
-          s.src = '/src/data/course_details.min.js?v=5.45.0';
+          s.src = '/src/data/course_details.min.js?v=5.46.0';
           s.async = true;
           s.onload = () => resolve();
           s.onerror = () => resolve();
@@ -2274,6 +2274,8 @@ function renderCourses(resetPagination = true) {
 
     document.querySelectorAll('[data-stat="total-courses"]').forEach(el => { el.textContent = String(total); });
     document.querySelectorAll('[data-stat="free-certs"]').forEach(el => { el.textContent = String(freeCount); });
+    document.querySelectorAll('[data-stat="paid-certs"]').forEach(el => { el.textContent = String(paidOptionalCount); });
+    document.querySelectorAll('[data-stat="audit-courses"]').forEach(el => { el.textContent = String(auditedCount); });
     document.querySelectorAll('[data-stat="total-institutions"]').forEach(el => { el.textContent = String(uniqueProviders.size); });
     document.querySelectorAll('[data-cert-count="all"]').forEach(el => { el.textContent = String(total); });
     document.querySelectorAll('[data-cert-count="free"]').forEach(el => { el.textContent = String(freeCount); });

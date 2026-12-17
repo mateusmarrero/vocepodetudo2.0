@@ -25,6 +25,9 @@ ErrorDocument 404 /404.html
   RewriteRule ^index\.html$ https://vocepodetudo.com/ [R=301,L]
 
   # Rotas Amigáveis para Artigos/Cursos com parâmetros legados (antes do strip de .html para evitar 2 hops de 301)
+  RewriteCond %{QUERY_STRING} (?:^|&)(?:artigo|post)=como-comecar-a-vender-pela-internet-sem-loja-fisica(?:&|$)
+  RewriteRule ^blog(?:\.html)?$ https://vocepodetudo.com/blog? [R=301,L]
+
   RewriteCond %{QUERY_STRING} (?:^|&)(?:artigo|post)=([a-zA-Z0-9_-]+)(?:&|$)
   RewriteRule ^blog(?:\.html)?$ https://vocepodetudo.com/artigo/%1? [R=301,L]
 

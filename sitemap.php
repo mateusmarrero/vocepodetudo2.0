@@ -46,7 +46,6 @@ $staticPages = [
     ['loc' => 'https://vocepodetudo.com/central-de-ajuda',        'priority' => '0.85', 'changefreq' => 'monthly', 'lastmod' => '2026-11-22'],
     ['loc' => 'https://vocepodetudo.com/politica-de-cookies',     'priority' => '0.5',  'changefreq' => 'yearly',  'lastmod' => '2026-11-22'],
     ['loc' => 'https://vocepodetudo.com/lgpd',                    'priority' => '0.5',  'changefreq' => 'yearly',  'lastmod' => '2026-11-22'],
-    ['loc' => 'https://vocepodetudo.com/termos-de-servico',       'priority' => '0.5',  'changefreq' => 'yearly',  'lastmod' => '2026-11-22'],
     ['loc' => 'https://vocepodetudo.com/cursos-gratis-informatica',    'priority' => '0.85', 'changefreq' => 'weekly', 'lastmod' => '2026-11-14'],
     ['loc' => 'https://vocepodetudo.com/cursos-gratis-excel',          'priority' => '0.85', 'changefreq' => 'weekly', 'lastmod' => '2026-11-14'],
     ['loc' => 'https://vocepodetudo.com/cursos-gratis-programacao',    'priority' => '0.85', 'changefreq' => 'weekly', 'lastmod' => '2026-11-14'],

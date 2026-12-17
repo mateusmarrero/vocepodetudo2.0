@@ -20,8 +20,6 @@
   <!-- Resource Hints para Performance Extrema (FCP / LCP) -->
   <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
   <link rel="dns-prefetch" href="https://images.unsplash.com">
-  <link rel="preconnect" href="https://unpkg.com" crossorigin>
-  <link rel="dns-prefetch" href="https://unpkg.com">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" media="print" onload="this.media='all'">
@@ -222,10 +220,10 @@
   </script>
 
   <!-- Tailwind CSS Pré-compilado (Performance Máxima) -->
-  <link rel="stylesheet" href="/src/tailwind.css?v=5.47.0">
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.48.0">
 
   <!-- Lucide Icons (Bundle Local Leve) -->
-  <script defer src="/src/lucide-home.min.js?v=5.47.0"></script></script></script>
+  <script defer src="/src/lucide-home.min.js?v=5.48.0"></script></script></script>
 
   <!-- Google Consent Mode v2 (LGPD Padrão Defensivo antes do AdSense) -->
   <script>
@@ -277,7 +275,7 @@
   </script>
 
   <!-- Estilos Personalizados e Acessibilidade -->
-  <link rel="stylesheet" href="/src/style.min.css?v=5.47.0">
+  <link rel="stylesheet" href="/src/style.min.css?v=5.48.0">
 
   <!-- Google Rich Snippets: Schema.org Course Catalog -->
   <script type="application/ld+json">
@@ -415,7 +413,7 @@
       <!-- Lado Esquerdo: Marca / Logo -->
       <a href="/" class="flex items-center gap-2 group flex-shrink-0" aria-label="Você Pode Tudo — Página Inicial">
         <img 
-          src="/assets/logo-icon.png" 
+          src="/assets/logo-icon.webp" 
           alt="Logo Você Pode Tudo" 
           width="36" 
           height="36" 
@@ -438,9 +436,8 @@
         <button
           type="button"
           id="tab-catalog-btn"
-          role="tab"
-          aria-selected="true"
-          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-[#009639] bg-emerald-50 border border-emerald-200 transition-all cursor-pointer whitespace-nowrap"
+          aria-current="page"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-[#00702a] dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 transition-colors cursor-pointer whitespace-nowrap"
         >
           <span>Cursos</span>
         </button>
@@ -468,7 +465,7 @@
           <button
             type="button"
             id="nav-dropdown-cursos-btn"
-            class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-[#002776] hover:bg-slate-100 transition-all cursor-pointer whitespace-nowrap"
+            class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-700 dark:text-slate-200 hover:text-[#002776] dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 border border-transparent transition-colors cursor-pointer whitespace-nowrap"
             aria-expanded="false"
             aria-haspopup="true"
           >
@@ -477,7 +474,7 @@
           </button>
           <div class="nav-cascata-menu w-64">
             <div class="bg-white rounded-xl shadow-xl border border-slate-200 p-1.5 space-y-0.5 text-xs">
-              <button type="button" id="tab-tracks-btn" role="tab" aria-selected="false" class="w-full text-left px-3 py-2 rounded-lg font-bold text-slate-700 hover:bg-slate-50 hover:text-[#002776] flex items-center gap-2 cursor-pointer">
+              <button type="button" id="tab-tracks-btn" class="w-full text-left px-3 py-2 rounded-lg font-bold text-slate-700 hover:bg-slate-50 hover:text-[#002776] flex items-center gap-2 cursor-pointer">
                 <i data-lucide="compass" class="w-3.5 h-3.5 text-[#002776]"></i>
                 <span>Trilhas Guiadas</span>
               </button>
@@ -3595,7 +3592,7 @@
   </div>
   <!-- Carregamento dos Scripts da Aplicação (defer + Cache-Busting v=5.40.0) -->
   <script defer src="/src/course-cert.js?v=5.40.1"></script>
-  <script defer src="/src/data/courses.min.js?v=5.47.0"></script></script></script>
-  <script defer src="/src/app.min.js?v=5.47.0"></script></script></script>
+  <script defer src="/src/data/courses.min.js?v=5.48.0"></script></script></script>
+  <script defer src="/src/app.min.js?v=5.48.0"></script></script></script>
 </body>
 </html>

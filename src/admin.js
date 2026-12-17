@@ -997,8 +997,12 @@
       renderAnalyticsUI({
         summary: {
           home_views: 0,
+          unique_visitors_total: 0,
+          unique_visitors_today: 0,
           tracks_views: 0,
           course_clicks: 0,
+          unique_clicks_total: 0,
+          unique_clicks_today: 0,
           career_tests_count: 0,
           total_favorites: 0,
           total_students: 0
@@ -1019,18 +1023,28 @@
     
     // Atualizar KPIs
     const elHome = document.getElementById('kpi-home-views');
+    const elUniqueVisitors = document.getElementById('kpi-unique-visitors');
+    const elUniqueVisitorsToday = document.getElementById('kpi-unique-visitors-today');
     const elTracks = document.getElementById('kpi-tracks-views');
     const elClicks = document.getElementById('kpi-courses-clicks');
+    const elUniqueClicksSub = document.getElementById('kpi-unique-clicks-sub');
     const elTests = document.getElementById('kpi-tests-count');
     const elFavs = document.getElementById('kpi-favorites-count');
     const elStudents = document.getElementById('kpi-students-count');
 
     const courseClicks = Number(summary.course_clicks ?? summary.courses_clicked) || 0;
+    const uniqueVisitorsTotal = Number(summary.unique_visitors_total) || 0;
+    const uniqueVisitorsToday = Number(summary.unique_visitors_today) || 0;
+    const uniqueClicksTotal = Number(summary.unique_clicks_total) || 0;
+    const uniqueClicksToday = Number(summary.unique_clicks_today) || 0;
     const totalFavorites = Number(summary.total_favorites ?? summary.favorites_count) || 0;
 
     if (elHome) elHome.textContent = (summary.home_views || 0).toLocaleString('pt-BR');
+    if (elUniqueVisitors) elUniqueVisitors.textContent = uniqueVisitorsTotal.toLocaleString('pt-BR');
+    if (elUniqueVisitorsToday) elUniqueVisitorsToday.textContent = `Hoje: ${uniqueVisitorsToday.toLocaleString('pt-BR')} • Sem bots`;
     if (elTracks) elTracks.textContent = (summary.tracks_views || 0).toLocaleString('pt-BR');
     if (elClicks) elClicks.textContent = courseClicks.toLocaleString('pt-BR');
+    if (elUniqueClicksSub) elUniqueClicksSub.textContent = `Únicos: ${uniqueClicksTotal.toLocaleString('pt-BR')} • Hoje: ${uniqueClicksToday.toLocaleString('pt-BR')}`;
     if (elTests) elTests.textContent = (summary.career_tests_count || 0).toLocaleString('pt-BR');
     if (elFavs) elFavs.textContent = totalFavorites.toLocaleString('pt-BR');
     if (elStudents) elStudents.textContent = (summary.total_students || 0).toLocaleString('pt-BR');

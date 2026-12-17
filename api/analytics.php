@@ -49,9 +49,13 @@ function getDefaultAnalyticsData() {
     return [
         'summary' => [
             'total_visits' => 0,
+            'unique_visitors_total' => 0,
+            'unique_visitors_today' => 0,
             'home_views' => 0,
             'tracks_views' => 0,
             'course_clicks' => 0,
+            'unique_clicks_total' => 0,
+            'unique_clicks_today' => 0,
             'total_favorites' => 0,
             'career_tests_count' => 0
         ],
@@ -69,6 +73,8 @@ function getDefaultAnalyticsData() {
         'timeseries_hourly' => [],
         'timeseries_daily' => [],
         'hour_of_day_views' => [],
+        'daily_visitor_hashes' => [],
+        'daily_click_hashes' => [],
         'last_updated' => date('c')
     ];
 }
@@ -140,6 +146,15 @@ function detectDeviceType($clientDevice = '', $userAgent = '') {
 }
 
 /**
+ * Identifica crawlers, bots e ferramentas automatizadas (Lighthouse/PageSpeed) para não inflar métricas humanas
+ */
+function vptIsBotUserAgent($ua = '') {
+    $str = strtolower(trim((string) $ua));
+    if ($str === '') return false;
+    return (bool) preg_match('/(bot|crawl|spider|lighthouse|pagespeed|chrome-lighthouse|headlesschrome|slurp|facebookexternalhit|bingpreview|uptimerobot|pingdom|curl\/|wget\/|python-requests|go-http-client|semrush|ahrefs|mj12bot|yandex|baiduspider|duckduckbot|bytespider|gptbot|claudebot)/i', $str);
+}
+
+/**
  * Lê os dados atuais do arquivo local
  */
 function loadAnalyticsData($cacheFile) {
@@ -153,15 +168,18 @@ function loadAnalyticsData($cacheFile) {
                     'top_courses', 'career_test_areas', 'traffic_sources',
                     'click_traffic_sources', 'click_origins_pages', 'device_types',
                     'utm_campaigns', 'recent_clicks',
-                    'timeseries_hourly', 'timeseries_daily', 'hour_of_day_views'
+                    'timeseries_hourly', 'timeseries_daily', 'hour_of_day_views',
+                    'daily_visitor_hashes', 'daily_click_hashes'
                 ];
                 foreach ($arrayKeys as $key) {
                     if (!isset($data[$key]) || !is_array($data[$key])) {
                         $data[$key] = [];
                     }
                 }
-                if (!isset($data['summary']['career_tests_count'])) {
-                    $data['summary']['career_tests_count'] = 0;
+                foreach (['career_tests_count', 'unique_visitors_total', 'unique_visitors_today', 'unique_clicks_total', 'unique_clicks_today'] as $numKey) {
+                    if (!isset($data['summary'][$numKey])) {
+                        $data['summary'][$numKey] = 0;
+                    }
                 }
                 return $data;
             }
@@ -187,6 +205,10 @@ function saveAnalyticsData($cacheFile, $data) {
 switch ($action) {
     case 'track':
         vptEnforceRateLimit('analytics_track', vptGetClientIp(), 60, 60);
+        if (vptIsBotUserAgent($_SERVER['HTTP_USER_AGENT'] ?? '')) {
+            echo json_encode(['success' => true, 'ignored' => 'bot']);
+            exit;
+        }
         $inputRaw = file_get_contents('php://input');
         $inputJson = json_decode($inputRaw, true);
         $input = is_array($inputJson) ? array_merge($_GET, $inputJson) : array_merge($_GET, $_POST);
@@ -228,8 +250,24 @@ switch ($action) {
             $data['timeseries_hourly'][$hourBucket] = ['views' => 0, 'clicks' => 0];
         }
         if (!isset($data['timeseries_daily'][$dayBucket]) || !is_array($data['timeseries_daily'][$dayBucket])) {
-            $data['timeseries_daily'][$dayBucket] = ['views' => 0, 'clicks' => 0];
+            $data['timeseries_daily'][$dayBucket] = ['views' => 0, 'clicks' => 0, 'unique_visitors' => 0, 'unique_clicks' => 0];
         }
+        if (!isset($data['daily_visitor_hashes'][$dayBucket]) || !is_array($data['daily_visitor_hashes'][$dayBucket])) {
+            $data['daily_visitor_hashes'][$dayBucket] = [];
+        }
+        if (!isset($data['daily_click_hashes'][$dayBucket]) || !is_array($data['daily_click_hashes'][$dayBucket])) {
+            $data['daily_click_hashes'][$dayBucket] = [];
+        }
+
+        // Fingerprint diário anônimo (LGPD-safe, sem armazenar IP nem PII)
+        $visitorHash = substr(hash('sha256', $dayBucket . '|' . vptGetClientIp() . '|' . ($_SERVER['HTTP_USER_AGENT'] ?? '')), 0, 16);
+        $isViewEvent = in_array($event, ['pageview_home', 'pageview_tracks', 'pageview_course', 'pageview_blog'], true);
+        if ($isViewEvent && !isset($data['daily_visitor_hashes'][$dayBucket][$visitorHash]) && count($data['daily_visitor_hashes'][$dayBucket]) < 20000) {
+            $data['daily_visitor_hashes'][$dayBucket][$visitorHash] = 1;
+            $data['summary']['unique_visitors_total'] = (int)($data['summary']['unique_visitors_total'] ?? 0) + 1;
+            $data['timeseries_daily'][$dayBucket]['unique_visitors'] = (int)($data['timeseries_daily'][$dayBucket]['unique_visitors'] ?? 0) + 1;
+        }
+        $data['summary']['unique_visitors_today'] = count($data['daily_visitor_hashes'][$dayBucket]);
 
         if ($event === 'pageview_home') {
             $data['summary']['home_views']++;
@@ -253,6 +291,13 @@ switch ($action) {
             $data['timeseries_hourly'][$hourBucket]['clicks']++;
             $data['timeseries_daily'][$dayBucket]['clicks']++;
             $courseId = $sanitizeStr($input['course_id'] ?? '', 80);
+            $clickHash = substr(hash('sha256', $visitorHash . '|' . $courseId), 0, 16);
+            if (!isset($data['daily_click_hashes'][$dayBucket][$clickHash]) && count($data['daily_click_hashes'][$dayBucket]) < 20000) {
+                $data['daily_click_hashes'][$dayBucket][$clickHash] = 1;
+                $data['summary']['unique_clicks_total'] = (int)($data['summary']['unique_clicks_total'] ?? 0) + 1;
+                $data['timeseries_daily'][$dayBucket]['unique_clicks'] = (int)($data['timeseries_daily'][$dayBucket]['unique_clicks'] ?? 0) + 1;
+            }
+            $data['summary']['unique_clicks_today'] = count($data['daily_click_hashes'][$dayBucket]);
             $title = $sanitizeStr($input['course_title'] ?? 'Curso Oficial', 120);
             $provider = $sanitizeStr($input['course_provider'] ?? 'Parceiro', 80);
             $category = $sanitizeStr($input['course_category'] ?? 'Geral', 60);
@@ -344,6 +389,14 @@ switch ($action) {
         if (count($data['timeseries_daily']) > 60) {
             ksort($data['timeseries_daily']);
             $data['timeseries_daily'] = array_slice($data['timeseries_daily'], -60, null, true);
+        }
+        if (count($data['daily_visitor_hashes']) > 2) {
+            ksort($data['daily_visitor_hashes']);
+            $data['daily_visitor_hashes'] = array_slice($data['daily_visitor_hashes'], -2, null, true);
+        }
+        if (count($data['daily_click_hashes']) > 2) {
+            ksort($data['daily_click_hashes']);
+            $data['daily_click_hashes'] = array_slice($data['daily_click_hashes'], -2, null, true);
         }
 
         saveAnalyticsData($cacheFile, $data);
@@ -575,9 +628,20 @@ switch ($action) {
             ];
         }
 
+        $todayKey = date('Y-m-d');
+        $summaryOut = $data['summary'];
+        $summaryOut['unique_visitors_total'] = (int)($summaryOut['unique_visitors_total'] ?? 0);
+        $summaryOut['unique_visitors_today'] = isset($data['daily_visitor_hashes'][$todayKey]) && is_array($data['daily_visitor_hashes'][$todayKey])
+            ? count($data['daily_visitor_hashes'][$todayKey])
+            : 0;
+        $summaryOut['unique_clicks_total'] = (int)($summaryOut['unique_clicks_total'] ?? 0);
+        $summaryOut['unique_clicks_today'] = isset($data['daily_click_hashes'][$todayKey]) && is_array($data['daily_click_hashes'][$todayKey])
+            ? count($data['daily_click_hashes'][$todayKey])
+            : 0;
+
         echo json_encode([
             'success' => true,
-            'summary' => $data['summary'],
+            'summary' => $summaryOut,
             'locations_brazil_states' => $statesList,
             'locations_brazil_cities' => $citiesList,
             'locations_world' => $worldList,
@@ -645,11 +709,18 @@ switch ($action) {
         fputcsv($out, [], ';');
 
         // 1. Resumo Executivo
+        $todayCsvKey = date('Y-m-d');
+        $uniqueVisitorsTodayCsv = isset($data['daily_visitor_hashes'][$todayCsvKey]) && is_array($data['daily_visitor_hashes'][$todayCsvKey])
+            ? count($data['daily_visitor_hashes'][$todayCsvKey])
+            : 0;
         fputcsv($out, ['--- 1. INDICADORES-CHAVE DE AUDIÊNCIA (KPIs) ---'], ';');
         fputcsv($out, ['Indicador de Mídia', 'Total Registrado', 'Descrição'], ';');
         fputcsv($out, ['Visualizações da Home / Catálogo', $data['summary']['home_views'] ?? 0, 'Impressões diretas da vitrine principal de cursos'], ';');
+        fputcsv($out, ['Visitantes Únicos (Acumulado)', $data['summary']['unique_visitors_total'] ?? 0, 'Visitantes distintos deduplicados por dia (sem bots)'], ';');
+        fputcsv($out, ['Visitantes Únicos (Hoje)', $uniqueVisitorsTodayCsv, 'Visitantes distintos hoje (sem bots)'], ';');
         fputcsv($out, ['Visualizações de Trilhas Guiadas', $data['summary']['tracks_views'] ?? 0, 'Acessos às páginas de primeiro emprego, TI, etc.'], ';');
         fputcsv($out, ['Cliques em Cursos Oficiais (Conversão)', $data['summary']['course_clicks'] ?? 0, 'Cliques no botão Acessar Curso Oficial'], ';');
+        fputcsv($out, ['Cliques Únicos em Cursos', $data['summary']['unique_clicks_total'] ?? 0, 'Cliques deduplicados por visitante/curso/dia (sem bots)'], ';');
         fputcsv($out, ['Testes Vocacionais Concluídos', $data['summary']['career_tests_count'] ?? 0, 'Visitantes qualificados que responderam ao teste completo'], ';');
         fputcsv($out, ['Base de Alunos Cadastrados', $totalStudents, 'Alunos registrados com conta e progresso ativo'], ';');
         fputcsv($out, ['Cursos Salvos / Favoritados', $data['summary']['total_favorites'] ?? 0, 'Itens salvos com intenção de estudo'], ';');

@@ -1211,7 +1211,7 @@
       if (!state.courseDetailsLoadingPromise) {
         state.courseDetailsLoadingPromise = new Promise((resolve) => {
           const s = document.createElement('script');
-          s.src = '/src/data/course_details.min.js?v=5.47.0';
+          s.src = '/src/data/course_details.min.js?v=5.48.0';
           s.async = true;
           s.onload = () => resolve();
           s.onerror = () => resolve();
@@ -2309,19 +2309,23 @@ function renderCourses(resetPagination = true) {
     const careerTestView = document.getElementById('career-test-view');
     const careerResultView = document.getElementById('career-result-view');
 
-    const itemActiveEmerald = 'flex-1 flex items-center gap-2 px-2 py-1.5 rounded-md text-left bg-emerald-50 text-[#009639] font-bold border-l-2 border-[#009639] cursor-pointer';
-    const itemActiveBlue = 'flex-1 flex items-center gap-2 px-2 py-1.5 rounded-md text-left bg-blue-50 text-[#002776] font-bold border-l-2 border-[#002776] cursor-pointer';
-    const itemActiveAmber = 'w-full flex items-center justify-between px-3 py-1.5 rounded-lg text-left bg-amber-50 text-amber-900 font-bold border-l-2 border-amber-500 cursor-pointer';
-    const itemInactive = 'flex-1 flex items-center gap-2 px-2 py-1.5 rounded-md text-left text-slate-700 hover:bg-slate-50 cursor-pointer';
-    const itemInactiveAmber = 'w-full flex items-center justify-between px-3 py-1.5 rounded-lg text-left hover:bg-slate-50 text-slate-700 transition-colors group cursor-pointer';
+    const catalogBtnActive = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-[#00702a] dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 transition-colors cursor-pointer whitespace-nowrap';
+    const catalogBtnInactive = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 dark:text-slate-200 hover:text-[#00702a] hover:bg-slate-100 dark:hover:bg-slate-800 border border-transparent transition-colors cursor-pointer whitespace-nowrap';
+    const itemActiveBlue = 'w-full text-left px-3 py-2 rounded-lg font-bold text-[#002776] bg-blue-50 flex items-center gap-2 cursor-pointer';
+    const itemActiveAmber = 'w-full text-left px-3 py-2 rounded-lg font-bold text-amber-900 bg-amber-50 flex items-center gap-2 cursor-pointer';
+    const itemInactiveMenu = 'w-full text-left px-3 py-2 rounded-lg font-bold text-slate-700 hover:bg-slate-50 hover:text-[#002776] flex items-center gap-2 cursor-pointer';
 
     if (catTabBtn) {
-      catTabBtn.className = state.viewMode === 'catalog' ? itemActiveEmerald : itemInactive;
-      catTabBtn.setAttribute('aria-selected', state.viewMode === 'catalog' ? 'true' : 'false');
+      const isCatalog = state.viewMode === 'catalog';
+      catTabBtn.className = isCatalog ? catalogBtnActive : catalogBtnInactive;
+      if (isCatalog) catTabBtn.setAttribute('aria-current', 'page');
+      else catTabBtn.removeAttribute('aria-current');
     }
     if (tracksTabBtn) {
-      tracksTabBtn.className = state.viewMode === 'tracks' ? itemActiveBlue : itemInactive;
-      tracksTabBtn.setAttribute('aria-selected', state.viewMode === 'tracks' ? 'true' : 'false');
+      const isTracks = state.viewMode === 'tracks';
+      tracksTabBtn.className = isTracks ? itemActiveBlue : itemInactiveMenu;
+      if (isTracks) tracksTabBtn.setAttribute('aria-current', 'page');
+      else tracksTabBtn.removeAttribute('aria-current');
     }
     if (favTabBtn) {
       if (!state.student) {
@@ -2332,24 +2336,25 @@ function renderCourses(resetPagination = true) {
         favTabBtn.className = isFavActive
           ? 'w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-left bg-rose-50 text-rose-700 font-bold border-l-2 border-rose-500 cursor-pointer'
           : 'w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-left hover:bg-rose-50/60 text-slate-700 transition-colors group cursor-pointer';
-        favTabBtn.setAttribute('aria-selected', isFavActive ? 'true' : 'false');
+        if (isFavActive) favTabBtn.setAttribute('aria-current', 'page');
+        else favTabBtn.removeAttribute('aria-current');
       }
     }
     if (careerTabBtn) {
       const isTestActive = state.viewMode === 'career-test' || state.viewMode === 'career-result';
-      careerTabBtn.className = isTestActive ? itemActiveAmber : itemInactiveAmber;
-      careerTabBtn.setAttribute('aria-selected', isTestActive ? 'true' : 'false');
+      careerTabBtn.className = isTestActive ? itemActiveAmber : itemInactiveMenu;
+      if (isTestActive) careerTabBtn.setAttribute('aria-current', 'page');
+      else careerTabBtn.removeAttribute('aria-current');
     }
 
     if (cursosTrigger) {
-      if (state.viewMode === 'catalog') {
-        cursosTrigger.className = 'inline-flex items-center gap-1.5 px-2 xl:px-2.5 py-1.5 rounded-lg text-xs font-black text-[#009639] bg-emerald-50/80 border border-emerald-300 transition-all cursor-pointer group whitespace-nowrap';
-      } else if (state.viewMode === 'tracks') {
-        cursosTrigger.className = 'inline-flex items-center gap-1.5 px-2 xl:px-2.5 py-1.5 rounded-lg text-xs font-black text-[#002776] bg-blue-50/80 border border-blue-300 transition-all cursor-pointer group whitespace-nowrap';
+      const baseCursos = 'inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ';
+      if (state.viewMode === 'tracks') {
+        cursosTrigger.className = baseCursos + 'text-[#002776] bg-blue-50 border border-blue-200';
       } else if (state.viewMode === 'career-test' || state.viewMode === 'career-result') {
-        cursosTrigger.className = 'inline-flex items-center gap-1.5 px-2 xl:px-2.5 py-1.5 rounded-lg text-xs font-black text-amber-800 bg-amber-50/80 border border-amber-300 transition-all cursor-pointer group whitespace-nowrap';
+        cursosTrigger.className = baseCursos + 'text-amber-900 bg-amber-50 border border-amber-200';
       } else {
-        cursosTrigger.className = 'inline-flex items-center gap-1.5 px-2 xl:px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:text-[#009639] hover:bg-emerald-50/70 border border-transparent hover:border-emerald-200 transition-all cursor-pointer group whitespace-nowrap';
+        cursosTrigger.className = baseCursos + 'text-slate-700 dark:text-slate-200 hover:text-[#002776] dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 border border-transparent';
       }
     }
 
@@ -4269,7 +4274,6 @@ function renderCourses(resetPagination = true) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' })
           .then((registration) => {
-            registration.update();
             console.log('[PWA] Service Worker registrado com sucesso:', registration.scope);
           })
           .catch((error) => {

@@ -179,7 +179,7 @@ if (!$course) {
       <meta name="robots" content="noindex, follow">
       <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-icon.png">
   <!-- Tailwind CSS Pré-compilado (Performance Máxima) -->
-  <link rel="stylesheet" href="/src/tailwind.css?v=5.42.0">
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.47.0">
       <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     </head>
     <body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col justify-between">
@@ -403,8 +403,8 @@ foreach ($faqs as $faqItem) {
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
 
   <!-- Tailwind CSS Pré-compilado (Performance Máxima) -->
-  <link rel="stylesheet" href="/src/tailwind.css?v=5.42.0">
-  <link rel="stylesheet" href="/src/style.css?v=5.42.0">
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.47.0">
+  <link rel="stylesheet" href="/src/style.css?v=5.47.0">
   <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
   <!-- Consent Mode v2 & Banner LGPD -->

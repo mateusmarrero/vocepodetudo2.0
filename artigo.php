@@ -204,9 +204,9 @@ if (!$post) {
       <title><?= htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8') ?></title>
       <meta name="robots" content="noindex, follow">
   <!-- Tailwind CSS Pré-compilado (Performance Máxima) -->
-  <link rel="stylesheet" href="/src/tailwind.css?v=5.42.0">
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.47.0">
       <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-      <link rel="stylesheet" href="/src/style.css?v=5.42.0">
+      <link rel="stylesheet" href="/src/style.css?v=5.47.0">
     </head>
     <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between antialiased">
   <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#ffcc29] focus:text-slate-950 focus:font-black focus:rounded-xl focus:shadow-2xl focus:outline-none focus:ring-4 focus:ring-blue-600">Ir para o conteúdo principal</a>
@@ -542,7 +542,7 @@ if (!empty($allPosts)) {
 $ctaConfig = [
     'badge' => 'Ferramenta 100% Gratuita',
     'title' => 'Turbine seu Currículo com Cursos Gratuitos',
-    'desc'  => 'Capacite-se com mais de 240 cursos online gratuitos com certificado oficial e aumente suas chances de contratação.',
+    'desc'  => 'Capacite-se com 538 cursos com aulas gratuitas (527 com certificado gratuito) e aumente suas chances de contratação.',
     'btn'   => 'Ver Cursos Gratuitos',
     'url'   => '/',
     'icon'  => 'graduation-cap',
@@ -669,13 +669,13 @@ if ($isPreview) {
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
 
   <!-- Tailwind CSS Pré-compilado (Performance Máxima) -->
-  <link rel="stylesheet" href="/src/tailwind.css?v=5.42.0">
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.47.0">
 
   <!-- Lucide Icons -->
   <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
   <!-- Estilos Globais -->
-  <link rel="stylesheet" href="/src/style.css?v=5.42.0">
+  <link rel="stylesheet" href="/src/style.css?v=5.47.0">
 
   <!-- Estilos Ricos de Leitura Tipográfica e Impressão -->
   <style>
@@ -1111,12 +1111,6 @@ if ($isPreview) {
           <i data-lucide="clock" class="w-3.5 h-3.5 text-emerald-600"></i>
           <span><?= $readTime ?> min de leitura</span>
         </span>
-        <?php if ($viewsCount > 0): ?>
-        <span class="inline-flex items-center gap-1.5 text-xs font-black text-slate-700 bg-slate-100 border border-slate-200 tabular-nums px-3 py-1 rounded-full shadow-2xs" title="Total de visualizações e cliques registrados">
-          <i data-lucide="eye" class="w-3.5 h-3.5 text-slate-500"></i>
-          <span><?= $viewsCount === 1 ? '1 clique' : number_format($viewsCount, 0, ',', '.') . ' cliques' ?></span>
-        </span>
-        <?php endif; ?>
       </div>
 
       <!-- Título Principal do Artigo -->
@@ -1138,14 +1132,10 @@ if ($isPreview) {
           <div>
             <div class="text-xs font-bold text-slate-900 flex items-center gap-1.5">
               <span><?= htmlspecialchars($author, ENT_QUOTES, 'UTF-8') ?></span>
-              <i data-lucide="badge-check" class="w-3.5 h-3.5 text-emerald-600" title="Redação Oficial Verificada"></i>
+              <i data-lucide="badge-check" class="w-3.5 h-3.5 text-emerald-600" title="Autoria Editorial do Portal"></i>
             </div>
             <div class="text-[11px] text-slate-500 flex items-center gap-1.5 flex-wrap">
               <span>Publicado em <?= $dateFormatted ?><?php if ($dateModifiedFormatted): ?> (Atualizado em <?= $dateModifiedFormatted ?>)<?php endif; ?></span>
-              <?php if ($viewsCount > 0): ?>
-              <span>•</span>
-              <span class="font-bold text-slate-700 flex items-center gap-1"><i data-lucide="eye" class="w-3 h-3 text-slate-500"></i> <?= $viewsCount === 1 ? '1 clique' : number_format($viewsCount, 0, ',', '.') . ' cliques' ?></span>
-              <?php endif; ?>
               <span>•</span>
               <span>Atualizado para 2026</span>
             </div>
@@ -1294,7 +1284,7 @@ if ($isPreview) {
             <div class="pt-2 flex flex-wrap items-center justify-center sm:justify-start gap-3 text-[11px] font-bold text-slate-500">
               <span class="flex items-center gap-1 text-[#005e24]">
                 <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
-                <span>Revisão com Base na Legislação & Padrões MEC</span>
+                <span>Revisão Editorial Independente</span>
               </span>
               <span>•</span>
               <a href="/politica-editorial" class="text-blue-700 hover:text-blue-900 underline flex items-center gap-1">
@@ -1305,7 +1295,7 @@ if ($isPreview) {
                 <span>•</span>
                 <a href="<?= htmlspecialchars($expert['linkedin'], ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener noreferrer" class="text-[#0A66C2] hover:text-[#004182] font-black underline flex items-center gap-1">
                   <i data-lucide="linkedin" class="w-3.5 h-3.5"></i>
-                  <span>LinkedIn Oficial</span>
+                  <span>LinkedIn</span>
                 </a>
               <?php endif; ?>
             </div>

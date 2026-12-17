@@ -474,10 +474,10 @@
           </button>
           <div class="nav-cascata-menu w-64">
             <div class="bg-white rounded-xl shadow-xl border border-slate-200 p-1.5 space-y-0.5 text-xs">
-              <button type="button" id="tab-tracks-btn" class="w-full text-left px-3 py-2 rounded-lg font-bold text-slate-700 hover:bg-slate-50 hover:text-[#002776] flex items-center gap-2 cursor-pointer">
-                <i data-lucide="compass" class="w-3.5 h-3.5 text-[#002776]"></i>
+              <a href="/trilhas" class="w-full text-left px-3 py-2 rounded-lg font-bold text-slate-700 hover:bg-slate-50 hover:text-[#002776] flex items-center gap-2">
+                <i data-lucide="compass" class="w-3.5 h-3.5 text-[#008031]"></i>
                 <span>Trilhas Guiadas</span>
-              </button>
+              </a>
               <a id="tab-career-test-btn" href="/teste-vocacional" class="w-full text-left px-3 py-2 rounded-lg font-bold text-slate-700 hover:bg-slate-50 hover:text-[#002776] flex items-center gap-2 cursor-pointer">
                 <i data-lucide="target" class="w-3.5 h-3.5 text-[#009639]"></i>
                 <span>Teste Vocacional</span>
@@ -1063,6 +1063,64 @@
             </a>
           </article>
 
+        </div>
+      </section>
+
+      <!-- Bloco: Comece por um objetivo (Trilhas Guiadas SSR) -->
+      <section class="mb-8 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-4 sm:p-6 shadow-xs" aria-labelledby="home-trilhas-heading">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wide text-[#008031] dark:text-emerald-400 block">Não sabe por onde começar?</span>
+            <h2 id="home-trilhas-heading" class="text-lg sm:text-xl font-black text-slate-900 dark:text-white">Comece por um objetivo</h2>
+          </div>
+          <a href="/trilhas" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#00702a] dark:text-emerald-400 hover:underline">
+            <span>Ver todas as 6 trilhas</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <a href="/trilha/primeiro-emprego" class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 hover:border-[#008031] transition-colors flex items-start justify-between gap-3 group">
+            <div class="min-w-0">
+              <strong class="block text-sm font-black text-slate-900 dark:text-white group-hover:text-[#008031]">Primeiro Emprego</strong>
+              <span class="text-xs text-slate-600 dark:text-slate-300">5 cursos em sequência • 59h reais</span>
+            </div>
+            <i data-lucide="arrow-right" class="w-4 h-4 text-[#008031] flex-shrink-0 mt-0.5"></i>
+          </a>
+          <a href="/trilha/tecnologia-do-zero" class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 hover:border-[#008031] transition-colors flex items-start justify-between gap-3 group">
+            <div class="min-w-0">
+              <strong class="block text-sm font-black text-slate-900 dark:text-white group-hover:text-[#008031]">Tecnologia e Programação do Zero</strong>
+              <span class="text-xs text-slate-600 dark:text-slate-300">5 cursos em sequência • 155h reais</span>
+            </div>
+            <i data-lucide="arrow-right" class="w-4 h-4 text-[#008031] flex-shrink-0 mt-0.5"></i>
+          </a>
+          <a href="/trilha/administracao-e-gestao" class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 hover:border-[#008031] transition-colors flex items-start justify-between gap-3 group">
+            <div class="min-w-0">
+              <strong class="block text-sm font-black text-slate-900 dark:text-white group-hover:text-[#008031]">Administração e Escritório</strong>
+              <span class="text-xs text-slate-600 dark:text-slate-300">4 cursos em sequência • 115h reais</span>
+            </div>
+            <i data-lucide="arrow-right" class="w-4 h-4 text-[#008031] flex-shrink-0 mt-0.5"></i>
+          </a>
+          <a href="/trilha/atendimento-e-vendas" class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 hover:border-[#008031] transition-colors flex items-start justify-between gap-3 group">
+            <div class="min-w-0">
+              <strong class="block text-sm font-black text-slate-900 dark:text-white group-hover:text-[#008031]">Atendimento e Vendas</strong>
+              <span class="text-xs text-slate-600 dark:text-slate-300">5 cursos em sequência • 82h reais</span>
+            </div>
+            <i data-lucide="arrow-right" class="w-4 h-4 text-[#008031] flex-shrink-0 mt-0.5"></i>
+          </a>
+          <a href="/trilha/financas-e-negocios" class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 hover:border-[#008031] transition-colors flex items-start justify-between gap-3 group">
+            <div class="min-w-0">
+              <strong class="block text-sm font-black text-slate-900 dark:text-white group-hover:text-[#008031]">Educação Financeira e Negócios</strong>
+              <span class="text-xs text-slate-600 dark:text-slate-300">4 cursos em sequência • 75h reais</span>
+            </div>
+            <i data-lucide="arrow-right" class="w-4 h-4 text-[#008031] flex-shrink-0 mt-0.5"></i>
+          </a>
+          <a href="/trilha/servico-publico-concursos" class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 hover:border-[#008031] transition-colors flex items-start justify-between gap-3 group">
+            <div class="min-w-0">
+              <strong class="block text-sm font-black text-slate-900 dark:text-white group-hover:text-[#008031]">Serviço Público e Concursos</strong>
+              <span class="text-xs text-slate-600 dark:text-slate-300">5 cursos em sequência • 125h reais</span>
+            </div>
+            <i data-lucide="arrow-right" class="w-4 h-4 text-[#008031] flex-shrink-0 mt-0.5"></i>
+          </a>
         </div>
       </section>
 
@@ -3228,7 +3286,7 @@
   <div id="toast-container" class="fixed bottom-20 right-5 z-50 flex flex-col gap-2 max-w-sm pointer-events-none" aria-live="polite"></div>
 
   <!-- Integração Oficial com o VLibras (Componente Único /src/vlibras.js) -->
-  <script defer src="/src/vlibras.js?v=5.39.6"></script>
+  <script defer src="/src/vlibras.js?v=5.50.0"></script>
 
   <!-- Widget Flutuante de Acessibilidade Visual (Mobile e Desktop: canto inferior direito abaixo do VLibras) -->
   <aside 

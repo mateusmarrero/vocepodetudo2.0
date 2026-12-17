@@ -760,6 +760,58 @@ $ssrStatePayload = [
     </section>
 
     <!-- Grade de Artigos do Blog (Renderizada no Servidor SSR) -->
+    <?php
+$blogTrackMap = [
+    'primeiro_emprego'      => ['slug' => 'primeiro-emprego', 'label' => 'Trilha Primeiro Emprego (5 cursos • 59h)'],
+    'curriculo_linkedin'    => ['slug' => 'primeiro-emprego', 'label' => 'Trilha Primeiro Emprego (5 cursos • 59h)'],
+    'entrevistas'           => ['slug' => 'primeiro-emprego', 'label' => 'Trilha Primeiro Emprego (5 cursos • 59h)'],
+    'tecnologia'            => ['slug' => 'tecnologia-do-zero', 'label' => 'Trilha Tecnologia do Zero (5 cursos • 155h)'],
+    'carreira'              => ['slug' => 'administracao-e-gestao', 'label' => 'Trilha Administração e Gestão (4 cursos • 115h)'],
+    'produtividade'         => ['slug' => 'administracao-e-gestao', 'label' => 'Trilha Administração e Gestão (4 cursos • 115h)'],
+    'empreendedorismo'      => ['slug' => 'atendimento-e-vendas', 'label' => 'Trilha Atendimento e Vendas (5 cursos • 82h)'],
+    'direitos'              => ['slug' => 'financas-e-negocios', 'label' => 'Trilha Finanças e Negócios (4 cursos • 75h)'],
+    'estudos'               => ['slug' => 'servico-publico-concursos', 'label' => 'Trilha Serviço Público e Concursos (5 cursos • 125h)'],
+    'estudos_e_ferramentas' => ['slug' => 'servico-publico-concursos', 'label' => 'Trilha Serviço Público e Concursos (5 cursos • 125h)'],
+];
+$activeTrackInfo = $blogTrackMap[$activeCat] ?? null;
+$trackCalloutHref = $activeTrackInfo ? '/trilha/' . $activeTrackInfo['slug'] : '/trilhas';
+$trackCalloutTitle = $activeTrackInfo ? $activeTrackInfo['label'] : 'Trilhas Guiadas por Objetivo (6 roteiros gratuitos)';
+?>
+    <!-- Ligação das Categorias do Blog para a Trilha Correspondente -->
+    <div id="blog-track-callout" class="mb-6 rounded-2xl bg-emerald-50/80 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/70 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="w-8 h-8 rounded-xl bg-[#008031] text-white flex items-center justify-center flex-shrink-0">
+          <i data-lucide="compass" class="w-4 h-4"></i>
+        </span>
+        <div class="min-w-0">
+          <span class="text-[11px] font-bold uppercase tracking-wide text-[#00702a] dark:text-emerald-300 block">Quer estudar na prática em sequência?</span>
+          <strong id="blog-track-callout-title" class="text-xs sm:text-sm font-black text-slate-900 dark:text-white block truncate"><?= blogEscape($trackCalloutTitle) ?></strong>
+        </div>
+      </div>
+      <a id="blog-track-callout-link" href="<?= blogEscape($trackCalloutHref) ?>" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-[#008031] hover:bg-[#006827] text-white transition-colors flex-shrink-0">
+        <span>Acessar trilha</span>
+        <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+      </a>
+    </div>
+    <script>
+      (function() {
+        var map = <?= json_encode($blogTrackMap, JSON_UNESCAPED_UNICODE) ?>;
+        function updateCallout(cat) {
+          var info = map[cat] || null;
+          var titleEl = document.getElementById('blog-track-callout-title');
+          var linkEl = document.getElementById('blog-track-callout-link');
+          if (!titleEl || !linkEl) return;
+          titleEl.textContent = info ? info.label : 'Trilhas Guiadas por Objetivo (6 roteiros gratuitos)';
+          linkEl.setAttribute('href', info ? ('/trilha/' + info.slug) : '/trilhas');
+        }
+        document.querySelectorAll('.blog-cat-btn').forEach(function(btn) {
+          btn.addEventListener('click', function() { updateCallout(btn.getAttribute('data-category') || 'todos'); });
+        });
+        document.querySelectorAll('.theme-summary-card').forEach(function(card) {
+          card.addEventListener('click', function() { updateCallout(card.getAttribute('data-target-category') || 'todos'); });
+        });
+      })();
+    </script>
     <div id="blog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 <?php foreach ($visiblePosts as $post): ?>
 <?= renderBlogCardHtml($post, $catLabels) . "\n" ?>
@@ -1114,6 +1166,6 @@ $ssrStatePayload = [
     });
   </script>
   <!-- VLibras Widget Oficial (Componente Único) -->
-  <script defer src="/src/vlibras.js?v=5.39.6"></script>
+  <script defer src="/src/vlibras.js?v=5.50.0"></script>
 </body>
 </html>

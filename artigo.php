@@ -254,7 +254,7 @@ if (!$post) {
         });
       </script>
       <!-- VLibras Widget Oficial (Componente Único) -->
-  <script defer src="/src/vlibras.js?v=5.39.6"></script>
+  <script defer src="/src/vlibras.js?v=5.50.0"></script>
 </body>
     </html>
     <?php
@@ -1745,6 +1745,6 @@ if ($isPreview) {
     if (ttsStopBtn) ttsStopBtn.addEventListener('click', stopArticleSpeech);
   </script>
   <!-- VLibras Widget Oficial (Componente Único) -->
-  <script defer src="/src/vlibras.js?v=5.39.6"></script>
+  <script defer src="/src/vlibras.js?v=5.50.0"></script>
 </body>
 </html>

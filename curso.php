@@ -230,7 +230,7 @@ if (!$course) {
       </footer>
       <script>lucide.createIcons();</script>
       <!-- VLibras Widget Oficial (Componente Único) -->
-  <script defer src="/src/vlibras.js?v=5.39.6"></script>
+  <script defer src="/src/vlibras.js?v=5.50.0"></script>
 </body>
     </html>
     <?php
@@ -1440,6 +1440,6 @@ foreach ($faqs as $faqItem) {
     });
   </script>
   <!-- VLibras Widget Oficial (Componente Único) -->
-  <script defer src="/src/vlibras.js?v=5.39.6"></script>
+  <script defer src="/src/vlibras.js?v=5.50.0"></script>
 </body>
 </html>

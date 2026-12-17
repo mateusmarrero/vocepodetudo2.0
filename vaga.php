@@ -169,7 +169,7 @@ if (!$job) {
         });
       </script>
       <!-- VLibras Widget Oficial (Componente Único) -->
-  <script defer src="/src/vlibras.js?v=5.39.6"></script>
+  <script defer src="/src/vlibras.js?v=5.50.0"></script>
 </body>
     </html>
     <?php
@@ -770,6 +770,6 @@ header('Cache-Control: public, max-age=300, stale-while-revalidate=600');
     });
   </script>
   <!-- VLibras Widget Oficial (Componente Único) -->
-  <script defer src="/src/vlibras.js?v=5.39.6"></script>
+  <script defer src="/src/vlibras.js?v=5.50.0"></script>
 </body>
 </html>

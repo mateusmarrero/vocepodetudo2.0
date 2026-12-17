@@ -6,6 +6,9 @@
   "scripts": {
     "start": "npx serve .",
     "build:css": "tailwindcss -i ./src/tailwind.input.css -o ./src/tailwind.css --minify",
+    "build:assets": "node scripts/build_assets.js",
+    "prerender:home": "node scripts/prerender_home_catalog.js",
+    "build": "npm run build:css && npm run prerender:home && npm run build:assets",
     "deploy": "node scripts/deploy_ftp.js",
     "test:security": "node scripts/test_p0_security.js"
   },
@@ -19,6 +22,8 @@
   "license": "MIT",
   "devDependencies": {
     "basic-ftp": "^6.2.3",
+    "esbuild": "^0.28.2",
+    "lucide": "^1.94.0",
     "tailwindcss": "^3.4.19"
   }
 }

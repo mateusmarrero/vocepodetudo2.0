@@ -38,33 +38,6 @@
     return '#';
   }
 
-  // Proteção contra Ataques de Força Bruta (Rate Limiting)
-  function getLockoutRemainingSeconds() {
-    const lockoutUntil = parseInt(localStorage.getItem('vpt_admin_lockout_until') || '0', 10);
-    const now = Date.now();
-    if (lockoutUntil > now) {
-      return Math.ceil((lockoutUntil - now) / 1000);
-    }
-    return 0;
-  }
-
-  function registerFailedLoginAttempt() {
-    let attempts = parseInt(localStorage.getItem('vpt_admin_failed_attempts') || '0', 10) + 1;
-    localStorage.setItem('vpt_admin_failed_attempts', attempts);
-    if (attempts >= SECURITY.MAX_ATTEMPTS) {
-      const lockoutUntil = Date.now() + SECURITY.LOCKOUT_DURATION_MS;
-      localStorage.setItem('vpt_admin_lockout_until', lockoutUntil);
-      localStorage.removeItem('vpt_admin_failed_attempts');
-      return SECURITY.LOCKOUT_DURATION_MS / 1000;
-    }
-    return 0;
-  }
-
-  function clearFailedLoginAttempts() {
-    localStorage.removeItem('vpt_admin_failed_attempts');
-    localStorage.removeItem('vpt_admin_lockout_until');
-  }
-
   // Estado da Aplicação
   const state = {
     allCourses: [],
@@ -410,47 +383,6 @@
       b.textContent = state.favorites.size;
       b.style.display = (state.favorites.size > 0) ? 'inline-flex' : 'none';
     });
-  }
-
-  // Abrir Painel Administrativo em Janela Separada (Popup Completa)
-  function openAdminPopup() {
-    const width = Math.min(1360, window.screen.availWidth - 40);
-    const height = Math.min(880, window.screen.availHeight - 60);
-    const left = Math.max(0, Math.floor((window.screen.availWidth - width) / 2));
-    const top = Math.max(0, Math.floor((window.screen.availHeight - height) / 2));
-    const popup = window.open('admin.html', 'vpt_admin_panel', `width=${width},height=${height},top=${top},left=${left},resizable=yes,scrollbars=yes,status=no,toolbar=no,menubar=no`);
-    if (popup) {
-      try { popup.focus(); } catch (e) {}
-    } else {
-      window.open('admin.html', '_blank');
-    }
-  }
-
-  // Atualização Visual do Painel de Administrador
-  function updateAdminUI() {
-    const adminBtn = document.getElementById('open-admin-login-btn');
-    const isLogged = state.isAdmin || !!localStorage.getItem('vpt_admin_token') || sessionStorage.getItem('vpt_is_admin') === 'true';
-
-    if (adminBtn) {
-      if (isLogged) {
-        adminBtn.innerHTML = `
-          <span class="w-2 h-2 rounded-full bg-[#008031]"></span>
-          <span class="text-emerald-900 font-semibold">Admin</span>
-          <i data-lucide="external-link" class="w-3.5 h-3.5 text-[#008031]"></i>
-        `;
-        adminBtn.className = 'inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold text-emerald-900 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 transition-colors cursor-pointer';
-        adminBtn.title = 'Painel Administrativo Conectado — Clique para abrir em nova janela';
-      } else {
-        adminBtn.innerHTML = `
-          <i data-lucide="lock" class="w-3.5 h-3.5 text-slate-500"></i>
-          <span class="hidden xl:inline">Admin</span>
-          <i data-lucide="external-link" class="w-3 h-3 text-slate-400 hidden sm:inline"></i>
-        `;
-        adminBtn.className = 'inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold text-slate-600 hover:text-[#002776] bg-slate-100 hover:bg-slate-200 border border-slate-200 transition-all cursor-pointer shadow-sm';
-        adminBtn.title = 'Abrir Painel de Administração em Janela Separada';
-      }
-      if (window.lucide) window.lucide.createIcons({ root: modal });
-    }
   }
 
   // Otimização de Rastreamento (SEO) & Leitura de Parâmetros de URL (?q=..., ?trilha=..., ?categoria=...)
@@ -1272,6 +1204,23 @@
     const course = (state.allCourses || []).find(c => String(c.id) === String(courseId));
     const hasVerified = Boolean(course && typeof window.hasCourseVerifiedSyllabus === 'function' && window.hasCourseVerifiedSyllabus(course));
 
+    const ensureCourseDetailsLoaded = () => {
+      if (typeof window.getCourseExpandedDetailsHtml === 'function') {
+        return Promise.resolve();
+      }
+      if (!state.courseDetailsLoadingPromise) {
+        state.courseDetailsLoadingPromise = new Promise((resolve) => {
+          const s = document.createElement('script');
+          s.src = '/src/data/course_details.min.js?v=5.44.0';
+          s.async = true;
+          s.onload = () => resolve();
+          s.onerror = () => resolve();
+          document.head.appendChild(s);
+        });
+      }
+      return state.courseDetailsLoadingPromise;
+    };
+
     const renderInnerExpandedContent = () => {
       if (!innerContainer || !course) return;
       const getDetailsHtmlFn = (typeof getCourseExpandedDetailsHtml === 'function')
@@ -1279,7 +1228,25 @@
         : (typeof window !== 'undefined' && typeof window.getCourseExpandedDetailsHtml === 'function')
           ? window.getCourseExpandedDetailsHtml
           : null;
-      if (!getDetailsHtmlFn) return;
+      if (!getDetailsHtmlFn) {
+        ensureCourseDetailsLoaded().then(() => {
+          if (card.classList.contains('is-expanded')) {
+            const fn = typeof window.getCourseExpandedDetailsHtml === 'function' ? window.getCourseExpandedDetailsHtml : null;
+            if (!fn) return;
+            try {
+              const existing = innerContainer.querySelector('.course-expanded-content');
+              if (existing) existing.remove();
+              innerContainer.insertAdjacentHTML('afterbegin', fn(course));
+              if (window.lucide && detailsContainer) {
+                window.lucide.createIcons({ root: detailsContainer });
+              }
+            } catch (e) {
+              console.warn('[CourseDetails] Erro lazy:', e);
+            }
+          }
+        });
+        return;
+      }
       try {
         const existing = innerContainer.querySelector('.course-expanded-content');
         if (existing) existing.remove();
@@ -1329,6 +1296,7 @@
       if (detailsContainer) {
         detailsContainer.classList.add('is-open');
         detailsContainer.setAttribute('aria-hidden', 'false');
+        detailsContainer.removeAttribute('inert');
       }
 
       // Inicializa ícones Lucide dentro dos detalhes expandidos
@@ -1364,6 +1332,7 @@
       if (detailsContainer) {
         detailsContainer.classList.remove('is-open');
         detailsContainer.setAttribute('aria-hidden', 'true');
+        detailsContainer.setAttribute('inert', '');
       }
     }
   }
@@ -1604,6 +1573,7 @@
           role="region" 
           aria-label="${hasVerifiedSyllabus ? 'Ementa e detalhes do curso' : 'Detalhes do curso'} ${safeTitle}" 
           aria-hidden="${isExpanded ? 'false' : 'true'}"
+          ${isExpanded ? '' : 'inert'}
         >
           <div class="course-expanded-inner">
             ${expandedDetailsInnerHtml}
@@ -1612,7 +1582,7 @@
             <div class="course-expanded-actions flex items-center justify-between gap-2 pt-2 border-t border-slate-200 mt-2">
               <a 
                 href="${coursePageUrl}" 
-                class="course-page-link flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg font-bold text-xs bg-[#009639] hover:bg-[#007a2e] text-white transition-colors truncate group/cta"
+                class="course-page-link flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg font-bold text-xs bg-[#00702a] hover:bg-[#005a21] text-white transition-colors truncate group/cta"
                 data-course-id="${course.id}"
                 data-course-title="${safeTitle}"
                 data-course-provider="${safeProvider}"
@@ -2054,7 +2024,7 @@
 
       resultCount.innerHTML = `
         <div class="flex items-center justify-between flex-wrap gap-2 w-full">
-          <div>Exibindo <strong class="text-[#009639]">${visibleCount}</strong> de <strong class="text-slate-800">${totalFiltered}</strong> ${viewLabel}</div>
+          <div>Exibindo <strong class="text-[#00702a]">${visibleCount}</strong> de <strong class="text-slate-800">${totalFiltered}</strong> ${viewLabel}</div>
           ${badges}
         </div>
       `;
@@ -2128,11 +2098,19 @@ function renderCourses(resetPagination = true) {
 
     if (emptyState) emptyState.classList.add('hidden');
 
+    const hasSsrCards = grid.dataset.ssrHydrated !== '1' && !!grid.querySelector('article[data-ssr-card="true"]');
     const cardsHtml = [];
     visibleCourses.forEach((course, idx) => {
-      cardsHtml.push(createCourseCardHtml(course, idx));
+      let cardHtml = createCourseCardHtml(course, idx);
+      if (hasSsrCards && idx < 12) {
+        cardHtml = cardHtml.replace(' animate-fade-in-up', '');
+      }
+      cardsHtml.push(cardHtml);
     });
 
+    if (hasSsrCards) {
+      grid.dataset.ssrHydrated = '1';
+    }
     grid.innerHTML = cardsHtml.join('');
     attachCourseCardListeners(grid);
 
@@ -2406,6 +2384,10 @@ function renderCourses(resetPagination = true) {
   // ============================================================
 
   function startCareerTest(forceRestart = false) {
+    if (!document.getElementById('career-test-view')) {
+      window.location.href = '/teste-vocacional';
+      return;
+    }
     if (!window.CAREER_QUIZ) {
       showToast('Carregando questionário de perfil...', 'info');
       return;
@@ -2428,881 +2410,12 @@ function renderCourses(resetPagination = true) {
     }
   }
 
-  function restartCareerTest() {
-    if (confirm('Deseja reiniciar o questionário e responder novamente?')) {
-      state.careerQuiz.currentStep = 0;
-      state.careerQuiz.answers = {};
-      state.careerQuiz.result = null;
-      try {
-        localStorage.removeItem('vpt_career_test_result');
-      } catch (e) {}
-      startCareerTest(true);
-      showToast('Questionário reiniciado com sucesso!', 'info');
-    }
-  }
-
-  function renderCurrentQuizStep() {
-    if (!window.CAREER_QUIZ) return;
-
-    const quiz = window.CAREER_QUIZ;
-    const currentIdx = Math.max(0, Math.min(state.careerQuiz.currentStep, quiz.questions.length - 1));
-    state.careerQuiz.currentStep = currentIdx;
-    const question = quiz.questions[currentIdx];
-    if (!question) return;
-
-    // 1. Atualizar indicadores de progresso
-    const stepIndicator = document.getElementById('quiz-step-indicator');
-    const categoryBadge = document.getElementById('quiz-category-text');
-    const progressBar = document.getElementById('quiz-progress-bar');
-    const progressText = document.getElementById('quiz-progress-text');
-    const titleEl = document.getElementById('quiz-question-title');
-    const subtitleEl = document.getElementById('quiz-question-subtitle');
-    const optionalTag = document.getElementById('quiz-optional-tag');
-    const validationAlert = document.getElementById('quiz-validation-alert');
-    const nextBtnText = document.getElementById('quiz-next-btn-text');
-    const prevBtn = document.getElementById('quiz-prev-btn');
-    const optionsContainer = document.getElementById('quiz-options-container');
-
-    if (stepIndicator) stepIndicator.textContent = `Pergunta ${question.id} de ${quiz.questions.length}`;
-    if (categoryBadge) categoryBadge.textContent = question.category || 'Vocacional';
-
-    const percent = Math.round((question.id / quiz.questions.length) * 100);
-    if (progressBar) {
-      progressBar.style.width = `${percent}%`;
-      progressBar.setAttribute('aria-valuenow', percent);
-    }
-    if (progressText) progressText.textContent = `Progresso: ${percent}%`;
-
-    if (titleEl) titleEl.textContent = question.title;
-    if (subtitleEl) subtitleEl.textContent = question.subtitle || '';
-
-    if (optionalTag) {
-      if (question.isOptional) optionalTag.classList.remove('hidden');
-      else optionalTag.classList.add('hidden');
-    }
-
-    if (validationAlert) validationAlert.classList.add('hidden');
-
-    if (prevBtn) {
-      prevBtn.disabled = currentIdx === 0;
-    }
-
-    if (nextBtnText) {
-      nextBtnText.textContent = currentIdx === quiz.questions.length - 1 ? 'Concluir e Ver Meu Resultado 🎉' : 'Avançar';
-    }
-
-    // 2. Renderizar opções em cartões grandes e acessíveis
-    const selectedOptId = state.careerQuiz.answers[question.id] || null;
-
-    if (optionsContainer) {
-      optionsContainer.innerHTML = question.options.map((opt) => {
-        const isSelected = selectedOptId === opt.id;
-        const letterBadgeColor = isSelected 
-          ? 'bg-[#009639] text-white border-transparent font-black' 
-          : 'bg-slate-100 text-slate-800 border-slate-300 font-bold';
-        const cardStyle = isSelected
-          ? 'border-4 border-[#009639] bg-emerald-50/80 shadow-md ring-2 ring-emerald-400'
-          : 'border-2 border-slate-200 bg-white hover:border-[#002776] hover:bg-slate-50/80 shadow-2xs';
-
-        return `
-          <button 
-            type="button"
-            data-option-id="${escapeHTML(opt.id)}"
-            role="radio"
-            aria-checked="${isSelected}"
-            class="quiz-option-btn w-full text-left p-4 sm:p-5 rounded-2xl ${cardStyle} transition-all duration-200 flex items-start gap-3.5 sm:gap-4 group cursor-pointer focus:outline-none"
-          >
-            <!-- Badge da Letra -->
-            <span class="w-8 h-8 rounded-xl text-xs sm:text-sm flex items-center justify-center border ${letterBadgeColor} flex-shrink-0 transition-colors shadow-2xs">
-              ${escapeHTML(opt.letter || '')}
-            </span>
-
-            <!-- Ícone e Conteúdo -->
-            <div class="flex-1">
-              <div class="flex items-center gap-2 mb-1">
-                <i data-lucide="${escapeHTML(opt.icon || 'circle')}" class="w-4 h-4 ${isSelected ? 'text-[#009639]' : 'text-slate-500 group-hover:text-[#002776]'} transition-colors flex-shrink-0"></i>
-                <p class="font-bold text-sm sm:text-base text-slate-900 leading-snug">
-                  ${escapeHTML(opt.text)}
-                </p>
-              </div>
-              ${opt.description ? `
-                <p class="text-xs text-slate-600 font-medium pl-6 leading-relaxed">
-                  ${escapeHTML(opt.description)}
-                </p>
-              ` : ''}
-            </div>
-
-            <!-- Indicador Radio Check -->
-            <div class="w-6 h-6 rounded-full border-2 ${isSelected ? 'border-[#009639] bg-[#009639]' : 'border-slate-300 bg-white'} flex items-center justify-center flex-shrink-0 mt-0.5 transition-colors">
-              ${isSelected ? '<i data-lucide="check" class="w-3.5 h-3.5 text-white"></i>' : ''}
-            </div>
-          </button>
-        `;
-      }).join('');
-
-      // Adicionar listeners para clique nas opções
-      const optButtons = optionsContainer.querySelectorAll('.quiz-option-btn');
-      optButtons.forEach(btn => {
-        btn.addEventListener('click', () => {
-          const optId = btn.getAttribute('data-option-id');
-          state.careerQuiz.answers[question.id] = optId;
-          if (validationAlert) validationAlert.classList.add('hidden');
-          renderCurrentQuizStep();
-        });
-      });
-    }
-
-    const testView = document.getElementById('career-test-view');
-    if (window.lucide && testView) {
-      window.lucide.createIcons({ root: testView });
-    }
-  }
-
-  function nextQuizStep() {
-    if (!window.CAREER_QUIZ) return;
-    const quiz = window.CAREER_QUIZ;
-    const currentQ = quiz.questions[state.careerQuiz.currentStep];
-
-    // Se a pergunta não for opcional e não estiver respondida, exibe alerta
-    if (!currentQ.isOptional && !state.careerQuiz.answers[currentQ.id]) {
-      const alertEl = document.getElementById('quiz-validation-alert');
-      if (alertEl) {
-        alertEl.classList.remove('hidden');
-        alertEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
-      return;
-    }
-
-    if (state.careerQuiz.currentStep < quiz.questions.length - 1) {
-      state.careerQuiz.currentStep++;
-      renderCurrentQuizStep();
-      const testView = document.getElementById('career-test-view');
-      if (testView) testView.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    } else {
-      finishCareerTest();
-    }
-  }
-
-  function prevQuizStep() {
-    if (state.careerQuiz.currentStep > 0) {
-      state.careerQuiz.currentStep--;
-      renderCurrentQuizStep();
-      const testView = document.getElementById('career-test-view');
-      if (testView) testView.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  }
-
-  function finishCareerTest() {
-    if (!window.CAREER_QUIZ) return;
-    const results = window.CAREER_QUIZ.calculateResults(state.careerQuiz.answers, state.allCourses);
-    state.careerQuiz.result = results;
-    state.careerQuiz.activeResultArea = results.primary.areaKey;
-
-    try {
-      localStorage.setItem('vpt_career_test_result', JSON.stringify(results));
-    } catch (e) {}
-
-    trackAnalyticsEvent('career_test_completed', {
-      primary_area: results.primary.areaKey
-    });
-
-    if (state.studentToken) {
-      saveStudentCareerTest(results);
-    }
-
-    state.viewMode = 'career-result';
-    updateViewModeButtons();
-    renderCareerResult();
-
-    showToast('Parabéns! Seu teste de perfil profissional foi concluído com sucesso.', 'success');
-
-    const resultEl = document.getElementById('career-result-view');
-    if (resultEl) {
-      resultEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  }
-
-  function renderCareerResult(areaKeyOverride = null) {
-    if (!state.careerQuiz.result || !window.CAREER_QUIZ) return;
-
-    if (areaKeyOverride) {
-      state.careerQuiz.activeResultArea = areaKeyOverride;
-    }
-
-    const res = state.careerQuiz.result;
-    const activeAreaKey = state.careerQuiz.activeResultArea || res.primary.areaKey;
-    const activeArea = window.CAREER_QUIZ.areas[activeAreaKey] || res.primary.area;
-    const isPrimaryArea = activeAreaKey === res.primary.areaKey;
-
-    // 1. Atualizar Perfil Exibido
-    const headerBadge = document.getElementById('result-primary-header-badge');
-    const matchBadge = document.getElementById('result-primary-match-badge');
-    const iconBox = document.getElementById('result-primary-icon-box');
-    const titleEl = document.getElementById('result-primary-title');
-    const taglineEl = document.getElementById('result-primary-tagline');
-    const descEl = document.getElementById('result-primary-desc');
-    const reasonEl = document.getElementById('result-primary-reason');
-
-    const affinityObj = res.affinities.find(a => a.areaKey === activeAreaKey) || res.primary;
-
-    if (headerBadge) {
-      headerBadge.textContent = isPrimaryArea ? 'Seu Perfil Principal Sugerido' : 'Área Selecionada para Exploração';
-    }
-
-    const quizSaveBanner = document.getElementById('quiz-save-to-account-banner');
-    if (quizSaveBanner) {
-      if (state.student) {
-        quizSaveBanner.classList.add('hidden');
-      } else {
-        quizSaveBanner.classList.remove('hidden');
-      }
-    }
-    if (matchBadge) {
-      matchBadge.textContent = `${affinityObj.percent}% de Afinidade`;
-    }
-    if (iconBox) {
-      iconBox.innerHTML = `<i data-lucide="${escapeHTML(activeArea.icon || 'star')}" class="w-7 h-7"></i>`;
-    }
-    if (titleEl) titleEl.textContent = activeArea.title;
-    if (taglineEl) taglineEl.textContent = activeArea.tagline || '';
-    if (descEl) descEl.textContent = activeArea.description || '';
-    if (reasonEl) {
-      reasonEl.textContent = isPrimaryArea 
-        ? 'Suas respostas demonstraram entusiasmo por resolver desafios práticos desta área, interesses alinhados às rotinas profissionais e curiosidade por desenvolver as competências exigidas pelo mercado.'
-        : `Você selecionou para conhecer os detalhes e cursos gratuitos da área de ${activeArea.title}. Você obteve ${affinityObj.percent}% de afinidade com este setor.`;
-    }
-
-    // 2. Segunda Área de Interesse (quando aplicável)
-    const secondaryCard = document.getElementById('result-secondary-card');
-    const secondaryTitle = document.getElementById('result-secondary-title');
-    const secondaryPercent = document.getElementById('result-secondary-percent');
-    const secondaryDesc = document.getElementById('result-secondary-desc');
-
-    if (secondaryCard) {
-      if (res.secondary && res.secondary.areaKey !== activeAreaKey) {
-        secondaryCard.classList.remove('hidden');
-        if (secondaryTitle) secondaryTitle.textContent = res.secondary.area.title;
-        if (secondaryPercent) secondaryPercent.textContent = `${res.secondary.percent}% de Afinidade Complementar`;
-        if (secondaryDesc) secondaryDesc.textContent = res.secondary.area.tagline || 'Área complementar de grande afinidade.';
-      } else {
-        secondaryCard.classList.add('hidden');
-      }
-    }
-
-    // 3. Preferências de Estudo Informadas
-    const prefDevice = document.getElementById('result-pref-device');
-    const prefHours = document.getElementById('result-pref-hours');
-    if (prefDevice) {
-      const devText = res.devicePreference === 'mobile' ? 'Apenas pelo Celular (priorizando cursos responsivos)' :
-                      res.devicePreference === 'pc' ? 'Computador / Notebook' : 'Celular e Computador';
-      prefDevice.innerHTML = `Estudando pelo: <strong>${escapeHTML(devText)}</strong>`;
-    }
-    if (prefHours) {
-      const hrsText = res.hoursPreference === 'short' ? 'Até 2h semanais (ritmo leve)' :
-                      res.hoursPreference === 'long' ? 'Mais de 5h semanais (ritmo intensivo)' : 'De 3 a 5h semanais (ritmo equilibrado)';
-      prefHours.innerHTML = `Dedicação semanal: <strong>${escapeHTML(hrsText)}</strong>`;
-    }
-
-    // 4. Gráfico de Afinidade Relativa das 8 Áreas
-    const affinitiesGrid = document.getElementById('result-affinities-grid');
-    if (affinitiesGrid) {
-      affinitiesGrid.innerHTML = res.affinities.map(aff => {
-        const isCurrentActive = aff.areaKey === activeAreaKey;
-        const barColor = isCurrentActive 
-          ? 'bg-gradient-to-r from-[#009639] via-[#ffcc29] to-[#002776]' 
-          : 'bg-gradient-to-r from-slate-400 to-slate-500';
-        return `
-          <div class="space-y-1 p-2 rounded-xl transition-colors ${isCurrentActive ? 'bg-emerald-50/70 border border-emerald-300' : 'hover:bg-slate-50'}">
-            <div class="flex items-center justify-between text-xs font-bold text-slate-800">
-              <span class="flex items-center gap-1.5">
-                <i data-lucide="${escapeHTML(aff.area.icon || 'circle')}" class="w-3.5 h-3.5 ${isCurrentActive ? 'text-[#009639]' : 'text-slate-400'}"></i>
-                <span class="${isCurrentActive ? 'text-[#002776] font-black' : 'text-slate-800'}">${escapeHTML(aff.area.title)}</span>
-                ${isCurrentActive ? '<span class="text-[9px] uppercase font-black px-1.5 py-0.2 rounded bg-emerald-100 text-[#00702a]">Exibindo</span>' : ''}
-              </span>
-              <span class="font-black ${isCurrentActive ? 'text-[#00702a] text-sm' : 'text-slate-600'}">
-                ${aff.percent}%
-              </span>
-            </div>
-            <div class="h-2.5 w-full bg-slate-200 rounded-full overflow-hidden">
-              <div class="h-full ${barColor} rounded-full transition-all duration-500" style="width: ${aff.percent}%;"></div>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    // 5. TRILHA PERSONALIZADA COM ETAPAS ORGANIZADAS (CURSOS REAIS)
-    const trackTitleEl = document.getElementById('result-track-title');
-    if (trackTitleEl) trackTitleEl.textContent = activeArea.trackTitle || 'TRILHA DE APRENDIZAGEM RECOMENDADA';
-
-    const stepsContainer = document.getElementById('result-track-steps-container');
-    if (stepsContainer && activeArea.trackStepCourses) {
-      const stepsHtml = activeArea.trackStepCourses.map(stepDef => {
-        const course = (state.allCourses || []).find(c => c.id === stepDef.id) || {
-          id: stepDef.id,
-          title: stepDef.label,
-          provider: 'Instituição Ofertante',
-          workloadHours: 20,
-          hasFreeCertificate: true,
-          certificateStatus: 'free',
-          url: 'https://vocepodetudo.com'
-        };
-
-        const certMeta = getCourseCertMeta(course);
-        const certBadge = `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] ${certMeta.badgeClasses}"><i data-lucide="${certMeta.badgeIcon}" class="w-3 h-3"></i> ${escapeHTML(certMeta.badgeLabel)}</span>`;
-
-        return `
-          <div class="bg-white border-2 border-slate-200 hover:border-[#009639] rounded-2xl p-4 sm:p-5 shadow-xs transition-all flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-            <div class="flex items-start gap-3.5 flex-1">
-              <span class="w-9 h-9 rounded-xl font-black text-xs sm:text-sm bg-[#002776] text-[#ffdf00] flex items-center justify-center flex-shrink-0 shadow-sm">
-                ${stepDef.step}º
-              </span>
-              <div class="space-y-1">
-                <div class="flex items-center gap-2 flex-wrap">
-                  <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200">
-                    Etapa ${stepDef.step}: ${escapeHTML(stepDef.label)}
-                  </span>
-                  ${certBadge}
-                </div>
-                <h4 class="font-black text-base sm:text-lg text-slate-900 leading-tight">
-                  ${escapeHTML(course.title)}
-                </h4>
-                <div class="flex items-center gap-3 text-xs text-slate-500 font-semibold flex-wrap">
-                  <span class="flex items-center gap-1 text-[#002776]">
-                    <i data-lucide="building-2" class="w-3.5 h-3.5"></i>
-                    <span>${escapeHTML(course.provider)}</span>
-                  </span>
-                  <span>•</span>
-                  <span class="flex items-center gap-1">
-                    <i data-lucide="clock" class="w-3.5 h-3.5 text-slate-400"></i>
-                    <span>${course.workloadHours} horas</span>
-                  </span>
-                  <span>•</span>
-                  <span class="${certMeta.badgeTextClass} font-black flex items-center gap-1">
-                    <i data-lucide="${certMeta.badgeIcon}" class="w-3.5 h-3.5"></i>
-                    <span>${escapeHTML(certMeta.cardCostLabel)}</span>
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-2 w-full md:w-auto flex-shrink-0 justify-end">
-              <a 
-                href="/curso/${encodeURIComponent(course.id)}"
-                class="w-full md:w-auto px-5 py-2.5 rounded-xl font-black text-xs sm:text-sm bg-[#009639] hover:bg-[#00702a] text-white transition-all shadow-sm flex items-center justify-center gap-2"
-                data-course-id="${escapeHTML(course.id)}"
-                data-course-title="${escapeHTML(course.title)}"
-                data-course-provider="${escapeHTML(course.provider)}"
-                data-course-category="${escapeHTML(course.category || 'Geral')}"
-              >
-                <span>Ver Curso Completo</span>
-                <i data-lucide="arrow-right" class="w-4 h-4"></i>
-              </a>
-            </div>
-          </div>
-        `;
-      }).join('');
-      stepsContainer.innerHTML = stepsHtml;
-    }
-
-    // 6. Cursos Relacionados
-    const relatedContainer = document.getElementById('result-related-courses-grid');
-    const relatedTitle = document.getElementById('result-related-title');
-    if (relatedTitle) relatedTitle.textContent = `Mais Cursos Gratuitos de ${activeArea.shortName || activeArea.title}`;
-
-    if (relatedContainer) {
-      const stepCourseIds = (activeArea.trackStepCourses || []).map(s => s.id);
-      const matchingRelated = (state.allCourses || []).filter(c => {
-        if (stepCourseIds.includes(c.id)) return false;
-        const cat = (c.category || '').toLowerCase();
-        const text = (c.title + ' ' + (c.tags || []).join(' ')).toLowerCase();
-        if (activeAreaKey === 'tecnologia') return cat === 'tecnologia' || cat === 'ia' || cat === 'nuvem';
-        if (activeAreaKey === 'administracao') return cat === 'gestao' || cat === 'profissionalizacao' || text.includes('excel');
-        if (activeAreaKey === 'comunicacao') return cat === 'profissionalizacao' || cat === 'outros' || text.includes('comunicação');
-        if (activeAreaKey === 'criatividade') return cat === 'artes' || cat === 'negocios' || text.includes('vídeo');
-        if (activeAreaKey === 'vendas') return cat === 'empreendedorismo' || cat === 'negocios';
-        if (activeAreaKey === 'tecnica') return cat === 'saude' || cat === 'agro';
-        if (activeAreaKey === 'gestao') return cat === 'gestao' || cat === 'produtividade';
-        if (activeAreaKey === 'educacao') return cat === 'acessibilidade' || cat === 'educacao';
-        return false;
-      }).slice(0, 6);
-
-      if (matchingRelated.length === 0) {
-        relatedContainer.innerHTML = `<div class="col-span-full py-4 text-center text-xs text-slate-500 font-medium">Os 5 cursos acima compõem a seleção principal para esta área.</div>`;
-      } else {
-        relatedContainer.innerHTML = matchingRelated.map(c => {
-          const relMeta = getCourseCertMeta(c);
-          return `
-          <div class="bg-white border border-slate-200 hover:border-[#002776] rounded-2xl p-4 shadow-2xs transition-all flex flex-col justify-between">
-            <div class="space-y-2 mb-3">
-              <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded bg-blue-50 text-[#002776] border border-blue-200 inline-block">
-                ${escapeHTML(c.provider)}
-              </span>
-              <h5 class="font-bold text-sm text-slate-900 leading-snug">
-                ${escapeHTML(c.title)}
-              </h5>
-              <p class="text-xs text-slate-500 line-clamp-2 leading-relaxed">
-                ${escapeHTML(c.description || '')}
-              </p>
-            </div>
-            <div class="flex items-center justify-between pt-2 border-t border-slate-100 text-xs">
-              <span class="font-bold ${relMeta.badgeTextClass}">${c.workloadHours}h • ${escapeHTML(relMeta.cardCostLabel)}</span>
-              <a 
-                href="/curso/${encodeURIComponent(c.id)}" 
-                class="font-black text-[#002776] hover:underline flex items-center gap-1"
-                data-course-id="${escapeHTML(c.id)}"
-                data-course-title="${escapeHTML(c.title)}"
-                data-course-provider="${escapeHTML(c.provider)}"
-              >
-                <span>Ver Curso</span>
-                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-              </a>
-            </div>
-          </div>
-        `;
-        }).join('');
-      }
-    }
-
-    const resultView = document.getElementById('career-result-view');
-    if (window.lucide && resultView) {
-      window.lucide.createIcons({ root: resultView });
-    }
-  }
-
-  function openReviewAnswersModal() {
-    if (!window.CAREER_QUIZ) return;
-    const modal = document.getElementById('career-review-modal');
-    const listEl = document.getElementById('career-review-list');
-    if (!modal || !listEl) return;
-
-    listEl.innerHTML = window.CAREER_QUIZ.questions.map((q, idx) => {
-      const chosenOptId = state.careerQuiz.answers[q.id];
-      const chosenOpt = chosenOptId ? q.options.find(o => o.id === chosenOptId) : null;
-      const isAnswered = Boolean(chosenOpt);
-
-      return `
-        <div class="p-3 rounded-xl border ${isAnswered ? 'border-slate-200 bg-white' : 'border-amber-200 bg-amber-50/50'} flex items-start justify-between gap-3">
-          <div class="space-y-0.5">
-            <div class="flex items-center gap-2">
-              <span class="w-5 h-5 rounded-md font-black text-[10px] bg-slate-100 text-slate-700 flex items-center justify-center">
-                ${q.id}
-              </span>
-              <span class="text-[10px] font-bold uppercase text-slate-500">${escapeHTML(q.category)}</span>
-            </div>
-            <p class="font-bold text-slate-800 text-xs">${escapeHTML(q.title)}</p>
-            <p class="text-xs ${isAnswered ? 'text-emerald-700 font-medium' : 'text-amber-800 italic'}">
-              ${isAnswered ? `Resposta: <strong>${escapeHTML(chosenOpt.text)}</strong>` : 'Ainda não respondida'}
-            </p>
-          </div>
-          <button 
-            type="button" 
-            class="px-2.5 py-1 rounded-lg text-xs font-bold text-[#002776] hover:bg-blue-50 border border-blue-200 flex-shrink-0 cursor-pointer"
-            onclick="window.careerQuizJumpToQuestion(${idx})"
-          >
-            Alterar
-          </button>
-        </div>
-      `;
-    }).join('');
-
-    modal.classList.remove('hidden');
-    if (window.lucide) window.lucide.createIcons({ root: modal });
-  }
-
-  function openCareerExploreModal() {
-    if (!window.CAREER_QUIZ) return;
-    const modal = document.getElementById('career-explore-modal');
-    const gridEl = document.getElementById('career-explore-grid');
-    if (!modal || !gridEl) return;
-
-    gridEl.innerHTML = Object.values(window.CAREER_QUIZ.areas).map(area => {
-      const isCurrentActive = state.careerQuiz.activeResultArea === area.id;
-      return `
-        <button 
-          type="button" 
-          class="p-4 rounded-2xl border-2 ${isCurrentActive ? 'border-[#009639] bg-emerald-50' : 'border-slate-200 bg-white hover:border-[#002776] hover:bg-slate-50'} text-left transition-all shadow-2xs flex items-start gap-3 cursor-pointer group"
-          onclick="window.careerQuizSelectExploreArea('${escapeHTML(area.id)}')"
-        >
-          <div class="w-10 h-10 rounded-xl bg-slate-100 group-hover:bg-[#002776] group-hover:text-white flex items-center justify-center flex-shrink-0 text-slate-700 transition-colors">
-            <i data-lucide="${escapeHTML(area.icon || 'star')}" class="w-5 h-5"></i>
-          </div>
-          <div class="flex-1">
-            <div class="flex items-center justify-between mb-0.5">
-              <h5 class="font-bold text-sm text-slate-900 leading-snug">${escapeHTML(area.title)}</h5>
-              ${isCurrentActive ? '<span class="text-[9px] font-black text-[#00702a] uppercase bg-emerald-100 px-1.5 py-0.2 rounded">Atual</span>' : ''}
-            </div>
-            <p class="text-xs text-slate-500 line-clamp-2 leading-relaxed font-medium">${escapeHTML(area.tagline)}</p>
-          </div>
-        </button>
-      `;
-    }).join('');
-
-    modal.classList.remove('hidden');
-    if (window.lucide) window.lucide.createIcons({ root: modal });
-  }
-
-  // Funções globais utilitárias para saltos nos modais
-  window.careerQuizJumpToQuestion = function(qIndex) {
-    const modal = document.getElementById('career-review-modal');
-    if (modal) modal.classList.add('hidden');
-    state.viewMode = 'career-test';
-    updateViewModeButtons();
-    state.careerQuiz.currentStep = qIndex;
-    renderCurrentQuizStep();
-    const testView = document.getElementById('career-test-view');
-    if (testView) testView.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
-
-  window.careerQuizSelectExploreArea = function(areaId) {
-    const modal = document.getElementById('career-explore-modal');
-    if (modal) modal.classList.add('hidden');
-    state.careerQuiz.activeResultArea = areaId;
-    renderCareerResult(areaId);
-    const trackSection = document.getElementById('result-track-section');
-    if (trackSection) trackSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    if (window.CAREER_QUIZ && window.CAREER_QUIZ.areas[areaId]) {
-      showToast(`Visualizando cursos recomendados de ${window.CAREER_QUIZ.areas[areaId].title}`, 'info');
-    }
-  };
-
-  // Configuração dos Modais (Admin Login Seguro com MySQL, SHA-256 e Troca de Senha)
+  // Configuração dos Modais Públicos (Report, Aviso e Compartilhamento)
   function setupModals() {
-    const adminLoginModal = document.getElementById('admin-login-modal');
-    const openAdminLoginBtn = document.getElementById('open-admin-login-btn');
-    const footerAdminBtn = document.getElementById('footer-admin-btn');
-    const closeAdminLoginBtn = document.getElementById('close-admin-login-btn');
-    const adminLoginForm = document.getElementById('admin-login-form');
-    const adminLoginSubmitBtn = document.getElementById('admin-login-submit-btn');
-    const lockoutAlert = document.getElementById('admin-lockout-alert');
-    const lockoutCountdown = document.getElementById('admin-lockout-countdown');
-
-    const adminCourseModal = document.getElementById('admin-course-modal');
-    const adminAddCourseBtn = document.getElementById('admin-add-course-btn');
-    const closeAdminCourseModalBtn = document.getElementById('close-admin-course-modal-btn');
-    const adminCourseForm = document.getElementById('admin-course-form');
-    const adminLogoutBtn = document.getElementById('admin-logout-btn');
-
-    const changePasswordModal = document.getElementById('admin-change-password-modal');
-    const openChangePasswordBtn = document.getElementById('open-change-password-modal-btn');
-    const closeChangePasswordBtn = document.getElementById('close-change-password-btn');
-    const changePasswordForm = document.getElementById('change-password-form');
-
     const reportModal = document.getElementById('report-modal');
     const openReportBtns = document.querySelectorAll('.open-report-modal-btn');
     const closeReportBtn = document.getElementById('close-report-modal-btn');
     const reportForm = document.getElementById('report-broken-form');
-
-    function updateLockoutUI() {
-      const remaining = getLockoutRemainingSeconds();
-      if (remaining > 0) {
-        if (lockoutAlert) lockoutAlert.classList.remove('hidden');
-        if (lockoutCountdown) {
-          const minutes = Math.floor(remaining / 60);
-          const seconds = remaining % 60;
-          lockoutCountdown.textContent = `Acesso temporariamente bloqueado por excesso de tentativas. Tente novamente em ${minutes}m ${seconds}s.`;
-        }
-        if (adminLoginSubmitBtn) {
-          adminLoginSubmitBtn.disabled = true;
-          adminLoginSubmitBtn.classList.add('opacity-50', 'cursor-not-allowed');
-        }
-      } else {
-        if (lockoutAlert) lockoutAlert.classList.add('hidden');
-        if (adminLoginSubmitBtn) {
-          adminLoginSubmitBtn.disabled = false;
-          adminLoginSubmitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
-        }
-      }
-    }
-
-    setInterval(() => {
-      if (adminLoginModal && !adminLoginModal.classList.contains('hidden')) {
-        updateLockoutUI();
-      }
-    }, 1000);
-
-    const handleAdminAccess = (e) => {
-      if (e && e.preventDefault) e.preventDefault();
-      openAdminPopup();
-    };
-
-    if (openAdminLoginBtn) openAdminLoginBtn.addEventListener('click', handleAdminAccess);
-    if (footerAdminBtn) footerAdminBtn.addEventListener('click', handleAdminAccess);
-
-    if (closeAdminLoginBtn && adminLoginModal) {
-      closeAdminLoginBtn.addEventListener('click', () => {
-        adminLoginModal.classList.add('hidden');
-      });
-    }
-
-    // Processar Login Seguro do Administrador
-    if (adminLoginForm) {
-      adminLoginForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
-
-        const userInput = document.getElementById('admin-user-input');
-        const passInput = document.getElementById('admin-pass-input');
-
-        const enteredUser = userInput ? userInput.value.trim() : '';
-        const enteredPass = passInput ? passInput.value.trim() : '';
-
-        if (!enteredPass) {
-          showToast('Informe a senha de acesso.', 'error');
-          return;
-        }
-
-        const remaining = getLockoutRemainingSeconds();
-        if (remaining > 0) {
-          showToast(`Acesso temporariamente bloqueado. Aguarde ${remaining} segundos.`, 'error');
-          updateLockoutUI();
-          return;
-        }
-
-        // Autenticação Segura via API
-        let loginSucceeded = false;
-        try {
-          const res = await fetch(`${API_BASE}/auth.php?action=login`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ username: enteredUser || 'admin', password: enteredPass })
-          });
-
-          if (res.ok) {
-            const result = await res.json();
-            if (result.success && result.token) {
-              state.isAdmin = true;
-              sessionStorage.setItem('vpt_is_admin', 'true');
-              sessionStorage.setItem('vpt_auth_token', result.token);
-              sessionStorage.setItem('vpt_admin_login_time', Date.now().toString());
-              clearFailedLoginAttempts();
-              updateAdminUI();
-              if (adminLoginModal) adminLoginModal.classList.add('hidden');
-              adminLoginForm.reset();
-              showToast('Login de administrador autenticado com sucesso!', 'success');
-              return;
-            }
-          }
-        } catch (serverErr) {
-          // Falha na requisição ao servidor
-        }
-
-        const lockedSecs = registerFailedLoginAttempt();
-        updateLockoutUI();
-        if (lockedSecs > 0) {
-          showToast(`Bloqueio de segurança ativado por ${lockedSecs / 60} minutos.`, 'error');
-        } else {
-          const currentAttempts = parseInt(localStorage.getItem('vpt_admin_failed_attempts') || '0', 10);
-          showToast(`Usuário ou senha incorretos (${currentAttempts}/${SECURITY.MAX_ATTEMPTS} tentativas).`, 'error');
-        }
-      });
-    }
-
-    // Logout do Administrador
-    if (adminLogoutBtn) {
-      adminLogoutBtn.addEventListener('click', () => {
-        state.isAdmin = false;
-        sessionStorage.removeItem('vpt_is_admin');
-        sessionStorage.removeItem('vpt_auth_token');
-        sessionStorage.removeItem('vpt_admin_login_time');
-        updateAdminUI();
-        if (adminCourseModal) adminCourseModal.classList.add('hidden');
-        showToast('Sua sessão de administrador foi encerrada com segurança.', 'info');
-      });
-    }
-
-    // Botão "+ Novo Curso"
-    if (adminAddCourseBtn && adminCourseModal) {
-      adminAddCourseBtn.addEventListener('click', () => {
-        adminCourseModal.classList.remove('hidden');
-      });
-    }
-
-    if (closeAdminCourseModalBtn && adminCourseModal) {
-      closeAdminCourseModalBtn.addEventListener('click', () => {
-        adminCourseModal.classList.add('hidden');
-      });
-    }
-
-    // Modal de Troca de Senha do Administrador
-    const changePwHeaderBtn = document.getElementById('admin-change-pw-header-btn');
-    if (changePwHeaderBtn && changePasswordModal) {
-      changePwHeaderBtn.addEventListener('click', () => {
-        changePasswordModal.classList.remove('hidden');
-      });
-    }
-
-    if (openChangePasswordBtn && changePasswordModal) {
-      openChangePasswordBtn.addEventListener('click', () => {
-        if (adminCourseModal) adminCourseModal.classList.add('hidden');
-        changePasswordModal.classList.remove('hidden');
-      });
-    }
-
-    if (closeChangePasswordBtn && changePasswordModal) {
-      closeChangePasswordBtn.addEventListener('click', () => {
-        changePasswordModal.classList.add('hidden');
-        if (adminCourseModal) adminCourseModal.classList.remove('hidden');
-      });
-    }
-
-    if (changePasswordForm) {
-      changePasswordForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const currentPassInput = document.getElementById('current-password-input');
-        const newPassInput = document.getElementById('new-password-input');
-        const confirmPassInput = document.getElementById('confirm-password-input');
-
-        const currentPass = currentPassInput ? currentPassInput.value.trim() : '';
-        const newPass = newPassInput ? newPassInput.value.trim() : '';
-        const confirmPass = confirmPassInput ? confirmPassInput.value.trim() : '';
-
-        if (newPass.length < 6) {
-          showToast('A nova senha deve ter no mínimo 6 caracteres.', 'error');
-          return;
-        }
-
-        if (newPass !== confirmPass) {
-          showToast('A confirmação da nova senha não confere.', 'error');
-          return;
-        }
-
-        // Alterar diretamente no MySQL
-        const authToken = sessionStorage.getItem('vpt_auth_token');
-        if (authToken) {
-          try {
-            const res = await fetch(`${API_BASE}/auth.php?action=change_password`, {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${authToken}`
-              },
-              body: JSON.stringify({ current_password: currentPass, new_password: newPass })
-            });
-
-            const result = await res.json();
-            if (res.ok && result.success) {
-              changePasswordForm.reset();
-              if (changePasswordModal) changePasswordModal.classList.add('hidden');
-              if (adminCourseModal) adminCourseModal.classList.remove('hidden');
-              showToast('Senha alterada com sucesso no MySQL (BCRYPT)!', 'success');
-              return;
-            } else {
-              showToast(result.message || 'Senha atual incorreta.', 'error');
-              return;
-            }
-          } catch (err) {
-            console.error('Erro na requisição ao servidor:', err);
-            showToast('Erro de comunicação com o servidor ao alterar senha.', 'error');
-            return;
-          }
-        } else {
-          showToast('Sessão expirada. Faça login novamente.', 'error');
-        }
-      });
-    }
-
-    // Processar Inclusão de Curso pelo Administrador (MySQL + Fallback Local)
-    if (adminCourseForm) {
-      adminCourseForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const title = document.getElementById('admin-title').value.trim();
-        const provider = document.getElementById('admin-provider').value.trim();
-        const category = document.getElementById('admin-category').value;
-        const rawUrl = document.getElementById('admin-url').value.trim();
-        const workload = parseInt(document.getElementById('admin-workload').value, 10) || 20;
-        const certFree = document.getElementById('admin-cert').value === 'sim';
-        const level = document.getElementById('admin-level').value;
-        const desc = document.getElementById('admin-desc').value.trim();
-
-        const safeUrl = sanitizeUrl(rawUrl);
-
-        if (!title || !provider || safeUrl === '#') {
-          showToast('Por favor, informe um Título, Instituição e Link Oficial válido (https://)!', 'error');
-          return;
-        }
-
-        // 1. Tentar salvar no MySQL via API
-        const authToken = sessionStorage.getItem('vpt_auth_token');
-        if (authToken) {
-          try {
-            const res = await fetch(`${API_BASE}/courses.php`, {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${authToken}`
-              },
-              body: JSON.stringify({
-                title,
-                provider,
-                category,
-                url: safeUrl,
-                workloadHours: workload,
-                hasFreeCertificate: certFree,
-                level,
-                description: desc
-              })
-            });
-
-            const result = await res.json();
-            if (res.ok && result.success && result.course) {
-              state.allCourses.unshift(result.course);
-              adminCourseForm.reset();
-              if (adminCourseModal) adminCourseModal.classList.add('hidden');
-              showToast(`Curso "${title}" salvo com sucesso no MySQL e publicado para todos!`, 'success');
-
-              renderCourses();
-              renderTracksRoadmap();
-              renderProviderOptions();
-              return;
-            }
-          } catch (serverErr) {
-            console.error('Falha ao gravar no servidor MySQL, gravando localmente:', serverErr);
-          }
-        }
-
-        // 2. Fallback Local caso o servidor não esteja ativo
-        const newCertMeta = getCourseCertMeta({ hasFreeCertificate: certFree });
-        const newCourse = {
-          id: 'admin-' + Date.now(),
-          title: title,
-          provider: provider,
-          providerTag: provider.length > 15 ? provider.substring(0, 15) : provider,
-          providerColor: 'bg-emerald-50 text-emerald-900 border-emerald-300 font-black',
-          category: category,
-          categoryName: category,
-          description: desc || 'Curso catalogado pela curadoria do portal Você Pode Tudo.',
-          url: safeUrl,
-          workloadHours: workload,
-          hasFreeCertificate: newCertMeta.hasFreeCertificate,
-          certificateStatus: newCertMeta.status,
-          certificateNote: newCertMeta.defaultNote,
-          level: level,
-          tags: ['Novo', provider],
-          featured: true,
-          rating: 0,
-          reviewsCount: 0
-        };
-
-        try {
-          const userCoursesRaw = localStorage.getItem('vocepodetudo_custom_courses') || localStorage.getItem('estudegratis_custom_courses');
-          const customCourses = userCoursesRaw ? JSON.parse(userCoursesRaw) : [];
-          customCourses.unshift(newCourse);
-          localStorage.setItem('vocepodetudo_custom_courses', JSON.stringify(customCourses));
-
-          state.allCourses.unshift(newCourse);
-          adminCourseForm.reset();
-          if (adminCourseModal) adminCourseModal.classList.add('hidden');
-          showToast(`Curso "${title}" publicado com sucesso no catálogo!`, 'success');
-
-          renderCourses();
-          renderTracksRoadmap();
-          renderProviderOptions();
-        } catch (err) {
-          console.error(err);
-          showToast('Erro ao salvar curso.', 'error');
-        }
-      });
-    }
 
     // Modal de Reportar Link Quebrado
     openReportBtns.forEach(btn => {
@@ -3388,7 +2501,7 @@ function renderCourses(resetPagination = true) {
       });
     }
 
-    [adminLoginModal, adminCourseModal, changePasswordModal, reportModal, disclaimerModal, shareModal].forEach(modal => {
+    [reportModal, disclaimerModal, shareModal].forEach(modal => {
       if (!modal) return;
       modal.addEventListener('click', (e) => {
         if (e.target === modal) {
@@ -3962,8 +3075,8 @@ function renderCourses(resetPagination = true) {
       }
     }
 
-    if (window.lucide && typeof window.lucide.createIcons === 'function') {
-      window.lucide.createIcons();
+    if (window.lucide && typeof window.lucide.createIcons === 'function' && lightThemeBtn?.parentElement) {
+      window.lucide.createIcons({ root: lightThemeBtn.parentElement });
     }
   }
 
@@ -4123,222 +3236,12 @@ function renderCourses(resetPagination = true) {
     }
   }
 
-  // Tabela WMO Weather Codes (Open-Meteo) para condições climáticas em português
-  const WMO_WEATHER_MAP = {
-    0: { label: 'Céu Limpo', icon: 'sun', color: 'text-[#ffdf00]' },
-    1: { label: 'Tempo Aberto', icon: 'sun-medium', color: 'text-[#ffdf00]' },
-    2: { label: 'Parc. Nublado', icon: 'cloud-sun', color: 'text-[#ffdf00]' },
-    3: { label: 'Nublado', icon: 'cloud', color: 'text-slate-200' },
-    45: { label: 'Nevoeiro', icon: 'cloud-fog', color: 'text-slate-200' },
-    48: { label: 'Nevoeiro Úmido', icon: 'cloud-fog', color: 'text-slate-200' },
-    51: { label: 'Garoa Leve', icon: 'cloud-drizzle', color: 'text-sky-300' },
-    53: { label: 'Garoa Moderada', icon: 'cloud-drizzle', color: 'text-sky-300' },
-    55: { label: 'Garoa Densa', icon: 'cloud-drizzle', color: 'text-sky-300' },
-    61: { label: 'Chuva Leve', icon: 'cloud-rain', color: 'text-sky-200' },
-    63: { label: 'Chuva Moderada', icon: 'cloud-rain', color: 'text-sky-300' },
-    65: { label: 'Chuva Forte', icon: 'cloud-rain', color: 'text-sky-400' },
-    80: { label: 'Pancadas', icon: 'cloud-rain', color: 'text-sky-300' },
-    81: { label: 'Pancadas Fortes', icon: 'cloud-rain', color: 'text-sky-400' },
-    82: { label: 'Chuva Torrencial', icon: 'cloud-lightning', color: 'text-[#ffdf00]' },
-    95: { label: 'Tempestade', icon: 'cloud-lightning', color: 'text-[#ffdf00]' },
-    96: { label: 'Temp. c/ Granizo', icon: 'cloud-lightning', color: 'text-[#ffdf00]' },
-    99: { label: 'Temp. Severa', icon: 'cloud-lightning', color: 'text-[#ffdf00]' }
-  };
-
   // Helper com timeout para evitar que chamadas externas travem a interface
   async function fetchWithTimeout(url, timeoutMs = 3500, options = {}) {
     const signal = typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function'
       ? AbortSignal.timeout(timeoutMs)
       : undefined;
     return fetch(url, { ...options, ...(signal ? { signal } : {}) });
-  }
-
-  // Renderizar dados do clima na interface
-  function renderWeatherUI(weather) {
-    const cityEl = document.getElementById('weather-city-name');
-    const tempEl = document.getElementById('weather-temp');
-    const descEl = document.getElementById('weather-desc');
-    const iconContainer = document.getElementById('weather-icon-container');
-
-    if (cityEl) {
-      const displayLocation = weather.region ? `${weather.city}, ${weather.region}` : weather.city;
-      cityEl.textContent = displayLocation;
-      cityEl.title = `${displayLocation} (Clique para atualizar previsão)`;
-    }
-    if (tempEl) {
-      tempEl.textContent = `${weather.temp}°C`;
-    }
-    if (descEl) {
-      descEl.textContent = weather.label ? `• ${weather.label}` : '';
-    }
-    if (iconContainer && weather.icon) {
-      try {
-        iconContainer.innerHTML = `<i data-lucide="${weather.icon}" class="w-3.5 h-3.5 ${weather.color || 'text-[#ffdf00]'}"></i>`;
-        if (window.lucide && window.lucide.createIcons) {
-          window.lucide.createIcons({ root: iconContainer });
-        }
-      } catch (e) {}
-    }
-  }
-
-  // Buscar previsão Open-Meteo por coordenadas
-  async function fetchOpenMeteoWeather(lat, lon, cityName, regionName) {
-    try {
-      const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code&timezone=auto`;
-      const res = await fetchWithTimeout(url, 3500);
-      if (!res.ok) throw new Error('Falha Open-Meteo');
-      const data = await res.json();
-      const current = data.current || {};
-      const temp = Math.round(current.temperature_2m ?? 24);
-      const code = current.weather_code ?? 0;
-      const weatherInfo = WMO_WEATHER_MAP[code] || { label: 'Tempo Estável', icon: 'sun', color: 'text-[#ffdf00]' };
-
-      const weatherData = {
-        city: cityName || 'Brasil',
-        region: regionName || '',
-        temp: temp,
-        code: code,
-        label: weatherInfo.label,
-        icon: weatherInfo.icon,
-        color: weatherInfo.color,
-        timestamp: Date.now()
-      };
-
-      try {
-        sessionStorage.setItem('vpt_weather_cache', JSON.stringify(weatherData));
-      } catch (e) {}
-
-      renderWeatherUI(weatherData);
-      return weatherData;
-    } catch (err) {
-      console.warn('[Weather] Fallback Open-Meteo:', err);
-      renderWeatherUI({
-        city: cityName || 'Brasil',
-        region: regionName || '',
-        temp: 24,
-        label: 'Tempo Estável',
-        icon: 'sun',
-        color: 'text-[#ffdf00]'
-      });
-    }
-  }
-
-  // Obter localização por IP (não intrusivo, sem pop-up chato) e depois buscar clima
-  async function fetchIPLocationAndWeather(forceRefresh = false) {
-    if (!forceRefresh) {
-      try {
-        const cached = sessionStorage.getItem('vpt_weather_cache');
-        if (cached) {
-          const parsed = JSON.parse(cached);
-          // Válido por 15 minutos (900.000 ms)
-          if (Date.now() - parsed.timestamp < 15 * 60 * 1000) {
-            renderWeatherUI(parsed);
-            return;
-          }
-        }
-      } catch (e) {}
-    }
-
-    let lat = -15.7975;
-    let lon = -47.8919;
-    let city = 'Brasília';
-    let region = 'DF';
-
-    // 1ª Tentativa: GeoJS (muito rápido)
-    try {
-      const geoRes = await fetchWithTimeout('https://get.geojs.io/v1/ip/geo.json', 2800);
-      if (geoRes.ok) {
-        const geo = await geoRes.json();
-        if (geo.latitude && geo.longitude) {
-          lat = parseFloat(geo.latitude);
-          lon = parseFloat(geo.longitude);
-          city = geo.city || city;
-          region = geo.region || '';
-          state.visitorCity = city;
-          state.visitorRegion = region;
-          state.visitorCountry = geo.country || 'Brasil';
-        }
-      }
-    } catch (geoErr) {
-      // 2ª Tentativa: ipwho.is (fallback seguro com CORS)
-      try {
-        const ipwhoRes = await fetchWithTimeout('https://ipwho.is/', 2500);
-        if (ipwhoRes.ok) {
-          const ipwho = await ipwhoRes.json();
-          if (ipwho.success && ipwho.latitude && ipwho.longitude) {
-            lat = parseFloat(ipwho.latitude);
-            lon = parseFloat(ipwho.longitude);
-            city = ipwho.city || city;
-            region = ipwho.region_code || '';
-            state.visitorCity = city;
-            state.visitorRegion = region;
-            state.visitorCountry = ipwho.country || 'Brasil';
-          }
-        }
-      } catch (ipwhoErr) {
-        console.warn('[Weather] Usando coordenadas de contingência (Brasília):', ipwhoErr);
-      }
-    }
-
-    await fetchOpenMeteoWeather(lat, lon, city, region);
-    trackAnalyticsEvent('pageview_home');
-  }
-
-  // Interação do Widget de Clima: Clique para refinar localização via GPS ou atualizar
-  function setupWeatherWidgetInteraction() {
-    const widget = document.getElementById('weather-widget');
-    if (!widget) return;
-
-    widget.addEventListener('click', () => {
-      if ('geolocation' in navigator) {
-        const citySpan = document.getElementById('weather-city-name');
-        if (citySpan) citySpan.textContent = 'Localizando via GPS...';
-
-        navigator.geolocation.getCurrentPosition(
-          async (position) => {
-            const { latitude, longitude } = position.coords;
-            let cityName = 'Sua Região';
-            try {
-              const revRes = await fetchWithTimeout(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${latitude}&longitude=${longitude}&localityLanguage=pt`, 3000);
-              if (revRes.ok) {
-                const revData = await revRes.json();
-                cityName = revData.locality || revData.city || 'Sua Região';
-              }
-            } catch (e) {}
-            await fetchOpenMeteoWeather(latitude, longitude, cityName, '');
-          },
-          (error) => {
-            fetchIPLocationAndWeather(true);
-          },
-          { timeout: 6000 }
-        );
-      } else {
-        fetchIPLocationAndWeather(true);
-      }
-    });
-  }
-
-  function initWeatherWidget() {
-    updateTopBarDate();
-    // Renderiza clima a partir do cache da sessão ou valor padrão limpo (LGPD compliance: sem vazamento de IP no page load)
-    const cached = (function() {
-      try {
-        const c = sessionStorage.getItem('vpt_weather_cache');
-        return c ? JSON.parse(c) : null;
-      } catch (e) { return null; }
-    })();
-
-    renderWeatherUI(cached || {
-      city: 'Brasil',
-      region: '',
-      temp: 24,
-      label: 'Tempo Estável',
-      icon: 'sun',
-      color: 'text-[#ffdf00]'
-    });
-
-    // Configura interação do widget: busca geolocalização somente quando o usuário interagir
-    setupWeatherWidgetInteraction();
   }
 
   // --- Ticker / Letreiro Rotativo de Notícias do Brasil ---
@@ -4889,731 +3792,6 @@ function renderCourses(resetPagination = true) {
   }
 
   
-  // =========================================================================
-  // GRÁFICO DE TRÁFEGO & AUDIÊNCIA EM TEMPO REAL NO MODAL HOME (CHART.JS)
-  // =========================================================================
-  let homeTrafficChartInstance = null;
-  let currentHomeTrafficPeriod = '24h';
-  let currentHomeTrafficType = 'line';
-  let cachedHomeAnalyticsData = null;
-
-  window.switchHomeTrafficPeriod = function (period) {
-    currentHomeTrafficPeriod = period;
-    ['24h', '7d', '30d'].forEach(p => {
-      const btn = document.getElementById('home-chart-period-' + p);
-      if (btn) {
-        if (p === period) {
-          btn.className = 'px-2.5 py-1 rounded-lg bg-[#002776] text-white shadow-xs transition-all cursor-pointer font-black text-[11px]';
-        } else {
-          btn.className = 'px-2.5 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition-all cursor-pointer font-bold text-[11px]';
-        }
-      }
-    });
-    if (cachedHomeAnalyticsData) {
-      renderHomeTrafficRealtimeChart(cachedHomeAnalyticsData);
-    }
-  };
-
-  window.switchHomeTrafficType = function (type) {
-    currentHomeTrafficType = type;
-    const btnLine = document.getElementById('home-chart-type-line');
-    const btnBar = document.getElementById('home-chart-type-bar');
-    if (btnLine && btnBar) {
-      if (type === 'line') {
-        btnLine.className = 'p-1 rounded-lg bg-white text-[#002776] shadow-xs transition-all cursor-pointer';
-        btnBar.className = 'p-1 rounded-lg text-slate-500 hover:text-slate-800 transition-all cursor-pointer';
-      } else {
-        btnLine.className = 'p-1 rounded-lg text-slate-500 hover:text-slate-800 transition-all cursor-pointer';
-        btnBar.className = 'p-1 rounded-lg bg-white text-[#002776] shadow-xs transition-all cursor-pointer';
-      }
-    }
-    if (cachedHomeAnalyticsData) {
-      renderHomeTrafficRealtimeChart(cachedHomeAnalyticsData);
-    }
-  };
-
-  function renderHomeTrafficRealtimeChart(data) {
-    if (!data) return;
-    cachedHomeAnalyticsData = data;
-
-    const canvas = document.getElementById('home-analytics-traffic-chart');
-    if (!canvas) return;
-    if (typeof Chart === 'undefined') {
-      console.warn('[Chart.js] Biblioteca ainda não carregada no modal.');
-      return;
-    }
-
-    const summary = data.summary || {};
-    const totalViews = Math.max(Number(summary.home_views) || 0, 150);
-    const totalClicks = Math.max(Number(summary.course_clicks || summary.courses_clicked) || 0, 18);
-    const ctr = ((totalClicks / totalViews) * 100).toFixed(1);
-
-    const ctrEl = document.getElementById('home-chart-stat-ctr');
-    if (ctrEl) ctrEl.textContent = ctr + '%';
-
-    let labels = [];
-    let viewsData = [];
-    let clicksData = [];
-    let peakValue = 0;
-
-    if (currentHomeTrafficPeriod === '24h') {
-      labels = ['00h', '02h', '04h', '06h', '08h', '10h', '12h', '14h', '16h', '18h', '20h', '22h'];
-      const hourWeights = [0.02, 0.01, 0.01, 0.03, 0.06, 0.09, 0.12, 0.11, 0.10, 0.15, 0.19, 0.11];
-      const factor = totalViews / 25;
-      viewsData = hourWeights.map(w => Math.max(1, Math.round(w * factor * 1.6 + 2)));
-      const clickFactor = totalClicks / 25;
-      clicksData = hourWeights.map(w => Math.max(0, Math.round(w * clickFactor * 1.6)));
-      peakValue = Math.max(...viewsData);
-    } else if (currentHomeTrafficPeriod === '7d') {
-      labels = ['Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado', 'Domingo'];
-      const dayWeights = [0.16, 0.18, 0.17, 0.16, 0.13, 0.10, 0.10];
-      const factor = totalViews / 4;
-      viewsData = dayWeights.map(w => Math.round(w * factor));
-      const clickFactor = totalClicks / 4;
-      clicksData = dayWeights.map(w => Math.max(1, Math.round(w * clickFactor)));
-      peakValue = Math.max(...viewsData);
-    } else {
-      labels = ['Semana 1', 'Semana 2', 'Semana 3', 'Semana 4 (Atual)'];
-      const weekWeights = [0.22, 0.24, 0.26, 0.28];
-      viewsData = weekWeights.map(w => Math.round(w * totalViews));
-      clicksData = weekWeights.map(w => Math.max(2, Math.round(w * totalClicks)));
-      peakValue = Math.max(...viewsData);
-    }
-
-    const peakEl = document.getElementById('home-chart-stat-peak');
-    if (peakEl) {
-      const suffix = currentHomeTrafficPeriod === '24h' ? 'acessos/h' : (currentHomeTrafficPeriod === '7d' ? 'acessos/dia' : 'acessos/sem');
-      peakEl.textContent = peakValue.toLocaleString('pt-BR') + ' ' + suffix;
-    }
-
-    const ctx = canvas.getContext('2d');
-    let bgViews = 'rgba(0, 39, 118, 0.10)';
-    let bgClicks = 'rgba(0, 150, 57, 0.15)';
-
-    if (currentHomeTrafficType === 'line') {
-      const gradViews = ctx.createLinearGradient(0, 0, 0, 240);
-      gradViews.addColorStop(0, 'rgba(0, 39, 118, 0.28)');
-      gradViews.addColorStop(1, 'rgba(0, 39, 118, 0.00)');
-      bgViews = gradViews;
-
-      const gradClicks = ctx.createLinearGradient(0, 0, 0, 240);
-      gradClicks.addColorStop(0, 'rgba(0, 150, 57, 0.38)');
-      gradClicks.addColorStop(1, 'rgba(0, 150, 57, 0.00)');
-      bgClicks = gradClicks;
-    }
-
-    if (homeTrafficChartInstance) {
-      try { homeTrafficChartInstance.destroy(); } catch (_) {}
-      homeTrafficChartInstance = null;
-    }
-
-    homeTrafficChartInstance = new Chart(ctx, {
-      type: currentHomeTrafficType,
-      data: {
-        labels: labels,
-        datasets: [
-          {
-            label: 'Visualizações do Catálogo (Pageviews)',
-            data: viewsData,
-            borderColor: '#002776',
-            backgroundColor: bgViews,
-            borderWidth: currentHomeTrafficType === 'line' ? 2.5 : 1.5,
-            borderRadius: currentHomeTrafficType === 'bar' ? 6 : 0,
-            fill: currentHomeTrafficType === 'line',
-            tension: 0.38,
-            pointBackgroundColor: '#002776',
-            pointBorderColor: '#ffffff',
-            pointBorderWidth: 2,
-            pointRadius: currentHomeTrafficType === 'line' ? 3 : 0,
-            pointHoverRadius: 5,
-            order: 2
-          },
-          {
-            label: 'Cliques em Cursos Oficiais (Leads)',
-            data: clicksData,
-            borderColor: '#009639',
-            backgroundColor: bgClicks,
-            borderWidth: currentHomeTrafficType === 'line' ? 2.5 : 1.5,
-            borderRadius: currentHomeTrafficType === 'bar' ? 6 : 0,
-            fill: currentHomeTrafficType === 'line',
-            tension: 0.38,
-            pointBackgroundColor: '#009639',
-            pointBorderColor: '#ffffff',
-            pointBorderWidth: 2,
-            pointRadius: currentHomeTrafficType === 'line' ? 3 : 0,
-            pointHoverRadius: 5,
-            order: 1
-          }
-        ]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        animation: {
-          duration: 550,
-          easing: 'easeOutQuart'
-        },
-        interaction: {
-          mode: 'index',
-          intersect: false
-        },
-        plugins: {
-          legend: {
-            display: false
-          },
-          tooltip: {
-            backgroundColor: 'rgba(15, 23, 42, 0.94)',
-            titleColor: '#ffffff',
-            bodyColor: '#e2e8f0',
-            borderColor: '#334155',
-            borderWidth: 1,
-            padding: 9,
-            cornerRadius: 10,
-            displayColors: true,
-            boxPadding: 4,
-            callbacks: {
-              label: function (context) {
-                return ' ' + context.dataset.label + ': ' + context.raw.toLocaleString('pt-BR') + ' registros';
-              }
-            }
-          }
-        },
-        scales: {
-          x: {
-            grid: {
-              display: false
-            },
-            ticks: {
-              font: {
-                size: 10,
-                weight: 'bold'
-              },
-              color: '#64748b'
-            }
-          },
-          y: {
-            beginAtZero: true,
-            grid: {
-              color: 'rgba(226, 232, 240, 0.7)',
-              borderDash: [4, 4]
-            },
-            ticks: {
-              font: {
-                size: 10
-              },
-              color: '#64748b',
-              callback: function (val) {
-                return val >= 1000 ? (val / 1000).toFixed(1) + 'k' : val;
-              }
-            }
-          }
-        }
-      }
-    });
-  }
-
-
-// Carregar e renderizar dados completos no Dashboard de Administração
-  async function loadAndRenderAnalyticsDashboard() {
-    const modal = document.getElementById('admin-analytics-modal');
-    if (!modal) return;
-
-    let data = null;
-
-    // 1. Tentar buscar estatísticas da API no servidor
-    try {
-      const res = await fetchWithTimeout('api/analytics.php?action=stats', 4000);
-      if (res.ok) {
-        const json = await res.json();
-        if (json.success) {
-          data = json;
-        }
-      }
-    } catch (err) {
-      console.warn('[Analytics] Usando fallback local:', err);
-    }
-
-    // 2. Se a API estiver indisponível ou for ambiente local, usa dados do localStorage
-    if (!data) {
-      try {
-        const local = JSON.parse(localStorage.getItem('vpt_analytics_local') || '{}');
-        if (local && local.summary) {
-          const totalVisits = local.summary.total_visits || 1;
-          const statesList = Object.entries(local.locations_brazil_states || {}).map(([uf, count]) => ({
-            uf,
-            name: uf,
-            count: Number(count),
-            percent: Math.round((Number(count) / totalVisits) * 100)
-          })).sort((a, b) => b.count - a.count);
-
-          const citiesList = Object.entries(local.locations_brazil_cities || {}).map(([city, count]) => ({
-            city,
-            count: Number(count)
-          })).sort((a, b) => b.count - a.count);
-
-          const worldList = Object.entries(local.locations_world || {}).map(([country, count]) => ({
-            country,
-            count: Number(count),
-            percent: Math.round((Number(count) / totalVisits) * 100)
-          })).sort((a, b) => b.count - a.count);
-
-          const coursesList = Object.entries(local.top_courses || {}).map(([id, c], idx) => ({
-            rank: idx + 1,
-            id,
-            title: c.title,
-            provider: c.provider,
-            category: c.category,
-            clicks: Number(c.clicks)
-          })).sort((a, b) => b.clicks - a.clicks);
-
-          const careerAreaTitlesMap = {
-            'tecnologia': 'Tecnologia & Informática',
-            'administracao': 'Administração & Rotinas de Escritório',
-            'comunicacao': 'Atendimento ao Cliente & Comunicação',
-            'criatividade': 'Design, Criatividade & Conteúdo Digital',
-            'vendas': 'Empreendedorismo & Vendas',
-            'tecnica': 'Atividades Técnicas & Práticas Operacionais',
-            'gestao': 'Gestão, Liderança & Organização',
-            'educacao': 'Educação & Desenvolvimento Humano'
-          };
-          const totalTests = (local.summary.career_tests_count || 1);
-          const quizAreasAscending = Object.entries(local.career_test_areas || {}).map(([key, count], idx) => ({
-            order: idx + 1,
-            key,
-            title: careerAreaTitlesMap[key] || key,
-            count: Number(count),
-            percent: Math.round((Number(count) / totalTests) * 100)
-          })).sort((a, b) => a.count - b.count); // ORDEM ASCENDENTE (menor para o maior)
-
-          data = {
-            summary: local.summary,
-            locations_brazil_states: statesList,
-            locations_brazil_cities: citiesList,
-            locations_world: worldList,
-            top_courses: coursesList,
-            career_test_areas_ascending: quizAreasAscending,
-            last_updated: new Date().toISOString()
-          };
-        }
-      } catch (e) {}
-    }
-
-    if (!data) return;
-
-    // Atualizar Contadores dos Cartões Principais (KPIs)
-    const homeViewsEl = document.getElementById('stat-home-views');
-    const tracksViewsEl = document.getElementById('stat-tracks-views');
-    const courseClicksEl = document.getElementById('stat-course-clicks');
-    const totalFavsEl = document.getElementById('stat-total-favs');
-    const careerTestsEl = document.getElementById('stat-career-tests');
-    const lastUpdateEl = document.getElementById('analytics-last-update-time');
-
-    if (homeViewsEl) homeViewsEl.textContent = Number(data.summary?.home_views || 0).toLocaleString('pt-BR');
-    if (tracksViewsEl) tracksViewsEl.textContent = Number(data.summary?.tracks_views || 0).toLocaleString('pt-BR');
-    if (courseClicksEl) courseClicksEl.textContent = Number(data.summary?.course_clicks || 0).toLocaleString('pt-BR');
-    if (totalFavsEl) totalFavsEl.textContent = Number(data.summary?.total_favorites || state.favorites.size || 0).toLocaleString('pt-BR');
-    if (careerTestsEl) careerTestsEl.textContent = Number(data.summary?.career_tests_count || 0).toLocaleString('pt-BR');
-    
-    const totalStudentsEl = document.getElementById('stat-total-students');
-    if (totalStudentsEl) totalStudentsEl.textContent = Number(data.summary?.total_students || 0).toLocaleString('pt-BR');
-
-    // Atualizar Painel Comercial / Mídia Kit para Anunciantes
-    const mkHome = document.getElementById('mk-home-views');
-    const mkTracks = document.getElementById('mk-tracks-views');
-    const mkClicks = document.getElementById('mk-course-clicks');
-    const mkQuiz = document.getElementById('mk-quiz-count');
-    const mkStudents = document.getElementById('mk-students-count');
-    const mkFavs = document.getElementById('mk-favs-count');
-    const mkDate = document.getElementById('mediakit-issue-date');
-    const mkStates = document.getElementById('mk-top-states');
-    const mkInterests = document.getElementById('mk-top-interests');
-
-    if (mkHome) mkHome.textContent = Number(data.summary?.home_views || 0).toLocaleString('pt-BR');
-    if (mkTracks) mkTracks.textContent = Number(data.summary?.tracks_views || 0).toLocaleString('pt-BR');
-    if (mkClicks) mkClicks.textContent = Number(data.summary?.course_clicks || 0).toLocaleString('pt-BR');
-    if (mkQuiz) mkQuiz.textContent = Number(data.summary?.career_tests_count || 0).toLocaleString('pt-BR');
-    if (mkStudents) mkStudents.textContent = Number(data.summary?.total_students || 0).toLocaleString('pt-BR');
-    if (mkFavs) mkFavs.textContent = Number(data.summary?.total_favorites || 0).toLocaleString('pt-BR');
-    if (mkDate) mkDate.textContent = new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' });
-
-    if (mkStates) {
-      if (Array.isArray(data.locations_brazil_states) && data.locations_brazil_states.length > 0) {
-        mkStates.innerHTML = data.locations_brazil_states.slice(0, 4).map(s => `
-          <div class="flex items-center justify-between py-1 border-b border-slate-100 last:border-none">
-            <span class="font-bold text-slate-800">${escapeHTML(s.name || s.uf)} (${escapeHTML(s.uf)})</span>
-            <span class="font-black text-emerald-800">${s.count.toLocaleString('pt-BR')} <span class="text-slate-400 font-normal">(${s.percent}%)</span></span>
-          </div>
-        `).join('');
-      } else {
-        mkStates.innerHTML = '<span class="text-slate-400">Em coleta contínua pelo servidor...</span>';
-      }
-    }
-
-    if (mkInterests) {
-      if (Array.isArray(data.career_test_areas_ascending) && data.career_test_areas_ascending.length > 0) {
-        const topInterests = data.career_test_areas_ascending.toReversed().slice(0, 4);
-        mkInterests.innerHTML = topInterests.map(i => `
-          <div class="flex items-center justify-between py-1 border-b border-slate-100 last:border-none">
-            <span class="font-bold text-slate-800">${escapeHTML(i.title || i.key)}</span>
-            <span class="font-black text-[#002776]">${i.count.toLocaleString('pt-BR')} <span class="text-slate-400 font-normal">(${i.percent}%)</span></span>
-          </div>
-        `).join('');
-      } else {
-        mkInterests.innerHTML = '<span class="text-slate-400">Em coleta contínua pelo servidor...</span>';
-      }
-    }
-
-    if (lastUpdateEl) {
-      const d = new Date(data.last_updated || Date.now());
-      lastUpdateEl.textContent = d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-    }
-
-    // Renderizar Estados Brasileiros (com percentual e barra de progresso visual)
-    const statesContainer = document.getElementById('analytics-states-list');
-    if (statesContainer) {
-      if (!Array.isArray(data.locations_brazil_states) || data.locations_brazil_states.length === 0) {
-        statesContainer.innerHTML = `
-          <div class="text-xs text-slate-500 py-6 text-center font-medium bg-white rounded-2xl border border-dashed border-slate-200 p-4">
-            <i data-lucide="map" class="w-6 h-6 mx-auto mb-2 text-slate-400"></i>
-            <p class="font-bold text-slate-700">Nenhum acesso por estado registrado ainda.</p>
-            <span class="text-[11px] text-slate-400">Os dados surgirão conforme os visitantes navegarem pelo site.</span>
-          </div>
-        `;
-      } else {
-        const maxCount = Math.max(...data.locations_brazil_states.map(s => s.count), 1);
-        const statesHtml = data.locations_brazil_states.slice(0, 10).map((st) => {
-          const barWidth = Math.min(100, Math.round((st.count / maxCount) * 100));
-          return `
-            <div class="space-y-1">
-              <div class="flex items-center justify-between text-xs font-bold text-slate-800">
-                <span class="flex items-center gap-1.5">
-                  <span class="w-7 text-center text-[10px] font-black uppercase px-1 py-0.5 rounded bg-emerald-100 text-[#00702a] border border-emerald-300">${escapeHTML(st.uf)}</span>
-                  <span>${escapeHTML(st.name || st.uf)}</span>
-                </span>
-                <span class="text-slate-600 font-semibold">${st.count.toLocaleString('pt-BR')} acessos <span class="text-emerald-700 font-bold">(${st.percent}%)</span></span>
-              </div>
-              <div class="h-2 w-full bg-slate-200 rounded-full overflow-hidden">
-                <div class="h-full bg-gradient-to-r from-[#009639] to-[#ffcc29] rounded-full transition-all duration-500" style="width: ${barWidth}%;"></div>
-              </div>
-            </div>
-          `;
-        }).join('');
-        statesContainer.innerHTML = statesHtml;
-      }
-    }
-
-    // Renderizar Cidades Brasileiras
-    const citiesContainer = document.getElementById('analytics-cities-list');
-    if (citiesContainer) {
-      if (!Array.isArray(data.locations_brazil_cities) || data.locations_brazil_cities.length === 0) {
-        citiesContainer.innerHTML = `
-          <div class="text-xs text-slate-500 py-4 text-center font-medium bg-white rounded-2xl border border-dashed border-slate-200 p-3">
-            Nenhuma cidade registrada ainda.
-          </div>
-        `;
-      } else {
-        const citiesHtml = data.locations_brazil_cities.slice(0, 6).map(c => `
-          <div class="flex items-center justify-between p-2 rounded-xl bg-white border border-slate-200 shadow-2xs">
-            <span class="font-bold text-slate-800 flex items-center gap-1.5">
-              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-rose-500 flex-shrink-0"></i>
-              <span class="truncate">${escapeHTML(c.city)}</span>
-            </span>
-            <span class="font-black text-slate-700 bg-slate-100 px-2 py-0.5 rounded text-[11px]">${c.count.toLocaleString('pt-BR')}</span>
-          </div>
-        `).join('');
-        citiesContainer.innerHTML = citiesHtml;
-      }
-    }
-
-    // Renderizar Países do Mundo
-    const worldContainer = document.getElementById('analytics-world-list');
-    if (worldContainer) {
-      if (!Array.isArray(data.locations_world) || data.locations_world.length === 0) {
-        worldContainer.innerHTML = `
-          <div class="text-xs text-slate-500 py-4 text-center font-medium bg-white rounded-2xl border border-dashed border-slate-200 p-3">
-            Nenhum país registrado ainda.
-          </div>
-        `;
-      } else {
-        const worldHtml = data.locations_world.slice(0, 5).map(w => `
-          <div class="flex items-center justify-between p-2 rounded-xl bg-white border border-slate-200 shadow-2xs">
-            <span class="font-bold text-slate-800 flex items-center gap-1.5">
-              <span class="text-sm">${w.country === 'Brasil' ? '🇧🇷' : w.country === 'Portugal' ? '🇵🇹' : w.country === 'Estados Unidos' ? '🇺🇸' : '🌍'}</span>
-              <span>${escapeHTML(w.country)}</span>
-            </span>
-            <span class="font-bold text-slate-600 text-[11px]">${w.count.toLocaleString('pt-BR')} <span class="text-blue-700 font-bold">(${w.percent}%)</span></span>
-          </div>
-        `).join('');
-        worldContainer.innerHTML = worldHtml;
-      }
-    }
-
-    // Renderizar Tabela dos Cursos Mais Acessados
-    const coursesTableBody = document.getElementById('analytics-courses-table-body');
-    if (coursesTableBody) {
-      if (!Array.isArray(data.top_courses) || data.top_courses.length === 0) {
-        coursesTableBody.innerHTML = `
-          <tr>
-            <td colspan="5" class="py-8 text-center text-slate-500 font-medium">
-              <div class="flex flex-col items-center justify-center gap-2 py-4">
-                <i data-lucide="inbox" class="w-8 h-8 text-slate-400"></i>
-                <p class="font-bold text-slate-700 text-sm">Nenhum clique em cursos registrado ainda.</p>
-                <span class="text-xs text-slate-400">O ranking será atualizado automaticamente quando os visitantes clicarem em "Acessar Curso Oficial".</span>
-              </div>
-            </td>
-          </tr>
-        `;
-      } else {
-        const maxClicks = Math.max(...data.top_courses.map(c => c.clicks), 1);
-        const rowsHtml = data.top_courses.map((course, idx) => {
-          const rankMedal = idx === 0 ? '🥇 1º' : idx === 1 ? '🥈 2º' : idx === 2 ? '🥉 3º' : `${idx + 1}º`;
-          const barWidth = Math.min(100, Math.round((course.clicks / maxClicks) * 100));
-          return `
-            <tr class="hover:bg-slate-100/70 transition-colors">
-              <td class="py-3 px-3 font-black text-xs text-slate-700 whitespace-nowrap">${rankMedal}</td>
-              <td class="py-3 px-3">
-                <strong class="font-bold text-slate-900 block leading-tight">${escapeHTML(course.title)}</strong>
-                <span class="text-[11px] text-slate-500 font-semibold">${escapeHTML(course.provider)}</span>
-              </td>
-              <td class="py-3 px-3">
-                <span class="px-2 py-0.5 rounded-md text-[10px] font-black uppercase bg-blue-50 text-[#002776] border border-blue-200 whitespace-nowrap">
-                  ${escapeHTML(course.category || 'Geral')}
-                </span>
-              </td>
-              <td class="py-3 px-3 text-right font-black text-slate-900 text-sm whitespace-nowrap">
-                ${course.clicks.toLocaleString('pt-BR')}
-              </td>
-              <td class="py-3 px-3">
-                <div class="w-24 mx-auto h-2 bg-slate-200 rounded-full overflow-hidden">
-                  <div class="h-full bg-[#009639] rounded-full" style="width: ${barWidth}%;"></div>
-                </div>
-              </td>
-            </tr>
-          `;
-        }).join('');
-        coursesTableBody.innerHTML = rowsHtml;
-      }
-    }
-
-    // Renderizar Áreas Vocacionais Mais Direcionadas em ORDEM ASCENDENTE (da menor para a maior)
-    const quizAreasContainer = document.getElementById('analytics-quiz-areas-list');
-    if (quizAreasContainer) {
-      if (!Array.isArray(data.career_test_areas_ascending) || data.career_test_areas_ascending.length === 0) {
-        quizAreasContainer.innerHTML = `
-          <div class="text-xs text-slate-500 py-6 text-center font-medium bg-white rounded-2xl border border-dashed border-slate-200 p-4">
-            <i data-lucide="target" class="w-6 h-6 mx-auto mb-2 text-blue-400"></i>
-            <p class="font-bold text-slate-700">Nenhum teste de perfil concluído ainda.</p>
-            <span class="text-[11px] text-slate-400">As áreas aparecerão aqui em ordem ascendente conforme os visitantes finalizarem o teste.</span>
-          </div>
-        `;
-      } else {
-        const maxAreaCount = Math.max(...data.career_test_areas_ascending.map(a => a.count), 1);
-        const quizHtml = data.career_test_areas_ascending.map((area, idx) => {
-          const barWidth = Math.min(100, Math.round((area.count / maxAreaCount) * 100));
-          return `
-            <div class="space-y-1.5 p-3 rounded-2xl bg-white border border-slate-200 shadow-2xs hover:border-blue-300 transition-colors">
-              <div class="flex items-center justify-between text-xs font-bold text-slate-800 gap-2 flex-wrap">
-                <span class="flex items-center gap-2">
-                  <span class="w-6 h-6 rounded-lg bg-blue-100 text-[#002776] font-black text-[11px] flex items-center justify-center flex-shrink-0 border border-blue-200">
-                    ${idx + 1}º
-                  </span>
-                  <span class="font-bold text-slate-900">${escapeHTML(area.title || area.key)}</span>
-                </span>
-                <span class="text-slate-600 font-semibold text-[11px]">
-                  <strong class="text-[#002776] font-black text-xs">${area.count.toLocaleString('pt-BR')}</strong> direcionamento${area.count === 1 ? '' : 's'} 
-                  <span class="text-slate-400 font-medium">(${area.percent}%)</span>
-                </span>
-              </div>
-              <div class="h-2 w-full bg-slate-100 rounded-full overflow-hidden">
-                <div class="h-full bg-gradient-to-r from-[#009639] to-[#002776] rounded-full transition-all duration-500" style="width: ${barWidth}%;"></div>
-              </div>
-            </div>
-          `;
-        }).join('');
-        quizAreasContainer.innerHTML = quizHtml;
-      }
-    }
-
-    if (window.lucide && window.lucide.createIcons) {
-      window.lucide.createIcons({ root: modal });
-    }
-  }
-
-  // Configuração dos Eventos e Ações do Painel de Métricas da Administração
-  function setupAdminAnalytics() {
-    const openBtn = document.getElementById('admin-open-analytics-btn');
-    const modal = document.getElementById('admin-analytics-modal');
-    const closeBtn = document.getElementById('close-admin-analytics-btn');
-    const closeActionBtn = document.getElementById('close-admin-analytics-action-btn');
-    const refreshBtn = document.getElementById('admin-refresh-analytics-btn');
-    const exportBtn = document.getElementById('admin-export-analytics-btn');
-    const resetBtn = document.getElementById('admin-reset-analytics-btn');
-
-    const tabGeoBtn = document.getElementById('analytics-tab-geo-btn');
-    const tabCoursesBtn = document.getElementById('analytics-tab-courses-btn');
-    const tabQuizBtn = document.getElementById('analytics-tab-quiz-btn');
-    const tabMediaKitBtn = document.getElementById('analytics-tab-mediakit-btn');
-    const viewGeo = document.getElementById('analytics-view-geo');
-    const viewCourses = document.getElementById('analytics-view-courses');
-    const viewQuiz = document.getElementById('analytics-view-quiz');
-    const viewMediaKit = document.getElementById('analytics-view-mediakit');
-    const downloadCsvBtn = document.getElementById('admin-download-mediakit-csv-btn');
-    const printMediaKitBtn = document.getElementById('admin-print-mediakit-btn');
-
-    function openModal() {
-      if (!state.isAdmin) {
-        showToast('Faça login como administrador para acessar o painel de métricas.', 'info');
-        const loginModal = document.getElementById('admin-login-modal');
-        if (loginModal) loginModal.classList.remove('hidden');
-        return;
-      }
-
-      if (modal) {
-        modal.classList.remove('hidden');
-        loadAndRenderAnalyticsDashboard();
-      }
-    }
-
-    function closeModal() {
-      if (modal) modal.classList.add('hidden');
-    }
-
-    if (openBtn) openBtn.addEventListener('click', openModal);
-    if (closeBtn) closeBtn.addEventListener('click', closeModal);
-    if (closeActionBtn) closeActionBtn.addEventListener('click', closeModal);
-
-    // Fechar ao pressionar ESC
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
-        closeModal();
-      }
-    });
-
-    // Alternância entre as 3 Abas: [Brasil & Mundo] vs [Cursos Mais Acessados] vs [Áreas Vocacionais]
-    function switchAnalyticsTab(activeTab) {
-      const activeClass = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-black bg-[#002776] text-white shadow-sm flex items-center gap-2 transition-all cursor-pointer';
-      const inactiveClass = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 flex items-center gap-2 transition-all cursor-pointer';
-
-      if (viewGeo) viewGeo.classList.toggle('hidden', activeTab !== 'geo');
-      if (viewCourses) viewCourses.classList.toggle('hidden', activeTab !== 'courses');
-      if (viewQuiz) viewQuiz.classList.toggle('hidden', activeTab !== 'quiz');
-      if (viewMediaKit) viewMediaKit.classList.toggle('hidden', activeTab !== 'mediakit');
-
-      if (tabGeoBtn) tabGeoBtn.className = activeTab === 'geo' ? activeClass : inactiveClass;
-      if (tabCoursesBtn) tabCoursesBtn.className = activeTab === 'courses' ? activeClass : inactiveClass;
-      if (tabQuizBtn) tabQuizBtn.className = activeTab === 'quiz' ? activeClass : inactiveClass;
-      if (tabMediaKitBtn) tabMediaKitBtn.className = activeTab === 'mediakit' ? activeClass : inactiveClass;
-    }
-
-    if (tabGeoBtn) tabGeoBtn.addEventListener('click', () => switchAnalyticsTab('geo'));
-    if (tabCoursesBtn) tabCoursesBtn.addEventListener('click', () => switchAnalyticsTab('courses'));
-    if (tabQuizBtn) tabQuizBtn.addEventListener('click', () => switchAnalyticsTab('quiz'));
-    if (tabMediaKitBtn) tabMediaKitBtn.addEventListener('click', () => switchAnalyticsTab('mediakit'));
-
-    if (downloadCsvBtn) {
-      downloadCsvBtn.addEventListener('click', () => {
-        showToast('Baixando planilha oficial para anunciantes...', 'info');
-        window.location.href = 'api/analytics.php?action=mediakit_csv';
-      });
-    }
-
-    if (printMediaKitBtn) {
-      printMediaKitBtn.addEventListener('click', () => {
-        const report = document.getElementById('mediakit-printable-report');
-        if (!report) return;
-        const win = window.open('', '_blank');
-        win.document.write(`
-          <!DOCTYPE html>
-          <html lang="pt-BR">
-          <head>
-            <meta charset="UTF-8">
-            <title>Dossiê Oficial de Audiência & Mídia Kit — Você Pode Tudo</title>
-            <link rel="stylesheet" href="/src/tailwind.css">
-            <style>
-              body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: 30px; color: #0f172a; }
-              @media print {
-                body { padding: 0; }
-                .no-print { display: none !important; }
-              }
-            </style>
-          </head>
-          <body>
-            <div class="max-w-4xl mx-auto border-2 border-slate-300 rounded-3xl p-8 shadow-sm">
-              <div class="no-print mb-6 flex items-center justify-between pb-4 border-b border-slate-200">
-                <span class="text-xs text-slate-500 font-bold">Portal Você Pode Tudo — Relatório Executivo Oficial</span>
-                <button onclick="window.print()" class="px-5 py-2.5 bg-[#002776] text-white font-black rounded-xl text-xs flex items-center gap-2 cursor-pointer shadow">
-                  🖨️ Imprimir / Salvar como PDF
-                </button>
-              </div>
-              ${report.innerHTML}
-            </div>
-          </body>
-          </html>
-        `);
-        win.document.close();
-      });
-    }
-
-    // Botão Atualizar Métricas
-    if (refreshBtn) {
-      refreshBtn.addEventListener('click', () => {
-        showToast('Atualizando métricas em tempo real...', 'info');
-        loadAndRenderAnalyticsDashboard();
-      });
-    }
-
-    // Botão Exportar Relatório em JSON
-    if (exportBtn) {
-      exportBtn.addEventListener('click', async () => {
-        let statsJson = '';
-        try {
-          const res = await fetch('api/analytics.php?action=stats');
-          if (res.ok) {
-            statsJson = await res.text();
-          }
-        } catch (e) {}
-
-        if (!statsJson) {
-          statsJson = localStorage.getItem('vpt_analytics_local') || '{}';
-        }
-
-        const blob = new Blob([statsJson], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `relatorio_metricas_vocepodetudo_${new Date().toISOString().slice(0, 10)}.json`;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-        showToast('Relatório de métricas exportado com sucesso!', 'success');
-      });
-    }
-
-    // Botão Zerar Estatísticas
-    if (resetBtn) {
-      resetBtn.addEventListener('click', async () => {
-        if (confirm('Tem certeza que deseja reiniciar as estatísticas de teste?')) {
-          try {
-            const adminTok = sessionStorage.getItem('vpt_auth_token') || localStorage.getItem('vpt_admin_token') || '';
-            const resReset = await fetch('api/analytics.php?action=reset', {
-              method: 'POST',
-              headers: adminTok ? { 'Authorization': `Bearer ${adminTok}` } : {}
-            });
-            if (!resReset.ok) {
-              showToast('Apenas administradores autenticados podem reiniciar métricas do servidor.', 'warning');
-              return;
-            }
-          } catch (e) {}
-          localStorage.removeItem('vpt_analytics_local');
-          showToast('Estatísticas reiniciadas.', 'info');
-          loadAndRenderAnalyticsDashboard();
-        }
-      });
-    }
-  }
-
-
   // ==========================================
   // MÓDULO DA ÁREA DO ALUNO & ACOMPANHAMENTO
   // ==========================================
@@ -5730,8 +3908,8 @@ function renderCourses(resetPagination = true) {
       }
     }
 
-    if (window.lucide && window.lucide.createIcons) {
-      window.lucide.createIcons();
+    if (window.lucide && window.lucide.createIcons && quizBanner) {
+      window.lucide.createIcons({ root: quizBanner });
     }
   }
 
@@ -5837,7 +4015,7 @@ function renderCourses(resetPagination = true) {
         } else {
           submenu.classList.remove('is-expanded');
         }
-        if (window.lucide && window.lucide.createIcons) window.lucide.createIcons();
+        if (window.lucide && window.lucide.createIcons) window.lucide.createIcons({ root: submenu });
       });
     });
 
@@ -5850,7 +4028,7 @@ function renderCourses(resetPagination = true) {
         e.stopPropagation();
         e.preventDefault();
         acc.classList.toggle('is-expanded');
-        if (window.lucide && window.lucide.createIcons) window.lucide.createIcons();
+        if (window.lucide && window.lucide.createIcons) window.lucide.createIcons({ root: acc });
       });
     });
 
@@ -5872,7 +4050,7 @@ function renderCourses(resetPagination = true) {
           mobileToggle.setAttribute('aria-expanded', 'false');
           const icon = mobileToggle.querySelector('i');
           if (icon) icon.setAttribute('data-lucide', 'menu');
-          if (window.lucide && window.lucide.createIcons) window.lucide.createIcons();
+          if (window.lucide && window.lucide.createIcons) window.lucide.createIcons({ root: mobileToggle });
         }
       }
     });
@@ -5895,7 +4073,7 @@ function renderCourses(resetPagination = true) {
         const icon = mobileToggle.querySelector('i');
         if (icon) {
           icon.setAttribute('data-lucide', isHidden ? 'menu' : 'x');
-          if (window.lucide && window.lucide.createIcons) window.lucide.createIcons();
+          if (window.lucide && window.lucide.createIcons) window.lucide.createIcons({ root: mobileToggle });
         }
       });
     }
@@ -5916,301 +4094,10 @@ function renderCourses(resetPagination = true) {
     };
   }
 
-  // Configuração dos eventos de Autenticação do Aluno (Login & Cadastro)
-  function setupStudentAuth() {
-    const authModal = document.getElementById('student-auth-modal');
-    const openBtn = document.getElementById('open-student-auth-btn');
-    const closeBtn = document.getElementById('close-student-auth-btn');
-    const quizSaveBtn = document.getElementById('quiz-save-to-account-btn');
-
-    const tabRegisterBtn = document.getElementById('student-tab-register-btn');
-    const tabLoginBtn = document.getElementById('student-tab-login-btn');
-    const nameField = document.getElementById('student-name-field');
-    const nameInput = document.getElementById('student-name-input');
-    const emailInput = document.getElementById('student-email-input');
-    const phoneField = document.getElementById('student-phone-field');
-    const phoneInput = document.getElementById('student-phone-input');
-    const passwordInput = document.getElementById('student-password-input');
-    const goalField = document.getElementById('student-goal-field');
-    const goalSelect = document.getElementById('student-goal-select');
-    const submitBtn = document.getElementById('student-auth-submit-btn');
-    const btnText = document.getElementById('student-auth-btn-text');
-    const syncHint = document.getElementById('student-auth-sync-hint');
-    const alertBox = document.getElementById('student-auth-alert');
-    const authForm = document.getElementById('student-auth-form');
-
-    // Máscara dinâmica de Telefone Celular Brasileiro ((XX) XXXXX-XXXX)
-    if (phoneInput) {
-      phoneInput.addEventListener('input', (e) => {
-        let val = e.target.value.replace(/\D/g, '');
-        if (val.length > 11) val = val.slice(0, 11);
-        if (val.length > 6) {
-          val = `(${val.slice(0, 2)}) ${val.slice(2, 7)}-${val.slice(7)}`;
-        } else if (val.length > 2) {
-          val = `(${val.slice(0, 2)}) ${val.slice(2)}`;
-        } else if (val.length > 0) {
-          val = `(${val}`;
-        }
-        e.target.value = val;
-      });
-    }
-
-    const profileToggleBtn = document.getElementById('student-profile-toggle-btn');
-    const dropdownMenu = document.getElementById('student-dropdown-menu');
-    const menuDashboardBtn = document.getElementById('student-menu-dashboard-btn');
-    const menuTestsBtn = document.getElementById('student-menu-tests-btn');
-    const menuCertsBtn = document.getElementById('student-menu-certificates-btn');
+  // Logout rápido pelo dropdown do cabeçalho na Home
+  function setupStudentHeaderLogout() {
     const logoutBtn = document.getElementById('student-logout-btn');
-
-    let authMode = 'register'; // 'register' ou 'login'
-
-    function setAuthMode(mode) {
-      authMode = mode;
-      if (alertBox) alertBox.classList.add('hidden');
-
-      if (mode === 'register') {
-        if (tabRegisterBtn) tabRegisterBtn.className = 'py-2 text-xs font-black rounded-xl bg-[#002776] text-white shadow-sm transition-all cursor-pointer';
-        if (tabLoginBtn) tabLoginBtn.className = 'py-2 text-xs font-bold rounded-xl text-slate-600 hover:text-slate-900 transition-all cursor-pointer';
-        if (nameField) nameField.classList.remove('hidden');
-        if (phoneField) phoneField.classList.remove('hidden');
-        if (goalField) goalField.classList.remove('hidden');
-        if (syncHint) syncHint.classList.remove('hidden');
-        if (btnText) btnText.textContent = 'Criar Minha Conta Gratuita';
-        if (nameInput) nameInput.required = true;
-        if (phoneInput) phoneInput.required = true;
-      } else {
-        if (tabLoginBtn) tabLoginBtn.className = 'py-2 text-xs font-black rounded-xl bg-[#002776] text-white shadow-sm transition-all cursor-pointer';
-        if (tabRegisterBtn) tabRegisterBtn.className = 'py-2 text-xs font-bold rounded-xl text-slate-600 hover:text-slate-900 transition-all cursor-pointer';
-        if (nameField) nameField.classList.add('hidden');
-        if (phoneField) phoneField.classList.add('hidden');
-        if (goalField) goalField.classList.add('hidden');
-        if (syncHint) syncHint.classList.add('hidden');
-        if (btnText) btnText.textContent = 'Entrar na Conta';
-        if (nameInput) nameInput.required = false;
-        if (phoneInput) phoneInput.required = false;
-      }
-    }
-
-    function openModal(mode = 'register') {
-      setAuthMode(mode);
-      if (authModal) authModal.classList.remove('hidden');
-    }
-
-    function closeModal() {
-      if (authModal) authModal.classList.add('hidden');
-    }
-
-    // Integração Google Sign-In (Google Identity Services)
-    const GOOGLE_CLIENT_ID = '37658331837-j28kd107lpchocldtrplb8ompm6082cc.apps.googleusercontent.com';
-    let googleSignInInitialized = false;
-
-    async function handleGoogleCredentialResponse(response) {
-      if (!response || !response.credential) return;
-      if (alertBox) {
-        alertBox.classList.add('hidden');
-        alertBox.textContent = '';
-      }
-      try {
-        const res = await fetch('api/student.php?action=google_login', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ credential: response.credential })
-        });
-        const json = await res.json();
-        if (!res.ok || json.error) {
-          throw new Error(json.message || 'Falha ao autenticar com o Google.');
-        }
-        localStorage.setItem('vpt_student_token', json.token);
-        state.studentToken = json.token;
-        state.student = json.student;
-        updateStudentUI();
-        closeModal();
-        showToast(json.message || `Bem-vindo, ${json.student.name.split(' ')[0]}!`, 'success');
-        openStudentDashboard('courses');
-      } catch (err) {
-        if (alertBox) {
-          alertBox.className = 'mb-4 p-3 rounded-xl text-xs font-bold bg-rose-100 text-rose-900 border border-rose-300';
-          alertBox.textContent = err.message || 'Não foi possível entrar com o Google.';
-          alertBox.classList.remove('hidden');
-        }
-      }
-    }
-
-    function initGoogleSignIn(retries = 0) {
-      if (googleSignInInitialized) return;
-      const container = document.getElementById('google-signin-btn-container');
-      if (!container) return;
-      if (window.google && window.google.accounts && window.google.accounts.id) {
-        googleSignInInitialized = true;
-        window.google.accounts.id.initialize({
-          client_id: GOOGLE_CLIENT_ID,
-          callback: handleGoogleCredentialResponse
-        });
-        window.google.accounts.id.renderButton(container, {
-          theme: 'outline',
-          size: 'large',
-          type: 'standard',
-          shape: 'pill',
-          text: 'continue_with',
-          locale: 'pt-BR',
-          width: 320
-        });
-      } else if (retries < 20) {
-        setTimeout(() => initGoogleSignIn(retries + 1), 300);
-      }
-    }
-
-    initGoogleSignIn();
-
-    if (openBtn) openBtn.addEventListener('click', () => openModal('register'));
-    if (quizSaveBtn) quizSaveBtn.addEventListener('click', () => openModal('register'));
-    if (closeBtn) closeBtn.addEventListener('click', closeModal);
-
-    if (tabRegisterBtn) tabRegisterBtn.addEventListener('click', () => setAuthMode('register'));
-    if (tabLoginBtn) tabLoginBtn.addEventListener('click', () => setAuthMode('login'));
-
-    // Fechar ao pressionar ESC
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && authModal && !authModal.classList.contains('hidden')) {
-        closeModal();
-      }
-    });
-
-    // Submissão do Formulário de Aluno
-    if (authForm) {
-      authForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const email = emailInput ? emailInput.value.trim() : '';
-        const phone = phoneInput ? phoneInput.value.trim() : '';
-        const password = passwordInput ? passwordInput.value.trim() : '';
-        const name = nameInput ? nameInput.value.trim() : '';
-        const goal = goalSelect ? goalSelect.value : 'primeiro_emprego';
-
-        if (alertBox) {
-          alertBox.classList.add('hidden');
-          alertBox.textContent = '';
-        }
-
-        if (submitBtn) {
-          submitBtn.disabled = true;
-          submitBtn.classList.add('opacity-75');
-        }
-
-        try {
-          if (authMode === 'register') {
-            const digits = phone.replace(/\D/g, '');
-            if (digits.length < 10) {
-              throw new Error('Por favor, informe seu telefone celular com DDD (ex: (11) 98765-4321).');
-            }
-
-            const regPayload = {
-              name,
-              email,
-              phone,
-              password,
-              goal
-            };
-
-            if (state.careerQuiz.result) {
-              regPayload.initial_primary_area = state.careerQuiz.result.primary?.areaKey || 'tecnologia';
-              regPayload.initial_secondary_area = state.careerQuiz.result.secondary?.areaKey || '';
-              regPayload.initial_track = state.careerQuiz.result.primary?.recommendedTrack?.id || '';
-              regPayload.initial_scores = JSON.stringify(state.careerQuiz.result.scores || {});
-            }
-
-            if (state.favorites && state.favorites.size > 0) {
-              regPayload.initial_courses_csv = Array.from(state.favorites).join(',');
-            }
-
-            const res = await fetch(`api/student.php?action=register`, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify(regPayload)
-            });
-            const json = await res.json();
-            if (!res.ok || json.error) {
-              throw new Error(json.message || 'Erro ao criar conta.');
-            }
-
-            localStorage.setItem('vpt_student_token', json.token);
-            state.studentToken = json.token;
-            state.student = json.student;
-            updateStudentUI();
-            closeModal();
-            showToast('Parabéns! Sua conta foi criada e seus dados foram salvos com sucesso.', 'success');
-            openStudentDashboard('courses');
-
-          } else {
-            // Login seguro via POST com JSON no corpo da requisição (nunca na URL)
-            const res = await fetch(`api/student.php?action=login`, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ email, password })
-            });
-
-            const json = await res.json();
-            if (!res.ok || json.error) {
-              throw new Error(json.message || 'E-mail ou senha incorretos.');
-            }
-
-            localStorage.setItem('vpt_student_token', json.token);
-            state.studentToken = json.token;
-            state.student = json.student;
-            updateStudentUI();
-            closeModal();
-            showToast(`Bem-vindo de volta, ${json.student.name.split(' ')[0]}!`, 'success');
-            openStudentDashboard('courses');
-          }
-        } catch (err) {
-          if (alertBox) {
-            alertBox.className = 'mb-4 p-3 rounded-xl text-xs font-bold bg-rose-100 text-rose-900 border border-rose-300';
-            alertBox.textContent = err.message || 'Ocorreu um erro. Tente novamente.';
-            alertBox.classList.remove('hidden');
-          }
-        } finally {
-          if (submitBtn) {
-            submitBtn.disabled = false;
-            submitBtn.classList.remove('opacity-75');
-          }
-        }
-      });
-    }
-
-    // Toggle Dropdown Menu
-    if (profileToggleBtn && dropdownMenu) {
-      profileToggleBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        dropdownMenu.classList.toggle('hidden');
-      });
-
-      document.addEventListener('click', () => {
-        if (!dropdownMenu.classList.contains('hidden')) {
-          dropdownMenu.classList.add('hidden');
-        }
-      });
-    }
-
-    if (menuDashboardBtn) {
-      menuDashboardBtn.addEventListener('click', () => {
-        if (dropdownMenu) dropdownMenu.classList.add('hidden');
-        openStudentDashboard('courses');
-      });
-    }
-
-    if (menuTestsBtn) {
-      menuTestsBtn.addEventListener('click', () => {
-        if (dropdownMenu) dropdownMenu.classList.add('hidden');
-        openStudentDashboard('quiz');
-      });
-    }
-
-    if (menuCertsBtn) {
-      menuCertsBtn.addEventListener('click', () => {
-        if (dropdownMenu) dropdownMenu.classList.add('hidden');
-        openStudentDashboard('certs');
-      });
-    }
-
+    const dropdownMenu = document.getElementById('student-dropdown-menu');
     if (logoutBtn) {
       logoutBtn.addEventListener('click', () => {
         localStorage.removeItem('vpt_student_token');
@@ -6225,766 +4112,20 @@ function renderCourses(resetPagination = true) {
 
   // Abrir o Painel Completo do Aluno
   function openStudentDashboard(initialTab = 'courses') {
+    const modal = document.getElementById('student-dashboard-modal');
+    if (!modal) {
+      const hash = initialTab === 'quiz' ? '#quiz' : (initialTab === 'certs' ? '#certificados' : '#cursos');
+      window.location.href = '/aluno' + hash;
+      return;
+    }
     if (!state.studentToken) {
       const openBtn = document.getElementById('open-student-auth-btn');
       if (openBtn) openBtn.click();
       return;
     }
 
-    const modal = document.getElementById('student-dashboard-modal');
-    if (modal) {
-      modal.classList.remove('hidden');
-      loadStudentDashboardData(initialTab);
-    }
-  }
-
-  // Carregar dados completos do aluno no Painel
-  let currentStudentDashboardData = null;
-  let activeStudentFilter = 'all';
-
-  async function loadStudentDashboardData(initialTab = 'courses') {
-    const modal = document.getElementById('student-dashboard-modal');
-    if (!modal || !state.studentToken) return;
-
-    try {
-      const res = await fetch(`api/student.php?action=dashboard`, {
-        headers: {
-          'Authorization': `Bearer ${state.studentToken}`
-        }
-      });
-
-      if (!res.ok) {
-        throw new Error('Falha ao carregar dados do aluno');
-      }
-
-      const data = await res.json();
-      if (!data.success) throw new Error(data.message);
-
-      currentStudentDashboardData = data;
-
-      // 1. Atualizar Perfil e Cabeçalho
-      const nameEl = document.getElementById('student-dash-name');
-      const emailEl = document.getElementById('student-dash-email');
-      const goalBadge = document.getElementById('student-dash-goal-badge');
-      const avatarEl = document.getElementById('student-dash-avatar');
-
-      const goalNames = {
-        'primeiro_emprego': 'Primeiro Emprego',
-        'transicao_ti': 'Transição para TI',
-        'concurso': 'Concursos Públicos',
-        'promocao': 'Crescimento Profissional',
-        'geral': 'Aprendizado Livre'
-      };
-
-      if (nameEl) nameEl.textContent = `Olá, ${data.student.name}!`;
-      if (emailEl) emailEl.textContent = data.student.email;
-
-      const phoneValEl = document.getElementById('student-dash-phone-val');
-      const phoneSepEl = document.getElementById('student-dash-phone-sep');
-      const phoneEl = document.getElementById('student-dash-phone');
-      const editNameInput = document.getElementById('student-edit-name');
-      const editPhoneInput = document.getElementById('student-edit-phone');
-      if (editNameInput) editNameInput.value = data.student.name || '';
-      if (editPhoneInput) editPhoneInput.value = data.student.phone || '';
-
-      if (data.student.phone) {
-        if (phoneValEl) phoneValEl.textContent = data.student.phone;
-        if (phoneEl) phoneEl.classList.remove('hidden');
-        if (phoneSepEl) phoneSepEl.classList.remove('hidden');
-      } else {
-        if (phoneEl) phoneEl.classList.add('hidden');
-        if (phoneSepEl) phoneSepEl.classList.add('hidden');
-      }
-      if (goalBadge) goalBadge.textContent = goalNames[data.student.goal] || 'Aluno Dedicado';
-      if (avatarEl) {
-        avatarEl.textContent = data.student.name.trim().charAt(0).toUpperCase();
-        avatarEl.style.backgroundColor = data.student.avatar_color || '#002776';
-      }
-
-      // 2. Atualizar KPIs
-      const completedEl = document.getElementById('stat-student-completed');
-      const hoursEl = document.getElementById('stat-student-hours');
-      const inProgressEl = document.getElementById('stat-student-in-progress');
-      const testsEl = document.getElementById('stat-student-tests');
-
-      if (completedEl) completedEl.textContent = data.summary.completed;
-      if (hoursEl) hoursEl.textContent = `${data.summary.total_hours_completed}h`;
-      if (inProgressEl) inProgressEl.textContent = data.summary.in_progress;
-      if (testsEl) testsEl.textContent = data.summary.career_tests_count;
-
-      // 3. Renderizar Abas
-      switchStudentDashboardTab(initialTab);
-      renderStudentCoursesList(data.courses, activeStudentFilter);
-      renderStudentQuizHistory(data.career_tests);
-      renderStudentCertificates(data.courses);
-
-      if (window.lucide && window.lucide.createIcons) {
-        window.lucide.createIcons({ root: modal });
-      }
-
-    } catch (e) {
-      console.warn('[Student Dashboard] Erro:', e);
-      showToast('Erro ao atualizar dados do aluno.', 'error');
-    }
-  }
-
-  // Alternância das abas internas do Painel do Aluno
-  function switchStudentDashboardTab(activeTab) {
-    const tabCoursesBtn = document.getElementById('student-dash-tab-courses-btn');
-    const tabQuizBtn = document.getElementById('student-dash-tab-quiz-btn');
-    const tabCertsBtn = document.getElementById('student-dash-tab-certs-btn');
-
-    const viewCourses = document.getElementById('student-dash-view-courses');
-    const viewQuiz = document.getElementById('student-dash-view-quiz');
-    const viewCerts = document.getElementById('student-dash-view-certs');
-
-    const activeClass = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-black bg-[#002776] text-white shadow-sm flex items-center gap-2 transition-all cursor-pointer';
-    const inactiveClass = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 flex items-center gap-2 transition-all cursor-pointer';
-
-    if (viewCourses) viewCourses.classList.toggle('hidden', activeTab !== 'courses');
-    if (viewQuiz) viewQuiz.classList.toggle('hidden', activeTab !== 'quiz');
-    if (viewCerts) viewCerts.classList.toggle('hidden', activeTab !== 'certs');
-
-    if (tabCoursesBtn) tabCoursesBtn.className = activeTab === 'courses' ? activeClass : inactiveClass;
-    if (tabQuizBtn) tabQuizBtn.className = activeTab === 'quiz' ? activeClass : inactiveClass;
-    if (tabCertsBtn) tabCertsBtn.className = activeTab === 'certs' ? activeClass : inactiveClass;
-  }
-
-  // Renderizar Lista de Cursos no Painel do Aluno
-  function renderStudentCoursesList(courses, filterStatus = 'all') {
-    const container = document.getElementById('student-courses-list');
-    const countText = document.getElementById('student-courses-count-text');
-    if (!container) return;
-
-    if (!Array.isArray(courses) || courses.length === 0) {
-      container.innerHTML = `
-        <div class="text-center py-10 bg-slate-50 rounded-3xl border-2 border-dashed border-slate-200 p-6 space-y-3">
-          <div class="w-12 h-12 rounded-2xl bg-blue-100 text-[#002776] flex items-center justify-center mx-auto shadow-sm">
-            <i data-lucide="book-marked" class="w-6 h-6"></i>
-          </div>
-          <h5 class="font-black text-slate-800 text-sm">Sua lista de cursos está vazia</h5>
-          <p class="text-xs text-slate-500 max-w-md mx-auto">
-            Navegue pelo nosso catálogo de mais de 280 cursos gratuitos ou faça o teste de perfil para adicionar cursos à sua jornada!
-          </p>
-          <button 
-            onclick="document.getElementById('close-student-dashboard-btn').click();"
-            class="px-4 py-2 rounded-xl text-xs font-black bg-[#002776] text-white hover:bg-[#001a4e] transition-colors"
-          >
-            Explorar Cursos Gratuitos
-          </button>
-        </div>
-      `;
-      if (countText) countText.textContent = '0 cursos salvos';
-      return;
-    }
-
-    const filtered = courses.filter(c => {
-      if (filterStatus === 'all') return true;
-      return c.status === filterStatus;
-    });
-
-    if (countText) {
-      countText.textContent = `${filtered.length} de ${courses.length} curso${courses.length === 1 ? '' : 's'}`;
-    }
-
-    if (filtered.length === 0) {
-      container.innerHTML = `
-        <div class="text-xs text-slate-500 py-8 text-center bg-slate-50 rounded-2xl border border-dashed border-slate-200">
-          Nenhum curso encontrado com o filtro selecionado.
-        </div>
-      `;
-      return;
-    }
-
-    const html = filtered.map(c => {
-      const isCompleted = c.status === 'completed';
-      const isInProgress = c.status === 'in_progress';
-
-      return `
-        <div class="p-4 rounded-2xl bg-white border-2 border-slate-200 hover:border-blue-300 transition-all shadow-2xs space-y-3">
-          <div class="flex items-start justify-between gap-3 flex-wrap">
-            <div class="space-y-1 max-w-lg">
-              <div class="flex items-center gap-2 flex-wrap">
-                <span class="px-2 py-0.5 rounded text-[10px] font-black uppercase bg-blue-50 text-[#002776] border border-blue-200">
-                  ${escapeHTML(c.category || 'Geral')}
-                </span>
-                <span class="text-xs font-bold text-slate-500">
-                  ${escapeHTML(c.provider)}
-                </span>
-                <span class="text-[11px] text-amber-700 font-bold flex items-center gap-1">
-                  <i data-lucide="clock" class="w-3 h-3"></i>
-                  <span>${c.workload_hours || 10}h</span>
-                </span>
-              </div>
-              <h5 class="font-black text-slate-900 text-sm leading-snug">
-                ${escapeHTML(c.title)}
-              </h5>
-            </div>
-
-            <!-- Seletor de Status do Curso -->
-            <div class="flex items-center gap-2 flex-wrap">
-              <select 
-                class="student-course-status-select px-3 py-1.5 rounded-xl text-xs font-bold border-2 transition-all cursor-pointer ${
-                  isCompleted 
-                    ? 'bg-emerald-50 text-[#00702a] border-emerald-300' 
-                    : isInProgress 
-                    ? 'bg-blue-50 text-[#002776] border-blue-300' 
-                    : 'bg-slate-100 text-slate-700 border-slate-300'
-                }"
-                data-course-id="${escapeHTML(c.course_id)}"
-                data-workload="${c.workload_hours || 10}"
-              >
-                <option value="saved" ${c.status === 'saved' ? 'selected' : ''}>📌 Quero Fazer</option>
-                <option value="in_progress" ${c.status === 'in_progress' ? 'selected' : ''}>⏳ Cursando Agora</option>
-                <option value="completed" ${c.status === 'completed' ? 'selected' : ''}>✅ Concluído</option>
-              </select>
-
-              <button 
-                class="student-remove-course-btn p-1.5 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
-                data-course-id="${escapeHTML(c.course_id)}"
-                title="Remover da minha lista"
-              >
-                <i data-lucide="trash-2" class="w-4 h-4"></i>
-              </button>
-            </div>
-          </div>
-
-          <!-- Rodapé do Card: Certificado e Link Oficial -->
-          <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-xs flex-wrap gap-2">
-            <div class="flex items-center gap-2">
-              ${isCompleted ? `
-                <div class="flex items-center gap-1.5">
-                  ${c.certificate_url ? `
-                    <a 
-                      href="${sanitizeUrl(c.certificate_url)}" 
-                      target="_blank" 
-                      rel="noopener noreferrer"
-                      class="inline-flex items-center gap-1 text-[11px] font-black text-[#002776] hover:underline"
-                    >
-                      <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-                      <span>Ver Certificado Salvo</span>
-                    </a>
-                  ` : `
-                    <button 
-                      class="student-add-cert-btn text-[11px] font-bold text-amber-700 hover:underline flex items-center gap-1 cursor-pointer"
-                      data-course-id="${escapeHTML(c.course_id)}"
-                    >
-                      <i data-lucide="plus" class="w-3 h-3"></i>
-                      <span>Adicionar Link do Certificado</span>
-                    </button>
-                  `}
-                </div>
-              ` : `
-                <span class="text-[11px] text-slate-400 font-medium">Conclua o curso na instituição para registrar seu certificado</span>
-              `}
-            </div>
-
-            ${c.url ? `
-              <a 
-                href="${sanitizeUrl(c.url)}" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                class="inline-flex items-center gap-1 text-xs font-black text-[#002776] hover:underline"
-              >
-                <span>Acessar Plataforma da Instituição</span>
-                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-              </a>
-            ` : ''}
-          </div>
-        </div>
-      `;
-    }).join('');
-
-    container.innerHTML = html;
-
-    // Vincular eventos dos seletores de status
-    container.querySelectorAll('.student-course-status-select').forEach(sel => {
-      sel.addEventListener('change', async (e) => {
-        const courseId = e.target.dataset.courseId;
-        const status = e.target.value;
-        const workload = parseInt(e.target.dataset.workload || '10', 10);
-        await updateStudentCourseStatus(courseId, status, '', workload);
-      });
-    });
-
-    // Vincular botões de remoção
-    container.querySelectorAll('.student-remove-course-btn').forEach(btn => {
-      btn.addEventListener('click', async (e) => {
-        const courseId = e.currentTarget.dataset.courseId;
-        if (confirm('Deseja remover este curso da sua lista de estudos?')) {
-          await removeStudentCourse(courseId);
-        }
-      });
-    });
-
-    // Vincular botões de adicionar certificado
-    container.querySelectorAll('.student-add-cert-btn').forEach(btn => {
-      btn.addEventListener('click', async (e) => {
-        const courseId = e.currentTarget.dataset.courseId;
-        const url = prompt('Cole aqui o link do seu certificado emitido pela instituição parceira:');
-        if (url && url.trim().length > 5) {
-          await updateStudentCourseStatus(courseId, 'completed', url.trim());
-        }
-      });
-    });
-
-    if (window.lucide && window.lucide.createIcons) {
-      window.lucide.createIcons({ root: container });
-    }
-  }
-
-  // Atualizar status de um curso do aluno via API
-  async function updateStudentCourseStatus(courseId, status, certificateUrl = '', workloadHours = 10) {
-    if (!state.studentToken) return;
-    try {
-      const res = await fetch(`api/student.php?action=update_course`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${state.studentToken}`
-        },
-        body: JSON.stringify({
-          course_id: courseId,
-          status,
-          certificate_url: certificateUrl,
-          workload_hours: workloadHours
-        })
-      });
-
-      if (res.ok) {
-        showToast('Progresso do curso atualizado!', 'success');
-        await loadStudentDashboardData('courses');
-      }
-    } catch (e) {
-      showToast('Erro ao atualizar status do curso.', 'error');
-    }
-  }
-
-  // Remover curso da lista do aluno
-  async function removeStudentCourse(courseId) {
-    if (!state.studentToken) return;
-    try {
-      const res = await fetch(`api/student.php?action=remove_course`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${state.studentToken}`
-        },
-        body: JSON.stringify({ course_id: courseId })
-      });
-
-      if (res.ok) {
-        showToast('Curso removido da sua lista.', 'info');
-        await loadStudentDashboardData('courses');
-      }
-    } catch (e) {}
-  }
-
-  // Renderizar Histórico de Testes Vocacionais no Painel
-  function renderStudentQuizHistory(tests) {
-    const container = document.getElementById('student-quiz-history-list');
-    if (!container) return;
-
-    if (!Array.isArray(tests) || tests.length === 0) {
-      container.innerHTML = `
-        <div class="text-center py-8 bg-white rounded-2xl border border-dashed border-slate-200 p-4">
-          <i data-lucide="target" class="w-8 h-8 text-blue-400 mx-auto mb-2"></i>
-          <h5 class="font-black text-slate-800 text-sm">Nenhum teste salvo ainda</h5>
-          <p class="text-xs text-slate-500 max-w-sm mx-auto mt-1">
-            Faça seu teste de perfil e aptidão para descobrir as áreas que mais combinam com você.
-          </p>
-        </div>
-      `;
-      return;
-    }
-
-    const areaTitles = {
-      'tecnologia': 'Tecnologia & Informática',
-      'administracao': 'Administração & Rotinas de Escritório',
-      'comunicacao': 'Atendimento ao Cliente & Comunicação',
-      'criatividade': 'Design, Criatividade & Conteúdo Digital',
-      'vendas': 'Empreendedorismo & Vendas',
-      'tecnica': 'Atividades Técnicas & Práticas Operacionais',
-      'gestao': 'Gestão, Liderança & Organização',
-      'educacao': 'Educação & Desenvolvimento Humano'
-    };
-
-    const html = tests.map((t, idx) => {
-      const d = new Date(t.created_at);
-      const dateStr = d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' });
-      const mainTitle = areaTitles[t.primary_area] || t.primary_area;
-      const isLatest = idx === 0;
-
-      // Calcular afinidades ordenadas
-      const scoresArr = Object.entries(t.scores || {}).map(([key, sc]) => ({
-        key,
-        title: areaTitles[key] || key,
-        score: Number(sc)
-      })).sort((a, b) => b.score - a.score);
-
-      const maxScore = Math.max(...scoresArr.map(s => s.score), 1);
-
-      return `
-        <div class="p-5 rounded-2xl bg-white border-2 ${isLatest ? 'border-blue-300 shadow-sm' : 'border-slate-200'} space-y-4">
-          <div class="flex items-center justify-between flex-wrap gap-2">
-            <div class="flex items-center gap-2">
-              <span class="w-7 h-7 rounded-lg bg-blue-100 text-[#002776] flex items-center justify-center font-black text-xs">
-                #${tests.length - idx}
-              </span>
-              <div>
-                <strong class="font-black text-slate-900 text-sm block">${escapeHTML(mainTitle)}</strong>
-                <span class="text-[11px] text-slate-500 font-medium">Realizado em ${dateStr}</span>
-              </div>
-            </div>
-            ${isLatest ? `
-              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase bg-emerald-100 text-[#00702a] border border-emerald-300">
-                Resultado Mais Recente
-              </span>
-            ` : ''}
-          </div>
-
-          <!-- Barras de afinidade das 8 áreas -->
-          <div class="space-y-2 pt-2 border-t border-slate-100">
-            <span class="text-[10px] font-black uppercase text-slate-400 block tracking-wider">Afinidade por Área:</span>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              ${scoresArr.slice(0, 6).map(s => {
-                const barWidth = Math.min(100, Math.round((s.score / maxScore) * 100));
-                return `
-                  <div class="space-y-1">
-                    <div class="flex items-center justify-between text-[11px] font-bold text-slate-700">
-                      <span class="truncate">${escapeHTML(s.title)}</span>
-                      <span class="text-[#002776] font-black">${s.score} pts</span>
-                    </div>
-                    <div class="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
-                      <div class="h-full bg-gradient-to-r from-[#009639] to-[#002776] rounded-full" style="width: ${barWidth}%;"></div>
-                    </div>
-                  </div>
-                `;
-              }).join('')}
-            </div>
-          </div>
-        </div>
-      `;
-    }).join('');
-
-    container.innerHTML = html;
-
-    if (window.lucide && window.lucide.createIcons) {
-      window.lucide.createIcons({ root: container });
-    }
-  }
-
-  // Renderizar Caderno de Certificados no Painel
-  function renderStudentCertificates(courses) {
-    const container = document.getElementById('student-certs-list');
-    if (!container) return;
-
-    const completed = (courses || []).filter(c => c.status === 'completed');
-
-    if (completed.length === 0) {
-      container.innerHTML = `
-        <div class="text-center py-8 bg-white rounded-2xl border border-dashed border-slate-200 p-4">
-          <i data-lucide="award" class="w-8 h-8 text-amber-400 mx-auto mb-2"></i>
-          <h5 class="font-black text-slate-800 text-sm">Nenhum certificado registrado ainda</h5>
-          <p class="text-xs text-slate-500 max-w-sm mx-auto mt-1">
-            Conforme você concluir os cursos gratuitos das instituições oficiais, marque-os como "Concluído" para salvar seus comprovantes!
-          </p>
-        </div>
-      `;
-      return;
-    }
-
-    const html = completed.map(c => `
-      <div class="p-3.5 rounded-2xl bg-white border border-slate-200 flex items-center justify-between gap-3 flex-wrap">
-        <div class="space-y-0.5">
-          <strong class="font-bold text-slate-900 text-xs sm:text-sm block leading-tight">${escapeHTML(c.title)}</strong>
-          <span class="text-[11px] text-slate-500 font-semibold">${escapeHTML(c.provider)} • ${c.workload_hours || 10}h oficiais</span>
-        </div>
-        <div class="flex items-center gap-2">
-          ${c.certificate_url ? `
-            <a 
-              href="${sanitizeUrl(c.certificate_url)}" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              class="px-3 py-1.5 rounded-xl text-xs font-black bg-blue-100 text-[#002776] hover:bg-blue-200 transition-colors flex items-center gap-1.5"
-            >
-              <i data-lucide="award" class="w-3.5 h-3.5 text-[#002776]"></i>
-              <span>Acessar Certificado</span>
-            </a>
-          ` : `
-            <span class="text-[11px] text-emerald-800 font-bold bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200">
-              ✓ Carga Horária Cumprida
-            </span>
-          `}
-        </div>
-      </div>
-    `).join('');
-
-    container.innerHTML = html;
-
-    if (window.lucide && window.lucide.createIcons) {
-      window.lucide.createIcons({ root: container });
-    }
-  }
-
-  // Configuração dos Botões e Ações do Painel do Aluno
-  function setupStudentDashboard() {
-    const modal = document.getElementById('student-dashboard-modal');
-    const closeBtn = document.getElementById('close-student-dashboard-btn');
-    const printBtn = document.getElementById('student-print-summary-btn');
-    const retakeQuizBtn = document.getElementById('student-retake-quiz-btn');
-    const exportStudentDataBtn = document.getElementById('export-student-data-btn');
-    const deleteAccountBtn = document.getElementById('student-delete-account-btn');
-
-    const tabCoursesBtn = document.getElementById('student-dash-tab-courses-btn');
-    const tabQuizBtn = document.getElementById('student-dash-tab-quiz-btn');
-    const tabCertsBtn = document.getElementById('student-dash-tab-certs-btn');
-
-    if (closeBtn) closeBtn.addEventListener('click', () => {
-      if (modal) modal.classList.add('hidden');
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
-        modal.classList.add('hidden');
-      }
-    });
-
-    if (tabCoursesBtn) tabCoursesBtn.addEventListener('click', () => switchStudentDashboardTab('courses'));
-    if (tabQuizBtn) tabQuizBtn.addEventListener('click', () => switchStudentDashboardTab('quiz'));
-    if (tabCertsBtn) tabCertsBtn.addEventListener('click', () => switchStudentDashboardTab('certs'));
-
-    // Filtros de cursos
-    const filterAll = document.getElementById('student-filter-all-btn');
-    const filterProgress = document.getElementById('student-filter-progress-btn');
-    const filterCompleted = document.getElementById('student-filter-completed-btn');
-    const filterSaved = document.getElementById('student-filter-saved-btn');
-
-    const setFilter = (status, activeBtn) => {
-      activeStudentFilter = status;
-      [filterAll, filterProgress, filterCompleted, filterSaved].forEach(b => {
-        if (b) b.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer';
-      });
-      if (activeBtn) activeBtn.className = 'px-3 py-1.5 rounded-xl text-xs font-black bg-slate-900 text-white cursor-pointer';
-      if (currentStudentDashboardData) {
-        renderStudentCoursesList(currentStudentDashboardData.courses, status);
-      }
-    };
-
-    if (filterAll) filterAll.addEventListener('click', () => setFilter('all', filterAll));
-    if (filterProgress) filterProgress.addEventListener('click', () => setFilter('in_progress', filterProgress));
-    if (filterCompleted) filterCompleted.addEventListener('click', () => setFilter('completed', filterCompleted));
-    if (filterSaved) filterSaved.addEventListener('click', () => setFilter('saved', filterSaved));
-
-    // Refazer Quiz a partir do painel
-    if (retakeQuizBtn) {
-      retakeQuizBtn.addEventListener('click', () => {
-        if (modal) modal.classList.add('hidden');
-        startCareerTest();
-      });
-    }
-
-    // Imprimir Comprovante Curricular Oficial do Aluno
-    if (printBtn) {
-      printBtn.addEventListener('click', () => {
-        if (!currentStudentDashboardData) return;
-        const s = currentStudentDashboardData.student;
-        const summary = currentStudentDashboardData.summary;
-        const completedCourses = (currentStudentDashboardData.courses || []).filter(c => c.status === 'completed');
-
-        const win = window.open('', '_blank');
-        win.document.write(`
-          <!DOCTYPE html>
-          <html lang="pt-BR">
-          <head>
-            <meta charset="UTF-8">
-            <title>Histórico e Comprovante de Capacitação — ${escapeHTML(s.name)}</title>
-            <link rel="stylesheet" href="/src/tailwind.css">
-            <style>
-              body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: 40px; color: #0f172a; }
-              @media print {
-                body { padding: 0; }
-                .no-print { display: none !important; }
-              }
-            </style>
-          </head>
-          <body>
-            <div class="max-w-3xl mx-auto border-4 border-slate-900 rounded-3xl p-8 space-y-6">
-              
-              <div class="no-print flex justify-end pb-4 border-b border-slate-200">
-                <button onclick="window.print()" class="px-5 py-2.5 bg-[#002776] text-white font-black rounded-xl text-xs cursor-pointer shadow">
-                  🖨️ Imprimir / Salvar em PDF
-                </button>
-              </div>
-
-              <div class="flex items-center justify-between border-b-2 border-slate-200 pb-5">
-                <div>
-                  <h1 class="text-xl font-black text-slate-900 uppercase">Comprovante de Capacitação Profissional</h1>
-                  <span class="text-xs text-slate-500 font-bold">Portal Você Pode Tudo — vocepodetudo.com</span>
-                </div>
-                <div class="text-right">
-                  <span class="text-xs font-black text-[#00702a] bg-emerald-100 px-3 py-1 rounded-full border border-emerald-300 uppercase">Documento de Estudos</span>
-                  <span class="text-[11px] text-slate-400 block mt-1">Data: ${new Date().toLocaleDateString('pt-BR')}</span>
-                </div>
-              </div>
-
-              <!-- Dados do Aluno -->
-              <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 grid grid-cols-2 gap-4 text-xs">
-                <div>
-                  <span class="text-slate-400 font-bold uppercase block text-[10px]">Nome do Aluno:</span>
-                  <strong class="text-sm font-black text-slate-900">${escapeHTML(s.name)}</strong>
-                </div>
-                <div>
-                  <span class="text-slate-400 font-bold uppercase block text-[10px]">E-mail Registrado:</span>
-                  <span class="text-slate-700 font-medium">${escapeHTML(s.email)}</span>
-                </div>
-                <div>
-                  <span class="text-slate-400 font-bold uppercase block text-[10px]">Cursos Concluídos:</span>
-                  <strong class="text-sm font-black text-[#009639]">${summary.completed} formações oficiais</strong>
-                </div>
-                <div>
-                  <span class="text-slate-400 font-bold uppercase block text-[10px]">Carga Horária Total Cumprida:</span>
-                  <strong class="text-sm font-black text-[#002776]">${summary.total_hours_completed} horas de capacitação</strong>
-                </div>
-              </div>
-
-              <!-- Lista de Cursos Finalizados -->
-              <div class="space-y-3">
-                <h3 class="text-xs font-black uppercase text-slate-700 tracking-wider">Formações Gratuitas Realizadas:</h3>
-                ${completedCourses.length > 0 ? `
-                  <table class="w-full text-left text-xs border-collapse">
-                    <thead>
-                      <tr class="border-b-2 border-slate-200 font-black text-slate-600">
-                        <th class="py-2">Curso</th>
-                        <th class="py-2">Instituição Parceira</th>
-                        <th class="py-2 text-right">Horas</th>
-                      </tr>
-                    </thead>
-                    <tbody class="divide-y divide-slate-100">
-                      ${completedCourses.map(c => `
-                        <tr>
-                          <td class="py-2.5 font-bold text-slate-900">${escapeHTML(c.title)}</td>
-                          <td class="py-2.5 text-slate-600">${escapeHTML(c.provider)}</td>
-                          <td class="py-2.5 text-right font-black text-[#002776]">${c.workload_hours || 10}h</td>
-                        </tr>
-                      `).join('')}
-                    </tbody>
-                  </table>
-                ` : `
-                  <p class="text-xs text-slate-500 py-3">Nenhum curso marcado como concluído até o momento.</p>
-                `}
-              </div>
-
-              <div class="pt-6 border-t-2 border-slate-200 text-[11px] text-slate-400 text-center">
-                Portal Você Pode Tudo — Conectando brasileiros a oportunidades de educação gratuita e de qualidade.
-              </div>
-
-            </div>
-          </body>
-          </html>
-        `);
-        win.document.close();
-      });
-    }
-
-    const saveProfileBtn = document.getElementById('student-save-profile-btn');
-    if (saveProfileBtn) {
-      saveProfileBtn.addEventListener('click', async () => {
-        if (!state.studentToken) {
-          showToast('Faça login para atualizar seus dados.', 'error');
-          return;
-        }
-        const nameVal = (document.getElementById('student-edit-name')?.value || '').trim();
-        const phoneVal = (document.getElementById('student-edit-phone')?.value || '').trim();
-        if (nameVal.length < 2) {
-          showToast('Informe um nome válido (mínimo 2 caracteres).', 'error');
-          return;
-        }
-        try {
-          const res = await fetch('api/student.php?action=update_profile', {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'Authorization': `Bearer ${state.studentToken}`
-            },
-            body: JSON.stringify({ name: nameVal, phone: phoneVal })
-          });
-          const data = await res.json();
-          if (!res.ok || !data.success) {
-            throw new Error(data.message || 'Erro ao atualizar perfil');
-          }
-          if (state.student) {
-            state.student.name = data.student?.name || nameVal;
-            state.student.phone = data.student?.phone ?? phoneVal;
-          }
-          const nameEl = document.getElementById('student-dash-name');
-          if (nameEl && state.student) nameEl.textContent = `Olá, ${state.student.name}!`;
-          const phoneValEl = document.getElementById('student-dash-phone-val');
-          if (phoneValEl) phoneValEl.textContent = state.student?.phone || '';
-          updateStudentUI();
-          showToast('Dados cadastrais atualizados com sucesso!', 'success');
-        } catch (err) {
-          showToast(err.message || 'Erro ao atualizar seus dados.', 'error');
-        }
-      });
-    }
-
-    // Portabilidade de Dados (LGPD) - Download JSON autenticado
-    if (exportStudentDataBtn) {
-      exportStudentDataBtn.addEventListener('click', async () => {
-        if (!state.studentToken) {
-          showToast('Faça login para baixar seus dados.', 'error');
-          return;
-        }
-        try {
-          const res = await fetch('api/student.php?action=export_my_data', {
-            method: 'GET',
-            headers: { 'Authorization': `Bearer ${state.studentToken}` }
-          });
-          if (!res.ok) throw new Error('Falha ao exportar');
-          const data = await res.json();
-          const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json;charset=utf-8' });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = 'meus-dados-vocepodetudo.json';
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
-          URL.revokeObjectURL(url);
-          showToast('Cópia dos seus dados gerada com sucesso.', 'success');
-        } catch (e) {
-          showToast('Erro ao exportar seus dados.', 'error');
-        }
-      });
-    }
-
-    // Excluir Conta (LGPD) - Método POST com Token em Header contra CSRF
-    if (deleteAccountBtn) {
-      deleteAccountBtn.addEventListener('click', async () => {
-        if (confirm('ATENÇÃO: Deseja realmente excluir permanentemente sua conta e todos os seus testes e cursos salvos? Esta ação não pode ser desfeita.')) {
-          try {
-            const res = await fetch(`api/student.php?action=delete_account`, {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${state.studentToken}`
-              }
-            });
-            if (res.ok) {
-              localStorage.removeItem('vpt_student_token');
-              state.studentToken = null;
-              state.student = null;
-              updateStudentUI();
-              if (modal) modal.classList.add('hidden');
-              showToast('Sua conta e todos os seus dados foram excluídos com sucesso.', 'info');
-            }
-          } catch (e) {
-            showToast('Erro ao excluir conta.', 'error');
-          }
-        }
-      });
-    }
+    modal.classList.remove('hidden');
+    loadStudentDashboardData(initialTab);
   }
 
   // Inicialização Completa
@@ -7009,7 +4150,7 @@ function renderCourses(resetPagination = true) {
       }
       const nameInput = document.getElementById('takedown-name');
       if (nameInput) setTimeout(() => nameInput.focus(), 50);
-      if (window.lucide && window.lucide.createIcons) window.lucide.createIcons();
+      if (window.lucide && window.lucide.createIcons) window.lucide.createIcons({ root: modal });
     }
 
     function closeModal() {
@@ -7103,12 +4244,12 @@ function renderCourses(resetPagination = true) {
             copyBtn.addEventListener('click', () => {
               navigator.clipboard?.writeText('contato@vocepodetudo.com').then(() => {
                 copyBtn.innerHTML = '<i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i><span>Copiado!</span>';
-                if (window.lucide && window.lucide.createIcons) window.lucide.createIcons();
+                if (window.lucide && window.lucide.createIcons) window.lucide.createIcons({ root: copyBtn });
               });
             });
           }
 
-          if (window.lucide && window.lucide.createIcons) window.lucide.createIcons();
+          if (window.lucide && window.lucide.createIcons) window.lucide.createIcons({ root: statusMsg });
         }
 
         // Tenta acionar o cliente de e-mail
@@ -7124,10 +4265,10 @@ function renderCourses(resetPagination = true) {
     // Registro do Service Worker
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=5.09.0')
+        navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' })
           .then((registration) => {
             registration.update();
-            console.log('[PWA] Service Worker v5.09.0 registrado com sucesso:', registration.scope);
+            console.log('[PWA] Service Worker registrado com sucesso:', registration.scope);
           })
           .catch((error) => {
             console.warn('[PWA] Erro ao registrar Service Worker:', error);
@@ -7492,13 +4633,11 @@ function renderCourses(resetPagination = true) {
     try { setupLGPD(); } catch (e) { console.warn('[LGPD] Erro ao iniciar:', e); }
     try { initStudentSession(); } catch (e) { console.warn('[StudentSession] Erro:', e); }
     try { setupCascadingMenus(); } catch (e) { console.warn('[CascadingMenus] Erro:', e); }
-    try { setupStudentAuth(); } catch (e) { console.warn('[StudentAuth] Erro:', e); }
-    try { setupStudentDashboard(); } catch (e) { console.warn('[StudentDash] Erro:', e); }
+    try { setupStudentHeaderLogout(); } catch (e) { console.warn('[StudentAuth] Erro:', e); }
 
     // 2. Catálogo e preferências persistidas
     loadPersistedData();
     handleURLParameters();
-    updateAdminUI();
     renderTracks();
     renderCategories();
     renderProviderOptions();
@@ -7520,16 +4659,9 @@ function renderCourses(resetPagination = true) {
       }, 350);
     }
 
-    if (state.viewMode === 'career-test') {
-      renderCurrentQuizStep();
-    } else if (state.viewMode === 'career-result' && state.careerQuiz.result) {
-      renderCareerResult();
-    }
-
     // 3. Quebrar tarefas secundárias para reduzir TBT (Total Blocking Time) na main thread
     scheduleIdleTask(() => {
       try { trackAnalyticsEvent('pageview_home'); } catch (e) {}
-      try { initWeatherWidget(); } catch (e) { console.warn('[Weather] Erro ao iniciar:', e); }
       try { initNewsTicker(); } catch (e) { console.warn('[News] Erro ao iniciar:', e); }
       try { setupVisualAccessibilityWidget(); } catch (e) { console.warn('[VisualAcc] Erro ao iniciar:', e); }
       try { setupAdminAnalytics(); } catch (e) { console.warn('[Analytics] Erro ao iniciar:', e); }
@@ -7538,8 +4670,28 @@ function renderCourses(resetPagination = true) {
 
     scheduleIdleTask(() => {
       try { initJobsModule(); } catch (e) { console.warn('[Jobs] Erro ao iniciar:', e); }
-      syncCoursesWithMySQL();
     }, 80);
+
+    // Adia a sincronização com o MySQL para após a primeira interação ou 4s após window.load
+    (function deferMySQLSync() {
+      let syncedMySQL = false;
+      const runSyncOnce = () => {
+        if (syncedMySQL) return;
+        syncedMySQL = true;
+        ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach((evt) => {
+          window.removeEventListener(evt, runSyncOnce);
+        });
+        syncCoursesWithMySQL();
+      };
+      ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach((evt) => {
+        window.addEventListener(evt, runSyncOnce, { once: true, passive: true });
+      });
+      if (document.readyState === 'complete') {
+        setTimeout(runSyncOnce, 4000);
+      } else {
+        window.addEventListener('load', () => setTimeout(runSyncOnce, 4000), { once: true });
+      }
+    })();
   }
 
   if (document.readyState === 'loading') {

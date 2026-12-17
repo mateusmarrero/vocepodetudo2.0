@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Área do Aluno — Você Pode Tudo</title>
+  <meta name="description" content="Acesse sua Área do Aluno no Portal Você Pode Tudo: cursos salvos, progresso, certificados gratuitos e histórico de testes vocacionais.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://vocepodetudo.com/aluno">
+  <link rel="icon" type="image/png" href="/assets/logo-icon.png">
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.44.0">
+  <link rel="stylesheet" href="/src/style.min.css?v=5.44.0">
+  <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
+    window.gtag = window.gtag || gtag;
+    (function() {
+      var consent = null;
+      try { consent = localStorage.getItem('vpt_lgpd_consent'); } catch (e) {}
+      if (consent === 'all') {
+        gtag('consent', 'default', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' });
+      } else {
+        gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', wait_for_update: 500 });
+      }
+    })();
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="/" class="flex items-center gap-2.5 group">
+        <picture>
+          <source srcset="/assets/logo-icon.webp" type="image/webp">
+          <img src="/assets/logo-icon.png" alt="Você Pode Tudo" width="36" height="36" decoding="async" class="w-9 h-auto object-contain">
+        </picture>
+        <div>
+          <span class="text-base font-black text-[#002776] leading-none block">Você Pode Tudo</span>
+          <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Área do Aluno</span>
+        </div>
+      </a>
+      <div class="flex items-center gap-2 sm:gap-3">
+        <a href="/teste-vocacional" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-slate-700 hover:bg-slate-100 border border-slate-200 transition-colors">
+          <i data-lucide="compass" class="w-3.5 h-3.5 text-amber-600"></i>
+          <span>Teste Vocacional</span>
+        </a>
+        <a href="/" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-black bg-[#002776] hover:bg-[#001d5c] text-white transition-colors">
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+          <span>Voltar ao Catálogo</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+  <!-- Modal: Autenticação do Aluno (Cadastro & Login Rápido) -->
+  <div 
+    id="student-auth-modal" 
+    class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-student-auth-title"
+  >
+    <div class="bg-white border-4 border-[#002776] rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative animate-fade-in max-h-[92vh] overflow-y-auto">
+      
+      <!-- Cabeçalho -->
+      <div class="flex items-center justify-between pb-3 border-b border-slate-200 mb-4">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-2xl bg-[#002776] text-[#ffdf00] flex items-center justify-center flex-shrink-0 shadow-md">
+            <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 id="modal-student-auth-title" class="text-base sm:text-lg font-black text-slate-900 leading-tight">
+              Área do Aluno Gratuita
+            </h3>
+            <span class="text-xs text-[#002776] font-bold">Você Pode Tudo</span>
+          </div>
+        </div>
+        <button 
+          id="close-student-auth-btn"
+          type="button"
+          class="text-slate-400 hover:text-slate-700 p-1.5 rounded-xl hover:bg-slate-100 transition-colors"
+          aria-label="Fechar janela"
+        >
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Seletor de Abas: [Criar Conta Grátis] vs [Entrar na Conta] -->
+      <div class="grid grid-cols-2 gap-1 p-1 bg-slate-100 rounded-2xl mb-5">
+        <button 
+          id="student-tab-register-btn"
+          type="button"
+          class="py-2 text-xs font-black rounded-xl bg-[#002776] text-white shadow-sm transition-all cursor-pointer"
+        >
+          Criar Conta Gratuita
+        </button>
+        <button 
+          id="student-tab-login-btn"
+          type="button"
+          class="py-2 text-xs font-bold rounded-xl text-slate-600 hover:text-slate-900 transition-all cursor-pointer"
+        >
+          Já Tenho Conta
+        </button>
+      </div>
+
+      <!-- Mensagem de Benefício Rápido -->
+      <div id="student-auth-sync-hint" class="bg-blue-50 border border-blue-200 rounded-2xl p-3 mb-4 text-[11px] text-slate-900 flex items-start gap-2 font-medium">
+        <i data-lucide="sparkles" class="w-4 h-4 text-[#002776] flex-shrink-0 mt-0.5"></i>
+        <span>Seus cursos favoritados e testes vocacionais realizados serão salvos automaticamente na sua conta!</span>
+      </div>
+
+      <!-- Alerta de Erro/Sucesso -->
+      <div id="student-auth-alert" class="hidden mb-4 p-3 rounded-xl text-xs font-bold"></div>
+
+      <!-- Login Rápido com Google -->
+      <div class="mb-4">
+        <div id="google-signin-btn-container" class="flex justify-center min-h-[40px]"></div>
+        <div class="relative flex py-3 items-center">
+          <div class="flex-grow border-t border-slate-200"></div>
+          <span class="flex-shrink mx-3 text-[11px] font-bold uppercase tracking-wider text-slate-400">ou continue com e-mail</span>
+          <div class="flex-grow border-t border-slate-200"></div>
+        </div>
+      </div>
+
+      <!-- Formulário de Autenticação -->
+      <form id="student-auth-form" class="space-y-3.5">
+        
+        <!-- Campo Nome (Apenas Cadastro) -->
+        <div id="student-name-field">
+          <label for="student-name-input" class="block text-xs font-black text-slate-800 mb-1">Nome Completo *</label>
+          <input 
+            type="text" 
+            id="student-name-input" 
+            placeholder="Como gostaria de ser chamado?" 
+            class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 border-2 border-slate-300 text-slate-900 focus:outline-none focus:border-[#002776]"
+          >
+        </div>
+
+        <!-- Campo E-mail -->
+        <div>
+          <label for="student-email-input" class="block text-xs font-black text-slate-800 mb-1">Seu E-mail *</label>
+          <input 
+            type="email" 
+            id="student-email-input" 
+            required 
+            placeholder="seuemail@exemplo.com" 
+            class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 border-2 border-slate-300 text-slate-900 focus:outline-none focus:border-[#002776]"
+          >
+        </div>
+
+        <!-- Campo Telefone Celular / WhatsApp (Apenas Cadastro) -->
+        <div id="student-phone-field">
+          <label for="student-phone-input" class="block text-xs font-black text-slate-800 mb-1 flex items-center justify-between">
+            <span>Telefone Celular com DDD *</span>
+            <span class="text-[10px] text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">WhatsApp</span>
+          </label>
+          <input 
+            type="tel" 
+            id="student-phone-input" 
+            maxlength="15"
+            placeholder="(11) 98765-4321" 
+            class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 border-2 border-slate-300 text-slate-900 focus:outline-none focus:border-[#002776] font-medium"
+          >
+          <span class="text-[10px] text-slate-500 mt-1 block">Ex: (11) 98765-4321 para avisos e suporte</span>
+        </div>
+
+        <!-- Campo Senha -->
+        <div>
+          <label for="student-password-input" class="block text-xs font-black text-slate-800 mb-1">
+            <span id="student-pw-label">Criar Senha (mín. 6 caracteres) *</span>
+          </label>
+          <input 
+            type="password" 
+            id="student-password-input" 
+            autocomplete="current-password"
+            required 
+            minlength="6"
+            placeholder="••••••••" 
+            class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 border-2 border-slate-300 text-slate-900 focus:outline-none focus:border-[#002776]"
+          >
+        </div>
+
+        <!-- Campo Objetivo Profissional (Apenas Cadastro) -->
+        <div id="student-goal-field">
+          <label for="student-goal-select" class="block text-xs font-black text-slate-800 mb-1">Qual seu foco no momento?</label>
+          <select 
+            id="student-goal-select" 
+            class="w-full px-3 py-2.5 rounded-xl text-xs sm:text-sm bg-slate-50 border-2 border-slate-300 text-slate-900 focus:outline-none focus:border-[#002776] font-medium"
+          >
+            <option value="primeiro_emprego">Conquistar meu Primeiro Emprego</option>
+            <option value="transicao_ti">Transição de Carreira para Tecnologia (TI)</option>
+            <option value="concurso">Estudos para Concursos Públicos</option>
+            <option value="promocao">Melhorar meu Currículo e Salário Atual</option>
+            <option value="geral">Aprender Novas Habilidades por Curiosidade</option>
+          </select>
+        </div>
+
+        <!-- Botão de Ação -->
+        <button 
+          id="student-auth-submit-btn"
+          type="submit" 
+          class="w-full py-3.5 rounded-xl font-black text-sm bg-[#002776] hover:bg-[#001a4e] text-white shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer mt-2"
+        >
+          <i data-lucide="check-circle" class="w-4 h-4 text-[#ffcc29]"></i>
+          <span id="student-auth-btn-text">Criar Minha Conta Gratuita</span>
+        </button>
+      </form>
+
+      <!-- Rodapé com Segurança & LGPD -->
+      <div class="mt-4 pt-3 border-t border-slate-100 text-center">
+        <p class="text-[11px] text-slate-400 font-medium flex items-center justify-center gap-1">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-600"></i>
+          <span>100% Gratuito • Sem cobranças • Dados protegidos pela LGPD</span>
+        </p>
+      </div>
+
+        </div>
+  </section>
+
+  <!-- Modal: Painel Completo do Aluno (Meu Espaço de Desenvolvimento) -->
+  <div 
+    id="student-dashboard-modal" 
+    class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-student-dashboard-title"
+  >
+    <div class="bg-white border-4 border-[#002776] rounded-3xl max-w-5xl w-full p-4 sm:p-7 shadow-2xl relative animate-fade-in max-h-[92vh] flex flex-col">
+      
+      <!-- Cabeçalho do Painel do Aluno -->
+      <div class="flex items-center justify-between pb-4 border-b border-slate-200 flex-shrink-0 flex-wrap gap-3">
+        <div class="flex items-center gap-3">
+          <div id="student-dash-avatar" class="w-12 h-12 rounded-2xl bg-[#002776] text-white flex items-center justify-center font-black text-lg uppercase shadow-md flex-shrink-0">
+            A
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h3 id="student-dash-name" class="text-base sm:text-xl font-black text-slate-900 leading-tight">
+                Olá, Aluno!
+              </h3>
+              <span id="student-dash-goal-badge" class="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase bg-blue-50 text-[#002776] border border-blue-300">
+                Primeiro Emprego
+              </span>
+            </div>
+            <div class="flex items-center gap-2 text-xs text-slate-500 font-medium flex-wrap mt-0.5">
+              <span id="student-dash-email">aluno@exemplo.com</span>
+              <span id="student-dash-phone-sep" class="hidden">•</span>
+              <span id="student-dash-phone" class="hidden font-bold text-emerald-700 inline-flex items-center gap-1">
+                <i data-lucide="phone" class="w-3 h-3 text-emerald-600"></i>
+                <span id="student-dash-phone-val"></span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button 
+            id="student-print-summary-btn"
+            type="button"
+            class="px-3.5 py-2 rounded-xl border-2 border-blue-200 hover:bg-blue-50 text-[#002776] text-xs font-black flex items-center gap-1.5 transition-colors cursor-pointer"
+            title="Imprimir ou Salvar Comprovante Curricular de Estudos em PDF"
+          >
+            <i data-lucide="printer" class="w-4 h-4 text-[#002776]"></i>
+            <span class="hidden sm:inline">Imprimir Currículo</span>
+          </button>
+          <button 
+            id="close-student-dashboard-btn"
+            type="button"
+            class="text-slate-400 hover:text-slate-700 p-2 rounded-xl hover:bg-slate-100 transition-colors"
+            aria-label="Fechar painel do aluno"
+          >
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Corpo com Rolagem -->
+      <div class="overflow-y-auto py-5 space-y-6 pr-1 flex-1">
+        
+        <!-- 1. KPIs de Progresso do Aluno -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+          
+          <div class="bg-gradient-to-br from-emerald-50 to-white border-2 border-emerald-200 rounded-2xl p-3.5 sm:p-4 shadow-sm">
+            <div class="flex items-center justify-between text-emerald-800 mb-1">
+              <span class="text-xs font-black uppercase tracking-wider">Cursos Concluídos</span>
+              <i data-lucide="check-circle" class="w-4 h-4 text-[#009639]"></i>
+            </div>
+            <div id="stat-student-completed" class="text-2xl sm:text-3xl font-black text-slate-900 leading-none mb-1">0</div>
+            <span class="text-[11px] text-slate-500 font-semibold">Cursos Finalizados</span>
+          </div>
+
+          <div class="bg-gradient-to-br from-amber-50 to-white border-2 border-amber-200 rounded-2xl p-3.5 sm:p-4 shadow-sm">
+            <div class="flex items-center justify-between text-amber-900 mb-1">
+              <span class="text-xs font-black uppercase tracking-wider">Carga Horária</span>
+              <i data-lucide="clock" class="w-4 h-4 text-amber-600"></i>
+            </div>
+            <div id="stat-student-hours" class="text-2xl sm:text-3xl font-black text-slate-900 leading-none mb-1">0h</div>
+            <span class="text-[11px] text-slate-500 font-semibold">Horas Acumuladas</span>
+          </div>
+
+          <div class="bg-gradient-to-br from-blue-50 to-white border-2 border-blue-200 rounded-2xl p-3.5 sm:p-4 shadow-sm">
+            <div class="flex items-center justify-between text-[#002776] mb-1">
+              <span class="text-xs font-black uppercase tracking-wider">Em Andamento</span>
+              <i data-lucide="play-circle" class="w-4 h-4 text-[#002776]"></i>
+            </div>
+            <div id="stat-student-in-progress" class="text-2xl sm:text-3xl font-black text-slate-900 leading-none mb-1">0</div>
+            <span class="text-[11px] text-slate-500 font-semibold">Estudando Agora</span>
+          </div>
+
+          <div class="bg-gradient-to-br from-blue-50 to-white border-2 border-blue-200 rounded-2xl p-3.5 sm:p-4 shadow-sm">
+            <div class="flex items-center justify-between text-[#002776] mb-1">
+              <span class="text-xs font-black uppercase tracking-wider">Testes de Perfil</span>
+              <i data-lucide="target" class="w-4 h-4 text-[#002776]"></i>
+            </div>
+            <div id="stat-student-tests" class="text-2xl sm:text-3xl font-black text-slate-900 leading-none mb-1">0</div>
+            <span class="text-[11px] text-slate-500 font-semibold">Histórico Vocacional</span>
+          </div>
+
+        </div>
+
+        <!-- 2. Abas do Painel do Aluno -->
+        <div>
+          <!-- Seletor de Abas -->
+          <div class="flex items-center gap-2 border-b-2 border-slate-200 mb-4 pb-1 flex-wrap">
+            <button 
+              id="student-dash-tab-courses-btn"
+              type="button"
+              class="px-4 py-2 rounded-xl text-xs sm:text-sm font-black bg-[#002776] text-white shadow-sm flex items-center gap-2 transition-all cursor-pointer"
+            >
+              <i data-lucide="book-open" class="w-4 h-4 text-[#ffcc29]"></i>
+              <span>Minha Jornada & Cursos</span>
+            </button>
+            <button 
+              id="student-dash-tab-quiz-btn"
+              type="button"
+              class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 flex items-center gap-2 transition-all cursor-pointer"
+            >
+              <i data-lucide="target" class="w-4 h-4 text-[#002776]"></i>
+              <span>Evolução Vocacional</span>
+            </button>
+            <button 
+              id="student-dash-tab-certs-btn"
+              type="button"
+              class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 flex items-center gap-2 transition-all cursor-pointer"
+            >
+              <i data-lucide="award" class="w-4 h-4 text-amber-500"></i>
+              <span>Caderno de Certificados</span>
+            </button>
+          </div>
+
+          <!-- Conteúdo da Aba 1: Minha Jornada & Cursos -->
+          <div id="student-dash-view-courses" class="space-y-4">
+            <!-- Filtros de Status -->
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <button id="student-filter-all-btn" class="px-3 py-1.5 rounded-xl text-xs font-black bg-slate-900 text-white cursor-pointer">Todos</button>
+                <button id="student-filter-progress-btn" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Em Andamento</button>
+                <button id="student-filter-completed-btn" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Concluídos</button>
+                <button id="student-filter-saved-btn" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Quero Fazer</button>
+              </div>
+              <span id="student-courses-count-text" class="text-xs text-slate-500 font-bold">Carregando seus cursos...</span>
+            </div>
+
+            <!-- Lista de Cursos do Aluno -->
+            <div id="student-courses-list" class="space-y-3">
+              <!-- Injetado dinamicamente via JS -->
+              <div class="text-xs text-slate-500 py-8 text-center bg-slate-50 rounded-2xl border border-dashed border-slate-200 p-4">
+                Carregando cursos do aluno...
+              </div>
+            </div>
+          </div>
+
+          <!-- Conteúdo da Aba 2: Evolução Vocacional -->
+          <div id="student-dash-view-quiz" class="hidden space-y-4">
+            <div class="bg-slate-50 border-2 border-slate-200 rounded-3xl p-4 sm:p-5">
+              <div class="flex items-center justify-between mb-4 pb-2 border-b border-slate-200 flex-wrap gap-2">
+                <div>
+                  <h4 class="font-black text-slate-900 text-sm sm:text-base flex items-center gap-2">
+                    <i data-lucide="trending-up" class="w-4 h-4 text-[#002776]"></i>
+                    <span>Histórico e Evolução do seu Perfil Vocacional</span>
+                  </h4>
+                  <span class="text-xs text-slate-500 font-medium">Veja como suas preferências evoluem ao longo do tempo</span>
+                </div>
+                <button 
+                  id="student-retake-quiz-btn"
+                  type="button"
+                  class="px-4 py-2 rounded-xl text-xs font-black bg-[#002776] hover:bg-[#001a4e] text-white shadow-sm flex items-center gap-1.5 cursor-pointer"
+                >
+                  <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-[#ffcc29]"></i>
+                  <span>Refazer Teste & Comparar</span>
+                </button>
+              </div>
+
+              <div id="student-quiz-history-list" class="space-y-4">
+                <!-- Injetado dinamicamente via JS -->
+                <div class="text-xs text-slate-500 py-6 text-center">Nenhum teste vocacional registrado na sua conta ainda.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Conteúdo da Aba 3: Caderno de Certificados & LGPD -->
+          <div id="student-dash-view-certs" class="hidden space-y-4">
+            <div class="bg-slate-50 border-2 border-slate-200 rounded-3xl p-4 sm:p-5">
+              <div class="flex items-center justify-between mb-4 pb-2 border-b border-slate-200 flex-wrap gap-2">
+                <div>
+                  <h4 class="font-black text-slate-900 text-sm sm:text-base flex items-center gap-2">
+                    <i data-lucide="file-badge" class="w-4 h-4 text-amber-500"></i>
+                    <span>Comprovante de Capacitação e Certificados Salvos</span>
+                  </h4>
+                  <span class="text-xs text-slate-500 font-medium">Seus cursos finalizados e links de certificados emitidos pelas instituições oficiais</span>
+                </div>
+              </div>
+
+              <div id="student-certs-list" class="space-y-3">
+                <!-- Injetado dinamicamente via JS -->
+                <div class="text-xs text-slate-500 py-6 text-center">Nenhum curso concluído com certificado salvo ainda.</div>
+              </div>
+            </div>
+
+            <!-- Bloco de Correção Cadastral (LGPD) -->
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
+              <div>
+                <strong class="text-xs font-black text-slate-900 block">Meus Dados Cadastrais (Correção — LGPD)</strong>
+                <span class="text-[11px] text-slate-500 font-medium">Atualize seu nome ou telefone quando desejar.</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 items-end">
+                <div>
+                  <label for="student-edit-name" class="block text-[11px] font-bold text-slate-600 mb-1">Nome completo</label>
+                  <input id="student-edit-name" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-900 text-xs font-medium" placeholder="Seu nome" />
+                </div>
+                <div>
+                  <label for="student-edit-phone" class="block text-[11px] font-bold text-slate-600 mb-1">Telefone (opcional)</label>
+                  <input id="student-edit-phone" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-900 text-xs font-medium" placeholder="(11) 99999-9999" />
+                </div>
+                <button
+                  id="student-save-profile-btn"
+                  type="button"
+                  class="px-3.5 py-2 rounded-xl text-xs font-bold text-white bg-[#002776] hover:bg-blue-900 transition-colors cursor-pointer whitespace-nowrap"
+                >
+                  Salvar Alterações
+                </button>
+              </div>
+            </div>
+
+            <!-- Bloco de Privacidade LGPD -->
+            <div class="bg-rose-50/50 border border-rose-200 rounded-2xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+              <div>
+                <strong class="text-xs font-black text-rose-900 block">Privacidade & Dados (LGPD)</strong>
+                <span class="text-[11px] text-slate-500 font-medium">Você pode exportar uma cópia dos seus dados (portabilidade) ou excluir permanentemente sua conta a qualquer momento.</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <button
+                  id="export-student-data-btn"
+                  type="button"
+                  class="px-3.5 py-2 rounded-xl text-xs font-bold text-slate-700 bg-white border border-slate-300 hover:bg-slate-800 hover:text-white transition-colors cursor-pointer whitespace-nowrap"
+                >
+                  Baixar meus dados (JSON)
+                </button>
+                <button 
+                  id="student-delete-account-btn"
+                  type="button"
+                  class="px-3.5 py-2 rounded-xl text-xs font-bold text-rose-700 bg-white border border-rose-300 hover:bg-rose-600 hover:text-white transition-colors cursor-pointer whitespace-nowrap"
+                >
+                  Excluir Minha Conta
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+        </div>
+  </section>
+
+  </main>
+
+  <div id="toast-container" class="fixed bottom-4 right-4 z-[60] flex flex-col gap-2 max-w-sm pointer-events-none" aria-live="polite"></div>
+
+  <footer class="bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-500">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <span>© 2026 Você Pode Tudo — Educação Gratuita e Aberta</span>
+      <div class="flex items-center gap-4">
+        <a href="/politica-privacidade" class="hover:underline">Privacidade & LGPD</a>
+        <a href="/termos-de-uso" class="hover:underline">Termos de Uso</a>
+        <a href="/" class="font-bold text-[#002776] hover:underline">Início</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script defer src="/src/data/courses.min.js?v=5.44.0"></script>
+  <script defer src="/src/aluno.min.js?v=5.44.0"></script>
+</body>
+</html>

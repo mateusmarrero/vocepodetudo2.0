@@ -3,7 +3,7 @@
  * Resiliente, seguro e com expurgo ativo de cache.
  */
 
-const CACHE_NAME = 'vocepodetudo-pwa-v5.42.0';
+const CACHE_NAME = 'vocepodetudo-pwa-v5.44.0';
 
 const PRECACHE_ASSETS = [
   '/',
@@ -21,6 +21,9 @@ const PRECACHE_ASSETS = [
   '/offline.html',
   '/sobre',
   '/contato',
+  '/aluno',
+  '/src/aluno.js',
+  '/src/aluno.min.js',
   '/src/cookie-banner.js',
   '/src/vlibras.js',
   '/politica-privacidade',
@@ -37,8 +40,11 @@ const PRECACHE_ASSETS = [
   '/manifest.json',
   '/src/tailwind.css',
   '/src/style.css',
+  '/src/style.min.css',
+  '/src/lucide-home.min.js',
   '/src/course-cert.js',
   '/src/app.js',
+  '/src/app.min.js',
   '/src/curriculo.js',
   '/src/curriculo.css',
   '/src/vagas.js',
@@ -46,13 +52,17 @@ const PRECACHE_ASSETS = [
   '/src/simulador.js',
   '/src/teste-vocacional.js',
   '/src/data/courses.js',
+  '/src/data/courses.min.js',
   '/src/data/course_details.js',
   '/src/data/verified_syllabi.json',
   '/src/data/career_quiz.js',
   '/assets/icon-192.png',
   '/assets/icon-512.png',
   '/assets/logo.png',
+  '/assets/logo.webp',
+  '/assets/logo-light.webp',
   '/assets/logo-icon.png',
+  '/assets/logo-icon.webp',
   '/assets/pcd/pcd-protagonismo-profissional.webp',
   '/assets/pcd/logo-ja-te-contaram-pcd.webp'
 ];

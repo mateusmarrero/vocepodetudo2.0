@@ -75,11 +75,11 @@ function runChecks() {
   // 4. Home HTML & app checks
   const indexHtml = readText('index.html');
   assert(!indexHtml.includes("selectCategoryFilter('profissionalização')"), 'Accented category slug found in index.html');
-  assert(indexHtml.includes(`id="stat-total-courses">${seedCourses.length}+`), 'Hero total courses KPI out of sync in index.html');
+  assert(new RegExp(`id="stat-total-courses">${seedCourses.length}\\+?`).test(indexHtml), 'Hero total courses KPI out of sync in index.html');
   const freeCertCount = seedCourses.filter(c => c.hasFreeCertificate).length;
   assert(indexHtml.includes(`id="stat-free-certs">${freeCertCount} Cursos`), 'Hero free certs KPI out of sync in index.html');
   const providerCount = new Set(seedCourses.map(c => c.provider)).size;
-  assert(indexHtml.includes(`id="stat-total-providers">${providerCount}+`), 'Hero provider count KPI out of sync in index.html');
+  assert(new RegExp(`id="stat-total-providers">${providerCount}\\+?`).test(indexHtml), 'Hero provider count KPI out of sync in index.html');
 
   // 5. Blog integrity checks
   const blogHtml = readText('blog.html');

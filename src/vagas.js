@@ -45,6 +45,46 @@
       .trim();
   }
 
+  function extractIsoDate(raw) {
+    const str = String(raw || '').trim();
+    const match = str.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (!match) return '';
+    const y = Number(match[1]);
+    const m = Number(match[2]);
+    const d = Number(match[3]);
+    const dt = new Date(Date.UTC(y, m - 1, d));
+    if (dt.getUTCFullYear() !== y || dt.getUTCMonth() + 1 !== m || dt.getUTCDate() !== d) return '';
+    return `${match[1]}-${match[2]}-${match[3]}`;
+  }
+
+  function formatJobDateBR(raw) {
+    const iso = extractIsoDate(raw);
+    if (!iso) return '';
+    const [y, m, d] = iso.split('-');
+    return `${d}/${m}/${y}`;
+  }
+
+  function getJobValidityInfo(job) {
+    const validIso = extractIsoDate(job && job.valid_until);
+    const now = new Date();
+    const todayIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    if (validIso) {
+      return {
+        label: `Até ${formatJobDateBR(validIso)}`,
+        iso: validIso,
+        isFixed: true,
+        isExpired: validIso < todayIso
+      };
+    }
+    const fallbackDeadline = String((job && job.deadline) || '').trim() || 'Inscrições Abertas';
+    return {
+      label: fallbackDeadline,
+      iso: '',
+      isFixed: false,
+      isExpired: false
+    };
+  }
+
   function showToast(message, type = 'info') {
     const toast = document.getElementById('toast');
     if (!toast) return;
@@ -187,7 +227,10 @@
       var isRemote = j.modality === 'remoto';
       var city = j.city || 'São Paulo';
       var state = j.state || 'SP';
-      var datePosted = j.date || '2026-11-10';
+      var nowObj = new Date();
+      var todayFallback = `${nowObj.getFullYear()}-${String(nowObj.getMonth() + 1).padStart(2, '0')}-${String(nowObj.getDate()).padStart(2, '0')}`;
+      var datePosted = extractIsoDate(j.created_at) || extractIsoDate(j.date) || todayFallback;
+      var validUntilIso = extractIsoDate(j.valid_until);
 
       var jobCanonicalUrl = 'https://vocepodetudo.com/vaga/' + encodeURIComponent(String(j.id || idx));
       var rawApply = String(j.apply_url || j.url || '').trim();
@@ -205,7 +248,7 @@
           'value': 'vpt-job-' + (j.id || idx)
         },
         'datePosted': datePosted,
-        'validThrough': '2026-12-31T23:59:59Z',
+        'validThrough': validUntilIso ? (validUntilIso + 'T23:59:59Z') : '2026-12-31T23:59:59Z',
         'employmentType': empTypeMap[j.type] || 'FULL_TIME',
         'hiringOrganization': {
           '@type': 'Organization',
@@ -289,6 +332,8 @@
 
       const isPcd = isPcdJob(job);
       const isRemote = job.modality === 'remoto';
+      const createdBr = formatJobDateBR(job.created_at || job.date);
+      const validity = getJobValidityInfo(job);
       const modalityClass = isRemote 
         ? 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800' 
         : 'bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-950/40 dark:text-blue-300 dark:border-blue-800';
@@ -332,6 +377,18 @@
               <div class="flex items-center gap-2">
                 <i data-lucide="banknote" class="w-3.5 h-3.5 text-emerald-500 shrink-0"></i>
                 <span class="font-bold text-slate-700 dark:text-slate-200 tabular-nums">${salaryText}</span>
+              </div>
+              ${createdBr ? `
+              <div class="flex items-center gap-2">
+                <i data-lucide="calendar-plus" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
+                <span class="tabular-nums">Incluída em <strong class="font-semibold text-slate-700 dark:text-slate-300">${escapeHTML(createdBr)}</strong></span>
+              </div>
+              ` : ''}
+              <div class="flex items-center gap-2">
+                <i data-lucide="calendar-clock" class="w-3.5 h-3.5 ${validity.isFixed ? 'text-amber-600 dark:text-amber-400' : 'text-slate-400'} shrink-0"></i>
+                <span class="tabular-nums ${validity.isFixed ? 'text-amber-800 dark:text-amber-300 font-semibold' : ''}">
+                  ${validity.isFixed ? `Válida ${escapeHTML(validity.label.toLowerCase())}` : `Validade: ${escapeHTML(validity.label)}`}
+                </span>
               </div>
             </div>
 
@@ -553,6 +610,8 @@
     const modEl = document.getElementById('job-modal-modality-badge');
     const salEl = document.getElementById('job-modal-salary');
     const locEl = document.getElementById('job-modal-location');
+    const createdAtEl = document.getElementById('job-modal-created-at');
+    const validUntilEl = document.getElementById('job-modal-valid-until');
     const descEl = document.getElementById('job-modal-description');
     const reqEl = document.getElementById('job-modal-requirements');
     const benBox = document.getElementById('job-modal-benefits-box');
@@ -575,6 +634,11 @@
     }
     if (salEl) salEl.textContent = job.salary || 'A Combinar';
     if (locEl) locEl.textContent = job.modality === 'remoto' ? 'Todo o Brasil (100% Remoto)' : `${job.city || 'Principal'}, ${job.state || 'BR'}`;
+    if (createdAtEl) createdAtEl.textContent = formatJobDateBR(job.created_at || job.date) || 'Não informada';
+    if (validUntilEl) {
+      const modalValidity = getJobValidityInfo(job);
+      validUntilEl.textContent = modalValidity.label;
+    }
     if (descEl) descEl.textContent = job.description;
     if (reqEl) reqEl.textContent = job.requirements || 'Nenhum requisito específico informado.';
 

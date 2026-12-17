@@ -90,6 +90,19 @@ if (!$job && $jobId !== '' && !empty($jsonJobs)) {
     }
 }
 
+// Verificar validade expirada antes de renderizar a vaga
+if ($job && !empty($job['valid_until'])) {
+    $vuRaw = trim((string)$job['valid_until']);
+    if (preg_match('/^(\d{4})-(\d{2})-(\d{2})/', $vuRaw, $m)) {
+        if (checkdate((int)$m[2], (int)$m[3], (int)$m[1])) {
+            $vuIso = sprintf('%04d-%02d-%02d', (int)$m[1], (int)$m[2], (int)$m[3]);
+            if ($vuIso < date('Y-m-d')) {
+                $job = null;
+            }
+        }
+    }
+}
+
 // Caso a vaga não exista ou esteja inativa: 404 amigável
 if (!$job) {
     http_response_code(404);
@@ -107,8 +120,8 @@ if (!$job) {
       <link rel="preconnect" href="https://fonts.googleapis.com">
       <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
       <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
-      <link rel="stylesheet" href="/src/tailwind.css?v=5.42.0">
-      <link rel="stylesheet" href="/src/style.css?v=5.42.0">
+      <link rel="stylesheet" href="/src/tailwind.css?v=5.49.0">
+      <link rel="stylesheet" href="/src/style.css?v=5.49.0">
       <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     </head>
     <body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col justify-between antialiased">
@@ -215,6 +228,17 @@ $createdAtRaw = (string)($job['created_at'] ?? $job['date'] ?? date('Y-m-d'));
 $createdTs    = strtotime($createdAtRaw) ?: time();
 $datePostedIso = date('Y-m-d', $createdTs);
 $dateFormatted = date('d/m/Y', $createdTs);
+
+$validUntilIso = '';
+$validUntilFormatted = '';
+$rawValidUntil = trim((string)($job['valid_until'] ?? ''));
+if ($rawValidUntil !== '' && preg_match('/^(\d{4})-(\d{2})-(\d{2})/', $rawValidUntil, $vuMatch)) {
+    if (checkdate((int)$vuMatch[2], (int)$vuMatch[3], (int)$vuMatch[1])) {
+        $validUntilIso = sprintf('%04d-%02d-%02d', (int)$vuMatch[1], (int)$vuMatch[2], (int)$vuMatch[3]);
+        $validUntilFormatted = sprintf('%02d/%02d/%04d', (int)$vuMatch[3], (int)$vuMatch[2], (int)$vuMatch[1]);
+    }
+}
+$validityDisplay = $validUntilIso !== '' ? ('Até ' . $validUntilFormatted) : $deadlineRaw;
 
 $canonicalUrl = 'https://vocepodetudo.com/vaga/' . rawurlencode($idStr);
 $pageTitle    = $rawTitle . ' (' . $rawCompany . ') — ' . $typeLabel . ' | Você Pode Tudo';
@@ -338,7 +362,7 @@ $jobPostingSchema = [
         'value' => 'vpt-job-' . $idStr
     ],
     'datePosted' => $datePostedIso,
-    'validThrough' => '2026-12-31T23:59:59Z',
+    'validThrough' => $validUntilIso !== '' ? ($validUntilIso . 'T23:59:59Z') : '2026-12-31T23:59:59Z',
     'employmentType' => $empTypeMap[$typeKey] ?? 'FULL_TIME',
     'hiringOrganization' => [
         '@type' => 'Organization',
@@ -431,8 +455,8 @@ header('Cache-Control: public, max-age=300, stale-while-revalidate=600');
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
 
   <!-- Tailwind CSS & Estilos -->
-  <link rel="stylesheet" href="/src/tailwind.css?v=5.42.0">
-  <link rel="stylesheet" href="/src/style.css?v=5.42.0">
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.49.0">
+  <link rel="stylesheet" href="/src/style.css?v=5.49.0">
   <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
   <!-- Consent Mode v2 & Banner LGPD antes do AdSense -->
@@ -505,7 +529,7 @@ header('Cache-Control: public, max-age=300, stale-while-revalidate=600');
               <?= jobEscape($areaText) ?>
             </span>
             <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">
-              <?= jobEscape($deadlineRaw) ?>
+              <?= jobEscape($validUntilIso !== '' ? ('Válida até ' . $validUntilFormatted) : $deadlineRaw) ?>
             </span>
             <?php if ($isPcdJob): ?>
             <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-sky-50 text-sky-800 border border-sky-200">
@@ -524,7 +548,7 @@ header('Cache-Control: public, max-age=300, stale-while-revalidate=600');
             <span><?= jobEscape($rawCompany) ?></span>
           </p>
 
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-5 border-t border-slate-100 text-xs">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-5 border-t border-slate-100 text-xs">
             <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
               <span class="text-slate-500 font-semibold block mb-0.5">Localização</span>
               <strong class="text-slate-900 font-bold"><?= jobEscape($locationText) ?></strong>
@@ -534,8 +558,12 @@ header('Cache-Control: public, max-age=300, stale-while-revalidate=600');
               <strong class="text-[#00702a] font-bold tabular-nums"><?= jobEscape($salaryText) ?></strong>
             </div>
             <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
-              <span class="text-slate-500 font-semibold block mb-0.5">Publicação &amp; Origem</span>
+              <span class="text-slate-500 font-semibold block mb-0.5">Data de Inclusão</span>
               <strong class="text-slate-900 font-bold tabular-nums"><?= jobEscape($dateFormatted) ?> • <?= jobEscape($sourceRaw) ?></strong>
+            </div>
+            <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
+              <span class="text-slate-500 font-semibold block mb-0.5">Validade</span>
+              <strong class="text-amber-900 font-bold tabular-nums"><?= jobEscape($validityDisplay) ?></strong>
             </div>
           </div>
         </section>

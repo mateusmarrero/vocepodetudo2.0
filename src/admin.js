@@ -2177,14 +2177,36 @@
     }
   }
 
+  function extractJobIsoDate(raw) {
+    const str = String(raw || '').trim();
+    const match = str.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (!match) return '';
+    const y = Number(match[1]);
+    const m = Number(match[2]);
+    const d = Number(match[3]);
+    const dt = new Date(Date.UTC(y, m - 1, d));
+    if (dt.getUTCFullYear() !== y || dt.getUTCMonth() + 1 !== m || dt.getUTCDate() !== d) return '';
+    return `${match[1]}-${match[2]}-${match[3]}`;
+  }
+
+  function formatJobDateBr(raw) {
+    const iso = extractJobIsoDate(raw);
+    if (!iso) return '';
+    const [y, m, d] = iso.split('-');
+    return `${d}/${m}/${y}`;
+  }
+
   function renderAdminJobsTable() {
     const tbody = document.getElementById('admin-jobs-tbody');
     if (!tbody) return;
 
     if (!state.filteredJobs || state.filteredJobs.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="7" class="py-12 text-center text-xs font-bold text-slate-400">Nenhuma oportunidade de trabalho cadastrada ou encontrada.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="8" class="py-12 text-center text-xs font-bold text-slate-400">Nenhuma oportunidade de trabalho cadastrada ou encontrada.</td></tr>';
       return;
     }
+
+    const now = new Date();
+    const todayIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
 
     tbody.innerHTML = state.filteredJobs.map(job => {
       const isActive = Number(job.is_active) === 1;
@@ -2201,6 +2223,11 @@
       const modalityLabel = (job.modality === 'remoto') ? 'Remoto' : (job.modality === 'hibrido') ? 'Híbrido' : 'Presencial';
       const loc = job.city ? `${job.city} (${job.state})` : (job.state === 'BR' ? 'Brasil' : job.state);
       const salary = job.salary ? escapeHTML(job.salary) : 'A combinar';
+      const createdBr = formatJobDateBr(job.created_at || job.date) || '—';
+      const validIso = extractJobIsoDate(job.valid_until);
+      const validBr = validIso ? formatJobDateBr(validIso) : '';
+      const isExpired = Boolean(validIso && validIso < todayIso);
+      const validityText = validBr || escapeHTML(job.deadline || 'Inscrições Abertas');
 
       return `
         <tr class="hover:bg-slate-50 transition-colors border-b border-slate-100">
@@ -2225,6 +2252,13 @@
             <div class="text-[11px] text-slate-600 font-medium mt-1">${modalityLabel}</div>
           </td>
           <td class="py-3 px-4 font-bold text-amber-900">${salary}</td>
+          <td class="py-3 px-4 whitespace-nowrap">
+            <div class="text-[11px] font-bold text-slate-700 tabular-nums">Incl.: ${createdBr}</div>
+            <div class="text-[11px] font-semibold ${isExpired ? 'text-rose-700' : (validBr ? 'text-amber-800' : 'text-slate-500')} tabular-nums mt-0.5 flex items-center gap-1">
+              <span>Val.: ${validityText}</span>
+              ${isExpired ? '<span class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 border border-rose-200 text-[9px] font-black uppercase">Expirada</span>' : ''}
+            </div>
+          </td>
           <td class="py-3 px-4 text-center font-black text-[#002776]">${Number(job.clicks_count) || 0}</td>
           <td class="py-3 px-4 text-center">
             ${isActive 
@@ -2362,15 +2396,23 @@
       document.getElementById('admin-job-salary').value = job.salary || '';
       document.getElementById('admin-job-source').value = job.source_name || 'Oficial';
       document.getElementById('admin-job-apply-url').value = job.apply_url || '';
+      document.getElementById('admin-job-created-at').value = extractJobIsoDate(job.created_at || job.date);
+      document.getElementById('admin-job-valid-until').value = extractJobIsoDate(job.valid_until);
+      document.getElementById('admin-job-deadline').value = job.deadline || '';
       document.getElementById('admin-job-description').value = job.description || '';
       document.getElementById('admin-job-requirements').value = job.requirements || '';
       document.getElementById('admin-job-benefits').value = job.benefits || '';
       document.getElementById('admin-job-active').checked = Number(job.is_active) === 1;
     } else {
+      const now = new Date();
+      const todayIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
       if (titleEl) titleEl.textContent = 'Nova Oportunidade de Trabalho';
       document.getElementById('admin-job-id').value = '';
       document.getElementById('admin-job-state').value = 'BR';
       document.getElementById('admin-job-source').value = 'Oficial';
+      document.getElementById('admin-job-created-at').value = todayIso;
+      document.getElementById('admin-job-valid-until').value = '';
+      document.getElementById('admin-job-deadline').value = 'Inscrições Abertas';
       document.getElementById('admin-job-active').checked = true;
     }
 
@@ -2494,6 +2536,9 @@
           salary: document.getElementById('admin-job-salary')?.value.trim(),
           source_name: document.getElementById('admin-job-source')?.value.trim() || 'Oficial',
           apply_url: document.getElementById('admin-job-apply-url')?.value.trim(),
+          created_at: document.getElementById('admin-job-created-at')?.value.trim() || '',
+          valid_until: document.getElementById('admin-job-valid-until')?.value.trim() || '',
+          deadline: document.getElementById('admin-job-deadline')?.value.trim() || '',
           description: document.getElementById('admin-job-description')?.value.trim(),
           requirements: document.getElementById('admin-job-requirements')?.value.trim(),
           benefits: document.getElementById('admin-job-benefits')?.value.trim(),

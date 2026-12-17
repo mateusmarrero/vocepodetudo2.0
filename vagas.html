@@ -48,13 +48,13 @@
   <meta name="apple-mobile-web-app-title" content="Você Pode Tudo">
 
   <!-- Tailwind CSS Pré-compilado (Performance Máxima) -->
-  <link rel="stylesheet" href="/src/tailwind.css?v=5.47.0">
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.49.0">
 
   <!-- Lucide Icons -->
   <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
   <!-- Estilos Globais -->
-  <link rel="stylesheet" href="/src/style.css?v=5.47.0">
+  <link rel="stylesheet" href="/src/style.css?v=5.49.0">
 
   <!-- Consent Mode v2 & Banner LGPD -->
   <script src="/src/cookie-banner.js?v=5.23.0"></script>
@@ -1105,7 +1105,7 @@
       </div>
 
       <div class="p-5 sm:p-6 overflow-y-auto space-y-4 text-xs text-slate-700 dark:text-slate-300 leading-relaxed custom-scrollbar flex-1">
-        <div class="p-3.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div class="p-3.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <span class="text-[10px] font-black uppercase tracking-wider text-amber-900 dark:text-amber-300 block">Remuneração / Bolsa</span>
             <strong id="job-modal-salary" class="text-sm font-black text-amber-950 dark:text-amber-200">A Combinar</strong>
@@ -1113,6 +1113,14 @@
           <div>
             <span class="text-[10px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400 block">Localidade</span>
             <span id="job-modal-location" class="font-bold text-slate-800 dark:text-slate-200">Brasil</span>
+          </div>
+          <div>
+            <span class="text-[10px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400 block">Data de Inclusão</span>
+            <span id="job-modal-created-at" class="font-bold text-slate-800 dark:text-slate-200 tabular-nums">—</span>
+          </div>
+          <div>
+            <span class="text-[10px] font-black uppercase tracking-wider text-amber-900 dark:text-amber-300 block">Validade</span>
+            <span id="job-modal-valid-until" class="font-bold text-amber-950 dark:text-amber-200 tabular-nums">Inscrições Abertas</span>
           </div>
         </div>
 
@@ -1472,7 +1480,7 @@
   </footer>
 
   <!-- Script da Página de Vagas -->
-  <script src="/src/vagas.js?v=5.31.2"></script>
+  <script src="/src/vagas.js?v=5.49.0"></script>
 
   <script>
     (function initCalculator() {

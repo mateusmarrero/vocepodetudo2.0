@@ -164,6 +164,7 @@ if ($httpCode === 200 && $remotiveResponse) {
                 'apply_url' => $url,
                 'source_name' => 'Remotive API Oficial',
                 'deadline' => 'Inscrições Abertas',
+                'valid_until' => null,
                 'is_active' => 1,
                 'views_count' => rand(50, 220),
                 'clicks_count' => rand(15, 60),

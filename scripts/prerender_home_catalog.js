@@ -211,10 +211,15 @@ function main() {
 
   let html = fs.readFileSync(INDEX_PATH, 'utf8');
 
-  // 1. Atualiza o texto inicial do contador de resultados
+  // 1. Atualiza o texto inicial do contador de resultados e data do catálogo
   html = html.replace(
     /(<div id="results-count-text"[^>]*>)[\s\S]*?(<\/div>)/,
     `$1\n          Mostrando ${top12.length} de ${courses.length} cursos gratuitos disponíveis\n        $2`
+  );
+  const catalogDate = (coursesModule && coursesModule.catalogUpdatedAt) || '17/12/2026';
+  html = html.replace(
+    /(<span id="stat-catalog-updated"[^>]*>)[\s\S]*?(<\/span>)/,
+    `$1Catálogo: ${escapeHTML(catalogDate)}$2`
   );
 
   // 2. Substitui conteúdo de #courses-grid (seja entre marcadores SSR ou skeletons iniciais)

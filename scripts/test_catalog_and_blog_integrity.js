@@ -50,6 +50,18 @@ function runChecks() {
     assert(cacheIds.has(id), `Missing course ID in cache_courses.json: ${id}`);
   }
 
+  // Parity of description & verifiedAt across courses.js, seed_courses.json, cache_courses.json
+  const jsCourseMap = new Map(portalData.courses.map(c => [c.id, c]));
+  const cacheCourseMap = new Map(cacheCourses.map(c => [c.id, c]));
+  for (const s of seedCourses) {
+    const j = jsCourseMap.get(s.id);
+    const ch = cacheCourseMap.get(s.id);
+    assert.strictEqual(j.description, s.description, `Description mismatch courses.js vs seed on ${s.id}`);
+    assert.strictEqual(ch.description, s.description, `Description mismatch cache vs seed on ${s.id}`);
+    assert.strictEqual(j.verifiedAt || null, s.verifiedAt || null, `verifiedAt mismatch courses.js vs seed on ${s.id}`);
+    assert.strictEqual(ch.verifiedAt || null, s.verifiedAt || null, `verifiedAt mismatch cache vs seed on ${s.id}`);
+  }
+
   const sitemapXml = readText('sitemap.xml');
   const sitemapCourseIds = new Set([...sitemapXml.matchAll(/<loc>https:\/\/vocepodetudo\.com\/curso\/([^<]+)<\/loc>/g)].map(m => m[1]));
   for (const id of seedIds) {

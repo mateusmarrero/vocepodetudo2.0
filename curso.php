@@ -120,6 +120,9 @@ if (!$course && !empty($courseId)) {
 if ($course) {
     foreach ($allCourses as $c) {
         if ($c['id'] === $course['id']) {
+            if (!empty($c['description'])) {
+                $course['description'] = $c['description'];
+            }
             if (empty($course['imageUrl']) && !empty($c['imageUrl'])) {
                 $course['imageUrl'] = $c['imageUrl'];
             }
@@ -197,12 +200,18 @@ if (!$course) {
       </header>
 
       <main id="main-content" tabindex="-1" class="max-w-2xl mx-auto px-4 py-16 text-center flex-1 flex flex-col items-center justify-center">
+        <?php
+          $notFoundTotal = count($allCourses) > 0 ? count($allCourses) : 538;
+          $notFoundFreeCert = count($allCourses) > 0
+            ? count(array_filter($allCourses, static fn($item) => !empty($item['hasFreeCertificate']) || ($item['certificateStatus'] ?? '') === 'free'))
+            : 527;
+        ?>
         <div class="w-20 h-20 rounded-full bg-emerald-100 text-[#00702a] flex items-center justify-center mb-6 shadow-inner">
           <i data-lucide="book-x" class="w-10 h-10"></i>
         </div>
         <h1 class="text-3xl font-black text-slate-900 mb-3">Curso Não Encontrado</h1>
         <p class="text-slate-600 text-sm max-w-md mx-auto mb-8 leading-relaxed">
-          O curso que você buscou pode ter sido atualizado ou o link está incorreto. Mas não se preocupe: temos mais de 240 cursos 100% gratuitos esperando por você!
+          O curso que você buscou pode ter sido atualizado ou o link está incorreto. Mas não se preocupe: temos <?= $notFoundTotal ?> cursos com aulas gratuitas (<?= $notFoundFreeCert ?> com certificado grátis) esperando por você!
         </p>
         <div class="flex flex-wrap items-center justify-center gap-3">
           <a href="/" class="px-5 py-2.5 rounded-xl font-bold text-sm bg-[#009639] hover:bg-emerald-700 text-white shadow-md transition-all flex items-center gap-2">

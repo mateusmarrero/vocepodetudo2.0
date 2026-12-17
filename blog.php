@@ -569,31 +569,31 @@ $ssrStatePayload = [
   <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#ffcc29] focus:text-slate-950 focus:font-black focus:rounded-xl focus:shadow-2xl focus:outline-none focus:ring-4 focus:ring-blue-600">Ir para o conteúdo principal</a>
 
   <!-- Barra de Utilidades do Topo -->
-  <aside class="bg-[#003819] text-emerald-50 border-b border-emerald-900/60 text-xs py-1.5 px-3 select-none relative z-30">
+  <aside class="bg-[#003819] text-emerald-50 border-b border-emerald-900/60 text-xs py-1.5 px-3 select-none relative z-30 max-w-full overflow-x-clip">
     <div class="max-w-7xl mx-auto flex items-center justify-between gap-2 flex-wrap">
-      <div class="flex items-center gap-2">
-        <a href="/" class="inline-flex items-center gap-1 text-white hover:text-[#ffdf00] font-black transition-colors" title="Voltar ao portal principal de cursos">
+      <div class="flex items-center gap-2 flex-wrap min-w-0">
+        <a href="/" class="inline-flex items-center gap-1 text-white hover:text-[#ffdf00] font-black transition-colors whitespace-nowrap" title="Voltar ao portal principal de cursos">
           <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
           <span>Voltar aos Cursos Gratuitos</span>
         </a>
-        <span class="text-white/40">|</span>
+        <span class="text-white/40 hidden sm:inline">|</span>
         <span class="text-emerald-100 hidden sm:inline">Conteúdo Aberto • 100% Gratuito • Dicas Práticas</span>
       </div>
 
-      <div class="flex items-center gap-3">
-        <a href="vagas" class="text-xs font-bold text-[#ffdf00] hover:text-white underline cursor-pointer flex items-center gap-1">
+      <div class="flex items-center flex-wrap gap-x-2.5 gap-y-1 min-w-0">
+        <a href="vagas" class="text-xs font-bold text-[#ffdf00] hover:text-white underline cursor-pointer inline-flex items-center gap-1 whitespace-nowrap">
           <i data-lucide="briefcase" class="w-3 h-3"></i>
-          <span>Mural de Vagas Abertas</span>
+          <span>Mural de Vagas</span>
         </a>
-        <span class="text-white/40">|</span>
-        <a href="/central-academica" class="hover:text-emerald-300 font-bold transition-colors flex items-center gap-1"><i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-[#ffdf00]"></i><span>Central Acadêmica</span></a>
-        <span>•</span>
-        <a href="downloads" class="text-emerald-100 hover:text-[#ffdf00] transition-colors flex items-center gap-1"><i data-lucide="download" class="w-3.5 h-3.5" aria-hidden="true"></i><span>Downloads</span></a>
-        <a href="sobre" class="text-emerald-100 hover:text-[#ffdf00] transition-colors">Quem Somos</a>
-        <span>•</span>
-        <a href="contato" class="text-emerald-100 hover:text-[#ffdf00] transition-colors">Fale Conosco</a>
-        <span>•</span>
-        <a href="curriculo" class="text-xs font-bold text-emerald-100 hover:text-white underline cursor-pointer flex items-center gap-1">
+        <span class="text-white/40 hidden sm:inline">|</span>
+        <a href="/central-academica" class="hidden sm:inline-flex hover:text-emerald-300 font-bold transition-colors items-center gap-1 whitespace-nowrap"><i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-[#ffdf00]"></i><span>Central Acadêmica</span></a>
+        <span class="hidden sm:inline">•</span>
+        <a href="downloads" class="hidden sm:inline-flex text-emerald-100 hover:text-[#ffdf00] transition-colors items-center gap-1 whitespace-nowrap"><i data-lucide="download" class="w-3.5 h-3.5" aria-hidden="true"></i><span>Downloads</span></a>
+        <a href="sobre" class="hidden sm:inline text-emerald-100 hover:text-[#ffdf00] transition-colors whitespace-nowrap">Quem Somos</a>
+        <span class="hidden sm:inline">•</span>
+        <a href="contato" class="hidden sm:inline text-emerald-100 hover:text-[#ffdf00] transition-colors whitespace-nowrap">Fale Conosco</a>
+        <span class="text-white/40 sm:text-inherit">•</span>
+        <a href="curriculo" class="text-xs font-bold text-emerald-100 hover:text-white underline cursor-pointer inline-flex items-center gap-1 whitespace-nowrap">
           <i data-lucide="file-check-2" class="w-3 h-3"></i>
           <span>Criar Currículo ATS</span>
         </a>
@@ -1013,7 +1013,7 @@ $ssrStatePayload = [
   </div>
 
   <!-- Barra de Navegação Inferior Mobile -->
-  <nav 
+  <nav
     id="mobile-bottom-bar"
     class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 shadow-[0_-4px_20px_rgba(0,0,0,0.06)] px-2 py-1.5"
     aria-label="Navegação Rápida Mobile"
@@ -1023,19 +1023,19 @@ $ssrStatePayload = [
         <i data-lucide="home" class="w-5 h-5"></i>
         <span class="text-[10px] font-bold mt-0.5 leading-none">Início</span>
       </a>
-      <a href="vagas" class="flex flex-col items-center justify-center py-1 rounded-xl text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">
+      <a href="/vagas" class="flex flex-col items-center justify-center py-1 rounded-xl text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">
         <i data-lucide="briefcase" class="w-5 h-5"></i>
         <span class="text-[10px] font-bold mt-0.5 leading-none">Vagas</span>
       </a>
-      <a href="curriculo" class="flex flex-col items-center justify-center py-1 rounded-xl text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">
+      <a href="/curriculo" class="flex flex-col items-center justify-center py-1 rounded-xl text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">
         <i data-lucide="file-text" class="w-5 h-5"></i>
         <span class="text-[10px] font-bold mt-0.5 leading-none">Currículo</span>
       </a>
-      <a href="downloads" class="flex flex-col items-center justify-center py-1 rounded-xl text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
-        <i data-lucide="download" class="w-5 h-5"></i>
-        <span class="text-[10px] font-bold mt-0.5 leading-none">Downloads</span>
+      <a href="/blog" class="flex flex-col items-center justify-center py-1 rounded-xl text-emerald-700 dark:text-emerald-400 font-bold">
+        <i data-lucide="book-open" class="w-5 h-5"></i>
+        <span class="text-[10px] font-bold mt-0.5 leading-none">Blog</span>
       </a>
-      <a href="/#student-auth" class="flex flex-col items-center justify-center py-1 rounded-xl text-[#002776] dark:text-blue-300 hover:text-[#001a4e] transition-colors">
+      <a href="/aluno" class="flex flex-col items-center justify-center py-1 rounded-xl text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">
         <i data-lucide="user" class="w-5 h-5"></i>
         <span class="text-[10px] font-bold mt-0.5 leading-none">Aluno</span>
       </a>

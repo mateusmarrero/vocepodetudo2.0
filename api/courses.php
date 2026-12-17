@@ -377,6 +377,7 @@ switch ($action) {
 
         $catalogMtime = file_exists($cacheFile) ? @filemtime($cacheFile) : false;
         $catalogUpdatedAt = $catalogMtime ? date('d/m/Y', $catalogMtime) : null;
+        header('Cache-Control: no-cache, must-revalidate');
 
         if ($page !== null && $limit !== null) {
             $offset = ($page - 1) * $limit;

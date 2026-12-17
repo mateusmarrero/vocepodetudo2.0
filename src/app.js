@@ -1211,7 +1211,7 @@
       if (!state.courseDetailsLoadingPromise) {
         state.courseDetailsLoadingPromise = new Promise((resolve) => {
           const s = document.createElement('script');
-          s.src = '/src/data/course_details.min.js?v=5.44.0';
+          s.src = '/src/data/course_details.min.js?v=5.45.0';
           s.async = true;
           s.onload = () => resolve();
           s.onerror = () => resolve();

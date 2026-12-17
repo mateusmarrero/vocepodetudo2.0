@@ -1039,29 +1039,29 @@ if ($isPreview) {
   <div id="reading-progress-bar" class="fixed top-0 left-0 h-1 bg-gradient-to-r from-emerald-500 via-teal-400 to-[#FFDF00] z-50 transition-all duration-150 w-0"></div>
 
   <!-- Barra de Utilidades do Topo -->
-  <aside class="bg-gradient-to-r from-[#005e24] via-[#008031] to-[#005e24] text-white border-b-2 border-[#ffcc29] text-xs py-1.5 px-3 select-none relative z-40">
+  <aside class="bg-gradient-to-r from-[#005e24] via-[#008031] to-[#005e24] text-white border-b-2 border-[#ffcc29] text-xs py-1.5 px-3 select-none relative z-40 max-w-full overflow-x-clip">
     <div class="max-w-7xl mx-auto flex items-center justify-between gap-2 flex-wrap">
-      <div class="flex items-center gap-2">
-        <a href="/blog" class="inline-flex items-center gap-1 text-white hover:text-[#ffdf00] font-black transition-colors" title="Voltar ao Blog">
+      <div class="flex items-center gap-2 flex-wrap min-w-0">
+        <a href="/blog" class="inline-flex items-center gap-1 text-white hover:text-[#ffdf00] font-black transition-colors whitespace-nowrap" title="Voltar ao Blog">
           <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
           <span>Voltar ao Blog</span>
         </a>
-        <span class="text-white/40">|</span>
+        <span class="text-white/40 hidden sm:inline">|</span>
         <span class="text-emerald-100 hidden sm:inline">Portal de Conteúdo Aberto • 100% Gratuito</span>
       </div>
 
-      <div class="flex items-center gap-3">
-        <a href="/vagas" class="text-xs font-bold text-[#ffdf00] hover:text-white underline cursor-pointer flex items-center gap-1">
+      <div class="flex items-center flex-wrap gap-x-2.5 gap-y-1 min-w-0">
+        <a href="/vagas" class="text-xs font-bold text-[#ffdf00] hover:text-white underline cursor-pointer inline-flex items-center gap-1 whitespace-nowrap">
           <i data-lucide="briefcase" class="w-3 h-3"></i>
           <span>Mural de Vagas</span>
         </a>
         <span class="text-white/40">|</span>
-        <a href="/curriculo" class="text-xs font-bold text-emerald-100 hover:text-white underline cursor-pointer flex items-center gap-1">
+        <a href="/curriculo" class="text-xs font-bold text-emerald-100 hover:text-white underline cursor-pointer inline-flex items-center gap-1 whitespace-nowrap">
           <i data-lucide="file-check-2" class="w-3 h-3"></i>
           <span>Criar Currículo ATS</span>
         </a>
-        <span class="text-white/40">|</span>
-        <a href="/simulador-entrevista" class="text-xs font-bold text-teal-200 hover:text-white underline cursor-pointer flex items-center gap-1">
+        <span class="text-white/40 hidden sm:inline">|</span>
+        <a href="/simulador-entrevista" class="hidden sm:inline-flex text-xs font-bold text-teal-200 hover:text-white underline cursor-pointer items-center gap-1 whitespace-nowrap">
           <i data-lucide="message-square" class="w-3 h-3"></i>
           <span>Simulador de Entrevistas</span>
         </a>
@@ -1460,31 +1460,31 @@ if ($isPreview) {
   <script defer src="/src/shared-shell.js?v=5.41.0"></script>
 
   <!-- Barra de Navegação Inferior Mobile -->
-  <nav 
+  <nav
     id="mobile-bottom-bar"
-    class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-4px_20px_rgba(0,0,0,0.06)] px-2 py-1.5"
+    class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 shadow-[0_-4px_20px_rgba(0,0,0,0.06)] px-2 py-1.5"
     aria-label="Navegação Rápida Mobile"
   >
     <div class="max-w-md mx-auto grid grid-cols-5 gap-1 text-center">
-      <a href="/" class="flex flex-col items-center justify-center py-1 rounded-xl text-slate-600 hover:text-emerald-600 transition-colors">
+      <a href="/" class="flex flex-col items-center justify-center py-1 rounded-xl text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">
         <i data-lucide="home" class="w-5 h-5"></i>
         <span class="text-[10px] font-bold mt-0.5 leading-none">Início</span>
       </a>
-      <a href="/vagas" class="flex flex-col items-center justify-center py-1 rounded-xl text-slate-600 hover:text-emerald-600 transition-colors">
+      <a href="/vagas" class="flex flex-col items-center justify-center py-1 rounded-xl text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">
         <i data-lucide="briefcase" class="w-5 h-5"></i>
         <span class="text-[10px] font-bold mt-0.5 leading-none">Vagas</span>
       </a>
-      <a href="/curriculo" class="flex flex-col items-center justify-center py-1 rounded-xl text-slate-600 hover:text-emerald-600 transition-colors">
+      <a href="/curriculo" class="flex flex-col items-center justify-center py-1 rounded-xl text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">
         <i data-lucide="file-text" class="w-5 h-5"></i>
         <span class="text-[10px] font-bold mt-0.5 leading-none">Currículo</span>
       </a>
-      <a href="/blog" class="flex flex-col items-center justify-center py-1 rounded-xl text-emerald-700 font-bold">
+      <a href="/blog" class="flex flex-col items-center justify-center py-1 rounded-xl text-emerald-700 dark:text-emerald-400 font-bold">
         <i data-lucide="book-open" class="w-5 h-5"></i>
         <span class="text-[10px] font-bold mt-0.5 leading-none">Blog</span>
       </a>
-      <a href="/simulador-entrevista" class="flex flex-col items-center justify-center py-1 rounded-xl text-slate-600 hover:text-emerald-600 transition-colors">
-        <i data-lucide="message-square" class="w-5 h-5"></i>
-        <span class="text-[10px] font-bold mt-0.5 leading-none">Simulador</span>
+      <a href="/aluno" class="flex flex-col items-center justify-center py-1 rounded-xl text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">
+        <i data-lucide="user" class="w-5 h-5"></i>
+        <span class="text-[10px] font-bold mt-0.5 leading-none">Aluno</span>
       </a>
     </div>
   </nav>

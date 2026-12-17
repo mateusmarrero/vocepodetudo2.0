@@ -185,36 +185,23 @@ html.high-contrast textarea {
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* No Mobile (< 768px): Posicionado na lateral ESQUERDA da tela para NÃO colidir com o VLibras que fica na DIREITA */
+/* No Mobile (< 768px): Canto inferior direito compacto (abaixo do VLibras) para NÃO cobrir o início dos links dos cartões ("Página da instituição: ...") */
 @media (max-width: 767px) {
-  /* Canto inferior esquerdo, compacto e acima da barra inferior: não cobre botões do conteúdo */
   #visual-accessibility-widget {
-    left: 0 !important;
-    right: auto !important;
+    left: auto !important;
+    right: 0.75rem !important;
     top: auto !important;
-    bottom: 4.75rem !important;
+    bottom: 0.75rem !important;
     transform: none !important;
-    opacity: 0.88;
+    opacity: 0.92;
   }
 
   #visual-accessibility-toggle-btn {
     min-height: 0 !important;
-    padding: 0.25rem 0.35rem 0.25rem 0.2rem !important;
-  }
-
-  #visual-accessibility-toggle-btn {
-    border-radius: 0 1rem 1rem 0 !important;
-    border-left: 0 !important;
-    border-right: 2px solid #ffcc29 !important;
-    border-top: 2px solid #ffcc29 !important;
-    border-bottom: 2px solid #ffcc29 !important;
-    padding: 0.5rem 0.55rem 0.5rem 0.4rem !important;
-    box-shadow: 2px 4px 16px rgba(0, 39, 118, 0.28) !important;
-  }
-
-  #visual-accessibility-toggle-btn:hover {
-    padding-left: 0.4rem !important;
-    padding-right: 0.85rem !important;
+    border-radius: 9999px !important;
+    border: 2px solid #ffcc29 !important;
+    padding: 0.4rem !important;
+    box-shadow: 0 6px 18px rgba(0, 39, 118, 0.32) !important;
   }
 }
 
@@ -1006,4 +993,124 @@ html.dark .vpt-skeleton-shimmer {
     background: #1e293b;
   }
 }
+
+/* ============================================================ */
+/* MODO ESCURO ADMINISTRATIVO (.admin-dark)                     */
+/* ============================================================ */
+body.admin-dark {
+  background-color: #0b1120 !important;
+  color: #e2e8f0 !important;
+}
+
+body.admin-dark header,
+body.admin-dark .bg-white,
+body.admin-dark .bg-white\/85,
+body.admin-dark .bg-slate-50,
+body.admin-dark .bg-slate-100\/80 {
+  background-color: #111827 !important;
+  color: #e2e8f0 !important;
+  border-color: #1f2937 !important;
+}
+
+body.admin-dark .bg-slate-100 {
+  background-color: #1e293b !important;
+  color: #e2e8f0 !important;
+  border-color: #334155 !important;
+}
+
+body.admin-dark .border-slate-200,
+body.admin-dark .border-slate-200\/80,
+body.admin-dark .border-slate-300,
+body.admin-dark .border-slate-100 {
+  border-color: #1f2937 !important;
+}
+
+body.admin-dark .text-slate-900,
+body.admin-dark .text-slate-800,
+body.admin-dark .text-slate-700 {
+  color: #f1f5f9 !important;
+}
+
+body.admin-dark .text-slate-600,
+body.admin-dark .text-slate-500,
+body.admin-dark .text-slate-400 {
+  color: #94a3b8 !important;
+}
+
+body.admin-dark input,
+body.admin-dark select,
+body.admin-dark textarea {
+  background-color: #0f172a !important;
+  color: #f8fafc !important;
+  border-color: #334155 !important;
+}
+
+body.admin-dark .tab-nav-btn:not(.active):hover {
+  background-color: #1e293b !important;
+  color: #ffffff !important;
+}
+
+body.admin-dark table thead {
+  background-color: #0f172a !important;
+}
+
+body.admin-dark table tbody tr:hover {
+  background-color: #1e293b !important;
+}
+
+/* ============================================================ */
+/* ESTILO APP ANDROID MATERIAL DESIGN 3 (.admin-android-ui)     */
+/* ============================================================ */
+body.admin-android-ui {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body.admin-android-ui main .rounded-2xl {
+  border-radius: 1.35rem;
+}
+
+body.admin-android-ui button:active,
+body.admin-android-ui .tab-nav-btn:active,
+body.admin-android-ui .android-nav-item:active .android-nav-pill {
+  transform: scale(0.96);
+}
+
+.android-nav-item {
+  color: #64748b;
+}
+
+.android-nav-item.active {
+  color: #002776;
+}
+
+.android-nav-item.active .android-nav-pill {
+  background-color: #dbeafe;
+  color: #002776;
+}
+
+body.admin-dark .android-nav-item {
+  color: #94a3b8;
+}
+
+body.admin-dark .android-nav-item.active {
+  color: #93c5fd;
+}
+
+body.admin-dark .android-nav-item.active .android-nav-pill {
+  background-color: rgba(59, 130, 246, 0.22);
+  color: #bfdbfe;
+}
+
+body.admin-dark #admin-android-bottom-nav {
+  background-color: rgba(17, 24, 39, 0.96) !important;
+  border-top-color: #1f2937 !important;
+}
+
+body.admin-dark #admin-android-fab-menu button {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+  color: #f8fafc !important;
+}
+
+
 

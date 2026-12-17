@@ -88,6 +88,13 @@
           <a href="/como-funciona" class="hover:underline hover:text-[#002776] dark:hover:text-white">Como Funciona</a>
           <span>•</span>
           <a href="/central-de-ajuda" class="hover:underline hover:text-[#002776] dark:hover:text-white">Central de Ajuda</a>
+          <span>•</span>
+          <a href="/contato" class="hover:underline hover:text-[#002776] dark:hover:text-white">Fale Conosco</a>
+          <span>•</span>
+          <a href="/politica-editorial" class="hover:underline flex items-center gap-1 hover:text-[#002776] dark:hover:text-white">
+            <i data-lucide="book-open-check" class="w-3.5 h-3.5 text-slate-400"></i>
+            <span>Diretrizes Editoriais</span>
+          </a>
         </div>
       </div>
     </div>

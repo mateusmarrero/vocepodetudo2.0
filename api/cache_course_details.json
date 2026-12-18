@@ -3369,8 +3369,8 @@
       ],
       "prerequisites": "Noções básicas de informática (mouse, teclado e arquivos) e acesso ao Microsoft Excel ou suíte de planilhas compatível para praticar.",
       "realisticDuration": "Com carga de 30 horas no catálogo, estudando 1h/dia de segunda a sexta você conclui em cerca de 6 semanas (ou 3 semanas em ritmo de 2h/dia).",
-      "certificateHowItWorks": "Aulas e certificado 100% gratuito emitidos pela Escola Virtual da Fundação Bradesco mediante aproveitamento nas avaliações. Atenção: o link direto cadastrado retornou erro 404 na checagem de 17/12/2026 e aguarda revisão de URL.",
-      "sourceUrl": "https://www.ev.org.br/cursos/excel-basico",
+      "certificateHowItWorks": "Aulas e certificado 100% gratuito emitidos pela Escola Virtual da Fundação Bradesco mediante aproveitamento nas avaliações da plataforma.",
+      "sourceUrl": "https://www.ev.org.br/cursos/microsoft-excel-2016-avancado",
       "relatedReasons": [
         {
           "courseId": "excel-basico",
@@ -3385,7 +3385,8 @@
           "reason": "Integra diretamente análise de dados no Excel com Power BI em 25h."
         }
       ]
-    }
+    },
+    "verifiedAt": "2026-12-18"
   },
   "evg-lgpd": {
     "syllabus": [],
@@ -56549,7 +56550,7 @@
       "prerequisites": "Não exige experiência prévia na área; requer apenas acesso à internet por celular ou computador e cadastro gratuito em Microsoft Learn.",
       "realisticDuration": "Com carga de 20 horas no catálogo, estudando 1h/dia de segunda a sexta você conclui em cerca de 4 semanas (ou aproximadamente 2 semanas dedicando 2h/dia).",
       "certificateHowItWorks": "Aulas gratuitas e emissão de certificado gratuito pela plataforma Microsoft Learn após cumprimento dos critérios de conclusão e avaliação (Certificado gratuito incluso).",
-      "sourceUrl": "https://learn.microsoft.com/pt-br/training/paths/get-started-with-artificial-intelligence/",
+      "sourceUrl": "https://learn.microsoft.com/pt-br/training/paths/get-started-with-artificial-intelligence-on-azure/",
       "relatedReasons": [
         {
           "courseId": "mte-microsoft-azure-ia-900",
@@ -56564,7 +56565,8 @@
           "reason": "Opção mais curta (2h) em Escola Virtual de Governo (EV.G) para revisar ou iniciar o tema em menos tempo."
         }
       ]
-    }
+    },
+    "verifiedAt": "2026-12-18"
   },
   "auto_44990119": {
     "hasVerifiedSyllabus": false,

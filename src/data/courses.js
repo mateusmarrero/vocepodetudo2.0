@@ -1277,7 +1277,7 @@ const localCourses = [
     "category": "negocios",
     "categoryName": "Negócios",
     "description": "Planilhas, funções lógicas e de busca (SOMA, SE, PROCV, PROCX), gráficos estatísticos, validação de dados e tabelas dinâmicas corporativas.",
-    "url": "https://www.ev.org.br/cursos/excel-basico",
+    "url": "https://www.ev.org.br/cursos/microsoft-excel-2016-avancado",
     "workloadHours": 30,
     "hasFreeCertificate": true,
     "certificateNote": "Certificado 100% Gratuito",
@@ -1297,7 +1297,7 @@ const localCourses = [
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "fundacao-bradesco",
-    "verifiedAt": null,
+    "verifiedAt": "2026-12-18",
     "hasVerifiedSyllabus": false
   },
   {
@@ -7805,7 +7805,7 @@ const localCourses = [
     "category": "tecnologia",
     "categoryName": "Tecnologia",
     "description": "Domine os conceitos fundamentais de IA Generativa, engenharia de prompt e produtividade com ferramentas de inteligência artificial da Microsoft.",
-    "url": "https://learn.microsoft.com/pt-br/training/paths/get-started-with-artificial-intelligence/",
+    "url": "https://learn.microsoft.com/pt-br/training/paths/get-started-with-artificial-intelligence-on-azure/",
     "workloadHours": 20,
     "hasFreeCertificate": true,
     "certificateNote": "Certificado gratuito incluso",
@@ -7823,7 +7823,7 @@ const localCourses = [
     "imageUrl": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=600&q=80",
     "certificateStatus": "free",
     "institutionId": "microsoft-learn",
-    "verifiedAt": null,
+    "verifiedAt": "2026-12-18",
     "hasVerifiedSyllabus": false
   },
   {

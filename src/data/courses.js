@@ -271,12 +271,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 1450,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "code-2",
     "imageUrl": "https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "paid_optional",
-    "institutionId": "ita-coursera"
+    "institutionId": "ita-coursera",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "fgv-relacoes-de-consumo-cdc",
@@ -302,12 +303,13 @@ const localCourses = [
     "rating": 4.7,
     "reviewsCount": 880,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "landmark",
     "imageUrl": "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "fgv"
+    "institutionId": "fgv",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "fgv-ciencia-de-dados-fundamentos",
@@ -333,12 +335,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 1390,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "bar-chart-3",
     "imageUrl": "https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "fgv"
+    "institutionId": "fgv",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "sebrae-gestao-financeira-caixa",
@@ -364,12 +367,13 @@ const localCourses = [
     "rating": 4.8,
     "reviewsCount": 1670,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "calculator",
     "imageUrl": "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "sebrae"
+    "institutionId": "sebrae",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "sebrae-mkt-digital-pequenos-negocios",
@@ -396,12 +400,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2410,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "trending-up",
     "imageUrl": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "sebrae"
+    "institutionId": "sebrae",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "evg-gestao-agil-scrum",
@@ -428,12 +433,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 1530,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "briefcase",
     "imageUrl": "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "escola-virtual-de-governo-ev-g"
+    "institutionId": "escola-virtual-de-governo-ev-g",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "mte-microsoft-azure-ia-900",
@@ -459,12 +465,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 1840,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "brain-circuit",
     "imageUrl": "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "escola-do-trabalhador-4-0-mte-microsoft"
+    "institutionId": "escola-do-trabalhador-4-0-mte-microsoft",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "mte-microsoft-letramento-digital",
@@ -490,12 +497,13 @@ const localCourses = [
     "rating": 5,
     "reviewsCount": 2180,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "laptop",
     "imageUrl": "https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "escola-do-trabalhador-4-0-mte-microsoft"
+    "institutionId": "escola-do-trabalhador-4-0-mte-microsoft",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ev-python-basico",
@@ -521,12 +529,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 1250,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "code-2",
     "imageUrl": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "fundacao-bradesco"
+    "institutionId": "fundacao-bradesco",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "proa-proprofissao",
@@ -551,12 +560,13 @@ const localCourses = [
     "rating": 5,
     "reviewsCount": 1694,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "code-2",
     "imageUrl": "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "proa"
+    "institutionId": "proa",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "oracle-one-tech",
@@ -582,12 +592,13 @@ const localCourses = [
     "rating": 5,
     "reviewsCount": 22000,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "brain-circuit",
     "imageUrl": "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "oracle-one-university"
+    "institutionId": "oracle-one-university",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "marketing-digital",
@@ -612,12 +623,13 @@ const localCourses = [
     "rating": 5,
     "reviewsCount": 6406,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "trending-up",
     "imageUrl": "https://images.unsplash.com/photo-1533750516457-a7f992034fec?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "google-atelie-digital"
+    "institutionId": "google-atelie-digital",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ingles-basico",
@@ -642,12 +654,13 @@ const localCourses = [
     "rating": 5,
     "reviewsCount": 8050,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "languages",
     "imageUrl": "https://images.unsplash.com/photo-1501504905252-473c47e087f8?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "none",
-    "institutionId": "duolingo"
+    "institutionId": "duolingo",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "hdb-formacao-completa",
@@ -674,12 +687,13 @@ const localCourses = [
     "rating": 5,
     "reviewsCount": 18500,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "shield-check",
     "imageUrl": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "hackers-do-bem-rnp-mcti"
+    "institutionId": "hackers-do-bem-rnp-mcti",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "cv-python3",
@@ -705,12 +719,13 @@ const localCourses = [
     "rating": 5,
     "reviewsCount": 28900,
     "isActive": true,
-    "verifiedAt": "2026-12-16",
     "icon": "code-2",
     "imageUrl": "https://images.unsplash.com/photo-1504639725590-34d0984388bd?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "curso-em-video"
+    "institutionId": "curso-em-video",
+    "verifiedAt": "2026-12-16",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "canvas-negocio",
@@ -735,12 +750,13 @@ const localCourses = [
     "rating": 5,
     "reviewsCount": 5995,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "briefcase",
     "imageUrl": "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "sebrae"
+    "institutionId": "sebrae",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "usp-python",
@@ -766,12 +782,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 7900,
     "isActive": true,
-    "verifiedAt": "2026-12-15",
     "icon": "code-2",
     "imageUrl": "https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "paid_optional",
-    "institutionId": "usp-acesso-aberto"
+    "institutionId": "usp-acesso-aberto",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "unasus-idoso",
@@ -797,12 +814,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 7100,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "heart-pulse",
     "imageUrl": "https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "una-sus"
+    "institutionId": "una-sus",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "senar-ia-agro",
@@ -828,12 +846,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 4900,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "brain-circuit",
     "imageUrl": "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "senar-ead"
+    "institutionId": "senar-ead",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "santander-tech-ia",
@@ -859,12 +878,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 14800,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "brain-circuit",
     "imageUrl": "https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "santander-open-academy"
+    "institutionId": "santander-open-academy",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "oracle-oci-foundations",
@@ -890,12 +910,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 7800,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "cloud",
     "imageUrl": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "oracle-one-university"
+    "institutionId": "oracle-one-university",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ms-powerbi",
@@ -921,12 +942,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 16800,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "bar-chart-3",
     "imageUrl": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "microsoft-learn"
+    "institutionId": "microsoft-learn",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ms-ia-generativa",
@@ -952,12 +974,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 14200,
     "isActive": true,
-    "verifiedAt": "2026-12-16",
     "icon": "brain-circuit",
     "imageUrl": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "microsoft-learn"
+    "institutionId": "microsoft-learn",
+    "verifiedAt": "2026-12-16",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "linkedin-profissional",
@@ -983,12 +1006,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 3890,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "compass",
     "imageUrl": "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "santander-open-academy"
+    "institutionId": "santander-open-academy",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ifrs-redacao-enem",
@@ -1014,12 +1038,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 6200,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "landmark",
     "imageUrl": "https://images.unsplash.com/photo-1457369804613-52c61a468e7d?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ifrs-ingles-1",
@@ -1045,12 +1070,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 9400,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "languages",
     "imageUrl": "https://images.unsplash.com/photo-1546410531-bb4caa6b424d?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "html-css",
@@ -1075,12 +1101,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 1337,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "code-2",
     "imageUrl": "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "curso-em-video"
+    "institutionId": "curso-em-video",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "hdb-nivelamento",
@@ -1106,12 +1133,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 9200,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "shield-check",
     "imageUrl": "https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "hackers-do-bem-rnp-mcti"
+    "institutionId": "hackers-do-bem-rnp-mcti",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "google-marketing-digital",
@@ -1137,12 +1165,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 25400,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "trending-up",
     "imageUrl": "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "google-atelie-digital"
+    "institutionId": "google-atelie-digital",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "google-ia-generativa",
@@ -1168,12 +1197,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 16700,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "brain-circuit",
     "imageUrl": "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "google-atelie-digital"
+    "institutionId": "google-atelie-digital",
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "gestao-projetos-fgv",
@@ -1198,12 +1228,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 5447,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "briefcase",
     "imageUrl": "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "fgv"
+    "institutionId": "fgv",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "fb-logica",
@@ -1229,12 +1260,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 16800,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "code-2",
     "imageUrl": "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "fundacao-bradesco"
+    "institutionId": "fundacao-bradesco",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "fb-excel-completo",
@@ -1260,12 +1292,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 24500,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "table",
     "imageUrl": "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "fundacao-bradesco"
+    "institutionId": "fundacao-bradesco",
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "evg-lgpd",
@@ -1291,12 +1324,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 15200,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "landmark",
     "imageUrl": "https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "escola-virtual-de-governo-ev-g"
+    "institutionId": "escola-virtual-de-governo-ev-g",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "dio-bootcamps",
@@ -1322,12 +1356,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 17800,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "code-2",
     "imageUrl": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "dio-digital-innovation-one"
+    "institutionId": "dio-digital-innovation-one",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "curriculo-ats",
@@ -1353,12 +1388,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 5420,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "brain-circuit",
     "imageUrl": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "fundacao-bradesco"
+    "institutionId": "fundacao-bradesco",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "cisco-python-essentials",
@@ -1384,12 +1420,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 13200,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "code-2",
     "imageUrl": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "cisco-networking-academy"
+    "institutionId": "cisco-networking-academy",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "cisco-ciberseguranca",
@@ -1415,12 +1452,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 11400,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "shield-check",
     "imageUrl": "https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "cisco-networking-academy"
+    "institutionId": "cisco-networking-academy",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "bcb-financas-pessoais",
@@ -1446,12 +1484,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 11400,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "calculator",
     "imageUrl": "https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "banco-central-do-brasil"
+    "institutionId": "banco-central-do-brasil",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "aws-cloud-practitioner",
@@ -1477,12 +1516,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 18200,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "cloud",
     "imageUrl": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "aws-skill-builder"
+    "institutionId": "aws-skill-builder",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "recode-transforma-futuros",
@@ -1507,12 +1547,13 @@ const localCourses = [
     "rating": 4.8,
     "reviewsCount": 1420,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "code-2",
     "imageUrl": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "recode"
+    "institutionId": "recode",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "poca-primeiros-socorros",
@@ -1538,12 +1579,13 @@ const localCourses = [
     "rating": 4.8,
     "reviewsCount": 4600,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "heart-pulse",
     "imageUrl": "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "poca-ufscar"
+    "institutionId": "poca-ufscar",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "logica-programacao",
@@ -1568,12 +1610,13 @@ const localCourses = [
     "rating": 4.8,
     "reviewsCount": 1200,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "code-2",
     "imageUrl": "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "curso-em-video"
+    "institutionId": "curso-em-video",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "libras-basico",
@@ -1598,12 +1641,13 @@ const localCourses = [
     "rating": 4.8,
     "reviewsCount": 7776,
     "isActive": true,
-    "verifiedAt": "2026-12-15",
     "icon": "accessibility",
     "imageUrl": "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=600&q=80",
     "curator": "Moises Souza — Especialista em Empregabilidade & Inclusão | CEO Já Te Contaram PcD?",
     "certificateStatus": "free",
-    "institutionId": "ines-gov-br"
+    "institutionId": "ines-gov-br",
+    "verifiedAt": "2026-12-15",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "hackers-nivelamento",
@@ -1628,12 +1672,13 @@ const localCourses = [
     "rating": 4.8,
     "reviewsCount": 2844,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "shield-check",
     "imageUrl": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "hackers-do-bem-rnp-mcti"
+    "institutionId": "hackers-do-bem-rnp-mcti",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "excel-basico",
@@ -1658,12 +1703,13 @@ const localCourses = [
     "rating": 4.8,
     "reviewsCount": 3666,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "table",
     "imageUrl": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "fundacao-bradesco"
+    "institutionId": "fundacao-bradesco",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "avamec-tecnologia-educacao",
@@ -1689,12 +1735,13 @@ const localCourses = [
     "rating": 4.8,
     "reviewsCount": 7100,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "graduation-cap",
     "imageUrl": "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "avamec-mec"
+    "institutionId": "avamec-mec",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "word-basico",
@@ -1719,12 +1766,13 @@ const localCourses = [
     "rating": 5,
     "reviewsCount": 3529,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "graduation-cap",
     "imageUrl": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "fundacao-bradesco"
+    "institutionId": "fundacao-bradesco",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "voitto-white-belt-lean-seis-sigma",
@@ -1750,12 +1798,13 @@ const localCourses = [
     "rating": 5,
     "reviewsCount": 1,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "briefcase",
     "imageUrl": "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "voitto-educacao"
+    "institutionId": "voitto-educacao",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "unasus-dignidade-menstrual",
@@ -1780,12 +1829,13 @@ const localCourses = [
     "rating": 5,
     "reviewsCount": 5393,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "heart-pulse",
     "imageUrl": "https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "una-sus"
+    "institutionId": "una-sus",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "unasus-atencao-saude-populacoes-indigenas",
@@ -1812,12 +1862,13 @@ const localCourses = [
     "rating": 5,
     "reviewsCount": 1,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "heart-pulse",
     "imageUrl": "https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "una-sus"
+    "institutionId": "una-sus",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "senai-cursos-online",
@@ -1842,12 +1893,13 @@ const localCourses = [
     "rating": 5,
     "reviewsCount": 3338,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "compass",
     "imageUrl": "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "senai"
+    "institutionId": "senai",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "senac-primeiros-socorros",
@@ -1872,12 +1924,13 @@ const localCourses = [
     "rating": 5,
     "reviewsCount": 5804,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "heart-pulse",
     "imageUrl": "https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "senac"
+    "institutionId": "senac",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "sebrae-vender-online",
@@ -1902,12 +1955,13 @@ const localCourses = [
     "rating": 5,
     "reviewsCount": 4571,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "trending-up",
     "imageUrl": "https://images.unsplash.com/photo-1556742044-3c52d6e88c62?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "sebrae"
+    "institutionId": "sebrae",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "sebrae-preco-venda",
@@ -1932,12 +1986,13 @@ const localCourses = [
     "rating": 5,
     "reviewsCount": 4160,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "trending-up",
     "imageUrl": "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "sebrae"
+    "institutionId": "sebrae",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "sebrae-neuromarketing",
@@ -1962,12 +2017,13 @@ const localCourses = [
     "rating": 5,
     "reviewsCount": 4982,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "trending-up",
     "imageUrl": "https://images.unsplash.com/photo-1507413245164-6160d8298b31?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "sebrae"
+    "institutionId": "sebrae",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "sebrae-fluxo-caixa",
@@ -1992,12 +2048,13 @@ const localCourses = [
     "rating": 5,
     "reviewsCount": 3749,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "trending-up",
     "imageUrl": "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "sebrae"
+    "institutionId": "sebrae",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "redes-cisco",
@@ -2022,12 +2079,13 @@ const localCourses = [
     "rating": 5,
     "reviewsCount": 2707,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "laptop",
     "imageUrl": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "cisco-networking-academy"
+    "institutionId": "cisco-networking-academy",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "qualifica-sp-empreenda",
@@ -2052,12 +2110,13 @@ const localCourses = [
     "rating": 5,
     "reviewsCount": 2516,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "calculator",
     "imageUrl": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "qualifica-sp-governo-de-sp"
+    "institutionId": "qualifica-sp-governo-de-sp",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "producao-video",
@@ -2082,12 +2141,13 @@ const localCourses = [
     "rating": 5,
     "reviewsCount": 7639,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "palette",
     "imageUrl": "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "cursa"
+    "institutionId": "cursa",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "preparacao-entrevistas",
@@ -2112,12 +2172,13 @@ const localCourses = [
     "rating": 5,
     "reviewsCount": 4351,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "compass",
     "imageUrl": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "fundacao-bradesco"
+    "institutionId": "fundacao-bradesco",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "orango-ia-desvendando",
@@ -2142,12 +2203,13 @@ const localCourses = [
     "rating": 5,
     "reviewsCount": 2105,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "brain-circuit",
     "imageUrl": "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "senac"
+    "institutionId": "senac",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "orango-design-iniciantes",
@@ -2172,12 +2234,13 @@ const localCourses = [
     "rating": 5,
     "reviewsCount": 6215,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "palette",
     "imageUrl": "https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "senac"
+    "institutionId": "senac",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "javascript-basico",
@@ -2202,12 +2265,13 @@ const localCourses = [
     "rating": 5,
     "reviewsCount": 1474,
     "isActive": true,
-    "verifiedAt": "2026-12-16",
     "icon": "code-2",
     "imageUrl": "https://images.unsplash.com/photo-1618401471353-b98afee0b2eb?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "curso-em-video"
+    "institutionId": "curso-em-video",
+    "verifiedAt": "2026-12-16",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ios-programacao-web",
@@ -2232,12 +2296,13 @@ const localCourses = [
     "rating": 5,
     "reviewsCount": 8872,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "code-2",
     "imageUrl": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ios-instituto-da-oportunidade-social"
+    "institutionId": "ios-instituto-da-oportunidade-social",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ios-dados-ia",
@@ -2262,12 +2327,13 @@ const localCourses = [
     "rating": 5,
     "reviewsCount": 1283,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "brain-circuit",
     "imageUrl": "https://images.unsplash.com/photo-1629654297299-c8506221ca97?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ios-instituto-da-oportunidade-social"
+    "institutionId": "ios-instituto-da-oportunidade-social",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "internet-email",
@@ -2292,12 +2358,13 @@ const localCourses = [
     "rating": 5,
     "reviewsCount": 3940,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "graduation-cap",
     "imageUrl": "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "escola-virtual-de-governo-ev-g"
+    "institutionId": "escola-virtual-de-governo-ev-g",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ifsp-banco-dados",
@@ -2322,12 +2389,13 @@ const localCourses = [
     "rating": 5,
     "reviewsCount": 8461,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "bar-chart-3",
     "imageUrl": "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifsp-cursos-mooc"
+    "institutionId": "ifsp-cursos-mooc",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "hackers-especializado",
@@ -2352,12 +2420,13 @@ const localCourses = [
     "rating": 5,
     "reviewsCount": 3118,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "shield-check",
     "imageUrl": "https://images.unsplash.com/photo-1526379095098-d400fd0bf935?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "hackers-do-bem-rnp-mcti"
+    "institutionId": "hackers-do-bem-rnp-mcti",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "gestao-pequenos-negocios",
@@ -2382,12 +2451,13 @@ const localCourses = [
     "rating": 5,
     "reviewsCount": 6817,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "trending-up",
     "imageUrl": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "sebrae"
+    "institutionId": "sebrae",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "financas-pessoais",
@@ -2412,12 +2482,13 @@ const localCourses = [
     "rating": 5,
     "reviewsCount": 5173,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "calculator",
     "imageUrl": "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "banco-central-do-brasil"
+    "institutionId": "banco-central-do-brasil",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "evg-seguranca-paciente-qualidade-saude",
@@ -2444,12 +2515,13 @@ const localCourses = [
     "rating": 5,
     "reviewsCount": 1,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "heart-pulse",
     "imageUrl": "https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "escola-virtual-de-governo-ev-g"
+    "institutionId": "escola-virtual-de-governo-ev-g",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "evg-seguranca-informacao-todos",
@@ -2473,12 +2545,13 @@ const localCourses = [
     "rating": 5,
     "reviewsCount": 1,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "shield-check",
     "imageUrl": "https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "escola-virtual-de-governo-ev-g"
+    "institutionId": "escola-virtual-de-governo-ev-g",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "evg-ia-generativa-microsoft",
@@ -2502,12 +2575,13 @@ const localCourses = [
     "rating": 5,
     "reviewsCount": 1,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "brain-circuit",
     "imageUrl": "https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "escola-virtual-de-governo-ev-g"
+    "institutionId": "escola-virtual-de-governo-ev-g",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "etiqueta-corporativa",
@@ -2532,12 +2606,13 @@ const localCourses = [
     "rating": 5,
     "reviewsCount": 4762,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "trending-up",
     "imageUrl": "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "sebrae"
+    "institutionId": "sebrae",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "et40-produtividade-microsoft-365",
@@ -2564,12 +2639,13 @@ const localCourses = [
     "rating": 5,
     "reviewsCount": 1,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "table",
     "imageUrl": "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "escola-do-trabalhador-4-0-mte-microsoft"
+    "institutionId": "escola-do-trabalhador-4-0-mte-microsoft",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "et40-letramento-digital-basico",
@@ -2596,12 +2672,13 @@ const localCourses = [
     "rating": 5,
     "reviewsCount": 1,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "code-2",
     "imageUrl": "https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "escola-do-trabalhador-4-0-mte-microsoft"
+    "institutionId": "escola-do-trabalhador-4-0-mte-microsoft",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "et40-fluencia-ia-copilot",
@@ -2628,12 +2705,13 @@ const localCourses = [
     "rating": 5,
     "reviewsCount": 1,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "brain-circuit",
     "imageUrl": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "escola-do-trabalhador-4-0-mte-microsoft"
+    "institutionId": "escola-do-trabalhador-4-0-mte-microsoft",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "et40-computacao-nuvem-azure",
@@ -2660,12 +2738,13 @@ const localCourses = [
     "rating": 5,
     "reviewsCount": 1,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "cloud",
     "imageUrl": "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "escola-do-trabalhador-4-0-mte-microsoft"
+    "institutionId": "escola-do-trabalhador-4-0-mte-microsoft",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "et40-ciberseguranca-mundo-trabalho",
@@ -2692,12 +2771,13 @@ const localCourses = [
     "rating": 5,
     "reviewsCount": 1,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "shield-check",
     "imageUrl": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "escola-do-trabalhador-4-0-mte-microsoft"
+    "institutionId": "escola-do-trabalhador-4-0-mte-microsoft",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "et40-analise-dados-excel-powerbi",
@@ -2724,12 +2804,13 @@ const localCourses = [
     "rating": 5,
     "reviewsCount": 1,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "bar-chart-3",
     "imageUrl": "https://images.unsplash.com/photo-1504639725590-34d0984388bd?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "escola-do-trabalhador-4-0-mte-microsoft"
+    "institutionId": "escola-do-trabalhador-4-0-mte-microsoft",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "einstein-protocolos-atendimento-avc",
@@ -2756,12 +2837,13 @@ const localCourses = [
     "rating": 5,
     "reviewsCount": 1,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "heart-pulse",
     "imageUrl": "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "hospital-albert-einstein"
+    "institutionId": "hospital-albert-einstein",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "dsa-power-bi-business-intelligence",
@@ -2788,12 +2870,13 @@ const localCourses = [
     "rating": 5,
     "reviewsCount": 1,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "brain-circuit",
     "imageUrl": "https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "data-science-academy-dsa"
+    "institutionId": "data-science-academy-dsa",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "dsa-fundamentos-linguagem-python",
@@ -2820,12 +2903,13 @@ const localCourses = [
     "rating": 5,
     "reviewsCount": 1,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "brain-circuit",
     "imageUrl": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "data-science-academy-dsa"
+    "institutionId": "data-science-academy-dsa",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "dsa-fundamentos-engenharia-dados",
@@ -2852,12 +2936,13 @@ const localCourses = [
     "rating": 5,
     "reviewsCount": 1,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "bar-chart-3",
     "imageUrl": "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "data-science-academy-dsa"
+    "institutionId": "data-science-academy-dsa",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "dsa-fundamentos-data-science-ia",
@@ -2883,12 +2968,13 @@ const localCourses = [
     "rating": 5,
     "reviewsCount": 1,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "brain-circuit",
     "imageUrl": "https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "data-science-academy-dsa"
+    "institutionId": "data-science-academy-dsa",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "deploy-cloud",
@@ -2913,12 +2999,13 @@ const localCourses = [
     "rating": 5,
     "reviewsCount": 2296,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "cloud",
     "imageUrl": "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "aws-skill-builder"
+    "institutionId": "aws-skill-builder",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ciee-libras-usp",
@@ -2943,12 +3030,13 @@ const localCourses = [
     "rating": 5,
     "reviewsCount": 6626,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "accessibility",
     "imageUrl": "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=600&q=80",
     "curator": "Moises Souza — Especialista em Empregabilidade & Inclusão | CEO Já Te Contaram PcD?",
     "certificateStatus": "free",
-    "institutionId": "ciee-saber-virtual"
+    "institutionId": "ciee-saber-virtual",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ciee-lgpd",
@@ -2973,12 +3061,13 @@ const localCourses = [
     "rating": 5,
     "reviewsCount": 2927,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "landmark",
     "imageUrl": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ciee-saber-virtual"
+    "institutionId": "ciee-saber-virtual",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ciee-gramatica-pratica",
@@ -3003,12 +3092,13 @@ const localCourses = [
     "rating": 5,
     "reviewsCount": 7037,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "file-text",
     "imageUrl": "https://images.unsplash.com/photo-1488190211105-8b0e65b80b4e?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ciee-saber-virtual"
+    "institutionId": "ciee-saber-virtual",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "banco-dados-sql",
@@ -3033,12 +3123,13 @@ const localCourses = [
     "rating": 5,
     "reviewsCount": 1885,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "bar-chart-3",
     "imageUrl": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "curso-em-video"
+    "institutionId": "curso-em-video",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "avasus-suporte-basico-vida-urgencia",
@@ -3065,12 +3156,13 @@ const localCourses = [
     "rating": 5,
     "reviewsCount": 1,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "heart-pulse",
     "imageUrl": "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "avasus-ministerio-da-saude-ufrn"
+    "institutionId": "avasus-ministerio-da-saude-ufrn",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "aprendamais-saude-coletiva-epidemiologia",
@@ -3097,12 +3189,13 @@ const localCourses = [
     "rating": 5,
     "reviewsCount": 1,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "heart-pulse",
     "imageUrl": "https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "aprenda-mais-mec"
+    "institutionId": "aprenda-mais-mec",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "aprendamais-desenvolvimento-saude-crianca",
@@ -3128,12 +3221,13 @@ const localCourses = [
     "rating": 5,
     "reviewsCount": 1,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "heart-pulse",
     "imageUrl": "https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "aprenda-mais-mec"
+    "institutionId": "aprenda-mais-mec",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "alimentacao-saudavel",
@@ -3158,12 +3252,13 @@ const localCourses = [
     "rating": 5,
     "reviewsCount": 7228,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "heart-pulse",
     "imageUrl": "https://images.unsplash.com/photo-1631815589968-fdb09a223b1e?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "escola-virtual-de-governo-ev-g"
+    "institutionId": "escola-virtual-de-governo-ev-g",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "administracao-fgv",
@@ -3188,12 +3283,13 @@ const localCourses = [
     "rating": 5,
     "reviewsCount": 5584,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "briefcase",
     "imageUrl": "https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "fgv"
+    "institutionId": "fgv",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "windows-basico",
@@ -3218,12 +3314,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 3392,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "laptop",
     "imageUrl": "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "fundacao-bradesco"
+    "institutionId": "fundacao-bradesco",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "unasus-saude-digital",
@@ -3248,12 +3345,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 5667,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "heart-pulse",
     "imageUrl": "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "una-sus"
+    "institutionId": "una-sus",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "unasus-infecciosas",
@@ -3279,12 +3377,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 9400,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "heart-pulse",
     "imageUrl": "https://images.unsplash.com/photo-1471864190281-a93a3070b6de?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "una-sus"
+    "institutionId": "una-sus",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "tecnologia-assistiva",
@@ -3309,12 +3408,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 7913,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "accessibility",
     "imageUrl": "https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=600&q=80",
     "curator": "Moises Souza — Especialista em Empregabilidade & Inclusão | CEO Já Te Contaram PcD?",
     "certificateStatus": "free",
-    "institutionId": "escola-virtual-de-governo-ev-g"
+    "institutionId": "escola-virtual-de-governo-ev-g",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "sebrae-mei",
@@ -3340,12 +3440,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 5100,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "trending-up",
     "imageUrl": "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "sebrae"
+    "institutionId": "sebrae",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "sebrae-marketing-primeiros-passos",
@@ -3370,12 +3471,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 4023,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "trending-up",
     "imageUrl": "https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "sebrae"
+    "institutionId": "sebrae",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "sebrae-gestao-financeira",
@@ -3400,12 +3502,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 3612,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "trending-up",
     "imageUrl": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "sebrae"
+    "institutionId": "sebrae",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "sebrae-dropshipping",
@@ -3430,12 +3533,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 4434,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "trending-up",
     "imageUrl": "https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "sebrae"
+    "institutionId": "sebrae",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "sebrae-customer-success",
@@ -3460,12 +3564,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 4845,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "trending-up",
     "imageUrl": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "sebrae"
+    "institutionId": "sebrae",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "saude-mental",
@@ -3490,12 +3595,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 7091,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "heart-pulse",
     "imageUrl": "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "fiocruz"
+    "institutionId": "fiocruz",
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "recode-fluencia-ia",
@@ -3520,12 +3626,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 1557,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "brain-circuit",
     "imageUrl": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "recode"
+    "institutionId": "recode",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "react-basico",
@@ -3550,12 +3657,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2159,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "code-2",
     "imageUrl": "https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "dio-digital-innovation-one"
+    "institutionId": "dio-digital-innovation-one",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "qualifica-sp-primeiro-emprego",
@@ -3580,12 +3688,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2379,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "compass",
     "imageUrl": "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "qualifica-sp-governo-de-sp"
+    "institutionId": "qualifica-sp-governo-de-sp",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "powerpoint-basico",
@@ -3610,12 +3719,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 3803,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "graduation-cap",
     "imageUrl": "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "fundacao-bradesco"
+    "institutionId": "fundacao-bradesco",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "power-bi",
@@ -3640,12 +3750,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 5858,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "bar-chart-3",
     "imageUrl": "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "microsoft-learn"
+    "institutionId": "microsoft-learn",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "poca-saude-mental",
@@ -3671,12 +3782,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 3500,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "heart-pulse",
     "imageUrl": "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "poca-ufscar"
+    "institutionId": "poca-ufscar",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "planejamento-carreira",
@@ -3701,12 +3813,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 5036,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "compass",
     "imageUrl": "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "none",
-    "institutionId": "fundacao-estudar"
+    "institutionId": "fundacao-estudar",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "orango-personagens",
@@ -3731,12 +3844,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 6078,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "palette",
     "imageUrl": "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "senac"
+    "institutionId": "senac",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "orango-cresca-on-line",
@@ -3761,12 +3875,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 5256,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "trending-up",
     "imageUrl": "https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "senac"
+    "institutionId": "senac",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "oracle-java-explorer",
@@ -3792,12 +3907,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 6100,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "code-2",
     "imageUrl": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "oracle-one-university"
+    "institutionId": "oracle-one-university",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ios-ciberseguranca",
@@ -3822,12 +3938,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 9146,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "shield-check",
     "imageUrl": "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ios-instituto-da-oportunidade-social"
+    "institutionId": "ios-instituto-da-oportunidade-social",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ifsp-ia-educacao",
@@ -3852,12 +3969,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 8735,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "brain-circuit",
     "imageUrl": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifsp-cursos-mooc"
+    "institutionId": "ifsp-cursos-mooc",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ifrs-portugues-adicional",
@@ -3882,12 +4000,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 6900,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "languages",
     "imageUrl": "https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "hackers-basico",
@@ -3912,12 +4031,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2981,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "shield-check",
     "imageUrl": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "hackers-do-bem-rnp-mcti"
+    "institutionId": "hackers-do-bem-rnp-mcti",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "git-github",
@@ -3942,12 +4062,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 1748,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "code-2",
     "imageUrl": "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "curso-em-video"
+    "institutionId": "curso-em-video",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "formalizacao-mei",
@@ -3972,12 +4093,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 6680,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "trending-up",
     "imageUrl": "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "none",
-    "institutionId": "gov-br"
+    "institutionId": "gov-br",
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "financas-empreendedor",
@@ -4002,12 +4124,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 6269,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "trending-up",
     "imageUrl": "https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "sebrae"
+    "institutionId": "sebrae",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "escrita-profissional",
@@ -4032,12 +4155,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 8324,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "file-text",
     "imageUrl": "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "fgv"
+    "institutionId": "fgv",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "escolavirtual-libras",
@@ -4062,12 +4186,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 6489,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "accessibility",
     "imageUrl": "https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=600&q=80",
     "curator": "Moises Souza — Especialista em Empregabilidade & Inclusão | CEO Já Te Contaram PcD?",
     "certificateStatus": "free",
-    "institutionId": "escola-virtual-de-governo-ev-g"
+    "institutionId": "escola-virtual-de-governo-ev-g",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "desenho",
@@ -4092,12 +4217,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 7502,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "palette",
     "imageUrl": "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "cursa"
+    "institutionId": "cursa",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "cv-javascript",
@@ -4123,12 +4249,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 11200,
     "isActive": true,
-    "verifiedAt": "2026-12-16",
     "icon": "code-2",
     "imageUrl": "https://images.unsplash.com/photo-1618401471353-b98afee0b2eb?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "curso-em-video"
+    "institutionId": "curso-em-video",
+    "verifiedAt": "2026-12-16",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "cv-git",
@@ -4154,12 +4281,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 8100,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "code-2",
     "imageUrl": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "curso-em-video"
+    "institutionId": "curso-em-video",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "comunicacao-profissional",
@@ -4184,12 +4312,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 4625,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "file-text",
     "imageUrl": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "escola-virtual-de-governo-ev-g"
+    "institutionId": "escola-virtual-de-governo-ev-g",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ciee-google-dados",
@@ -4214,12 +4343,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 1968,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "bar-chart-3",
     "imageUrl": "https://images.unsplash.com/photo-1629654297299-c8506221ca97?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ciee-google"
+    "institutionId": "ciee-google",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ciee-diversidade",
@@ -4244,12 +4374,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 3201,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "graduation-cap",
     "imageUrl": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80",
     "curator": "Moises Souza — Especialista em Empregabilidade & Inclusão | CEO Já Te Contaram PcD?",
     "certificateStatus": "free",
-    "institutionId": "ciee-saber-virtual"
+    "institutionId": "ciee-saber-virtual",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ciee-como-falar-bem",
@@ -4274,12 +4405,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2790,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "file-text",
     "imageUrl": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ciee-saber-virtual"
+    "institutionId": "ciee-saber-virtual",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "vendas-atendimento",
@@ -4304,12 +4436,13 @@ const localCourses = [
     "rating": 4.8,
     "reviewsCount": 6543,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "trending-up",
     "imageUrl": "https://images.unsplash.com/photo-1534536281715-e28d76689b4d?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "sebrae"
+    "institutionId": "sebrae",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "validacao-ideia",
@@ -4334,12 +4467,13 @@ const localCourses = [
     "rating": 4.8,
     "reviewsCount": 6132,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "trending-up",
     "imageUrl": "https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "sebrae"
+    "institutionId": "sebrae",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "unasus-autocuidado-literacia",
@@ -4364,12 +4498,13 @@ const localCourses = [
     "rating": 4.8,
     "reviewsCount": 5530,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "heart-pulse",
     "imageUrl": "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "una-sus"
+    "institutionId": "una-sus",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "trabalho-equipe",
@@ -4394,12 +4529,13 @@ const localCourses = [
     "rating": 4.8,
     "reviewsCount": 4899,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "graduation-cap",
     "imageUrl": "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "fundacao-bradesco"
+    "institutionId": "fundacao-bradesco",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "senar-irrigacao",
@@ -4425,12 +4561,13 @@ const localCourses = [
     "rating": 4.8,
     "reviewsCount": 3400,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "sprout",
     "imageUrl": "https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "senar-ead"
+    "institutionId": "senar-ead",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "seguranca-digital",
@@ -4455,12 +4592,13 @@ const localCourses = [
     "rating": 4.8,
     "reviewsCount": 4077,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "shield-check",
     "imageUrl": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "escola-virtual-de-governo-ev-g"
+    "institutionId": "escola-virtual-de-governo-ev-g",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "sebrae-startups",
@@ -4485,12 +4623,13 @@ const localCourses = [
     "rating": 4.8,
     "reviewsCount": 4708,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "trending-up",
     "imageUrl": "https://images.unsplash.com/photo-1559136555-9303baea8ebd?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "sebrae"
+    "institutionId": "sebrae",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "sebrae-canva",
@@ -4515,12 +4654,13 @@ const localCourses = [
     "rating": 4.8,
     "reviewsCount": 6352,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "palette",
     "imageUrl": "https://images.unsplash.com/photo-1501504905252-473c47e087f8?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "sebrae"
+    "institutionId": "sebrae",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "sebrae-atendimento-inclusivo",
@@ -4545,12 +4685,13 @@ const localCourses = [
     "rating": 4.8,
     "reviewsCount": 4297,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "accessibility",
     "imageUrl": "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=600&q=80",
     "curator": "Moises Souza — Especialista em Empregabilidade & Inclusão | CEO Já Te Contaram PcD?",
     "certificateStatus": "free",
-    "institutionId": "sebrae"
+    "institutionId": "sebrae",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "proa-plataforma",
@@ -4575,12 +4716,13 @@ const localCourses = [
     "rating": 4.8,
     "reviewsCount": 2242,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "file-text",
     "imageUrl": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "proa"
+    "institutionId": "proa",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "primeiros-socorros",
@@ -4605,12 +4747,13 @@ const localCourses = [
     "rating": 4.8,
     "reviewsCount": 6954,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "heart-pulse",
     "imageUrl": "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "cruz-vermelha-brasileira"
+    "institutionId": "cruz-vermelha-brasileira",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "portfolio-digital",
@@ -4636,12 +4779,13 @@ const localCourses = [
     "rating": 4.8,
     "reviewsCount": 2100,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "code-2",
     "imageUrl": "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "orango-vender-redes",
@@ -4666,12 +4810,13 @@ const localCourses = [
     "rating": 4.8,
     "reviewsCount": 5119,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "trending-up",
     "imageUrl": "https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "senac"
+    "institutionId": "senac",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "orango-scrum-kanban",
@@ -4696,12 +4841,13 @@ const localCourses = [
     "rating": 4.8,
     "reviewsCount": 3475,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "briefcase",
     "imageUrl": "https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "senac"
+    "institutionId": "senac",
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "orango-design-grafico",
@@ -4726,12 +4872,13 @@ const localCourses = [
     "rating": 4.8,
     "reviewsCount": 5941,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "palette",
     "imageUrl": "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "senac"
+    "institutionId": "senac",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "networking-efetivo",
@@ -4757,12 +4904,13 @@ const localCourses = [
     "rating": 4.8,
     "reviewsCount": 1980,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "compass",
     "imageUrl": "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "escola-virtual-de-governo-ev-g"
+    "institutionId": "escola-virtual-de-governo-ev-g",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ms-cybersecurity",
@@ -4788,12 +4936,13 @@ const localCourses = [
     "rating": 4.8,
     "reviewsCount": 7900,
     "isActive": true,
-    "verifiedAt": "2026-12-16",
     "icon": "shield-check",
     "imageUrl": "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "microsoft-learn"
+    "institutionId": "microsoft-learn",
+    "verifiedAt": "2026-12-16",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ms-azure-fundamentals",
@@ -4819,12 +4968,13 @@ const localCourses = [
     "rating": 4.8,
     "reviewsCount": 19500,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "cloud",
     "imageUrl": "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "microsoft-learn"
+    "institutionId": "microsoft-learn",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "lideranca-sebrae",
@@ -4849,12 +4999,13 @@ const localCourses = [
     "rating": 4.8,
     "reviewsCount": 5721,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "trending-up",
     "imageUrl": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "sebrae"
+    "institutionId": "sebrae",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ios-suporte-ti",
@@ -4879,12 +5030,13 @@ const localCourses = [
     "rating": 4.8,
     "reviewsCount": 9009,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "trending-up",
     "imageUrl": "https://images.unsplash.com/photo-1526379095098-d400fd0bf935?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ios-instituto-da-oportunidade-social"
+    "institutionId": "ios-instituto-da-oportunidade-social",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ifsp-java-logica",
@@ -4909,12 +5061,13 @@ const localCourses = [
     "rating": 4.8,
     "reviewsCount": 8598,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "code-2",
     "imageUrl": "https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifsp-cursos-mooc"
+    "institutionId": "ifsp-cursos-mooc",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ifrs-matematica",
@@ -4940,12 +5093,13 @@ const localCourses = [
     "rating": 4.8,
     "reviewsCount": 4700,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "landmark",
     "imageUrl": "https://images.unsplash.com/photo-1488190211105-8b0e65b80b4e?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ifrs-ingles-6",
@@ -4970,12 +5124,13 @@ const localCourses = [
     "rating": 4.8,
     "reviewsCount": 6763,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "languages",
     "imageUrl": "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ifrs-espanhol-1",
@@ -5001,12 +5156,13 @@ const localCourses = [
     "rating": 4.8,
     "reviewsCount": 3600,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "languages",
     "imageUrl": "https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ifrs-banco-dados",
@@ -5032,12 +5188,13 @@ const localCourses = [
     "rating": 4.8,
     "reviewsCount": 3900,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "bar-chart-3",
     "imageUrl": "https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "fotografia",
@@ -5062,12 +5219,13 @@ const localCourses = [
     "rating": 4.8,
     "reviewsCount": 7365,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "palette",
     "imageUrl": "https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "cursa"
+    "institutionId": "cursa",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "fgv-relacoes-inter",
@@ -5093,12 +5251,13 @@ const localCourses = [
     "rating": 4.8,
     "reviewsCount": 1100,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "landmark",
     "imageUrl": "https://images.unsplash.com/photo-1501504905252-473c47e087f8?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "fgv"
+    "institutionId": "fgv",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "fgv-gestao-projetos",
@@ -5124,12 +5283,13 @@ const localCourses = [
     "rating": 4.8,
     "reviewsCount": 2200,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "trending-up",
     "imageUrl": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "fgv"
+    "institutionId": "fgv",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "fb-seguranca-info",
@@ -5155,12 +5315,13 @@ const localCourses = [
     "rating": 4.8,
     "reviewsCount": 5200,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "shield-check",
     "imageUrl": "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "fundacao-bradesco"
+    "institutionId": "fundacao-bradesco",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "fb-html-css",
@@ -5186,12 +5347,13 @@ const localCourses = [
     "rating": 4.8,
     "reviewsCount": 3900,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "code-2",
     "imageUrl": "https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "fundacao-bradesco"
+    "institutionId": "fundacao-bradesco",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "fb-comunicacao-escrita",
@@ -5217,12 +5379,13 @@ const localCourses = [
     "rating": 4.8,
     "reviewsCount": 4200,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "file-text",
     "imageUrl": "https://images.unsplash.com/photo-1488190211105-8b0e65b80b4e?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "fundacao-bradesco"
+    "institutionId": "fundacao-bradesco",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "evg-etica",
@@ -5248,12 +5411,13 @@ const localCourses = [
     "rating": 4.8,
     "reviewsCount": 6800,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "landmark",
     "imageUrl": "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "escola-virtual-de-governo-ev-g"
+    "institutionId": "escola-virtual-de-governo-ev-g",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "espanhol-basico",
@@ -5278,12 +5442,13 @@ const localCourses = [
     "rating": 4.8,
     "reviewsCount": 8187,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "languages",
     "imageUrl": "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "none",
-    "institutionId": "duolingo"
+    "institutionId": "duolingo",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "educacao-financeira",
@@ -5308,12 +5473,13 @@ const localCourses = [
     "rating": 4.8,
     "reviewsCount": 5310,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "calculator",
     "imageUrl": "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "banco-central-do-brasil"
+    "institutionId": "banco-central-do-brasil",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "direitos-trabalhistas",
@@ -5338,12 +5504,13 @@ const localCourses = [
     "rating": 4.8,
     "reviewsCount": 4488,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "landmark",
     "imageUrl": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "escola-virtual-de-governo-ev-g"
+    "institutionId": "escola-virtual-de-governo-ev-g",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "cisco-redes",
@@ -5369,12 +5536,13 @@ const localCourses = [
     "rating": 4.8,
     "reviewsCount": 8900,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "laptop",
     "imageUrl": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "cisco-networking-academy"
+    "institutionId": "cisco-networking-academy",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ciee-producao-textos",
@@ -5399,12 +5567,13 @@ const localCourses = [
     "rating": 4.8,
     "reviewsCount": 7174,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "file-text",
     "imageUrl": "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ciee-saber-virtual"
+    "institutionId": "ciee-saber-virtual",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ciee-processos-seletivos",
@@ -5429,12 +5598,13 @@ const localCourses = [
     "rating": 4.8,
     "reviewsCount": 2653,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "compass",
     "imageUrl": "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ciee-saber-virtual"
+    "institutionId": "ciee-saber-virtual",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ciee-google-suporte-ti",
@@ -5459,12 +5629,13 @@ const localCourses = [
     "rating": 4.8,
     "reviewsCount": 1831,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "laptop",
     "imageUrl": "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ciee-google"
+    "institutionId": "ciee-google",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ciee-feedback",
@@ -5489,12 +5660,13 @@ const localCourses = [
     "rating": 4.8,
     "reviewsCount": 3064,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "compass",
     "imageUrl": "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ciee-saber-virtual"
+    "institutionId": "ciee-saber-virtual",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ciee-accountability",
@@ -5519,12 +5691,13 @@ const localCourses = [
     "rating": 4.8,
     "reviewsCount": 3886,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "briefcase",
     "imageUrl": "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ciee-saber-virtual"
+    "institutionId": "ciee-saber-virtual",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "carreira-dev",
@@ -5549,12 +5722,13 @@ const localCourses = [
     "rating": 4.8,
     "reviewsCount": 2433,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "compass",
     "imageUrl": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "dio-digital-innovation-one"
+    "institutionId": "dio-digital-innovation-one",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "b3-investimentos",
@@ -5580,12 +5754,13 @@ const localCourses = [
     "rating": 4.8,
     "reviewsCount": 8400,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "calculator",
     "imageUrl": "https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "b3-educacao-bolsa-do-brasil"
+    "institutionId": "b3-educacao-bolsa-do-brasil",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "api-rest",
@@ -5610,12 +5785,13 @@ const localCourses = [
     "rating": 4.8,
     "reviewsCount": 2022,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "code-2",
     "imageUrl": "https://images.unsplash.com/photo-1504639725590-34d0984388bd?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "dio-digital-innovation-one"
+    "institutionId": "dio-digital-innovation-one",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "senai-seguranca",
@@ -5641,12 +5817,13 @@ const localCourses = [
     "rating": 4.7,
     "reviewsCount": 1350,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "landmark",
     "imageUrl": "https://images.unsplash.com/photo-1501504905252-473c47e087f8?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "senai"
+    "institutionId": "senai",
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "evg-gestao-tempo",
@@ -5672,12 +5849,13 @@ const localCourses = [
     "rating": 4.7,
     "reviewsCount": 4200,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "briefcase",
     "imageUrl": "https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "escola-virtual-de-governo-ev-g"
+    "institutionId": "escola-virtual-de-governo-ev-g",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "carta-apresentacao",
@@ -5703,12 +5881,13 @@ const localCourses = [
     "rating": 4.7,
     "reviewsCount": 3120,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "file-text",
     "imageUrl": "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "fundacao-bradesco"
+    "institutionId": "fundacao-bradesco",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "unasus-cuidados-paliativos-aps",
@@ -5735,12 +5914,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 3820,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "heart-handshake",
     "imageUrl": "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "una-sus"
+    "institutionId": "una-sus",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "anvisa-biosseguranca-controle-infeccao",
@@ -5767,12 +5947,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 5410,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "shield-check",
     "imageUrl": "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "escola-virtual-de-governo-ev-g"
+    "institutionId": "escola-virtual-de-governo-ev-g",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "avasus-atencao-saude-mulher-prenatal",
@@ -5799,12 +5980,13 @@ const localCourses = [
     "rating": 4.8,
     "reviewsCount": 4150,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "baby",
     "imageUrl": "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "avasus-ministerio-da-saude-ufrn"
+    "institutionId": "avasus-ministerio-da-saude-ufrn",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "fiocruz-vigilancia-epidemiologica-imunizacoes",
@@ -5831,12 +6013,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 6200,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "syringe",
     "imageUrl": "https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "fiocruz"
+    "institutionId": "fiocruz",
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "unasus-acolhimento-recepcao-unidades-saude",
@@ -5863,12 +6046,13 @@ const localCourses = [
     "rating": 4.8,
     "reviewsCount": 3540,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "user-check",
     "imageUrl": "https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "una-sus"
+    "institutionId": "una-sus",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "poca-farmacologia-uso-racional-medicamentos",
@@ -5895,12 +6079,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 4210,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "pill",
     "imageUrl": "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "poca-ufscar"
+    "institutionId": "poca-ufscar",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "aprendamais-biosseguranca-estetica",
@@ -5928,12 +6113,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 4250,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "shield-check",
     "imageUrl": "https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "aprenda-mais-mec"
+    "institutionId": "aprenda-mais-mec",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "sebrae-atendimento-gestao-salao-beleza",
@@ -5961,12 +6147,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 3890,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "sparkles",
     "imageUrl": "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "sebrae"
+    "institutionId": "sebrae",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "poca-cuidados-pele-cosmetologia",
@@ -5994,12 +6181,13 @@ const localCourses = [
     "rating": 4.8,
     "reviewsCount": 3120,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "flower-2",
     "imageUrl": "https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "poca-ufscar"
+    "institutionId": "poca-ufscar",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "evg-boas-praticas-higiene-beleza",
@@ -6027,12 +6215,13 @@ const localCourses = [
     "rating": 4.8,
     "reviewsCount": 2950,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "shield-check",
     "imageUrl": "https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "escola-virtual-de-governo-ev-g"
+    "institutionId": "escola-virtual-de-governo-ev-g",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ifrs-tecnicas-maquiagem-produtos",
@@ -6060,12 +6249,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 3780,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "sparkles",
     "imageUrl": "https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "aprendamais-drenagem-massoterapia-estetica",
@@ -6093,12 +6283,13 @@ const localCourses = [
     "rating": 4.8,
     "reviewsCount": 3490,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "heart-pulse",
     "imageUrl": "https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "aprenda-mais-mec"
+    "institutionId": "aprenda-mais-mec",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "kultivi-design-sobrancelhas-visagismo",
@@ -6126,12 +6317,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 4120,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "scissors",
     "imageUrl": "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "kultivi"
+    "institutionId": "kultivi",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "sebrae-marketing-vendas-beleza-estetica",
@@ -6159,12 +6351,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 4380,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "smile",
     "imageUrl": "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "sebrae"
+    "institutionId": "sebrae",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "fiap-on-big-data-analytics",
@@ -6191,12 +6384,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2480,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "bar-chart-3",
     "imageUrl": "https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "fiap-on"
+    "institutionId": "fiap-on",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "fiap-on-blockchain-advanced",
@@ -6223,12 +6417,13 @@ const localCourses = [
     "rating": 4.8,
     "reviewsCount": 1340,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "shield-check",
     "imageUrl": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "fiap-on"
+    "institutionId": "fiap-on",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "fiap-on-business-intelligence",
@@ -6255,12 +6450,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 1920,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "trending-up",
     "imageUrl": "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "fiap-on"
+    "institutionId": "fiap-on",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "fiap-on-cloud-computing-data-science",
@@ -6287,12 +6483,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 1760,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "cloud",
     "imageUrl": "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "fiap-on"
+    "institutionId": "fiap-on",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "fiap-on-cybersecurity",
@@ -6319,12 +6516,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 3150,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "shield-check",
     "imageUrl": "https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "fiap-on"
+    "institutionId": "fiap-on",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "fiap-on-customer-experience-management",
@@ -6351,12 +6549,13 @@ const localCourses = [
     "rating": 4.8,
     "reviewsCount": 1410,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "briefcase",
     "imageUrl": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "fiap-on"
+    "institutionId": "fiap-on",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "fiap-on-design-grafico",
@@ -6383,12 +6582,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2080,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "palette",
     "imageUrl": "https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "fiap-on"
+    "institutionId": "fiap-on",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "fiap-on-design-thinking",
@@ -6415,12 +6615,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2650,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "compass",
     "imageUrl": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "fiap-on"
+    "institutionId": "fiap-on",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "fiap-on-devops-agile-culture",
@@ -6447,12 +6648,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2190,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "code-2",
     "imageUrl": "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "fiap-on"
+    "institutionId": "fiap-on",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "fiap-on-gestao-infraestrutura-ti",
@@ -6479,12 +6681,13 @@ const localCourses = [
     "rating": 4.8,
     "reviewsCount": 1620,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "laptop",
     "imageUrl": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "fiap-on"
+    "institutionId": "fiap-on",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "fiap-on-gestao-financeira-empresas",
@@ -6511,12 +6714,13 @@ const localCourses = [
     "rating": 4.8,
     "reviewsCount": 1540,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "calculator",
     "imageUrl": "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "fiap-on"
+    "institutionId": "fiap-on",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "fiap-on-inteligencia-artificial-computacional",
@@ -6543,12 +6747,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 3420,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "brain-circuit",
     "imageUrl": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "fiap-on"
+    "institutionId": "fiap-on",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "fiap-on-leadership-communication",
@@ -6575,12 +6780,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 1890,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "briefcase",
     "imageUrl": "https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "fiap-on"
+    "institutionId": "fiap-on",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "fiap-on-linux-fundamentos",
@@ -6607,12 +6813,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2740,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "code-2",
     "imageUrl": "https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "fiap-on"
+    "institutionId": "fiap-on",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "fiap-on-java-fundamentos",
@@ -6639,12 +6846,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2890,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "code-2",
     "imageUrl": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "fiap-on"
+    "institutionId": "fiap-on",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "fiap-on-marketing-social-media",
@@ -6671,12 +6879,13 @@ const localCourses = [
     "rating": 4.8,
     "reviewsCount": 1950,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "trending-up",
     "imageUrl": "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "fiap-on"
+    "institutionId": "fiap-on",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "fiap-on-mobile-marketing",
@@ -6703,12 +6912,13 @@ const localCourses = [
     "rating": 4.8,
     "reviewsCount": 1380,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "trending-up",
     "imageUrl": "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "fiap-on"
+    "institutionId": "fiap-on",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "fiap-on-python",
@@ -6735,12 +6945,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 4210,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "code-2",
     "imageUrl": "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "fiap-on"
+    "institutionId": "fiap-on",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "fiap-on-solucoes-tecnologicas-emergentes",
@@ -6767,12 +6978,13 @@ const localCourses = [
     "rating": 4.8,
     "reviewsCount": 1610,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "brain-circuit",
     "imageUrl": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "fiap-on"
+    "institutionId": "fiap-on",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "fiap-on-user-experience-ux",
@@ -6799,12 +7011,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2370,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "palette",
     "imageUrl": "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "fiap-on"
+    "institutionId": "fiap-on",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "evg-sei-usar-4",
@@ -6831,12 +7044,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 5840,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "landmark",
     "imageUrl": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "escola-virtual-de-governo-ev-g"
+    "institutionId": "escola-virtual-de-governo-ev-g",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "evg-nova-lei-licitacoes-14133",
@@ -6863,12 +7077,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 4320,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "landmark",
     "imageUrl": "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "escola-virtual-de-governo-ev-g"
+    "institutionId": "escola-virtual-de-governo-ev-g",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "evg-analise-dados-tomada-decisao",
@@ -6895,12 +7110,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2910,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "bar-chart-3",
     "imageUrl": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "escola-virtual-de-governo-ev-g"
+    "institutionId": "escola-virtual-de-governo-ev-g",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "evg-gestao-conflitos-negociacao",
@@ -6927,12 +7143,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 3670,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "briefcase",
     "imageUrl": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "escola-virtual-de-governo-ev-g"
+    "institutionId": "escola-virtual-de-governo-ev-g",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "evg-design-politicas-publicas",
@@ -6959,12 +7176,13 @@ const localCourses = [
     "rating": 4.8,
     "reviewsCount": 1850,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "compass",
     "imageUrl": "https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "escola-virtual-de-governo-ev-g"
+    "institutionId": "escola-virtual-de-governo-ev-g",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "evg-ia-simplificar-dia-a-dia",
@@ -6991,12 +7209,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 4950,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "brain-circuit",
     "imageUrl": "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "escola-virtual-de-governo-ev-g"
+    "institutionId": "escola-virtual-de-governo-ev-g",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "evg-boas-praticas-manipulacao-alimentos",
@@ -7023,12 +7242,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 8920,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "heart-pulse",
     "imageUrl": "https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "escola-virtual-de-governo-ev-g"
+    "institutionId": "escola-virtual-de-governo-ev-g",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "sicoob-educacao-financeira",
@@ -7054,12 +7274,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 1680,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "wallet",
     "imageUrl": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "instituto-sicoob"
+    "institutionId": "instituto-sicoob",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "unova-contas-a-pagar-e-receber",
@@ -7086,12 +7307,13 @@ const localCourses = [
     "rating": 4.8,
     "reviewsCount": 2340,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "receipt",
     "imageUrl": "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "paid_optional",
-    "institutionId": "unova-cursos"
+    "institutionId": "unova-cursos",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "unova-analise-de-balancos",
@@ -7118,12 +7340,13 @@ const localCourses = [
     "rating": 4.8,
     "reviewsCount": 1120,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "bar-chart-3",
     "imageUrl": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "paid_optional",
-    "institutionId": "unova-cursos"
+    "institutionId": "unova-cursos",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "primecursos-contabilidade-e-financas",
@@ -7149,12 +7372,13 @@ const localCourses = [
     "rating": 4.7,
     "reviewsCount": 3100,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "calculator",
     "imageUrl": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "paid_optional",
-    "institutionId": "prime-cursos"
+    "institutionId": "prime-cursos",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "fgv-financas-e-economia-empresarial",
@@ -7180,12 +7404,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 4210,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "landmark",
     "imageUrl": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "fgv"
+    "institutionId": "fgv",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "infomoney-acoes-e-dividendos",
@@ -7212,12 +7437,13 @@ const localCourses = [
     "rating": 4.8,
     "reviewsCount": 1850,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "trending-up",
     "imageUrl": "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "none",
-    "institutionId": "infomoney-b3"
+    "institutionId": "infomoney-b3",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "einstein-primeiros-socorros-sbv",
@@ -7244,12 +7470,13 @@ const localCourses = [
     "rating": 5,
     "reviewsCount": 3890,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "heart-pulse",
     "imageUrl": "https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "hospital-albert-einstein"
+    "institutionId": "hospital-albert-einstein",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "einstein-biosseguranca-infeccoes",
@@ -7275,12 +7502,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2140,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "shield-plus",
     "imageUrl": "https://images.unsplash.com/photo-1631815589968-fdb09a223b1e?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "hospital-albert-einstein"
+    "institutionId": "hospital-albert-einstein",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "gupy-recrutamento-selecao-estrategico",
@@ -7307,12 +7535,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 5420,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "user-check",
     "imageUrl": "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "gupy-academy-rh"
+    "institutionId": "gupy-academy-rh",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "solides-departamento-pessoal-pratica",
@@ -7339,12 +7568,13 @@ const localCourses = [
     "rating": 4.8,
     "reviewsCount": 3190,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "file-spreadsheet",
     "imageUrl": "https://images.unsplash.com/photo-1450133064473-71024230f91b?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "escola-de-pessoas-solides"
+    "institutionId": "escola-de-pessoas-solides",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "kultivi-ingles-completo-fluencia",
@@ -7371,12 +7601,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 12800,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "languages",
     "imageUrl": "https://images.unsplash.com/photo-1457369804613-52c61a468e7d?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "kultivi"
+    "institutionId": "kultivi",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "kultivi-espanhol-mercado-trabalho",
@@ -7403,12 +7634,13 @@ const localCourses = [
     "rating": 4.8,
     "reviewsCount": 4650,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "message-square",
     "imageUrl": "https://images.unsplash.com/photo-1471107340929-a87cd0f5b5f3?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "kultivi"
+    "institutionId": "kultivi",
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "cruzeiro-do-sul-empreendedorismo-pequenos-negocios",
@@ -7435,12 +7667,13 @@ const localCourses = [
     "rating": 4.8,
     "reviewsCount": 2780,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "lightbulb",
     "imageUrl": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "cruzeiro-do-sul-virtual"
+    "institutionId": "cruzeiro-do-sul-virtual",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "senar-gestao-sustentavel-agronegocio",
@@ -7467,12 +7700,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 3410,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "sprout",
     "imageUrl": "https://images.unsplash.com/photo-1574943320219-553eb213f72d?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "senar-ead"
+    "institutionId": "senar-ead",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "curso-1793380965-213",
@@ -7496,10 +7730,11 @@ const localCourses = [
     "rating": 5,
     "reviewsCount": 1,
     "isActive": true,
-    "verifiedAt": null,
     "imageUrl": "https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&w=600&q=80",
     "certificateStatus": "paid_optional",
-    "institutionId": "ginead"
+    "institutionId": "ginead",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "auto_fe6f7de1",
@@ -7525,10 +7760,11 @@ const localCourses = [
     "rating": 5,
     "reviewsCount": 1,
     "isActive": true,
-    "verifiedAt": null,
     "imageUrl": "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=600&q=80",
     "certificateStatus": "free",
-    "institutionId": "escola-virtual-de-governo-ev-g"
+    "institutionId": "escola-virtual-de-governo-ev-g",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "auto_ead05550",
@@ -7554,10 +7790,11 @@ const localCourses = [
     "rating": 5,
     "reviewsCount": 1,
     "isActive": true,
-    "verifiedAt": null,
     "imageUrl": "https://images.unsplash.com/photo-1618401471353-b98afee0b2eb?auto=format&fit=crop&w=600&q=80",
     "certificateStatus": "free",
-    "institutionId": "escola-virtual-de-governo-ev-g"
+    "institutionId": "escola-virtual-de-governo-ev-g",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "auto_500b24a9",
@@ -7583,10 +7820,11 @@ const localCourses = [
     "rating": 5,
     "reviewsCount": 1,
     "isActive": true,
-    "verifiedAt": null,
     "imageUrl": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=600&q=80",
     "certificateStatus": "free",
-    "institutionId": "microsoft-learn"
+    "institutionId": "microsoft-learn",
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "auto_44990119",
@@ -7612,10 +7850,11 @@ const localCourses = [
     "rating": 5,
     "reviewsCount": 1,
     "isActive": true,
-    "verifiedAt": null,
     "imageUrl": "https://images.unsplash.com/photo-1533750516457-a7f992034fec?auto=format&fit=crop&w=600&q=80",
     "certificateStatus": "free",
-    "institutionId": "sebrae"
+    "institutionId": "sebrae",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "aeb-professor-globe-observer",
@@ -7642,12 +7881,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 120,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "globe",
     "imageUrl": "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "aeb-escola-virtual-gov-br"
+    "institutionId": "aeb-escola-virtual-gov-br",
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "aeb-cientista-globe",
@@ -7673,12 +7913,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 127,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "microscope",
     "imageUrl": "https://images.unsplash.com/photo-1513258496099-48168024aec0?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "aeb-escola-virtual-gov-br"
+    "institutionId": "aeb-escola-virtual-gov-br",
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "aeb-protocolo-arvores",
@@ -7704,12 +7945,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 134,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "trees",
     "imageUrl": "https://images.unsplash.com/photo-1592982537447-7440770cbfc9?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "aeb-escola-virtual-gov-br"
+    "institutionId": "aeb-escola-virtual-gov-br",
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "aeb-programacao-algoritmos-python",
@@ -7736,12 +7978,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 141,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "code-2",
     "imageUrl": "https://images.unsplash.com/photo-1629654297299-c8506221ca97?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "aeb-escola-virtual-gov-br"
+    "institutionId": "aeb-escola-virtual-gov-br",
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "aeb-minicurso-fibra-optica-geoplano",
@@ -7768,12 +8011,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 148,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "sparkles",
     "imageUrl": "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "aeb-escola-virtual-gov-br"
+    "institutionId": "aeb-escola-virtual-gov-br",
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "aeb-minicurso-celulas-solares-circuito",
@@ -7800,12 +8044,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 155,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "sun",
     "imageUrl": "https://images.unsplash.com/photo-1526379095098-d400fd0bf935?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "aeb-escola-virtual-gov-br"
+    "institutionId": "aeb-escola-virtual-gov-br",
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "aeb-minicurso-arduino",
@@ -7832,12 +8077,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 162,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "cpu",
     "imageUrl": "https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "aeb-escola-virtual-gov-br"
+    "institutionId": "aeb-escola-virtual-gov-br",
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "aeb-linguagens-de-programacao",
@@ -7863,12 +8109,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 169,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "terminal",
     "imageUrl": "https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "aeb-escola-virtual-gov-br"
+    "institutionId": "aeb-escola-virtual-gov-br",
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "aeb-introducao-oceanografia-fisica",
@@ -7894,12 +8141,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 176,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "waves",
     "imageUrl": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "aeb-escola-virtual-gov-br"
+    "institutionId": "aeb-escola-virtual-gov-br",
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "aeb-introducao-meteorologia",
@@ -7925,12 +8173,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 183,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "cloud-sun",
     "imageUrl": "https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "aeb-escola-virtual-gov-br"
+    "institutionId": "aeb-escola-virtual-gov-br",
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "aeb-vamos-fazer-ciencia-agua-pedosfera",
@@ -7957,12 +8206,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 190,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "droplets",
     "imageUrl": "https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "aeb-escola-virtual-gov-br"
+    "institutionId": "aeb-escola-virtual-gov-br",
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "aeb-narrativas-visuais-com-ia",
@@ -7988,12 +8238,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 197,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "wand-2",
     "imageUrl": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "aeb-escola-virtual-gov-br"
+    "institutionId": "aeb-escola-virtual-gov-br",
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "aeb-engenharia-produto-aeroespacial",
@@ -8019,12 +8270,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 204,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "settings",
     "imageUrl": "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "aeb-escola-virtual-gov-br"
+    "institutionId": "aeb-escola-virtual-gov-br",
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "aeb-curso-de-astronomia",
@@ -8050,12 +8302,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 211,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "telescope",
     "imageUrl": "https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "aeb-escola-virtual-gov-br"
+    "institutionId": "aeb-escola-virtual-gov-br",
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "aeb-misterios-do-universo",
@@ -8081,12 +8334,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 218,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "sparkles",
     "imageUrl": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "aeb-escola-virtual-gov-br"
+    "institutionId": "aeb-escola-virtual-gov-br",
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "aeb-sensoriamento-remoto",
@@ -8112,12 +8366,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 225,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "satellite",
     "imageUrl": "https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "aeb-escola-virtual-gov-br"
+    "institutionId": "aeb-escola-virtual-gov-br",
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "aeb-astronomia-basica-libras-audiodescricao",
@@ -8144,12 +8399,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 232,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "accessibility",
     "imageUrl": "https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=600&q=80",
     "curator": "Moises Souza — Curadoria Inclusiva & Parceira",
     "certificateStatus": "free",
-    "institutionId": "aeb-escola-virtual-gov-br"
+    "institutionId": "aeb-escola-virtual-gov-br",
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "aeb-maturidade-tecnologica-metricas",
@@ -8176,12 +8432,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 239,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "bar-chart-3",
     "imageUrl": "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "aeb-escola-virtual-gov-br"
+    "institutionId": "aeb-escola-virtual-gov-br",
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "aeb-voo-universo-foguetes",
@@ -8207,12 +8464,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 246,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "rocket",
     "imageUrl": "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "aeb-escola-virtual-gov-br"
+    "institutionId": "aeb-escola-virtual-gov-br",
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "aeb-introducao-nanossatelites",
@@ -8238,12 +8496,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 253,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "cpu",
     "imageUrl": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "aeb-escola-virtual-gov-br"
+    "institutionId": "aeb-escola-virtual-gov-br",
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "aeb-fisica-foguetes-espaco-gravidade",
@@ -8270,12 +8529,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 260,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "orbit",
     "imageUrl": "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "aeb-escola-virtual-gov-br"
+    "institutionId": "aeb-escola-virtual-gov-br",
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "aeb-fisica-foguetes-conceitos-iniciais",
@@ -8301,12 +8561,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 267,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "rocket",
     "imageUrl": "https://images.unsplash.com/photo-1501504905252-473c47e087f8?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "aeb-escola-virtual-gov-br"
+    "institutionId": "aeb-escola-virtual-gov-br",
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "aeb-introducao-propulsao-espacial",
@@ -8332,12 +8593,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 274,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "flame",
     "imageUrl": "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "aeb-escola-virtual-gov-br"
+    "institutionId": "aeb-escola-virtual-gov-br",
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "aeb-introducao-astronautica-analoga",
@@ -8363,12 +8625,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 281,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "compass",
     "imageUrl": "https://images.unsplash.com/photo-1501504905252-473c47e087f8?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "aeb-escola-virtual-gov-br"
+    "institutionId": "aeb-escola-virtual-gov-br",
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "aeb-experimentacao-lancamento-foguetes",
@@ -8395,12 +8658,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 288,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "flask-conical",
     "imageUrl": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "aeb-escola-virtual-gov-br"
+    "institutionId": "aeb-escola-virtual-gov-br",
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "aeb-satelites",
@@ -8426,12 +8690,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 295,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "satellite",
     "imageUrl": "https://images.unsplash.com/photo-1504639725590-34d0984388bd?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "aeb-escola-virtual-gov-br"
+    "institutionId": "aeb-escola-virtual-gov-br",
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "aeb-viagens-espaciais-sonho-realidade",
@@ -8457,12 +8722,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 302,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "rocket",
     "imageUrl": "https://images.unsplash.com/photo-1488190211105-8b0e65b80b4e?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "aeb-escola-virtual-gov-br"
+    "institutionId": "aeb-escola-virtual-gov-br",
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "aeb-trajetoria-orcamentaria-setor-espacial",
@@ -8488,12 +8754,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 309,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "coins",
     "imageUrl": "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "aeb-escola-virtual-gov-br"
+    "institutionId": "aeb-escola-virtual-gov-br",
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "aeb-historia-setor-espacial",
@@ -8519,12 +8786,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 316,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "book-open",
     "imageUrl": "https://images.unsplash.com/photo-1488190211105-8b0e65b80b4e?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "aeb-escola-virtual-gov-br"
+    "institutionId": "aeb-escola-virtual-gov-br",
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "aeb-geopolitica-aeroespacial",
@@ -8550,12 +8818,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 323,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "globe",
     "imageUrl": "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "aeb-escola-virtual-gov-br"
+    "institutionId": "aeb-escola-virtual-gov-br",
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "aeb-direito-espacial-basico",
@@ -8581,12 +8850,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 330,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "scale",
     "imageUrl": "https://images.unsplash.com/photo-1457369804613-52c61a468e7d?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "aeb-escola-virtual-gov-br"
+    "institutionId": "aeb-escola-virtual-gov-br",
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "aeb-aprendizagem-projetos-gamificacao",
@@ -8613,12 +8883,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 337,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "gamepad-2",
     "imageUrl": "https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "aeb-escola-virtual-gov-br"
+    "institutionId": "aeb-escola-virtual-gov-br",
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "aeb-storytelling-sala-aula-invertida",
@@ -8645,12 +8916,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 344,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "presentation",
     "imageUrl": "https://images.unsplash.com/photo-1457369804613-52c61a468e7d?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "aeb-escola-virtual-gov-br"
+    "institutionId": "aeb-escola-virtual-gov-br",
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "aeb-gestao-projetos-aeroespaciais",
@@ -8676,12 +8948,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 351,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "briefcase",
     "imageUrl": "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "aeb-escola-virtual-gov-br"
+    "institutionId": "aeb-escola-virtual-gov-br",
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "aeb-seguranca-defesa-espaco-exterior",
@@ -8707,12 +8980,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 358,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "shield-check",
     "imageUrl": "https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "aeb-escola-virtual-gov-br"
+    "institutionId": "aeb-escola-virtual-gov-br",
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "aeb-metodologias-ativas-ciencias-aeroespaciais",
@@ -8738,12 +9012,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 365,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "lightbulb",
     "imageUrl": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "aeb-escola-virtual-gov-br"
+    "institutionId": "aeb-escola-virtual-gov-br",
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "aeb-saude-autossuficiencia-espacos-analogos",
@@ -8770,12 +9045,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 372,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "heart-pulse",
     "imageUrl": "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "aeb-escola-virtual-gov-br"
+    "institutionId": "aeb-escola-virtual-gov-br",
+    "verifiedAt": null,
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-conhecendo-o-ifrs",
@@ -8801,12 +9077,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2388,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "graduation-cap",
     "imageUrl": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-agente-de-desenvolvimento-socioambiental",
@@ -8834,12 +9111,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2345,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "sprout",
     "imageUrl": "https://images.unsplash.com/photo-1560493676-04071c5f467b?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-agente-de-gestao-de-residuos-solidos",
@@ -8867,12 +9145,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2346,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "sprout",
     "imageUrl": "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-alimentacao-nutricao-e-saude-infantil",
@@ -8900,12 +9179,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2262,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "heart-pulse",
     "imageUrl": "https://images.unsplash.com/photo-1471864190281-a93a3070b6de?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-altas-habilidades-superdotacao-no-brasil-percurs",
@@ -8932,12 +9212,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2593,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "accessibility",
     "imageUrl": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-altas-habilidades-superdotacao-conceitos",
@@ -8965,12 +9246,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2353,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "accessibility",
     "imageUrl": "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-biologia",
@@ -8996,12 +9278,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2379,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "heart-pulse",
     "imageUrl": "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-burnout-reconhecimento-prevencao-e-cuidado",
@@ -9028,12 +9311,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2330,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "heart-pulse",
     "imageUrl": "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-coronavirus-conceitos-e-cuidados",
@@ -9060,12 +9344,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2547,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "heart-pulse",
     "imageUrl": "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-cuidado-saude-e-desenvolvimento-na-infancia",
@@ -9093,12 +9378,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2261,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "heart-pulse",
     "imageUrl": "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-cuidador-de-idoso",
@@ -9126,12 +9412,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2395,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "heart-pulse",
     "imageUrl": "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-cuidador-infantil",
@@ -9159,12 +9446,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2396,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "heart-pulse",
     "imageUrl": "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-cuidados-na-infancia-conceitos-iniciais",
@@ -9192,12 +9480,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2397,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "heart-pulse",
     "imageUrl": "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-educacao-ambiental",
@@ -9225,12 +9514,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2551,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "sprout",
     "imageUrl": "https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-epidemiologia",
@@ -9258,12 +9548,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2415,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "heart-pulse",
     "imageUrl": "https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-exercitando-a-paternidade-cuidado-e-autocuidado",
@@ -9289,12 +9580,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2554,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "heart-pulse",
     "imageUrl": "https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-existe-o-aquecimento-global",
@@ -9322,12 +9614,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2424,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "heart-pulse",
     "imageUrl": "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-geologia-ambiental",
@@ -9355,12 +9648,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2438,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "sprout",
     "imageUrl": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-gerenciamento-de-residuos",
@@ -9388,12 +9682,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2440,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "sprout",
     "imageUrl": "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-objetivos-de-desenvolvimento-sustentavel-ods",
@@ -9420,12 +9715,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2562,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "heart-pulse",
     "imageUrl": "https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-planejamento-ambiental",
@@ -9453,12 +9749,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2513,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "sprout",
     "imageUrl": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-primeiros-socorros-para-profissionais-de-saude",
@@ -9486,12 +9783,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2575,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "heart-pulse",
     "imageUrl": "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-promocao-da-saude-e-organizacao-do-trabalho-comu",
@@ -9519,12 +9817,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2266,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "heart-pulse",
     "imageUrl": "https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-protecao-e-resiliencia-da-populacao-idosa-em-sit",
@@ -9552,12 +9851,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2607,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "heart-pulse",
     "imageUrl": "https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-psicologia-aplicada-a-reabilitacao",
@@ -9585,12 +9885,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2525,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "heart-pulse",
     "imageUrl": "https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-psicologia-do-trabalho",
@@ -9616,12 +9917,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2527,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "heart-pulse",
     "imageUrl": "https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-reciclador",
@@ -9649,12 +9951,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2578,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "heart-pulse",
     "imageUrl": "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-saude-comunitaria-e-promocao-da-saude",
@@ -9682,12 +9985,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2263,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "heart-pulse",
     "imageUrl": "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-saude-ocupacional",
@@ -9715,12 +10019,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2535,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "heart-pulse",
     "imageUrl": "https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-sustentabilidade-ambiental-social-e-economica",
@@ -9748,12 +10053,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2590,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "sprout",
     "imageUrl": "https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-vigilancia-e-promocao-em-saude",
@@ -9781,12 +10087,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2265,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "heart-pulse",
     "imageUrl": "https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-educacao-financeira",
@@ -9814,12 +10121,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2411,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "wallet",
     "imageUrl": "https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-estatistica-conceitos-e-representacoes",
@@ -9847,12 +10155,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2419,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "graduation-cap",
     "imageUrl": "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-estatistica-medidas-de-posicao-e-dispersao",
@@ -9879,12 +10188,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2553,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "graduation-cap",
     "imageUrl": "https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-funcoes-matematicas-aplicadas-a-area-da-saude-i",
@@ -9911,12 +10221,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2600,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "graduation-cap",
     "imageUrl": "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-matematica-em-diferentes-contextos-parte-1",
@@ -9942,12 +10253,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2561,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "graduation-cap",
     "imageUrl": "https://images.unsplash.com/photo-1513258496099-48168024aec0?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-matematica-em-diferentes-contextos-parte-2",
@@ -9973,12 +10285,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2503,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "graduation-cap",
     "imageUrl": "https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-matematica-em-diferentes-contextos-parte-3",
@@ -10004,12 +10317,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2504,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "graduation-cap",
     "imageUrl": "https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-matematica-financeira",
@@ -10037,12 +10351,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2505,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "wallet",
     "imageUrl": "https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-operacionalizacao-de-valores-monetarios",
@@ -10070,12 +10385,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2563,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "graduation-cap",
     "imageUrl": "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-probabilidade-conceitos-iniciais",
@@ -10103,12 +10419,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2519,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "graduation-cap",
     "imageUrl": "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-quimica",
@@ -10134,12 +10451,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2529,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "graduation-cap",
     "imageUrl": "https://images.unsplash.com/photo-1501504905252-473c47e087f8?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-sistemas-de-unidades-conversoes-e-analise-dimens",
@@ -10167,12 +10485,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2536,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "graduation-cap",
     "imageUrl": "https://images.unsplash.com/photo-1488190211105-8b0e65b80b4e?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-acesso-a-informacao-cientifica-e-tecnologica",
@@ -10200,12 +10519,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2336,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "graduation-cap",
     "imageUrl": "https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-era-vargas-1930-1945",
@@ -10233,12 +10553,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2416,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "graduation-cap",
     "imageUrl": "https://images.unsplash.com/photo-1457369804613-52c61a468e7d?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-filosofia-i",
@@ -10264,12 +10585,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2425,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "graduation-cap",
     "imageUrl": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-geografia-e-bncc-do-pensamento-espacial-as-prati",
@@ -10297,12 +10619,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2605,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "graduation-cap",
     "imageUrl": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-geografia-e-geopolitica-na-atualidade",
@@ -10329,12 +10652,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2434,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "landmark",
     "imageUrl": "https://images.unsplash.com/photo-1488190211105-8b0e65b80b4e?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-geografia-i",
@@ -10362,12 +10686,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2437,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "graduation-cap",
     "imageUrl": "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-geografia-ii",
@@ -10395,12 +10720,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2436,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "graduation-cap",
     "imageUrl": "https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-historia-da-africa-pre-colonial",
@@ -10428,12 +10754,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2453,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "graduation-cap",
     "imageUrl": "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-historia-da-america-astecas-maias-incas-e-tupis",
@@ -10459,12 +10786,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2454,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "graduation-cap",
     "imageUrl": "https://images.unsplash.com/photo-1513258496099-48168024aec0?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-historia-do-brasil",
@@ -10490,12 +10818,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2455,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "graduation-cap",
     "imageUrl": "https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-historia-do-rio-grande-do-sul",
@@ -10523,12 +10852,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2456,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "graduation-cap",
     "imageUrl": "https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-historia-geral",
@@ -10554,12 +10884,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2457,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "graduation-cap",
     "imageUrl": "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-sociologia",
@@ -10585,12 +10916,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2582,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "graduation-cap",
     "imageUrl": "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-alfabetizacao-e-letramento",
@@ -10618,12 +10950,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2350,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "graduation-cap",
     "imageUrl": "https://images.unsplash.com/photo-1501504905252-473c47e087f8?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-aprendizagem-significativa",
@@ -10649,12 +10982,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2355,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "graduation-cap",
     "imageUrl": "https://images.unsplash.com/photo-1488190211105-8b0e65b80b4e?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-assistente-de-secretaria-escolar",
@@ -10682,12 +11016,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2365,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "graduation-cap",
     "imageUrl": "https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-assistente-escolar",
@@ -10715,12 +11050,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2368,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "graduation-cap",
     "imageUrl": "https://images.unsplash.com/photo-1457369804613-52c61a468e7d?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-autismo-em-sala-de-aula-estrategias-de-inclusao",
@@ -10748,12 +11084,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2597,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "accessibility",
     "imageUrl": "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-auxiliar-pedagogico",
@@ -10781,12 +11118,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2373,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "graduation-cap",
     "imageUrl": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-como-usar-o-laboratorio-de-informatica-nas-aulas",
@@ -10813,12 +11151,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2546,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "graduation-cap",
     "imageUrl": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-cuidado-e-desenvolvimento-na-educacao-infantil",
@@ -10846,12 +11185,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2394,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "graduation-cap",
     "imageUrl": "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-cuidador-de-estudantes-com-autismo-no-ambiente-e",
@@ -10878,12 +11218,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2599,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "accessibility",
     "imageUrl": "https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-cultura-digital-e-educacao-midiatica",
@@ -10911,12 +11252,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2398,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "graduation-cap",
     "imageUrl": "https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-didatica",
@@ -10944,12 +11286,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2401,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "graduation-cap",
     "imageUrl": "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-direitos-humanos-diversidade-e-inclusao-educacio",
@@ -10977,12 +11320,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2404,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "accessibility",
     "imageUrl": "https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-educacao-brasileira",
@@ -11010,12 +11354,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2552,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "graduation-cap",
     "imageUrl": "https://images.unsplash.com/photo-1513258496099-48168024aec0?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-educacao-de-jovens-e-adultos-integrada-a-educaca",
@@ -11043,12 +11388,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2410,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "graduation-cap",
     "imageUrl": "https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-educacao-profissional-e-o-novo-ensino-medio",
@@ -11075,12 +11421,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2412,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "graduation-cap",
     "imageUrl": "https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-extensao-para-estudantes",
@@ -11108,12 +11455,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2555,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "graduation-cap",
     "imageUrl": "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-gestao-de-documentos-e-organizacao-escolar",
@@ -11141,12 +11489,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2443,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "graduation-cap",
     "imageUrl": "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-gestao-em-educacao-escolar",
@@ -11174,12 +11523,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2448,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "graduation-cap",
     "imageUrl": "https://images.unsplash.com/photo-1501504905252-473c47e087f8?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-gestor-escolar",
@@ -11207,12 +11557,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2450,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "graduation-cap",
     "imageUrl": "https://images.unsplash.com/photo-1488190211105-8b0e65b80b4e?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-introducao-a-organizacao-das-nacoes-unidas-e-as",
@@ -11240,12 +11591,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2485,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "graduation-cap",
     "imageUrl": "https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-monitor-de-transporte-escolar",
@@ -11273,12 +11625,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 1957,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "graduation-cap",
     "imageUrl": "https://images.unsplash.com/photo-1457369804613-52c61a468e7d?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-organizacao-do-trabalho-escolar",
@@ -11306,12 +11659,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2271,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "graduation-cap",
     "imageUrl": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-personalizacao-do-ensino-a-partir-de-metodologia",
@@ -11339,12 +11693,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2512,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "graduation-cap",
     "imageUrl": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-pesquisa-em-sala-de-aula-na-educacao-basica",
@@ -11372,12 +11727,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2569,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "graduation-cap",
     "imageUrl": "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-possibilidades-para-a-fabricacao-digital-de-recu",
@@ -11405,12 +11761,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2518,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "graduation-cap",
     "imageUrl": "https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-projetos-educacionais-e-interdisciplinares",
@@ -11436,12 +11793,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2523,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "graduation-cap",
     "imageUrl": "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-psicologia-da-aprendizagem",
@@ -11469,12 +11827,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2526,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "graduation-cap",
     "imageUrl": "https://images.unsplash.com/photo-1513258496099-48168024aec0?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-tecnologia-assistiva-no-contexto-educacional",
@@ -11502,12 +11861,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2538,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "graduation-cap",
     "imageUrl": "https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-abordagens-pedagogicas-modernas-na-educacao-a-di",
@@ -11533,12 +11893,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2334,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "graduation-cap",
     "imageUrl": "https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-acessibilidade-de-materiais-didaticos-em-ambient",
@@ -11566,12 +11927,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2335,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "accessibility",
     "imageUrl": "https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-acompanhamento-de-alunos-na-ead-com-moodle",
@@ -11596,12 +11958,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2337,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "graduation-cap",
     "imageUrl": "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ifrs-avaliacao-na-educacao-a-distancia",
@@ -11629,12 +11992,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2374,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "graduation-cap",
     "imageUrl": "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-criacao-de-videoaulas-na-educacao-a-distancia",
@@ -11662,12 +12026,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2392,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "graduation-cap",
     "imageUrl": "https://images.unsplash.com/photo-1501504905252-473c47e087f8?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-cursos-online-abertos-e-massivos-teoria-e-pratic",
@@ -11695,12 +12060,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2548,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "graduation-cap",
     "imageUrl": "https://images.unsplash.com/photo-1488190211105-8b0e65b80b4e?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-cursos-regulares-presenciais-com-carga-horaria-a",
@@ -11728,12 +12094,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2549,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "graduation-cap",
     "imageUrl": "https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-docencia-e-avaliacao-na-graduacao-ead-como-plane",
@@ -11761,12 +12128,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2405,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "graduation-cap",
     "imageUrl": "https://images.unsplash.com/photo-1457369804613-52c61a468e7d?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-educacao-a-distancia",
@@ -11794,12 +12162,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2407,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "graduation-cap",
     "imageUrl": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-ensino-e-aprendizagem-na-ead",
@@ -11827,12 +12196,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2414,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "graduation-cap",
     "imageUrl": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-gamificacao-no-moodle-na-educacao-a-distancia",
@@ -11860,12 +12230,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2430,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "graduation-cap",
     "imageUrl": "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-implementacao-e-gestao-de-cursos-de-graduacao-ea",
@@ -11893,12 +12264,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2459,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "graduation-cap",
     "imageUrl": "https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-marco-regulatorio-da-graduacao-ead-fundamentos",
@@ -11926,12 +12298,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2498,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "graduation-cap",
     "imageUrl": "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-mediacao-pedagogica-na-educacao-a-distancia",
@@ -11959,12 +12332,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2506,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "graduation-cap",
     "imageUrl": "https://images.unsplash.com/photo-1513258496099-48168024aec0?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-moodle-basico-para-professores",
@@ -11992,12 +12366,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2509,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "graduation-cap",
     "imageUrl": "https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-o-uso-de-aplicativos-web-na-construcao-de-materi",
@@ -12024,12 +12399,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2567,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "graduation-cap",
     "imageUrl": "https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-planejamento-de-disciplinas-com-carga-horaria-de",
@@ -12056,12 +12432,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2514,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "graduation-cap",
     "imageUrl": "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-qualidade-de-cursos-em-educacao-a-distancia",
@@ -12089,12 +12466,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2528,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "graduation-cap",
     "imageUrl": "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-repositorios-de-materiais-didaticos-digitais-e-d",
@@ -12122,12 +12500,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2533,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "graduation-cap",
     "imageUrl": "https://images.unsplash.com/photo-1501504905252-473c47e087f8?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-tecnicas-de-escrita-para-educacao-a-distancia",
@@ -12155,12 +12534,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2584,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "graduation-cap",
     "imageUrl": "https://images.unsplash.com/photo-1488190211105-8b0e65b80b4e?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-administracao-estrategica",
@@ -12188,12 +12568,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2338,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "trending-up",
     "imageUrl": "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-administracao-financeira",
@@ -12221,12 +12602,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2339,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "wallet",
     "imageUrl": "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-administracao-fundamentos",
@@ -12254,12 +12636,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2340,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "trending-up",
     "imageUrl": "https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-agente-de-desenvolvimento-cooperativista",
@@ -12287,12 +12670,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2344,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "trending-up",
     "imageUrl": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-almoxarife",
@@ -12320,12 +12704,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2352,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "trending-up",
     "imageUrl": "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-assistente-administrativo",
@@ -12353,12 +12738,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2359,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "trending-up",
     "imageUrl": "https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-assistente-administrativo-no-servico-publico",
@@ -12386,12 +12772,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2360,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "trending-up",
     "imageUrl": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-assistente-de-contabilidade",
@@ -12419,12 +12806,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2361,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "wallet",
     "imageUrl": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-assistente-de-logistica",
@@ -12452,12 +12840,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2362,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "trending-up",
     "imageUrl": "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-assistente-de-recursos-humanos",
@@ -12485,12 +12874,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2364,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "trending-up",
     "imageUrl": "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-assistente-de-servicos-em-comercio-exterior",
@@ -12518,12 +12908,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2366,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "building-2",
     "imageUrl": "https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-assistente-de-tesouraria",
@@ -12551,12 +12942,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2367,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "trending-up",
     "imageUrl": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-assistente-financeiro",
@@ -12584,12 +12976,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2369,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "wallet",
     "imageUrl": "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-atendimento-comunicacao-e-praticas-administrativ",
@@ -12617,12 +13010,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2370,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "building-2",
     "imageUrl": "https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-comunicacao-e-atendimento-ao-cliente",
@@ -12650,12 +13044,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2384,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "building-2",
     "imageUrl": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-contabilidade-publica",
@@ -12683,12 +13078,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2389,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "wallet",
     "imageUrl": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-contratos",
@@ -12715,12 +13111,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2390,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "trending-up",
     "imageUrl": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-convenios",
@@ -12748,12 +13145,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2391,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "trending-up",
     "imageUrl": "https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-cooperativismo-governanca-e-gestao-coletiva",
@@ -12780,12 +13178,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2275,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "trending-up",
     "imageUrl": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-direito-administrativo",
@@ -12813,12 +13212,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2402,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "trending-up",
     "imageUrl": "https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-direito-nocoes",
@@ -12846,12 +13246,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2403,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "trending-up",
     "imageUrl": "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-etica-no-servico-publico",
@@ -12879,12 +13280,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2421,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "trending-up",
     "imageUrl": "https://images.unsplash.com/photo-1450133064473-71024230f91b?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-financas-pessoais",
@@ -12909,12 +13311,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2427,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "wallet",
     "imageUrl": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ifrs-financas-publicas",
@@ -12941,12 +13344,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2428,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "wallet",
     "imageUrl": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-financas-orcamento-e-controle-no-setor-publico",
@@ -12974,12 +13378,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2274,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "wallet",
     "imageUrl": "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-gerenciamento-de-equipes",
@@ -13007,12 +13412,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2439,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "trending-up",
     "imageUrl": "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-gestao-administrativa-no-setor-publico",
@@ -13037,12 +13443,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2441,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "trending-up",
     "imageUrl": "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ifrs-gestao-de-carreiras-e-participacao-em-processos",
@@ -13068,12 +13475,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2442,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "trending-up",
     "imageUrl": "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-gestao-de-pessoas-e-relacoes-de-trabalho",
@@ -13101,12 +13509,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2445,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "trending-up",
     "imageUrl": "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-gestao-de-pessoas-conceitos-e-processos",
@@ -13134,12 +13543,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2444,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "trending-up",
     "imageUrl": "https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-gestao-de-tempo-e-organizacao",
@@ -13167,12 +13577,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2447,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "trending-up",
     "imageUrl": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-gestor-de-microempresa",
@@ -13200,12 +13611,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2449,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "trending-up",
     "imageUrl": "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-iniciacao-ao-servico-publico-nos-institutos-fede",
@@ -13233,12 +13645,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2482,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "trending-up",
     "imageUrl": "https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-licitacoes",
@@ -13266,12 +13679,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2490,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "trending-up",
     "imageUrl": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-lideranca-e-trabalho-em-equipe",
@@ -13299,12 +13713,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2491,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "trending-up",
     "imageUrl": "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-logistica-operacional-e-gestao-de-estoques",
@@ -13332,12 +13747,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2268,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "trending-up",
     "imageUrl": "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-logistica-reversa",
@@ -13363,12 +13779,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2496,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "trending-up",
     "imageUrl": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-logistica-estoques-e-distribuicao",
@@ -13396,12 +13813,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2560,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "trending-up",
     "imageUrl": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-marketing-digital-e-redes-sociais",
@@ -13429,12 +13847,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2500,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "building-2",
     "imageUrl": "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-marketing-publico",
@@ -13461,12 +13880,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2501,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "building-2",
     "imageUrl": "https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-marketing-conceitos-e-estrategias",
@@ -13494,12 +13914,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2499,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "building-2",
     "imageUrl": "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-metodos-de-pesquisa-conceitos-introdutorios",
@@ -13527,12 +13948,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2507,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "trending-up",
     "imageUrl": "https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-microempreendedor-individual",
@@ -13560,12 +13982,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2508,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "lightbulb",
     "imageUrl": "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-operacoes-logisticas-e-cadeia-de-suprimentos",
@@ -13593,12 +14016,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2564,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "trending-up",
     "imageUrl": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-organizacao-sistemas-e-metodos",
@@ -13626,12 +14050,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2565,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "trending-up",
     "imageUrl": "https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-planejamento-e-execucao-na-gestao-publica-munici",
@@ -13659,12 +14084,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2571,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "trending-up",
     "imageUrl": "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-planejamento-e-gestao-governamental",
@@ -13692,12 +14118,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2272,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "trending-up",
     "imageUrl": "https://images.unsplash.com/photo-1450133064473-71024230f91b?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-planejamento-financeiro",
@@ -13725,12 +14152,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2572,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "wallet",
     "imageUrl": "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-por-que-quando-e-como-construir-mapas-de-riscos",
@@ -13758,12 +14186,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2574,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "trending-up",
     "imageUrl": "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-projetos-elaboracao-e-gestao",
@@ -13789,12 +14218,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2524,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "trending-up",
     "imageUrl": "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-resolucao-de-conflitos-e-negociacao",
@@ -13822,12 +14252,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2534,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "trending-up",
     "imageUrl": "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-rotinas-trabalhistas-e-organizacao-administrativ",
@@ -13855,12 +14286,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2579,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "trending-up",
     "imageUrl": "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-secretario",
@@ -13888,12 +14320,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2581,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "trending-up",
     "imageUrl": "https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-secretario-extra-agosto",
@@ -13921,12 +14354,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2602,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "trending-up",
     "imageUrl": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-trilha-para-o-empreendedorismo-organizando-a-sua",
@@ -13953,12 +14387,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2586,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "lightbulb",
     "imageUrl": "https://images.unsplash.com/photo-1556742044-3c52d6e88c62?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-vendedor",
@@ -13986,12 +14421,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2539,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "trending-up",
     "imageUrl": "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-ensino-de-portugues-brasileiro-como-lingua-de-ac",
@@ -14017,12 +14453,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2413,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "languages",
     "imageUrl": "https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-espanhol-2",
@@ -14050,12 +14487,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2418,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "languages",
     "imageUrl": "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-generos-textuais-academicos",
@@ -14083,12 +14521,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2433,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "languages",
     "imageUrl": "https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-ingles-3",
@@ -14116,12 +14555,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2472,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "languages",
     "imageUrl": "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-ingles-4",
@@ -14149,12 +14589,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2474,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "languages",
     "imageUrl": "https://images.unsplash.com/photo-1527866959252-deab85ef7d1b?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-ingles-5",
@@ -14182,12 +14623,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2476,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "languages",
     "imageUrl": "https://images.unsplash.com/photo-1546410531-bb4caa6b424d?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-ingles-7",
@@ -14215,12 +14657,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2557,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "languages",
     "imageUrl": "https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-ingles-8",
@@ -14247,12 +14690,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2479,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "languages",
     "imageUrl": "https://images.unsplash.com/photo-1457369804613-52c61a468e7d?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-ingles-9",
@@ -14280,12 +14724,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2480,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "languages",
     "imageUrl": "https://images.unsplash.com/photo-1471107340929-a87cd0f5b5f3?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-ingles-10",
@@ -14313,12 +14758,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2462,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "languages",
     "imageUrl": "https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-ingles-11",
@@ -14346,12 +14792,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2463,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "languages",
     "imageUrl": "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-ingles-12",
@@ -14379,12 +14826,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2464,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "languages",
     "imageUrl": "https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-ingles-13",
@@ -14412,12 +14860,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2465,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "languages",
     "imageUrl": "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-ingles-14",
@@ -14445,12 +14894,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2466,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "languages",
     "imageUrl": "https://images.unsplash.com/photo-1527866959252-deab85ef7d1b?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-libras-para-professores",
@@ -14478,12 +14928,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2489,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "accessibility",
     "imageUrl": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-libras-compreensao-basica",
@@ -14511,12 +14962,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2488,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "accessibility",
     "imageUrl": "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-lingua-portuguesa-e-cultura-brasileira-para-estr",
@@ -14544,12 +14996,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2492,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "languages",
     "imageUrl": "https://images.unsplash.com/photo-1546410531-bb4caa6b424d?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-lingua-portuguesa-e-cultura-brasileira-para-est-10543",
@@ -14577,12 +15030,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2493,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "languages",
     "imageUrl": "https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-literatura",
@@ -14608,12 +15062,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2558,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "languages",
     "imageUrl": "https://images.unsplash.com/photo-1457369804613-52c61a468e7d?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-palavra-brincada-infancia-literatura-e-contacao",
@@ -14641,12 +15096,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2568,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "languages",
     "imageUrl": "https://images.unsplash.com/photo-1471107340929-a87cd0f5b5f3?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-politicas-publicas-para-a-leitura-praticas-a-par",
@@ -14674,12 +15130,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2516,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "languages",
     "imageUrl": "https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-portugues-instrumental",
@@ -14705,12 +15162,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2517,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "languages",
     "imageUrl": "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-administrador-de-banco-de-dados",
@@ -14737,12 +15195,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2341,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "code",
     "imageUrl": "https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-apresentacoes-google",
@@ -14770,12 +15229,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2356,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "code",
     "imageUrl": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-automacao-de-sistemas",
@@ -14803,12 +15263,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2371,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "code",
     "imageUrl": "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-banco-de-dados-oracle-pl-sql",
@@ -14836,12 +15297,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2376,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "code",
     "imageUrl": "https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-bibliotecas-graficas-no-contexto-dos-jogos-digit",
@@ -14869,12 +15331,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2378,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "code",
     "imageUrl": "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-computacao-fundamentos",
@@ -14902,12 +15365,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2383,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "code",
     "imageUrl": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-css3-estilizando-paginas-web-com-estilo",
@@ -14935,12 +15399,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2393,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "code",
     "imageUrl": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-descoberta-de-conhecimento-em-bases-de-dados-fun",
@@ -14968,12 +15433,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2399,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "code",
     "imageUrl": "https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-desenvolvimento-backend-com-php-poo-e-integracao",
@@ -15001,12 +15467,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2400,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "code",
     "imageUrl": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-documentos-google-editor-de-textos",
@@ -15034,12 +15501,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2550,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "code",
     "imageUrl": "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-gestao-de-projetos-de-software-com-pmbok-guia-es",
@@ -15067,12 +15535,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2446,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "code",
     "imageUrl": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-google-drive",
@@ -15100,12 +15569,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2451,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "code",
     "imageUrl": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-html5-fundamentos-para-construcao-de-paginas-web",
@@ -15133,12 +15603,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2458,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "code",
     "imageUrl": "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-inkscape",
@@ -15166,12 +15637,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2483,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "code",
     "imageUrl": "https://images.unsplash.com/photo-1618401471353-b98afee0b2eb?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-instalador-e-reparador-de-redes-de-computadores",
@@ -15199,12 +15671,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2484,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "code",
     "imageUrl": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-javascript-fundamentos-para-desenvolvimento-web",
@@ -15232,12 +15705,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2486,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "code",
     "imageUrl": "https://images.unsplash.com/photo-1629654297299-c8506221ca97?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-logica-de-programacao-comecando-a-desenvolver-se",
@@ -15264,12 +15738,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2494,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "code",
     "imageUrl": "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-logica-de-programacao-deixando-os-seus-programas",
@@ -15296,12 +15771,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2495,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "code",
     "imageUrl": "https://images.unsplash.com/photo-1526379095098-d400fd0bf935?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-logica-de-programacao-multiplos-valores-e-modulo",
@@ -15328,12 +15804,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2559,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "code",
     "imageUrl": "https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-node-js-introducao-ao-desenvolvimento-de-apis-mo",
@@ -15361,12 +15838,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2510,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "code",
     "imageUrl": "https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-php-para-iniciantes-fundamentos-praticos-para-o",
@@ -15394,12 +15872,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2570,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "code",
     "imageUrl": "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-planilhas-google-planilha-eletronica",
@@ -15427,12 +15906,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2515,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "layers",
     "imageUrl": "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-programacao-basica-com-java-i",
@@ -15460,12 +15940,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2521,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "code",
     "imageUrl": "https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-programacao-basica-com-java-ii",
@@ -15493,12 +15974,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2520,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "code",
     "imageUrl": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-programacao-basica-com-java-iii",
@@ -15526,12 +16008,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2576,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "code",
     "imageUrl": "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-programador-web",
@@ -15557,12 +16040,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2577,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "code",
     "imageUrl": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-projeto-de-sistemas-web",
@@ -15590,12 +16074,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2522,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "code",
     "imageUrl": "https://images.unsplash.com/photo-1504639725590-34d0984388bd?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-raspberry-pi-basico-para-iot",
@@ -15623,12 +16108,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2589,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "code",
     "imageUrl": "https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-raspberry-pi-e-aplicacoes",
@@ -15656,12 +16142,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2530,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "code",
     "imageUrl": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-react-native-criacao-de-aplicativos-moveis-moder",
@@ -15689,12 +16176,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2532,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "code",
     "imageUrl": "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-react-construindo-single-page-applications-dinam",
@@ -15722,12 +16210,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2531,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "code",
     "imageUrl": "https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-scrum-gerenciando-projetos-de-software-com-agili",
@@ -15755,12 +16244,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2580,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "code",
     "imageUrl": "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-windows-server-2016-active-directory",
@@ -15788,12 +16278,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2588,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "code",
     "imageUrl": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-windows-server-2016-instalacao-e-administracao",
@@ -15821,12 +16312,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2540,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "code",
     "imageUrl": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-impressao-3d-para-iniciantes",
@@ -15854,12 +16346,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2460,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "layers",
     "imageUrl": "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-soldagem-com-eletrodo-revestido",
@@ -15887,12 +16380,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2583,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "briefcase",
     "imageUrl": "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-tintas-industriais-tipos-aplicacoes-e-caracteriz",
@@ -15920,12 +16414,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2585,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "briefcase",
     "imageUrl": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-zelador",
@@ -15953,12 +16448,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2541,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "briefcase",
     "imageUrl": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-pre-ifrs-candidatos-para-os-cursos-tecnicos-inte",
@@ -15984,12 +16480,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2221,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "landmark",
     "imageUrl": "https://images.unsplash.com/photo-1501504905252-473c47e087f8?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ifrs-pre-ifrs-candidatos-para-os-cursos-tecnicos-subs",
@@ -16015,12 +16512,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2222,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "landmark",
     "imageUrl": "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ifrs-pre-ifrs-candidatos-para-os-cursos-superiores",
@@ -16046,12 +16544,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2223,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "landmark",
     "imageUrl": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ifrs-agente-de-alimentacao-escolar",
@@ -16079,12 +16578,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2343,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "sprout",
     "imageUrl": "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-alimentacao-saudavel-e-sustentavel-na-escola",
@@ -16112,12 +16612,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2351,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "sprout",
     "imageUrl": "https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-analise-sensorial",
@@ -16145,12 +16646,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2354,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "sprout",
     "imageUrl": "https://images.unsplash.com/photo-1574943320219-553eb213f72d?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-bebidas-conceitos-e-tipos",
@@ -16178,12 +16680,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2377,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "sprout",
     "imageUrl": "https://images.unsplash.com/photo-1592982537447-7440770cbfc9?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-bolos-caseiros-tecnicas-essenciais",
@@ -16210,12 +16713,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2592,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "sprout",
     "imageUrl": "https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-confeitaria",
@@ -16242,12 +16746,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2387,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "sprout",
     "imageUrl": "https://images.unsplash.com/photo-1560493676-04071c5f467b?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-gastronomia-eventos",
@@ -16275,12 +16780,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2431,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "sprout",
     "imageUrl": "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-gastronomia-historia",
@@ -16307,12 +16813,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2432,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "sprout",
     "imageUrl": "https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-higiene-e-controle-de-qualidade-de-alimentos",
@@ -16339,12 +16846,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2452,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "sprout",
     "imageUrl": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-legislacao-de-alimentos",
@@ -16372,12 +16880,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2487,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "sprout",
     "imageUrl": "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-organizacao-de-estacao-de-trabalho-e-mise-en-pla",
@@ -16404,12 +16913,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 1956,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "sprout",
     "imageUrl": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-panificacao",
@@ -16437,12 +16947,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2511,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "sprout",
     "imageUrl": "https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-assistente-de-producao-cultural",
@@ -16470,12 +16981,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2363,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "palette",
     "imageUrl": "https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-audiovisuais-arte-tecnica-e-linguagem",
@@ -16503,12 +17015,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2544,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "palette",
     "imageUrl": "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-cerimonialista",
@@ -16536,12 +17049,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2381,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "palette",
     "imageUrl": "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-eventos-e-gastronomia",
@@ -16568,12 +17082,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2257,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "palette",
     "imageUrl": "https://images.unsplash.com/photo-1501504905252-473c47e087f8?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-eventos-conceitos",
@@ -16600,12 +17115,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2422,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "palette",
     "imageUrl": "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-eventos-tipos",
@@ -16633,12 +17149,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2423,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "palette",
     "imageUrl": "https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-organizador-de-eventos",
@@ -16666,12 +17183,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2566,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "palette",
     "imageUrl": "https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-planejamento-cerimonial-e-gestao-de-eventos",
@@ -16698,12 +17216,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2256,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "palette",
     "imageUrl": "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-planejamento-cerimonial-e-producao-de-eventos",
@@ -16730,12 +17249,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2270,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "palette",
     "imageUrl": "https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-tecnicas-fotograficas",
@@ -16763,12 +17283,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2537,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "palette",
     "imageUrl": "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-agricultor-agroflorestal",
@@ -16796,12 +17317,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2543,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "sprout",
     "imageUrl": "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-agricultor-familiar",
@@ -16829,12 +17351,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2348,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "sprout",
     "imageUrl": "https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-agricultura-e-desenvolvimento-rural-sustentavel",
@@ -16862,12 +17385,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2349,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "sprout",
     "imageUrl": "https://images.unsplash.com/photo-1574943320219-553eb213f72d?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-aquicultor",
@@ -16895,12 +17419,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2357,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "sprout",
     "imageUrl": "https://images.unsplash.com/photo-1592982537447-7440770cbfc9?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-aspectos-reprodutivos-de-bovinos",
@@ -16928,12 +17453,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2358,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "sprout",
     "imageUrl": "https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-auxiliar-de-agroecologia",
@@ -16961,12 +17487,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2372,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "sprout",
     "imageUrl": "https://images.unsplash.com/photo-1560493676-04071c5f467b?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-fruticultor",
@@ -16994,12 +17521,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2429,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "sprout",
     "imageUrl": "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-poda-da-videira",
@@ -17024,12 +17552,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2573,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "sprout",
     "imageUrl": "https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": false
   },
   {
     "id": "ifrs-viticultura-conceitos-basicos",
@@ -17057,12 +17586,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2587,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "sprout",
     "imageUrl": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-agencias-de-viagem-e-turismo",
@@ -17090,12 +17620,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2342,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "building-2",
     "imageUrl": "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-agente-de-informacoes-turisticas",
@@ -17123,12 +17654,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2542,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "building-2",
     "imageUrl": "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-agente-de-recepcao-e-reservas-em-meios-de-hosped",
@@ -17156,12 +17688,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2347,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "building-2",
     "imageUrl": "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-camareira-em-meios-de-hospedagem",
@@ -17189,12 +17722,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2545,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "building-2",
     "imageUrl": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-condutor-de-turismo-de-pesca-turmas-2026b",
@@ -17222,12 +17756,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2385,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "building-2",
     "imageUrl": "https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-condutor-de-turismo-em-espacos-culturais-locais",
@@ -17255,12 +17790,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2386,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "building-2",
     "imageUrl": "https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-geografia-e-turismo",
@@ -17288,12 +17824,13 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2435,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "building-2",
     "imageUrl": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   },
   {
     "id": "ifrs-operacoes-de-hotelaria-e-atendimento",
@@ -17321,15 +17858,15 @@ const localCourses = [
     "rating": 4.9,
     "reviewsCount": 2269,
     "isActive": true,
-    "verifiedAt": null,
     "icon": "building-2",
     "imageUrl": "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=600&q=80",
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
-    "institutionId": "ifrs-instituto-federal-do-rs"
+    "institutionId": "ifrs-instituto-federal-do-rs",
+    "verifiedAt": "2026-12-17",
+    "hasVerifiedSyllabus": true
   }
 ];
-
 const institutions = [
   {
     "id": "aeb-escola-virtual-gov-br",

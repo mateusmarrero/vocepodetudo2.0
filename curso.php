@@ -292,6 +292,13 @@ $tags = vptStripOfficialTags(is_array($course['tags'] ?? null) ? $course['tags']
 $d = $allDetails[$course['id']] ?? [];
 $hasVerifiedSyllabus = vptHasRealSyllabus($d);
 $syllabus = $hasVerifiedSyllabus ? $d['syllabus'] : [];
+$curation = (isset($d['curation']) && is_array($d['curation'])) ? $d['curation'] : null;
+$coursesById = [];
+foreach ($allCourses as $ac) {
+    if (!empty($ac['id'])) {
+        $coursesById[(string)$ac['id']] = $ac;
+    }
+}
 
 $learningOutcomes = ($hasVerifiedSyllabus && !empty($d['learningOutcomes']) && is_array($d['learningOutcomes']))
     ? array_values(array_filter($d['learningOutcomes'], function ($item) {
@@ -728,6 +735,135 @@ foreach ($faqs as $faqItem) {
 
         </div>
 
+        <?php if (!empty($curation)): ?>
+        <?php
+          $curationHost = '';
+          $rawCurationSource = (string)($curation['sourceUrl'] ?? $course['url'] ?? '');
+          if ($rawCurationSource !== '') {
+              $parsedHost = parse_url($rawCurationSource, PHP_URL_HOST);
+              if (is_string($parsedHost) && $parsedHost !== '') {
+                  $curationHost = preg_replace('/^www\./i', '', $parsedHost);
+              }
+          }
+          $curationOutcomes = (!empty($curation['practicalOutcomes']) && is_array($curation['practicalOutcomes']))
+              ? array_values(array_filter($curation['practicalOutcomes'], static fn($x) => trim((string)$x) !== ''))
+              : [];
+          $curationRelated = (!empty($curation['relatedReasons']) && is_array($curation['relatedReasons']))
+              ? $curation['relatedReasons']
+              : [];
+        ?>
+        <!-- Bloco Editorial Próprio: Curadoria Você Pode Tudo -->
+        <section class="bg-white rounded-3xl p-6 sm:p-8 border border-emerald-200/90 shadow-xs space-y-6" aria-label="Curadoria Você Pode Tudo">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-black uppercase tracking-wider bg-emerald-50 text-[#00702a] border border-emerald-200 mb-1.5">
+                <i data-lucide="compass" class="w-3.5 h-3.5 text-[#009639]"></i>
+                <span>Curadoria Você Pode Tudo</span>
+              </span>
+              <h2 class="text-xl sm:text-2xl font-black text-slate-900 leading-tight">
+                Análise Editorial &amp; Guia Prático
+              </h2>
+            </div>
+            <?php if ($verifiedDateBr !== ''): ?>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-50 text-slate-700 border border-slate-200 self-start sm:self-auto">
+              <i data-lucide="shield-check" class="w-4 h-4 text-[#009639]"></i>
+              <span>Conferido em <?= htmlspecialchars($verifiedDateBr, ENT_QUOTES, 'UTF-8') ?><?= $curationHost !== '' ? ' • fonte: ' . htmlspecialchars($curationHost, ENT_QUOTES, 'UTF-8') : '' ?></span>
+            </span>
+            <?php endif; ?>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+            <?php if (!empty($curation['forWhom'])): ?>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/90 space-y-1.5">
+              <h3 class="text-xs font-black uppercase tracking-wider text-[#002776] flex items-center gap-1.5">
+                <i data-lucide="users" class="w-4 h-4 text-[#009639]"></i>
+                <span>Para quem é</span>
+              </h3>
+              <p class="text-slate-700 leading-relaxed font-medium"><?= htmlspecialchars((string)$curation['forWhom'], ENT_QUOTES, 'UTF-8') ?></p>
+            </div>
+            <?php endif; ?>
+
+            <?php if (!empty($curation['prerequisites'])): ?>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/90 space-y-1.5">
+              <h3 class="text-xs font-black uppercase tracking-wider text-[#002776] flex items-center gap-1.5">
+                <i data-lucide="list-checks" class="w-4 h-4 text-[#009639]"></i>
+                <span>Pré-requisitos</span>
+              </h3>
+              <p class="text-slate-700 leading-relaxed font-medium"><?= htmlspecialchars((string)$curation['prerequisites'], ENT_QUOTES, 'UTF-8') ?></p>
+            </div>
+            <?php endif; ?>
+
+            <?php if (!empty($curation['realisticDuration'])): ?>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/90 space-y-1.5">
+              <h3 class="text-xs font-black uppercase tracking-wider text-[#002776] flex items-center gap-1.5">
+                <i data-lucide="clock" class="w-4 h-4 text-[#009639]"></i>
+                <span>Tempo realista de conclusão</span>
+              </h3>
+              <p class="text-slate-700 leading-relaxed font-medium"><?= htmlspecialchars((string)$curation['realisticDuration'], ENT_QUOTES, 'UTF-8') ?></p>
+            </div>
+            <?php endif; ?>
+
+            <?php if (!empty($curation['certificateHowItWorks'])): ?>
+            <div class="p-4 rounded-2xl bg-emerald-50/50 border border-emerald-200/90 space-y-1.5">
+              <h3 class="text-xs font-black uppercase tracking-wider text-[#00702a] flex items-center gap-1.5">
+                <i data-lucide="award" class="w-4 h-4 text-[#009639]"></i>
+                <span>Como o certificado funciona</span>
+              </h3>
+              <p class="text-slate-700 leading-relaxed font-medium"><?= htmlspecialchars((string)$curation['certificateHowItWorks'], ENT_QUOTES, 'UTF-8') ?></p>
+            </div>
+            <?php endif; ?>
+          </div>
+
+          <?php if (!empty($curationOutcomes)): ?>
+          <div class="pt-2">
+            <h3 class="text-sm sm:text-base font-black text-slate-900 mb-3 flex items-center gap-2">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-[#009639]"></i>
+              <span>O que você sai sabendo fazer</span>
+            </h3>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">
+              <?php foreach ($curationOutcomes as $outItem): ?>
+              <li class="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-slate-800 font-medium">
+                <i data-lucide="check" class="w-4 h-4 text-[#009639] flex-shrink-0 mt-0.5"></i>
+                <span><?= htmlspecialchars((string)$outItem, ENT_QUOTES, 'UTF-8') ?></span>
+              </li>
+              <?php endforeach; ?>
+            </ul>
+          </div>
+          <?php endif; ?>
+
+          <?php
+            $resolvedRelated = [];
+            foreach ($curationRelated as $relItem) {
+                $relId = (string)($relItem['courseId'] ?? '');
+                $relReason = trim((string)($relItem['reason'] ?? ''));
+                if ($relId !== '' && isset($coursesById[$relId]) && $relReason !== '') {
+                    $resolvedRelated[] = ['course' => $coursesById[$relId], 'reason' => $relReason];
+                }
+            }
+          ?>
+          <?php if (!empty($resolvedRelated)): ?>
+          <div class="pt-3 border-t border-slate-100">
+            <h3 class="text-sm sm:text-base font-black text-slate-900 mb-3 flex items-center gap-2">
+              <i data-lucide="git-branch" class="w-4 h-4 text-[#002776]"></i>
+              <span>Cursos relacionados e por quê</span>
+            </h3>
+            <div class="space-y-2.5">
+              <?php foreach ($resolvedRelated as $rr): ?>
+              <?php $rc = $rr['course']; ?>
+              <a href="/curso/<?= htmlspecialchars((string)$rc['id'], ENT_QUOTES, 'UTF-8') ?>" class="block p-3.5 rounded-2xl bg-slate-50 hover:bg-emerald-50/60 border border-slate-200 hover:border-emerald-300 transition-colors">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                  <strong class="text-xs sm:text-sm font-black text-[#002776]"><?= htmlspecialchars((string)$rc['title'], ENT_QUOTES, 'UTF-8') ?></strong>
+                  <span class="text-[11px] font-bold text-slate-500"><?= htmlspecialchars((string)$rc['provider'], ENT_QUOTES, 'UTF-8') ?> • <?= (int)($rc['workloadHours'] ?? 20) ?>h</span>
+                </div>
+                <p class="text-xs text-slate-600 leading-relaxed"><?= htmlspecialchars($rr['reason'], ENT_QUOTES, 'UTF-8') ?></p>
+              </a>
+              <?php endforeach; ?>
+            </div>
+          </div>
+          <?php endif; ?>
+        </section>
+        <?php endif; ?>
+
         <!-- O Que Você Vai Aprender (Apenas quando houver tópicos reais verificados) -->
         <?php if (!empty($learningOutcomes)): ?>
         <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xs">
@@ -761,7 +897,18 @@ foreach ($faqs as $faqItem) {
                 <i data-lucide="layers" class="w-5 h-5 text-[#008031]"></i>
                 <span>Ementa do Curso</span>
               </h2>
-              <p class="text-xs sm:text-sm text-slate-500 mt-1">Conteúdo programático conferido para esta formação:</p>
+              <p class="text-xs sm:text-sm text-slate-500 mt-1">Conteúdo programático conferido para esta formação<?php
+                if (!empty($d['syllabusSource'])) {
+                    $sylHost = parse_url((string)$d['syllabusSource'], PHP_URL_HOST);
+                    $sylHostClean = is_string($sylHost) ? preg_replace('/^www\./i', '', $sylHost) : '';
+                    if ($sylHostClean !== '') {
+                        echo ' — Fonte: ' . htmlspecialchars($sylHostClean, ENT_QUOTES, 'UTF-8');
+                        if ($verifiedDateBr !== '') {
+                            echo ' • Catalogado em ' . htmlspecialchars($verifiedDateBr, ENT_QUOTES, 'UTF-8');
+                        }
+                    }
+                }
+              ?>:</p>
             </div>
             <span class="text-xs font-semibold px-3 py-1 rounded-lg bg-emerald-50 text-[#00702a] border border-emerald-200 tabular-nums">
               <?= count($syllabus) ?> Módulos

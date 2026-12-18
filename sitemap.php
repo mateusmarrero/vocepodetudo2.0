@@ -20,6 +20,10 @@ header('Cache-Control: public, max-age=3600');
 
 $staticPages = [
     ['loc' => 'https://vocepodetudo.com/',                        'priority' => '1.0',  'changefreq' => 'daily',   'lastmod' => '2026-12-03'],
+    ['loc' => 'https://vocepodetudo.com/trilhas',                 'priority' => '0.95', 'changefreq' => 'weekly',  'lastmod' => '2026-12-17'],
+    ['loc' => 'https://vocepodetudo.com/instituicoes',            'priority' => '0.9',  'changefreq' => 'weekly',  'lastmod' => '2026-12-17'],
+    ['loc' => 'https://vocepodetudo.com/comparativos',            'priority' => '0.9',  'changefreq' => 'weekly',  'lastmod' => '2026-12-17'],
+    ['loc' => 'https://vocepodetudo.com/como-curamos',            'priority' => '0.85', 'changefreq' => 'monthly', 'lastmod' => '2026-12-17'],
     ['loc' => 'https://vocepodetudo.com/vagas',                   'priority' => '0.95', 'changefreq' => 'daily',   'lastmod' => '2026-11-14'],
     ['loc' => 'https://vocepodetudo.com/blog',                    'priority' => '0.9',  'changefreq' => 'daily',   'lastmod' => '2026-12-03'],
     ['loc' => 'https://vocepodetudo.com/curriculo',               'priority' => '0.95', 'changefreq' => 'weekly',  'lastmod' => '2026-11-14'],
@@ -207,4 +211,41 @@ echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
     <priority>0.8</priority>
   </url>
 <?php endforeach; ?>
+
+  <!-- Trilhas Guiadas por Objetivo -->
+<?php
+if (file_exists(__DIR__ . '/api/trilhas.php')) {
+    require_once __DIR__ . '/api/trilhas.php';
+    foreach (vptGetAllPublishedTracks() as $trk):
+        $trkSlugClean = htmlspecialchars((string)$trk['slug'], ENT_XML1, 'UTF-8');
+?>
+  <url>
+    <loc>https://vocepodetudo.com/trilha/<?= $trkSlugClean ?></loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+<?php
+    endforeach;
+}
+?>
+
+  <!-- Top 10 Instituições com Análise Editorial -->
+<?php
+if (file_exists(__DIR__ . '/api/instituicoes.php')) {
+    require_once __DIR__ . '/api/instituicoes.php';
+    foreach (vptGetAllInstitutionsSummary() as $instRow):
+        if (empty($instRow['editorial'])) continue;
+        $instSlugClean = htmlspecialchars((string)$instRow['slug'], ENT_XML1, 'UTF-8');
+?>
+  <url>
+    <loc>https://vocepodetudo.com/instituicao/<?= $instSlugClean ?></loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+<?php
+    endforeach;
+}
+?>
 </urlset>

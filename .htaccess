@@ -74,6 +74,16 @@ ErrorDocument 404 /404.html
   RewriteRule ^curso/([a-zA-Z0-9_-]+)/?$ curso.php?id=$1 [L,QSA]
   RewriteRule ^cursos/([a-zA-Z0-9_-]+)/?$ https://vocepodetudo.com/curso/$1 [R=301,L]
 
+  # Rotas Amigáveis para Trilhas Guiadas por Objetivo
+  RewriteRule ^trilhas/?$ trilhas.php [L,QSA]
+  RewriteRule ^trilha/([a-zA-Z0-9_-]+)/?$ trilha.php?slug=$1 [L,QSA]
+
+  # Rotas Amigáveis para Instituições, Comparativos e Metodologia de Curadoria
+  RewriteRule ^instituicoes/?$ instituicoes.php [L,QSA]
+  RewriteRule ^instituicao/([a-zA-Z0-9_-]+)/?$ instituicao.php?slug=$1 [L,QSA]
+  RewriteRule ^comparativos/?$ comparativos.php [L,QSA]
+  RewriteRule ^como-curamos/?$ como-curamos.php [L,QSA]
+
   # Rotas Amigáveis para Páginas Individuais de Vagas
   RewriteRule ^vaga/([a-zA-Z0-9_-]+)/?$ vaga.php?id=$1 [L,QSA]
 

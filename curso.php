@@ -120,6 +120,9 @@ if (!$course && !empty($courseId)) {
 if ($course) {
     foreach ($allCourses as $c) {
         if ($c['id'] === $course['id']) {
+            if (!empty($c['url'])) {
+                $course['url'] = $c['url'];
+            }
             if (!empty($c['description'])) {
                 $course['description'] = $c['description'];
             }

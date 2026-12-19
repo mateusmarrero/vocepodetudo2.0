@@ -172,13 +172,16 @@
         ? '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">2FA Ativo</span>'
         : '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-500">Sem 2FA</span>';
 
+      const avatarHtml = u.avatar_url
+        ? `<img src="${esc(u.avatar_url)}" alt="${esc(u.full_name || u.username)}" class="w-8 h-8 rounded-xl object-cover border border-slate-200 flex-shrink-0">`
+        : `<div class="w-8 h-8 rounded-xl bg-[#002776]/10 text-[#002776] font-black flex items-center justify-center uppercase text-xs flex-shrink-0">${esc((u.first_name || u.full_name || u.username || '?').slice(0, 2))}</div>`;
+      const roleSubtitle = [u.job_title, u.department].filter(Boolean).join(' • ');
+
       return `
         <tr class="hover:bg-slate-50/80 transition-colors">
           <td class="p-3.5">
             <div class="flex items-center gap-2">
-              <div class="w-8 h-8 rounded-xl bg-[#002776]/10 text-[#002776] font-black flex items-center justify-center uppercase text-xs flex-shrink-0">
-                ${esc((u.full_name || u.username || '?').slice(0, 2))}
-              </div>
+              ${avatarHtml}
               <div class="min-w-0">
                 <div class="font-black text-slate-900 flex items-center gap-1.5 flex-wrap">
                   <span>${esc(u.username)}</span>
@@ -186,6 +189,7 @@
                   ${isSelf ? '<span class="px-1.5 py-0.2 rounded-md text-[9px] font-black bg-blue-100 text-[#002776]">VOCÊ</span>' : ''}
                 </div>
                 <div class="text-[11px] text-slate-600 truncate">${esc(u.full_name || u.username)}${u.email ? ` • ${esc(u.email)}` : ''}</div>
+                ${roleSubtitle ? `<div class="text-[10px] font-semibold text-slate-400 truncate">${esc(roleSubtitle)}</div>` : ''}
               </div>
             </div>
           </td>
@@ -206,6 +210,7 @@
           </td>
           <td class="p-3.5 text-right">
             <div class="inline-flex items-center justify-end gap-1.5 flex-wrap">
+              ${isSelf ? `<button type="button" data-user-action="my_profile" data-user-id="${u.id}" title="Alterar minhas próprias informações" class="px-2.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-[11px] font-bold cursor-pointer">Meu Perfil</button>` : ''}
               ${canEdit ? `
                 <button type="button" data-user-action="edit" data-user-id="${u.id}" title="Editar usuário e permissões" class="px-2.5 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-[#002776] border border-blue-200 text-[11px] font-bold cursor-pointer">Editar</button>
                 ${!u.is_protected && !isSelf ? `
@@ -284,6 +289,14 @@
     return matrix;
   }
 
+  function splitFullName(fullName, username) {
+    const raw = String(fullName || '').trim();
+    if (!raw || raw === username) return { first: '', last: '' };
+    const idx = raw.indexOf(' ');
+    if (idx === -1) return { first: raw, last: '' };
+    return { first: raw.slice(0, idx).trim(), last: raw.slice(idx + 1).trim() };
+  }
+
   function openUserModal(user = null) {
     const modal = document.getElementById('admin-user-modal');
     if (!modal) return;
@@ -301,8 +314,16 @@
     usernameEl.value = isEdit ? user.username : '';
     usernameEl.readOnly = isProtected;
 
-    document.getElementById('user-form-fullname').value = isEdit ? (user.full_name || '') : '';
+    const derived = isEdit ? splitFullName(user.full_name, user.username) : { first: '', last: '' };
+    document.getElementById('user-form-firstname').value = isEdit ? (user.first_name || derived.first) : '';
+    document.getElementById('user-form-lastname').value = isEdit ? (user.last_name || derived.last) : '';
     document.getElementById('user-form-email').value = isEdit ? (user.email || '') : '';
+    document.getElementById('user-form-jobtitle').value = isEdit ? (user.job_title || '') : '';
+    document.getElementById('user-form-department').value = isEdit ? (user.department || '') : '';
+    document.getElementById('user-form-phone').value = isEdit ? (user.phone || '') : '';
+    document.getElementById('user-form-linkedin').value = isEdit ? (user.linkedin_url || '') : '';
+    document.getElementById('user-form-avatar').value = isEdit ? (user.avatar_url || '') : '';
+    document.getElementById('user-form-bio').value = isEdit ? (user.bio || '') : '';
 
     const passEl = document.getElementById('user-form-password');
     const passLabel = document.getElementById('user-form-password-label');
@@ -352,6 +373,99 @@
     if (modal) modal.classList.add('hidden');
   }
 
+  function updateMyProfileAvatarPreview() {
+    const preview = document.getElementById('my-profile-avatar-preview');
+    if (!preview) return;
+    const avatarUrl = (document.getElementById('my-profile-avatar')?.value || '').trim();
+    const first = (document.getElementById('my-profile-firstname')?.value || '').trim();
+    const last = (document.getElementById('my-profile-lastname')?.value || '').trim();
+    const username = getCtx().state?.username || 'VP';
+    const initials = ((first[0] || '') + (last[0] || '') || username.slice(0, 2)).toUpperCase();
+
+    if (avatarUrl && (/^https?:\/\//i.test(avatarUrl) || /^(\/|\.\/)?[a-zA-Z0-9._/\-]+$/.test(avatarUrl))) {
+      preview.innerHTML = `<img src="${esc(avatarUrl)}" alt="Avatar" class="w-full h-full object-cover" onerror="this.parentElement.textContent='${esc(initials)}'">`;
+    } else {
+      preview.textContent = initials;
+    }
+  }
+
+  function updateBioCounter() {
+    const bioEl = document.getElementById('my-profile-bio');
+    const countEl = document.getElementById('my-profile-bio-count');
+    if (bioEl && countEl) {
+      countEl.textContent = `${bioEl.value.length}/1000`;
+    }
+  }
+
+  function fillMyProfileForm(profile) {
+    if (!profile) return;
+    const derived = splitFullName(profile.full_name, profile.username);
+    document.getElementById('my-profile-firstname').value = profile.first_name || derived.first;
+    document.getElementById('my-profile-lastname').value = profile.last_name || derived.last;
+    document.getElementById('my-profile-jobtitle').value = profile.job_title || '';
+    document.getElementById('my-profile-department').value = profile.department || '';
+    document.getElementById('my-profile-email').value = profile.email || '';
+    document.getElementById('my-profile-phone').value = profile.phone || '';
+    document.getElementById('my-profile-linkedin').value = profile.linkedin_url || '';
+    document.getElementById('my-profile-avatar').value = profile.avatar_url || '';
+    document.getElementById('my-profile-bio').value = profile.bio || '';
+
+    const roleMeta = ROLE_LABELS[profile.role] || ROLE_LABELS.custom;
+    const roleBadge = document.getElementById('my-profile-role-badge');
+    if (roleBadge) {
+      roleBadge.className = `px-2 py-0.5 rounded-lg text-[10px] font-black border ${roleMeta.cls}`;
+      roleBadge.textContent = roleMeta.label;
+    }
+
+    const metaEl = document.getElementById('my-profile-account-meta');
+    if (metaEl) {
+      const parts = [`@${profile.username || getCtx().state?.username || 'admin'}`];
+      if (profile.last_login_at) parts.push(`Último login: ${formatDateTime(profile.last_login_at)}`);
+      metaEl.textContent = parts.join(' • ');
+    }
+
+    updateMyProfileAvatarPreview();
+    updateBioCounter();
+  }
+
+  async function openMyProfileModal() {
+    const modal = document.getElementById('admin-my-profile-modal');
+    if (!modal) return;
+
+    const errEl = document.getElementById('my-profile-error');
+    if (errEl) {
+      errEl.textContent = '';
+      errEl.classList.add('hidden');
+    }
+
+    const cached = getCtx().state?.userProfile;
+    if (cached) fillMyProfileForm(cached);
+
+    modal.classList.remove('hidden');
+    if (window.lucide) window.lucide.createIcons();
+
+    const apiBase = getCtx().API_BASE || './api';
+    try {
+      const res = await fetch(`${apiBase}/admin_users.php?action=my_profile&t=${Date.now()}`, {
+        headers: authHeaders(false)
+      });
+      const data = await res.json();
+      if (res.ok && data.success && data.profile) {
+        fillMyProfileForm(data.profile);
+        if (typeof getCtx().syncUserProfileState === 'function') {
+          getCtx().syncUserProfileState(data.profile);
+        }
+      }
+    } catch (err) {
+      // Mantém dados em memória caso offline
+    }
+  }
+
+  function closeMyProfileModal() {
+    const modal = document.getElementById('admin-my-profile-modal');
+    if (modal) modal.classList.add('hidden');
+  }
+
   async function postUserAction(action, payload) {
     const apiBase = getCtx().API_BASE || './api';
     const res = await fetch(`${apiBase}/admin_users.php?action=${encodeURIComponent(action)}`, {
@@ -368,6 +482,60 @@
 
   function bindEvents() {
     document.getElementById('btn-refresh-users')?.addEventListener('click', fetchAdminUsersData);
+    document.getElementById('btn-open-my-profile')?.addEventListener('click', openMyProfileModal);
+    document.getElementById('btn-close-my-profile')?.addEventListener('click', closeMyProfileModal);
+    document.getElementById('btn-cancel-my-profile')?.addEventListener('click', closeMyProfileModal);
+    document.getElementById('btn-my-profile-security')?.addEventListener('click', () => {
+      closeMyProfileModal();
+      document.getElementById('tab-btn-system')?.click();
+    });
+    document.getElementById('my-profile-avatar')?.addEventListener('input', updateMyProfileAvatarPreview);
+    document.getElementById('my-profile-firstname')?.addEventListener('input', updateMyProfileAvatarPreview);
+    document.getElementById('my-profile-lastname')?.addEventListener('input', updateMyProfileAvatarPreview);
+    document.getElementById('my-profile-bio')?.addEventListener('input', updateBioCounter);
+
+    document.getElementById('admin-my-profile-form')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById('my-profile-error');
+      const saveBtn = document.getElementById('btn-save-my-profile');
+      if (errEl) errEl.classList.add('hidden');
+
+      const firstName = document.getElementById('my-profile-firstname').value.trim();
+      const lastName = document.getElementById('my-profile-lastname').value.trim();
+      const payload = {
+        first_name: firstName,
+        last_name: lastName,
+        full_name: [firstName, lastName].filter(Boolean).join(' '),
+        job_title: document.getElementById('my-profile-jobtitle').value.trim(),
+        department: document.getElementById('my-profile-department').value.trim(),
+        email: document.getElementById('my-profile-email').value.trim(),
+        phone: document.getElementById('my-profile-phone').value.trim(),
+        linkedin_url: document.getElementById('my-profile-linkedin').value.trim(),
+        avatar_url: document.getElementById('my-profile-avatar').value.trim(),
+        bio: document.getElementById('my-profile-bio').value.trim()
+      };
+
+      try {
+        if (saveBtn) saveBtn.disabled = true;
+        const res = await postUserAction('my_profile', payload);
+        if (res.profile && typeof getCtx().syncUserProfileState === 'function') {
+          getCtx().syncUserProfileState(res.profile);
+        }
+        toast(res.message || 'Perfil atualizado com sucesso!', 'success');
+        closeMyProfileModal();
+        if (usersState.loaded && canManage('view')) {
+          await fetchAdminUsersData();
+        }
+      } catch (err) {
+        if (errEl) {
+          errEl.textContent = err.message;
+          errEl.classList.remove('hidden');
+        }
+      } finally {
+        if (saveBtn) saveBtn.disabled = false;
+      }
+    });
+
     document.getElementById('btn-open-create-user')?.addEventListener('click', () => openUserModal(null));
     document.getElementById('btn-close-user-modal')?.addEventListener('click', closeUserModal);
     document.getElementById('btn-cancel-user-modal')?.addEventListener('click', closeUserModal);
@@ -435,11 +603,21 @@
 
       const id = Number(document.getElementById('user-form-id').value || 0);
       const isEdit = id > 0;
+      const firstName = document.getElementById('user-form-firstname').value.trim();
+      const lastName = document.getElementById('user-form-lastname').value.trim();
       const payload = {
         id,
         username: document.getElementById('user-form-username').value.trim(),
-        full_name: document.getElementById('user-form-fullname').value.trim(),
+        first_name: firstName,
+        last_name: lastName,
+        full_name: [firstName, lastName].filter(Boolean).join(' '),
         email: document.getElementById('user-form-email').value.trim(),
+        job_title: document.getElementById('user-form-jobtitle').value.trim(),
+        department: document.getElementById('user-form-department').value.trim(),
+        phone: document.getElementById('user-form-phone').value.trim(),
+        linkedin_url: document.getElementById('user-form-linkedin').value.trim(),
+        avatar_url: document.getElementById('user-form-avatar').value.trim(),
+        bio: document.getElementById('user-form-bio').value.trim(),
         password: document.getElementById('user-form-password').value,
         expires_at: document.getElementById('user-form-expires').value || null,
         role: document.getElementById('user-form-role').value,
@@ -473,6 +651,11 @@
       const userId = Number(btn.getAttribute('data-user-id') || 0);
       const user = usersState.list.find((u) => u.id === userId);
       if (!user) return;
+
+      if (action === 'my_profile') {
+        openMyProfileModal();
+        return;
+      }
 
       if (action === 'edit') {
         openUserModal(user);
@@ -510,4 +693,5 @@
   }
 
   window.fetchAdminUsersData = fetchAdminUsersData;
+  window.openMyProfileModal = openMyProfileModal;
 })();

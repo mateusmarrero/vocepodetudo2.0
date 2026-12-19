@@ -38,6 +38,7 @@ function redirectPermanentToSlug(string $targetSlug): void {
 
 // 2. Carregar o artigo do Banco de Dados MySQL ou Cache/Seed JSON
 require_once __DIR__ . '/api/config.php';
+require_once __DIR__ . '/api/author_profiles.php';
 
 // Verificar se a requisição possui sessão/token válido de administrador
 $adminUser = function_exists('checkAdminSession') ? checkAdminSession() : null;
@@ -267,33 +268,27 @@ $excerpt = (string)($post['excerpt'] ?? 'Confira as melhores dicas de carreira, 
 $author = (string)($post['author'] ?? 'Equipe Editorial Você Pode Tudo');
 $categoryKey = (string)($post['category'] ?? 'carreira');
 
-// Mapeamento Oficial de Especialistas E-E-A-T (Qualidade e Autoridade Editorial)
-$authorsMap = [
-    'mateus' => [
-        'name' => 'Mateus S. Marrero',
-        'role' => 'Fundador & Responsável Editorial',
-        'badge' => 'Fundador • Tecnologia & Segurança da Informação',
-        'bio' => 'Profissional de Tecnologia da Informação, formado em Gestão de TI e pós-graduado em Segurança da Informação. Entusiasta da educação, inovação e inclusão digital. Idealizador do Você Pode Tudo, projeto dedicado à democratização do conhecimento e ao acesso gratuito a oportunidades de desenvolvimento pessoal e profissional.',
-        'avatar' => 'https://vocepodetudo.com/assets/mateus-marrero.jpg',
-        'linkedin' => 'https://www.linkedin.com/in/mateus-marrero-68466820/'
-    ],
-    'moises' => [
-        'name' => 'Moises Souza',
-        'role' => 'Especialista em Empregabilidade & Inclusão | CEO Já Te Contaram PcD?',
-        'badge' => 'Editor de Currículo, Entrevistas & Direitos CLT',
-        'bio' => 'CEO e criador da Já Te Contaram PcD?, palestrante e consultor especializado em diversidade, inclusão e acessibilidade organizacional. Atua apoiando empresas de diferentes segmentos e portes na construção de culturas mais inclusivas, lideranças preparadas e processos mais justos e acessíveis, unindo visão estratégica, sensibilidade humana e foco em resultados práticos.',
-        'avatar' => 'https://vocepodetudo.com/assets/moises-souza.jpg',
-        'linkedin' => 'https://www.linkedin.com/in/moises-inclus%C3%A3o-16781171/'
-    ]
-];
+// Mapeamento Oficial de Especialistas E-E-A-T + Perfis Dinâmicos do Admin
+$expert = vptResolveArticleAuthor($pdo, $author, $categoryKey);
+$displayAuthorName = !empty($author) && strpos($author, 'Equipe') === false ? $author : ($expert['name'] ?? 'Equipe Editorial Você Pode Tudo');
 
-$authorLower = mb_strtolower($author, 'UTF-8');
-if (strpos($authorLower, 'mateus') !== false || strpos($authorLower, 'marrero') !== false || in_array($categoryKey, ['tecnologia', 'programacao', 'ia', 'informatica', 'excel', 'estudos_e_ferramentas', 'cidadania_digital'], true)) {
-    $expert = $authorsMap['mateus'];
-} else {
-    $expert = $authorsMap['moises'];
+$schemaAuthor = [
+    '@type' => 'Person',
+    'name' => $expert['name'] ?? $displayAuthorName,
+    'url' => 'https://vocepodetudo.com/politica-editorial',
+];
+if (!empty($expert['role'])) {
+    $schemaAuthor['jobTitle'] = $expert['role'];
 }
-$displayAuthorName = !empty($author) && strpos($author, 'Equipe') === false ? $author : $expert['name'];
+if (!empty($expert['avatar'])) {
+    $schemaAuthor['image'] = $expert['avatar'];
+}
+if (!empty($expert['bio'])) {
+    $schemaAuthor['description'] = $expert['bio'];
+}
+if (!empty($expert['linkedin'])) {
+    $schemaAuthor['sameAs'] = [$expert['linkedin']];
+}
 $readTime = (int)($post['read_time_minutes'] ?? 5);
 if ($readTime <= 0) $readTime = 5;
 $viewsCount = max(0, (int)($post['views_count'] ?? 0));
@@ -925,12 +920,7 @@ if ($isPreview) {
         "wordCount": <?= $articleWordCount ?>,
         "timeRequired": "PT<?= $readTime ?>M",
         "mainEntityOfPage": <?= json_encode($canonicalUrl) ?>,
-        "author": {
-          "@type": "Person",
-          "name": <?= json_encode($expert['name']) ?>,
-          "jobTitle": <?= json_encode($expert['role']) ?>,
-          "url": "https://vocepodetudo.com/politica-editorial"<?= !empty($expert['linkedin']) ? ",\n          \"sameAs\": " . json_encode([$expert['linkedin']]) : "" ?>
-        },
+        "author": <?= json_encode($schemaAuthor, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>,
         "publisher": {
           "@type": "Organization",
           "name": "Você Pode Tudo",
@@ -1126,9 +1116,16 @@ if ($isPreview) {
       <!-- Metadados do Autor, Data & Barra de Ferramentas de Leitura -->
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-4 border-y border-slate-100 mb-8">
         <div class="flex items-center gap-3">
+          <?php if (!empty($expert['avatar'])): ?>
+          <img src="<?= htmlspecialchars($expert['avatar'], ENT_QUOTES, 'UTF-8') ?>"
+               alt="<?= htmlspecialchars($expert['name'] ?? $author, ENT_QUOTES, 'UTF-8') ?>"
+               loading="lazy"
+               class="w-11 h-11 rounded-2xl object-cover shadow-sm flex-shrink-0 border border-slate-200">
+          <?php else: ?>
           <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#005e24] to-emerald-600 text-white font-black flex items-center justify-center text-sm shadow-sm flex-shrink-0">
             <?= mb_strtoupper(mb_substr($author, 0, 2, 'UTF-8'), 'UTF-8') ?>
           </div>
+          <?php endif; ?>
           <div>
             <div class="text-xs font-bold text-slate-900 flex items-center gap-1.5">
               <span><?= htmlspecialchars($author, ENT_QUOTES, 'UTF-8') ?></span>
@@ -1262,24 +1259,38 @@ if ($isPreview) {
         </div>
       </aside>
 
+      <?php if ($expert !== null && (!empty($expert['bio']) || !empty($expert['role']) || !empty($expert['avatar']))): ?>
       <!-- Box do Autor Especialista & Compromisso Editorial (E-E-A-T) -->
       <div class="my-10 p-6 sm:p-8 bg-gradient-to-br from-slate-50 via-emerald-50/20 to-slate-50 rounded-3xl border border-slate-200/90 shadow-sm">
         <div class="flex flex-col sm:flex-row items-center sm:items-start gap-5">
+          <?php if (!empty($expert['avatar'])): ?>
           <img src="<?= htmlspecialchars($expert['avatar'], ENT_QUOTES, 'UTF-8') ?>" 
                alt="<?= htmlspecialchars($expert['name'], ENT_QUOTES, 'UTF-8') ?>" 
+               loading="lazy"
                class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover border-3 border-emerald-500 shadow-md flex-shrink-0">
+          <?php else: ?>
+          <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-gradient-to-br from-[#005e24] to-emerald-600 text-white font-black flex items-center justify-center text-xl shadow-md flex-shrink-0">
+            <?= mb_strtoupper(mb_substr((string)$expert['name'], 0, 2, 'UTF-8'), 'UTF-8') ?>
+          </div>
+          <?php endif; ?>
           
           <div class="space-y-2 text-center sm:text-left flex-1">
             <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
               <h3 class="text-base sm:text-lg font-black text-slate-900"><?= htmlspecialchars($expert['name'], ENT_QUOTES, 'UTF-8') ?></h3>
+              <?php if (!empty($expert['badge'])): ?>
               <span class="inline-flex items-center gap-1 text-[11px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-100 text-[#005e24]">
                 <i data-lucide="badge-check" class="w-3.5 h-3.5"></i>
                 <span><?= htmlspecialchars($expert['badge'], ENT_QUOTES, 'UTF-8') ?></span>
               </span>
+              <?php endif; ?>
             </div>
 
+            <?php if (!empty($expert['role'])): ?>
             <p class="text-xs font-bold text-emerald-800"><?= htmlspecialchars($expert['role'], ENT_QUOTES, 'UTF-8') ?></p>
+            <?php endif; ?>
+            <?php if (!empty($expert['bio'])): ?>
             <p class="text-xs text-slate-600 leading-relaxed"><?= htmlspecialchars($expert['bio'], ENT_QUOTES, 'UTF-8') ?></p>
+            <?php endif; ?>
 
             <div class="pt-2 flex flex-wrap items-center justify-center sm:justify-start gap-3 text-[11px] font-bold text-slate-500">
               <span class="flex items-center gap-1 text-[#005e24]">
@@ -1291,6 +1302,13 @@ if ($isPreview) {
                 <span>Diretrizes Editoriais</span>
                 <i data-lucide="external-link" class="w-3 h-3"></i>
               </a>
+              <?php if (!empty($expert['email'])): ?>
+                <span>•</span>
+                <a href="mailto:<?= htmlspecialchars($expert['email'], ENT_QUOTES, 'UTF-8') ?>" class="text-emerald-700 hover:text-emerald-900 underline flex items-center gap-1">
+                  <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+                  <span><?= htmlspecialchars($expert['email'], ENT_QUOTES, 'UTF-8') ?></span>
+                </a>
+              <?php endif; ?>
               <?php if (!empty($expert['linkedin'])): ?>
                 <span>•</span>
                 <a href="<?= htmlspecialchars($expert['linkedin'], ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener noreferrer" class="text-[#0A66C2] hover:text-[#004182] font-black underline flex items-center gap-1">
@@ -1302,7 +1320,7 @@ if ($isPreview) {
           </div>
         </div>
       </div>
-
+      <?php endif; ?>
       <!-- Próximos Passos no Portal (Links Internos Editoriais) -->
       <section class="my-8 p-5 sm:p-6 rounded-2xl bg-slate-50 border border-slate-200" aria-label="Próximos passos no portal">
         <h2 class="text-sm sm:text-base font-black text-slate-900 mb-3">Continue sua preparação no Você Pode Tudo</h2>

@@ -82,6 +82,10 @@ $vptNavIdleClass   = 'inline-flex items-center px-3 py-1.5 rounded-lg text-xs fo
           </button>
           <div class="nav-cascata-menu w-64">
             <div class="bg-white dark:bg-slate-900 rounded-xl shadow-xl border border-slate-200 dark:border-slate-700 p-1.5 space-y-0.5 text-xs">
+              <a href="/trilhas" class="w-full text-left px-3 py-2 rounded-lg font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-[#002776] flex items-center gap-2">
+                <i data-lucide="compass" class="w-3.5 h-3.5 text-[#008031]"></i>
+                <span>Trilhas Guiadas</span>
+              </a>
               <a href="/teste-vocacional" class="w-full text-left px-3 py-2 rounded-lg font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-[#002776] flex items-center gap-2">
                 <i data-lucide="target" class="w-3.5 h-3.5 text-[#009639]"></i>
                 <span>Teste Vocacional</span>
@@ -112,12 +116,12 @@ $vptNavIdleClass   = 'inline-flex items-center px-3 py-1.5 rounded-lg text-xs fo
       </nav>
 
       <!-- Lado Direito Enxuto -->
-      <div class="flex items-center gap-1.5 flex-shrink-0">
+      <div class="flex items-center gap-2 flex-shrink-0">
         <!-- Botão Modo Claro / Escuro -->
         <button
           type="button"
           id="btn-dark-mode-toggle"
-          class="inline-flex items-center justify-center gap-1.5 px-2.5 h-9 rounded-lg text-xs font-bold text-slate-700 hover:text-amber-600 bg-slate-100 hover:bg-slate-200 border border-slate-200 dark:bg-slate-800 dark:text-amber-300 dark:border-slate-700 dark:hover:bg-slate-700 transition-all cursor-pointer shadow-2xs flex-shrink-0 whitespace-nowrap"
+          class="inline-flex items-center justify-center gap-1.5 w-10 h-10 rounded-lg text-xs font-bold text-slate-700 hover:text-amber-600 bg-slate-100 hover:bg-slate-200 border border-slate-200 dark:bg-slate-800 dark:text-amber-300 dark:border-slate-700 dark:hover:bg-slate-700 transition-all cursor-pointer shadow-2xs flex-shrink-0 whitespace-nowrap"
           title="Alternar Modo Claro / Escuro"
           aria-label="Alternar Modo Claro ou Escuro"
         >
@@ -127,7 +131,7 @@ $vptNavIdleClass   = 'inline-flex items-center px-3 py-1.5 rounded-lg text-xs fo
 
         <a
           href="/"
-          class="hidden sm:inline-flex items-center gap-1.5 px-3 h-9 rounded-lg text-xs font-bold text-white bg-[#009639] hover:bg-[#007a2f] transition-all shadow-2xs whitespace-nowrap"
+          class="hidden sm:inline-flex items-center gap-1.5 px-3 h-10 rounded-lg text-xs font-bold text-white bg-[#009639] hover:bg-[#007a2f] transition-all shadow-2xs whitespace-nowrap"
         >
           <span>Explorar Cursos</span>
         </a>
@@ -136,7 +140,7 @@ $vptNavIdleClass   = 'inline-flex items-center px-3 py-1.5 rounded-lg text-xs fo
         <button
           id="mobile-nav-toggle-btn"
           type="button"
-          class="lg:hidden p-2 rounded-lg text-slate-700 dark:text-slate-200 hover:text-[#009639] hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer"
+          class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg text-slate-700 dark:text-slate-200 hover:text-[#009639] hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer"
           aria-label="Abrir Menu Principal"
           aria-expanded="false"
           aria-controls="mobile-nav-drawer"
@@ -192,6 +196,10 @@ $vptNavIdleClass   = 'inline-flex items-center px-3 py-1.5 rounded-lg text-xs fo
             <a href="/" class="w-full flex items-center justify-between p-2 rounded-lg text-xs font-bold text-left bg-emerald-50 dark:bg-emerald-950/40 text-[#009639] dark:text-emerald-300">
               <span>Catálogo Geral de Cursos</span>
               <span class="text-[9px] font-black bg-emerald-200 dark:bg-emerald-800 text-emerald-900 dark:text-emerald-100 px-1 py-0.5 rounded">538</span>
+            </a>
+            <a href="/trilhas" class="w-full flex items-center justify-between p-2 rounded-lg text-xs font-bold text-left text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800">
+              <span>Trilhas Guiadas por Objetivo</span>
+              <span class="text-[9px] font-black bg-emerald-100 text-emerald-900 px-1 py-0.5 rounded">6</span>
             </a>
             <a href="/teste-vocacional" class="w-full flex items-center justify-between p-2 rounded-lg text-xs font-bold text-left text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800">
               <span>Teste Vocacional &amp; Perfil</span>

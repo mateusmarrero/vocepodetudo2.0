@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.VPTAdmin" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/vpt_navy</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorPrimaryContainer">@color/vpt_navy_container</item>
+        <item name="colorOnPrimaryContainer">@color/vpt_navy_dark</item>
+        <item name="colorSecondary">@color/vpt_green</item>
+        <item name="colorOnSecondary">#FFFFFF</item>
+        <item name="colorSecondaryContainer">@color/vpt_green_light</item>
+        <item name="colorOnSecondaryContainer">@color/vpt_green</item>
+        <item name="colorTertiary">@color/vpt_amber</item>
+        <item name="android:colorBackground">@color/vpt_bg_light</item>
+        <item name="colorSurface">@color/vpt_surface_light</item>
+        <item name="colorSurfaceVariant">@color/vpt_surface_variant_light</item>
+        <item name="colorOnSurface">@color/vpt_text_primary_light</item>
+        <item name="colorOnSurfaceVariant">@color/vpt_text_secondary_light</item>
+        <item name="colorOutline">@color/vpt_outline_light</item>
+        <item name="android:statusBarColor">@color/vpt_navy</item>
+        <item name="android:navigationBarColor">@color/vpt_surface_light</item>
+    </style>
+</resources>

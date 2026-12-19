@@ -85,6 +85,7 @@ async function deploy() {
       { local: '404.html', remote: '404.html' },
       { local: 'offline.html', remote: 'offline.html' },
       { local: 'politica-editorial.html', remote: 'politica-editorial.html' },
+      { local: 'politica-editorial.php', remote: 'politica-editorial.php' },
       { local: 'includes/header-publico.php', remote: 'includes/header-publico.php' },
       { local: 'includes/footer-publico.php', remote: 'includes/footer-publico.php' },
       { local: 'sobre.html', remote: 'sobre.html' },

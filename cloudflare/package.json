@@ -1,0 +1,25 @@
+{
+  "name": "vpt-cloudflare-worker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare-assets": "node scripts/prepare-assets.mjs",
+    "convert-dump": "node scripts/convert-mysql-dump-to-d1.mjs",
+    "db:migrate:local": "wrangler d1 migrations apply vpt-db --local",
+    "db:migrate:remote": "wrangler d1 migrations apply vpt-db --remote",
+    "typecheck": "tsc --noEmit",
+    "dev": "npm run prepare-assets && wrangler dev",
+    "deploy": "npm run prepare-assets && wrangler deploy"
+  },
+  "dependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "bcryptjs": "^3.0.3",
+    "hono": "^4.7.4"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250409.0",
+    "typescript": "^5.8.2",
+    "wrangler": "^4.10.0"
+  }
+}

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="vpt_navy">#002776</color>
+    <color name="vpt_navy_dark">#001A4E</color>
+    <color name="vpt_navy_container">#DCE6FF</color>
+    <color name="vpt_green">#00702A</color>
+    <color name="vpt_green_light">#E6F4EA</color>
+    <color name="vpt_amber">#D97706</color>
+    <color name="vpt_amber_light">#FEF3C7</color>
+    <color name="vpt_red">#DC2626</color>
+    <color name="vpt_red_light">#FEE2E2</color>
+
+    <color name="vpt_bg_light">#F4F7FC</color>
+    <color name="vpt_surface_light">#FFFFFF</color>
+    <color name="vpt_surface_variant_light">#E9EEF6</color>
+    <color name="vpt_text_primary_light">#0F172A</color>
+    <color name="vpt_text_secondary_light">#475569</color>
+    <color name="vpt_outline_light">#CBD5E1</color>
+
+    <color name="vpt_bg_dark">#090E1A</color>
+    <color name="vpt_surface_dark">#111827</color>
+    <color name="vpt_surface_variant_dark">#1E293B</color>
+    <color name="vpt_text_primary_dark">#F8FAFC</color>
+    <color name="vpt_text_secondary_dark">#94A3B8</color>
+    <color name="vpt_outline_dark">#334155</color>
+</resources>

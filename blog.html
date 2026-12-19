@@ -324,12 +324,12 @@
       </nav>
 
       <!-- Lado Direito Enxuto -->
-      <div class="flex items-center gap-1.5 flex-shrink-0">
+      <div class="flex items-center gap-2 flex-shrink-0">
         <!-- Botão Modo Claro / Escuro -->
         <button
           type="button"
           id="btn-dark-mode-toggle"
-          class="inline-flex items-center justify-center gap-1.5 px-2.5 h-9 rounded-lg text-xs font-bold text-slate-700 hover:text-amber-600 bg-slate-100 hover:bg-slate-200 border border-slate-200 dark:bg-slate-800 dark:text-amber-300 dark:border-slate-700 dark:hover:bg-slate-700 transition-all cursor-pointer shadow-2xs flex-shrink-0 whitespace-nowrap"
+          class="inline-flex items-center justify-center gap-1.5 w-10 h-10 rounded-lg text-xs font-bold text-slate-700 hover:text-amber-600 bg-slate-100 hover:bg-slate-200 border border-slate-200 dark:bg-slate-800 dark:text-amber-300 dark:border-slate-700 dark:hover:bg-slate-700 transition-all cursor-pointer shadow-2xs flex-shrink-0 whitespace-nowrap"
           title="Alternar Modo Claro / Escuro"
           aria-label="Alternar Modo Claro ou Escuro"
         >
@@ -339,7 +339,7 @@
 
         <a
           href="/"
-          class="hidden sm:inline-flex items-center gap-1.5 px-3 h-9 rounded-lg text-xs font-bold text-white bg-[#009639] hover:bg-[#007a2f] transition-all shadow-2xs whitespace-nowrap"
+          class="hidden sm:inline-flex items-center gap-1.5 px-3 h-10 rounded-lg text-xs font-bold text-white bg-[#009639] hover:bg-[#007a2f] transition-all shadow-2xs whitespace-nowrap"
         >
           <span>Explorar Cursos</span>
         </a>
@@ -348,7 +348,7 @@
         <button
           id="mobile-nav-toggle-btn"
           type="button"
-          class="lg:hidden p-2 rounded-lg text-slate-700 dark:text-slate-200 hover:text-[#009639] hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer"
+          class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg text-slate-700 dark:text-slate-200 hover:text-[#009639] hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer"
           aria-label="Abrir Menu Principal"
           aria-expanded="false"
           aria-controls="mobile-nav-drawer"
@@ -513,13 +513,13 @@
               id="blog-search-input" 
               aria-label="Buscar artigos do blog"
               placeholder="Buscar artigo (ex.: currículo, LinkedIn)" 
-              class="w-full pl-10 pr-4 py-2.5 rounded-xl text-xs sm:text-sm bg-white/95 dark:bg-slate-900/90 text-slate-900 dark:text-white font-medium placeholder-slate-400 border border-white/20 shadow-inner focus:outline-none focus:ring-2 focus:ring-[#ffcc29]"
+              class="w-full h-10 pl-10 pr-4 rounded-lg text-xs sm:text-sm bg-white/95 dark:bg-slate-900/90 text-slate-900 dark:text-white font-medium placeholder-slate-400 border border-white/20 shadow-inner focus:outline-none focus:ring-2 focus:ring-[#ffcc29]"
             >
           </div>
           <button 
             type="button" 
             id="blog-search-btn" 
-            class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black bg-[#ffcc29] text-slate-950 hover:bg-[#ffdf00] transition-all cursor-pointer shadow-sm flex items-center justify-center gap-1.5 flex-shrink-0"
+            class="h-10 px-5 rounded-lg text-xs sm:text-sm font-black bg-[#ffcc29] text-slate-950 hover:bg-[#ffdf00] transition-all cursor-pointer shadow-sm flex items-center justify-center gap-1.5 flex-shrink-0"
           >
             <span>Buscar</span>
           </button>
@@ -617,50 +617,50 @@
 
     <!-- Filtros por Categoria de Artigos -->
     <section class="flex items-center justify-between gap-3 flex-wrap mb-6">
-      <div class="flex flex-wrap items-center gap-1.5 py-1 w-full sm:w-auto" id="blog-category-pills">
-        <button type="button" class="blog-cat-btn active px-3.5 py-1.5 rounded-full text-xs font-black transition-all cursor-pointer bg-[#005e24] text-white shadow-2xs" data-category="todos">
+      <div class="flex flex-wrap items-center gap-2 py-1 w-full sm:w-auto" id="blog-category-pills">
+        <button type="button" class="blog-cat-btn active inline-flex items-center h-10 px-3.5 rounded-lg text-xs font-black transition-all cursor-pointer bg-[#005e24] text-white shadow-2xs" data-category="todos">
           Todos os Artigos
         </button>
-        <button type="button" class="blog-cat-btn px-3.5 py-1.5 rounded-full text-xs font-black transition-all cursor-pointer bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700" data-category="primeiro_emprego">
+        <button type="button" class="blog-cat-btn inline-flex items-center h-10 px-3.5 rounded-lg text-xs font-black transition-all cursor-pointer bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700" data-category="primeiro_emprego">
           Primeiro Emprego
         </button>
-        <button type="button" class="blog-cat-btn px-3.5 py-1.5 rounded-full text-xs font-black transition-all cursor-pointer bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700" data-category="curriculo_linkedin">
+        <button type="button" class="blog-cat-btn inline-flex items-center h-10 px-3.5 rounded-lg text-xs font-black transition-all cursor-pointer bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700" data-category="curriculo_linkedin">
           Currículo & LinkedIn
         </button>
-        <button type="button" class="blog-cat-btn px-3.5 py-1.5 rounded-full text-xs font-black transition-all cursor-pointer bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700" data-category="academico">
+        <button type="button" class="blog-cat-btn inline-flex items-center h-10 px-3.5 rounded-lg text-xs font-black transition-all cursor-pointer bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700" data-category="academico">
           Vida Acadêmica & Lattes
         </button>
-        <button type="button" class="blog-cat-btn px-3.5 py-1.5 rounded-full text-xs font-black transition-all cursor-pointer bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700" data-category="entrevistas">
+        <button type="button" class="blog-cat-btn inline-flex items-center h-10 px-3.5 rounded-lg text-xs font-black transition-all cursor-pointer bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700" data-category="entrevistas">
           Entrevistas de Emprego
         </button>
-        <button type="button" class="blog-cat-btn px-3.5 py-1.5 rounded-full text-xs font-black transition-all cursor-pointer bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700" data-category="tecnologia">
+        <button type="button" class="blog-cat-btn inline-flex items-center h-10 px-3.5 rounded-lg text-xs font-black transition-all cursor-pointer bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700" data-category="tecnologia">
           Carreira em TI
         </button>
-        <button type="button" class="blog-cat-btn px-3.5 py-1.5 rounded-full text-xs font-black transition-all cursor-pointer bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700" data-category="carreira">
+        <button type="button" class="blog-cat-btn inline-flex items-center h-10 px-3.5 rounded-lg text-xs font-black transition-all cursor-pointer bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700" data-category="carreira">
           Desenvolvimento Profissional
         </button>
-        <button type="button" class="blog-cat-btn px-3.5 py-1.5 rounded-full text-xs font-black transition-all cursor-pointer whitespace-nowrap bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700" data-category="estudos">
+        <button type="button" class="blog-cat-btn inline-flex items-center h-10 px-3.5 rounded-lg text-xs font-black transition-all cursor-pointer whitespace-nowrap bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700" data-category="estudos">
           Estudos & Certificações
         </button>
-        <button type="button" class="blog-cat-btn px-3.5 py-1.5 rounded-full text-xs font-black transition-all cursor-pointer whitespace-nowrap bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700" data-category="estudos_e_ferramentas">
+        <button type="button" class="blog-cat-btn inline-flex items-center h-10 px-3.5 rounded-lg text-xs font-black transition-all cursor-pointer whitespace-nowrap bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700" data-category="estudos_e_ferramentas">
           Estudos & Ferramentas
         </button>
-        <button type="button" class="blog-cat-btn px-3.5 py-1.5 rounded-full text-xs font-black transition-all cursor-pointer whitespace-nowrap bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700" data-category="direitos">
+        <button type="button" class="blog-cat-btn inline-flex items-center h-10 px-3.5 rounded-lg text-xs font-black transition-all cursor-pointer whitespace-nowrap bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700" data-category="direitos">
           Direitos Trabalhistas
         </button>
-        <button type="button" class="blog-cat-btn px-3.5 py-1.5 rounded-full text-xs font-black transition-all cursor-pointer whitespace-nowrap bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700" data-category="dicas">
+        <button type="button" class="blog-cat-btn inline-flex items-center h-10 px-3.5 rounded-lg text-xs font-black transition-all cursor-pointer whitespace-nowrap bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700" data-category="dicas">
           Dicas Práticas
         </button>
-        <button type="button" class="blog-cat-btn px-3.5 py-1.5 rounded-full text-xs font-black transition-all cursor-pointer bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700" data-category="cidadania_digital">
+        <button type="button" class="blog-cat-btn inline-flex items-center h-10 px-3.5 rounded-lg text-xs font-black transition-all cursor-pointer bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700" data-category="cidadania_digital">
           Cidadania Digital
         </button>
-        <button type="button" class="blog-cat-btn px-3.5 py-1.5 rounded-full text-xs font-black transition-all cursor-pointer bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700" data-category="produtividade">
+        <button type="button" class="blog-cat-btn inline-flex items-center h-10 px-3.5 rounded-lg text-xs font-black transition-all cursor-pointer bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700" data-category="produtividade">
           Produtividade
         </button>
-        <button type="button" class="blog-cat-btn px-3.5 py-1.5 rounded-full text-xs font-black transition-all cursor-pointer bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700" data-category="acessibilidade">
+        <button type="button" class="blog-cat-btn inline-flex items-center h-10 px-3.5 rounded-lg text-xs font-black transition-all cursor-pointer bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700" data-category="acessibilidade">
           Acessibilidade & Inclusão
         </button>
-        <button type="button" class="blog-cat-btn px-3.5 py-1.5 rounded-full text-xs font-black transition-all cursor-pointer bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700" data-category="empreendedorismo">
+        <button type="button" class="blog-cat-btn inline-flex items-center h-10 px-3.5 rounded-lg text-xs font-black transition-all cursor-pointer bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700" data-category="empreendedorismo">
           Empreendedorismo
         </button>
       </div>
@@ -683,7 +683,7 @@
       <i data-lucide="book-open" class="w-10 h-10 text-slate-300 mx-auto mb-3"></i>
       <h3 class="text-base font-black text-slate-800 dark:text-white mb-1">Nenhum artigo encontrado com esses critérios</h3>
       <p class="text-xs text-slate-500 dark:text-slate-400 max-w-sm mx-auto mb-4">Tente selecionar outra categoria ou buscar por termos mais genéricos.</p>
-      <button type="button" id="blog-reset-filters-btn" class="px-4 py-2 rounded-xl text-xs font-black bg-[#005e24] text-white hover:bg-emerald-900 transition-all cursor-pointer">
+      <button type="button" id="blog-reset-filters-btn" class="inline-flex items-center h-10 px-4 rounded-lg text-xs font-black bg-[#005e24] text-white hover:bg-emerald-900 transition-all cursor-pointer">
         Ver Todos os Artigos
       </button>
     </div>

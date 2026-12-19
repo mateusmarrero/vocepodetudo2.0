@@ -517,7 +517,7 @@
           type="text" 
           id="search-input" 
           placeholder="Buscar curso, área ou instituição" 
-          class="w-full pl-9 pr-8 py-2 rounded-xl text-xs sm:text-sm bg-slate-50 border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#009639] focus:bg-white transition-all shadow-inner"
+          class="w-full h-10 pl-9 pr-9 rounded-lg text-xs sm:text-sm bg-slate-50 border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#009639] focus:bg-white transition-all shadow-inner"
         >
         <button id="clear-search-btn" class="hidden absolute inset-y-0 right-0 px-2.5 min-w-[36px] min-h-[36px] items-center justify-center text-slate-400 hover:text-slate-600 cursor-pointer" aria-label="Limpar texto da busca">
           <i data-lucide="x" class="w-3.5 h-3.5"></i>
@@ -525,12 +525,12 @@
       </div>
 
       <!-- Lado Direito Enxuto -->
-      <div class="flex items-center gap-1.5 flex-shrink-0">
+      <div class="flex items-center gap-2 flex-shrink-0">
         <!-- Botão Modo Claro / Escuro -->
         <button 
           type="button" 
           id="btn-dark-mode-toggle"
-          class="inline-flex items-center justify-center gap-1.5 px-2.5 h-9 rounded-lg text-xs font-bold text-slate-700 hover:text-amber-600 bg-slate-100 hover:bg-slate-200 border border-slate-200 dark:bg-slate-800 dark:text-amber-300 dark:border-slate-700 dark:hover:bg-slate-700 transition-all cursor-pointer shadow-2xs flex-shrink-0 whitespace-nowrap"
+          class="inline-flex items-center justify-center gap-1.5 w-10 h-10 rounded-lg text-xs font-bold text-slate-700 hover:text-amber-600 bg-slate-100 hover:bg-slate-200 border border-slate-200 dark:bg-slate-800 dark:text-amber-300 dark:border-slate-700 dark:hover:bg-slate-700 transition-all cursor-pointer shadow-2xs flex-shrink-0 whitespace-nowrap"
           title="Alternar Modo Claro / Escuro"
           aria-label="Alternar Modo Claro ou Escuro"
         >
@@ -543,7 +543,7 @@
           <button 
             type="button" 
             id="nav-dropdown-user-btn"
-            class="inline-flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:text-[#002776] bg-slate-100 hover:bg-slate-200/80 border border-slate-200 transition-all cursor-pointer shadow-2xs group whitespace-nowrap"
+            class="inline-flex items-center gap-1.5 px-3 h-10 rounded-lg text-xs font-bold text-slate-700 hover:text-[#002776] bg-slate-100 hover:bg-slate-200/80 border border-slate-200 transition-all cursor-pointer shadow-2xs group whitespace-nowrap"
             aria-expanded="false"
             aria-haspopup="true"
           >
@@ -646,7 +646,7 @@
         <button 
           id="mobile-nav-toggle-btn"
           type="button"
-          class="lg:hidden p-1.5 rounded-lg text-slate-700 hover:text-[#009639] hover:bg-slate-100 border border-slate-200 transition-colors cursor-pointer"
+          class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg text-slate-700 hover:text-[#009639] hover:bg-slate-100 border border-slate-200 transition-colors cursor-pointer"
           aria-label="Abrir Menu Principal"
           aria-expanded="false"
         >
@@ -1227,16 +1227,16 @@
               <i data-lucide="award" class="w-4 h-4 text-[#008031]"></i>
               <span>Certificado:</span>
             </span>
-            <button id="filter-cert-all" aria-pressed="true" class="px-3 py-2 rounded-lg text-xs font-semibold bg-[#008031] text-white transition-colors whitespace-nowrap cursor-pointer">
+            <button id="filter-cert-all" aria-pressed="true" class="inline-flex items-center h-10 px-3 rounded-lg text-xs font-semibold bg-[#008031] text-white transition-colors whitespace-nowrap cursor-pointer">
               Todos (<span data-cert-count="all" class="tabular-nums">538</span>)
             </button>
-            <button id="filter-cert-free" aria-pressed="false" class="px-3 py-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition-colors whitespace-nowrap cursor-pointer">
+            <button id="filter-cert-free" aria-pressed="false" class="inline-flex items-center h-10 px-3 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition-colors whitespace-nowrap cursor-pointer">
               Certificado Gratuito (<span data-cert-count="free" class="tabular-nums">527</span>)
             </button>
-            <button id="filter-cert-paid" aria-pressed="false" class="px-3 py-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition-colors whitespace-nowrap cursor-pointer">
+            <button id="filter-cert-paid" aria-pressed="false" class="inline-flex items-center h-10 px-3 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition-colors whitespace-nowrap cursor-pointer">
               Aulas Grátis • Cert. Pago (<span data-cert-count="paid_optional" class="tabular-nums">6</span>)
             </button>
-            <button id="filter-cert-audited" aria-pressed="false" class="px-3 py-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition-colors whitespace-nowrap cursor-pointer">
+            <button id="filter-cert-audited" aria-pressed="false" class="inline-flex items-center h-10 px-3 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition-colors whitespace-nowrap cursor-pointer">
               Sem Certificado (Ouvinte) (<span data-cert-count="none" class="tabular-nums">5</span>)
             </button>
           </div>
@@ -1253,7 +1253,7 @@
             </label>
             <select 
               id="provider-select" 
-              class="w-full bg-slate-50 border border-slate-200/90 text-slate-800 rounded-xl px-3 py-2 text-xs font-semibold focus:border-[#009639] focus:bg-white focus:outline-none transition-colors shadow-2xs"
+              class="w-full h-10 bg-slate-50 border border-slate-200/90 text-slate-800 rounded-lg px-3 text-xs font-semibold focus:border-[#009639] focus:bg-white focus:outline-none transition-colors shadow-2xs"
             >
               <!-- Injetado via JS -->
             </select>
@@ -1267,7 +1267,7 @@
             </label>
             <select 
               id="workload-select" 
-              class="w-full bg-slate-50 border border-slate-200/90 text-slate-800 rounded-xl px-3 py-2 text-xs font-semibold focus:border-[#009639] focus:bg-white focus:outline-none transition-colors shadow-2xs"
+              class="w-full h-10 bg-slate-50 border border-slate-200/90 text-slate-800 rounded-lg px-3 text-xs font-semibold focus:border-[#009639] focus:bg-white focus:outline-none transition-colors shadow-2xs"
             >
               <option value="all">Qualquer duração</option>
               <option value="short">Até 15h (Rápidos)</option>
@@ -1284,7 +1284,7 @@
             </label>
             <select 
               id="sort-select" 
-              class="w-full bg-slate-50 border border-slate-200/90 text-slate-800 rounded-xl px-3 py-2 text-xs font-semibold focus:border-[#009639] focus:bg-white focus:outline-none transition-colors shadow-2xs"
+              class="w-full h-10 bg-slate-50 border border-slate-200/90 text-slate-800 rounded-lg px-3 text-xs font-semibold focus:border-[#009639] focus:bg-white focus:outline-none transition-colors shadow-2xs"
             >
               <option value="recommended">Recomendados (destaque, nota, A-Z)</option>
               <option value="rating">Melhor Avaliados</option>

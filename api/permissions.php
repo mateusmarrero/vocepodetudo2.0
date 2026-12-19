@@ -16,7 +16,15 @@ function ensureAdminUsersSchema(PDO $pdo): void {
 
     $columns = [
         "ALTER TABLE `admin_users` ADD COLUMN IF NOT EXISTS `full_name` VARCHAR(120) NULL",
+        "ALTER TABLE `admin_users` ADD COLUMN IF NOT EXISTS `first_name` VARCHAR(80) NULL",
+        "ALTER TABLE `admin_users` ADD COLUMN IF NOT EXISTS `last_name` VARCHAR(80) NULL",
         "ALTER TABLE `admin_users` ADD COLUMN IF NOT EXISTS `email` VARCHAR(150) NULL",
+        "ALTER TABLE `admin_users` ADD COLUMN IF NOT EXISTS `job_title` VARCHAR(120) NULL",
+        "ALTER TABLE `admin_users` ADD COLUMN IF NOT EXISTS `department` VARCHAR(100) NULL",
+        "ALTER TABLE `admin_users` ADD COLUMN IF NOT EXISTS `bio` TEXT NULL",
+        "ALTER TABLE `admin_users` ADD COLUMN IF NOT EXISTS `phone` VARCHAR(40) NULL",
+        "ALTER TABLE `admin_users` ADD COLUMN IF NOT EXISTS `linkedin_url` VARCHAR(255) NULL",
+        "ALTER TABLE `admin_users` ADD COLUMN IF NOT EXISTS `avatar_url` VARCHAR(255) NULL",
         "ALTER TABLE `admin_users` ADD COLUMN IF NOT EXISTS `role` VARCHAR(32) NOT NULL DEFAULT 'admin'",
         "ALTER TABLE `admin_users` ADD COLUMN IF NOT EXISTS `permissions` LONGTEXT NULL",
         "ALTER TABLE `admin_users` ADD COLUMN IF NOT EXISTS `is_active` TINYINT(1) NOT NULL DEFAULT 1",

@@ -642,13 +642,13 @@ $ssrStatePayload = [
               aria-label="Buscar artigos do blog"
               value="<?= blogEscape($activeQuery) ?>"
               placeholder="Buscar artigo (ex.: currículo, LinkedIn)" 
-              class="w-full pl-10 pr-4 py-2.5 rounded-xl text-xs sm:text-sm bg-white/95 dark:bg-slate-900/90 text-slate-900 dark:text-white font-medium placeholder-slate-400 border border-white/20 shadow-inner focus:outline-none focus:ring-2 focus:ring-[#ffcc29]"
+              class="w-full h-10 pl-10 pr-4 rounded-lg text-xs sm:text-sm bg-white/95 dark:bg-slate-900/90 text-slate-900 dark:text-white font-medium placeholder-slate-400 border border-white/20 shadow-inner focus:outline-none focus:ring-2 focus:ring-[#ffcc29]"
             >
           </div>
           <button 
             type="button" 
             id="blog-search-btn" 
-            class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black bg-[#ffcc29] text-slate-950 hover:bg-[#ffdf00] transition-all cursor-pointer shadow-sm flex items-center justify-center gap-1.5 flex-shrink-0"
+            class="h-10 px-5 rounded-lg text-xs sm:text-sm font-black bg-[#ffcc29] text-slate-950 hover:bg-[#ffdf00] transition-all cursor-pointer shadow-sm flex items-center justify-center gap-1.5 flex-shrink-0"
           >
             <span>Buscar</span>
           </button>
@@ -739,7 +739,7 @@ $ssrStatePayload = [
 
     <!-- Filtros por Categoria de Artigos -->
     <section class="flex items-center justify-between gap-3 flex-wrap mb-6">
-      <div class="flex flex-wrap items-center gap-1.5 py-1 w-full sm:w-auto" id="blog-category-pills">
+      <div class="flex flex-wrap items-center gap-2 py-1 w-full sm:w-auto" id="blog-category-pills">
 <?php foreach ($pillOrder as $pillKey => $pillLabel):
     $isAvailable = ($pillKey === 'todos') || !empty($categoryCounts[$pillKey]);
     $isSelected = ($activeCat === $pillKey);
@@ -748,7 +748,7 @@ $ssrStatePayload = [
         : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700';
     $hiddenCls = $isAvailable ? '' : ' hidden';
 ?>
-        <button type="button" class="blog-cat-btn px-3.5 py-1.5 rounded-full text-xs font-black transition-all cursor-pointer whitespace-nowrap <?= $stateCls . $hiddenCls ?>" data-category="<?= blogEscape($pillKey) ?>">
+        <button type="button" class="blog-cat-btn inline-flex items-center h-10 px-3.5 rounded-lg text-xs font-black transition-all cursor-pointer whitespace-nowrap <?= $stateCls . $hiddenCls ?>" data-category="<?= blogEscape($pillKey) ?>">
           <?= blogEscape($pillLabel) ?>
         </button>
 <?php endforeach; ?>
@@ -823,7 +823,7 @@ $trackCalloutTitle = $activeTrackInfo ? $activeTrackInfo['label'] : 'Trilhas Gui
       <i data-lucide="book-open" class="w-10 h-10 text-slate-300 mx-auto mb-3"></i>
       <h3 class="text-base font-black text-slate-800 dark:text-white mb-1">Nenhum artigo encontrado com esses critérios</h3>
       <p class="text-xs text-slate-500 dark:text-slate-400 max-w-sm mx-auto mb-4">Tente selecionar outra categoria ou buscar por termos mais genéricos.</p>
-      <button type="button" id="blog-reset-filters-btn" class="px-4 py-2 rounded-xl text-xs font-black bg-[#005e24] text-white hover:bg-emerald-900 transition-all cursor-pointer">
+      <button type="button" id="blog-reset-filters-btn" class="inline-flex items-center h-10 px-4 rounded-lg text-xs font-black bg-[#005e24] text-white hover:bg-emerald-900 transition-all cursor-pointer">
         Ver Todos os Artigos
       </button>
     </div>

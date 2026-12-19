@@ -77,6 +77,7 @@ ErrorDocument 404 /404.html
   # Rotas Amigáveis para Trilhas Guiadas por Objetivo
   RewriteRule ^trilhas/?$ trilhas.php [L,QSA]
   RewriteRule ^trilha/([a-zA-Z0-9_-]+)/?$ trilha.php?slug=$1 [L,QSA]
+  RewriteRule ^politica-editorial/?$ politica-editorial.php [L,QSA]
 
   # Rotas Amigáveis para Instituições, Comparativos e Metodologia de Curadoria
   RewriteRule ^instituicoes/?$ instituicoes.php [L,QSA]

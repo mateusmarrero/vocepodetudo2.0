@@ -356,7 +356,7 @@ function requireAdmin($allowViewer = false, $module = null, $action = null) {
     $pdo = function_exists('tryGetDBConnection') ? tryGetDBConnection() : null;
     if ($pdo instanceof PDO) {
         ensureAdminUsersSchema($pdo);
-        $stmt = $pdo->prepare("SELECT id, username, full_name, email, role, permissions, is_active, expires_at, must_change_password, token_version, totp_enabled FROM admin_users WHERE id = ? LIMIT 1");
+        $stmt = $pdo->prepare("SELECT id, username, full_name, first_name, last_name, email, job_title, department, bio, phone, linkedin_url, avatar_url, role, permissions, is_active, expires_at, must_change_password, token_version, totp_enabled FROM admin_users WHERE id = ? LIMIT 1");
         $stmt->execute([(int)($userData['uid'] ?? 0)]);
         $dbUser = $stmt->fetch();
 
@@ -394,6 +394,15 @@ function requireAdmin($allowViewer = false, $module = null, $action = null) {
         $userData['role'] = $role;
         $userData['user'] = $dbUser['username'];
         $userData['full_name'] = $dbUser['full_name'] ?? $dbUser['username'];
+        $userData['first_name'] = $dbUser['first_name'] ?? '';
+        $userData['last_name'] = $dbUser['last_name'] ?? '';
+        $userData['email'] = $dbUser['email'] ?? '';
+        $userData['job_title'] = $dbUser['job_title'] ?? '';
+        $userData['department'] = $dbUser['department'] ?? '';
+        $userData['bio'] = $dbUser['bio'] ?? '';
+        $userData['phone'] = $dbUser['phone'] ?? '';
+        $userData['linkedin_url'] = $dbUser['linkedin_url'] ?? '';
+        $userData['avatar_url'] = $dbUser['avatar_url'] ?? '';
         $userData['must_change_password'] = !empty($dbUser['must_change_password']);
         $userData['permissions'] = resolveUserPermissions($dbUser);
     } else {

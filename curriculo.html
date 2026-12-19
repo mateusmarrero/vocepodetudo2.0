@@ -224,11 +224,11 @@
       </div>
 
       <!-- Ações do Cabeçalho -->
-      <div class="flex items-center gap-1 sm:gap-2 flex-shrink-0">
+      <div class="flex items-center gap-2 flex-shrink-0">
         <!-- Botão Simulador de Entrevistas -->
         <a 
           href="simulador-entrevista" 
-          class="hidden xl:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-black text-[#002776] bg-blue-50 hover:bg-blue-100 border border-blue-200 transition-all cursor-pointer shadow-2xs"
+          class="hidden xl:inline-flex items-center gap-1 px-2.5 h-10 rounded-lg text-xs font-black text-[#002776] bg-blue-50 hover:bg-blue-100 border border-blue-200 transition-all cursor-pointer shadow-2xs"
           title="Treinar para entrevistas de emprego com perguntas reais e método STAR"
         >
           <i data-lucide="sparkles" class="w-3.5 h-3.5 text-blue-700"></i>
@@ -238,7 +238,7 @@
         <!-- Botão Teste Vocacional (Atalho) -->
         <a 
           href="teste-vocacional" 
-          class="hidden md:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-black text-[#002776] bg-amber-100 hover:bg-amber-200 border border-amber-300 transition-all cursor-pointer shadow-2xs"
+          class="hidden md:inline-flex items-center gap-1 px-2.5 h-10 rounded-lg text-xs font-black text-[#002776] bg-amber-100 hover:bg-amber-200 border border-amber-300 transition-all cursor-pointer shadow-2xs"
           title="Descobrir seu perfil profissional e cursos recomendados"
         >
           <i data-lucide="compass" class="w-3.5 h-3.5 text-[#002776]"></i>
@@ -249,7 +249,7 @@
         <!-- Botão Mural de Vagas (Independente) -->
         <a 
           href="vagas" 
-          class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-black text-white bg-[#002776] hover:bg-blue-900 border border-blue-400/40 transition-all cursor-pointer shadow-2xs"
+          class="hidden sm:inline-flex items-center gap-1 px-2.5 h-10 rounded-lg text-xs font-black text-white bg-[#002776] hover:bg-blue-900 border border-blue-400/40 transition-all cursor-pointer shadow-2xs"
           title="Ver vagas abertas de estágio, jovem aprendiz e primeiro emprego"
         >
           <i data-lucide="briefcase" class="w-3.5 h-3.5 text-[#ffdf00]"></i>
@@ -260,7 +260,7 @@
         <!-- Botão Blog & Dicas (Independente) -->
         <a 
           href="blog" 
-          class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-black text-[#00471b] bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 transition-all cursor-pointer shadow-2xs"
+          class="hidden sm:inline-flex items-center gap-1 px-2.5 h-10 rounded-lg text-xs font-black text-[#00471b] bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 transition-all cursor-pointer shadow-2xs"
           title="Ver dicas de carreira, entrevistas e artigos"
         >
           <i data-lucide="book-open" class="w-3.5 h-3.5 text-[#009639]"></i>
@@ -271,7 +271,7 @@
         <!-- Botão Galeria de Modelos -->
         <button 
           type="button" 
-          class="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 rounded-xl text-xs font-black text-[#002776] bg-blue-50 hover:bg-blue-100 border border-blue-200 transition-all cursor-pointer shadow-2xs"
+          class="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 h-10 rounded-lg text-xs font-black text-[#002776] bg-blue-50 hover:bg-blue-100 border border-blue-200 transition-all cursor-pointer shadow-2xs"
           onclick="window.cvApp.openGalleryModal()"
           title="Ver e trocar entre os 12 modelos de currículo"
         >
@@ -283,7 +283,7 @@
         <!-- Botão Carta de Apresentação -->
         <button 
           type="button" 
-          class="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 rounded-xl text-xs font-black text-amber-900 bg-amber-50 hover:bg-amber-100 border border-amber-200 transition-all cursor-pointer shadow-2xs"
+          class="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 h-10 rounded-lg text-xs font-black text-amber-900 bg-amber-50 hover:bg-amber-100 border border-amber-200 transition-all cursor-pointer shadow-2xs"
           onclick="window.cvApp.openCoverLetterModal()"
           title="Gerar Carta de Apresentação formal pronta para candidatura"
         >
@@ -294,7 +294,7 @@
         <!-- Botão Baixar PDF Rápido -->
         <button 
           type="button" 
-          class="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs font-black text-white bg-gradient-to-r from-[#009B3A] to-emerald-700 hover:from-emerald-700 hover:to-emerald-800 transition-all cursor-pointer shadow-2xs"
+          class="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 h-10 rounded-lg text-xs font-black text-white bg-gradient-to-r from-[#009B3A] to-emerald-700 hover:from-emerald-700 hover:to-emerald-800 transition-all cursor-pointer shadow-2xs"
           onclick="window.cvApp.exportCurriculoToPdf()"
           title="Baixar currículo formatado em PDF A4"
         >
@@ -307,7 +307,7 @@
         <button 
           type="button" 
           id="cv-dark-mode-toggle"
-          class="inline-flex items-center justify-center w-8 h-8 rounded-xl text-slate-700 hover:text-amber-500 bg-slate-100 hover:bg-slate-200 border border-slate-200 transition-all cursor-pointer shadow-2xs flex-shrink-0"
+          class="inline-flex items-center justify-center w-10 h-10 rounded-lg text-slate-700 hover:text-amber-500 bg-slate-100 hover:bg-slate-200 border border-slate-200 transition-all cursor-pointer shadow-2xs flex-shrink-0"
           title="Alternar Modo Escuro / Claro"
           aria-label="Alternar Modo Noturno"
         >

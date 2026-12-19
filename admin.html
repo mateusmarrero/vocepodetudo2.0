@@ -13,10 +13,14 @@
   <title>Painel de Controle Administrativo — Você Pode Tudo</title>
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#002776">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/png" href="/assets/logo-icon.png">
   
   <!-- Tailwind CSS Pré-compilado (Performance Máxima) -->
-  <link rel="stylesheet" href="/src/tailwind.css?v=5.42.0">
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.42.4">
 
   <!-- Lucide Icons (Versão Fixada para Integridade e Segurança) -->
   <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
@@ -27,7 +31,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
   <!-- Estilos Globais do Portal Você Pode Tudo -->
-  <link rel="stylesheet" href="/src/style.css?v=5.42.0">
+  <link rel="stylesheet" href="/src/style.css?v=5.42.4">
 
   <style>
     body {
@@ -99,7 +103,7 @@
   <!-- Chart.js para Gráficos em Tempo Real -->
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 </head>
-<body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col antialiased selection:bg-[#009639] selection:text-white">
+<body class="admin-android-ui bg-[#f3f6fc] text-slate-800 min-h-screen flex flex-col antialiased selection:bg-[#009639] selection:text-white">
 
   <!-- ======================================================== -->
   <!-- TELA DE LOGIN DO ADMINISTRADOR (QUANDO NÃO AUTENTICADO) -->
@@ -246,6 +250,28 @@
           <!-- Badge Dinâmico de Perfil de Acesso (Admin Pleno vs Visualizador) -->
           <div id="admin-role-badge-container"></div>
 
+          <button
+            id="admin-cmd-open-btn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-200 transition-all cursor-pointer"
+            title="Busca rápida de módulos e ações (Ctrl+K)"
+          >
+            <i data-lucide="search" class="w-3.5 h-3.5 text-[#002776]"></i>
+            <span class="hidden sm:inline">Buscar</span>
+            <kbd class="hidden lg:inline-block px-1.5 py-0.5 text-[10px] font-black bg-white text-slate-500 border border-slate-300 rounded">Ctrl+K</kbd>
+          </button>
+
+          <button
+            id="admin-theme-toggle-btn"
+            type="button"
+            aria-pressed="false"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-200 transition-all cursor-pointer"
+            title="Mudar para Tema Escuro"
+          >
+            <i data-lucide="moon" class="w-3.5 h-3.5 text-slate-600"></i>
+            <span class="hidden sm:inline">Escuro</span>
+          </button>
+
           <a 
             href="https://vocepodetudo.com" 
             target="_blank" 
@@ -255,6 +281,16 @@
             <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
             <span>Ver Portal ao Vivo</span>
           </a>
+
+          <button 
+            id="panel-my-profile-btn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 transition-all cursor-pointer"
+            title="Editar minhas informações de perfil"
+          >
+            <i data-lucide="user-circle" class="w-3.5 h-3.5 text-emerald-700"></i>
+            <span id="panel-my-profile-label" class="hidden sm:inline">Meu Perfil</span>
+          </button>
 
           <button 
             id="panel-change-pw-btn"
@@ -673,6 +709,28 @@
 
         <!-- Ações Rápidas Extras no Mobile -->
         <div class="pt-3 mt-3 border-t border-slate-100 grid grid-cols-2 gap-2 text-xs">
+          <button
+            id="admin-cmd-open-btn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-200 transition-all cursor-pointer"
+            title="Busca rápida de módulos e ações (Ctrl+K)"
+          >
+            <i data-lucide="search" class="w-3.5 h-3.5 text-[#002776]"></i>
+            <span class="hidden sm:inline">Buscar</span>
+            <kbd class="hidden lg:inline-block px-1.5 py-0.5 text-[10px] font-black bg-white text-slate-500 border border-slate-300 rounded">Ctrl+K</kbd>
+          </button>
+
+          <button
+            id="admin-theme-toggle-btn"
+            type="button"
+            aria-pressed="false"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-200 transition-all cursor-pointer"
+            title="Mudar para Tema Escuro"
+          >
+            <i data-lucide="moon" class="w-3.5 h-3.5 text-slate-600"></i>
+            <span class="hidden sm:inline">Escuro</span>
+          </button>
+
           <a 
             href="https://vocepodetudo.com" 
             target="_blank" 
@@ -692,13 +750,13 @@
         </div>
       </div>
 
-      <!-- Barra de Navegação por Abas (Desktop Organizado sem rolagem horizontal) -->
-      <div class="hidden md:block bg-slate-50/95 backdrop-blur-md border-t border-slate-200">
+      <!-- Barra de Navegação por Abas (Desktop Organizado em Grupos) -->
+      <div class="hidden md:block bg-slate-100/80 backdrop-blur-md border-t border-slate-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6">
-          <nav class="flex flex-wrap items-center gap-x-2 gap-y-1.5 py-2 text-xs font-bold">
+          <nav class="flex flex-wrap items-center gap-2 py-2 text-xs font-bold">
             
             <!-- 1. DASHBOARD & MÉTRICAS -->
-            <div class="flex flex-wrap items-center gap-1 pr-2 border-r border-slate-200">
+            <div class="flex flex-wrap items-center gap-1 bg-white/85 border border-slate-200/80 rounded-2xl p-1 shadow-2xs">
               <button 
                 id="tab-btn-overview" 
                 class="tab-nav-btn active px-2.5 py-1.5 rounded-xl bg-[#002776] text-white shadow-sm flex items-center gap-1.5 cursor-pointer transition-all"
@@ -736,8 +794,8 @@
             </div>
 
             <!-- 2. EDUCAÇÃO & CONTEÚDO -->
-            <div class="flex flex-wrap items-center gap-1 pr-2 border-r border-slate-200">
-              <span class="text-[9px] font-black uppercase text-slate-400 tracking-wider px-1 hidden lg:inline">Educação:</span>
+            <div class="flex flex-wrap items-center gap-1 bg-white/85 border border-slate-200/80 rounded-2xl p-1 shadow-2xs">
+              <span class="text-[9px] font-black uppercase text-slate-400 tracking-wider px-1.5 hidden lg:inline">Educação</span>
               <button 
                 id="tab-btn-courses" 
                 class="tab-nav-btn px-2.5 py-1.5 rounded-xl text-slate-700 hover:text-[#002776] hover:bg-white flex items-center gap-1.5 cursor-pointer transition-all"
@@ -778,8 +836,8 @@
             </div>
 
             <!-- 3. EMPREGABILIDADE & ALUNOS -->
-            <div class="flex flex-wrap items-center gap-1 pr-2 border-r border-slate-200">
-              <span class="text-[9px] font-black uppercase text-slate-400 tracking-wider px-1 hidden lg:inline">Carreiras:</span>
+            <div class="flex flex-wrap items-center gap-1 bg-white/85 border border-slate-200/80 rounded-2xl p-1 shadow-2xs">
+              <span class="text-[9px] font-black uppercase text-slate-400 tracking-wider px-1.5 hidden lg:inline">Carreiras</span>
               <button 
                 id="tab-btn-students" 
                 class="tab-nav-btn px-2.5 py-1.5 rounded-xl text-slate-700 hover:text-[#002776] hover:bg-white flex items-center gap-1.5 cursor-pointer transition-all"
@@ -811,8 +869,8 @@
             </div>
 
             <!-- 4. COMUNICAÇÃO & SISTEMA -->
-            <div class="flex flex-wrap items-center gap-1">
-              <span class="text-[9px] font-black uppercase text-slate-400 tracking-wider px-1 hidden lg:inline">Sistema:</span>
+            <div class="flex flex-wrap items-center gap-1 bg-white/85 border border-slate-200/80 rounded-2xl p-1 shadow-2xs">
+              <span class="text-[9px] font-black uppercase text-slate-400 tracking-wider px-1.5 hidden lg:inline">Sistema</span>
               <button 
                 id="tab-btn-announcement" 
                 class="tab-nav-btn px-2.5 py-1.5 rounded-xl text-slate-700 hover:text-[#002776] hover:bg-white flex items-center gap-1.5 cursor-pointer transition-all"
@@ -909,7 +967,7 @@
     </header>
 
     <!-- Conteúdo Principal Dinâmico -->
-    <main class="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 py-6">
+    <main class="flex-1 max-w-7xl mx-auto w-full px-3 sm:px-6 py-4 sm:py-6 pb-24 md:pb-10">
 
       <!-- ======================================================== -->
       <!-- ABA 1: VISÃO GERAL & MÉTRICAS EM TEMPO REAL              -->
@@ -973,7 +1031,7 @@
         </div>
 
         <!-- Cards de KPIs Principais -->
-        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-7 gap-3 sm:gap-4">
+        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-4 xl:grid-cols-8 gap-3 sm:gap-4">
           <!-- Card 1: Visualizações da Home -->
           <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
             <div class="flex items-center justify-between mb-2">
@@ -984,6 +1042,18 @@
             </div>
             <div id="kpi-home-views" class="text-2xl font-black text-slate-900">0</div>
             <span class="text-[10px] text-slate-500 font-bold block mt-0.5">Acessos no catálogo</span>
+          </div>
+
+          <!-- Card 1B: Visitantes Únicos -->
+          <div class="bg-white p-4 rounded-2xl border border-emerald-200 shadow-sm">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[11px] font-black uppercase text-slate-400">Únicos</span>
+              <div class="w-7 h-7 rounded-lg bg-emerald-50 text-[#009639] flex items-center justify-center">
+                <i data-lucide="users" class="w-4 h-4"></i>
+              </div>
+            </div>
+            <div id="kpi-unique-visitors" class="text-2xl font-black text-slate-900">0</div>
+            <span id="kpi-unique-visitors-today" class="text-[10px] text-emerald-700 font-bold block mt-0.5">Hoje: 0 • Sem bots</span>
           </div>
 
           <!-- Card 2: Visualizações de Trilhas -->
@@ -1007,7 +1077,7 @@
               </div>
             </div>
             <div id="kpi-courses-clicks" class="text-2xl font-black text-slate-900">0</div>
-            <span class="text-[10px] text-slate-500 font-bold block mt-0.5">Inscrições externas</span>
+            <span id="kpi-unique-clicks-sub" class="text-[10px] text-slate-500 font-bold block mt-0.5">Únicos: 0 • Hoje: 0</span>
           </div>
 
           <!-- Card 4: Testes Vocacionais Concluídos -->
@@ -1964,13 +2034,14 @@
                   <th class="py-3 px-4">Empresa / Fonte</th>
                   <th class="py-3 px-4">Tipo & Modalidade</th>
                   <th class="py-3 px-4">Remuneração / Bolsa</th>
+                  <th class="py-3 px-4">Inclusão / Validade</th>
                   <th class="py-3 px-4 text-center">Cliques</th>
                   <th class="py-3 px-4 text-center">Status</th>
                   <th class="py-3 px-4 text-right">Ações</th>
                 </tr>
               </thead>
               <tbody id="admin-jobs-tbody" class="divide-y divide-slate-100 font-medium">
-                <tr><td colspan="7" class="py-8 text-center text-slate-400 font-bold">Carregando oportunidades...</td></tr>
+                <tr><td colspan="8" class="py-8 text-center text-slate-400 font-bold">Carregando oportunidades...</td></tr>
               </tbody>
             </table>
           </div>
@@ -4825,6 +4896,15 @@ Sitemap: https://vocepodetudo.com/sitemap.xml</pre>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <button
+              id="btn-open-my-profile"
+              type="button"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-black text-[#002776] bg-blue-50 hover:bg-blue-100 border border-blue-200 transition-all cursor-pointer"
+              title="Alterar minhas próprias informações (nome, sobrenome, cargo, sobre si...)"
+            >
+              <i data-lucide="user-pen" class="w-3.5 h-3.5"></i>
+              <span>Meu Perfil</span>
+            </button>
+            <button
               id="btn-refresh-users"
               type="button"
               class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-all cursor-pointer"
@@ -4910,6 +4990,63 @@ Sitemap: https://vocepodetudo.com/sitemap.xml</pre>
       </section>
 
       </main>
+
+    <!-- Barra de Navegação Inferior estilo Android Material 3 (Mobile) -->
+    <nav id="admin-android-bottom-nav" aria-label="Navegação rápida Android" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200/90 shadow-[0_-4px_20px_rgba(15,23,42,0.08)] px-1.5 pt-1.5 pb-[max(0.45rem,env(safe-area-inset-bottom))]">
+      <div class="grid grid-cols-5 gap-1 max-w-md mx-auto">
+        <button type="button" data-android-nav="tab-btn-overview" data-android-sec="section-overview" class="android-nav-item active flex flex-col items-center justify-center gap-0.5 py-1 rounded-2xl cursor-pointer transition-all">
+          <span class="android-nav-pill px-4 py-1 rounded-full transition-colors">
+            <i data-lucide="home" class="w-4 h-4"></i>
+          </span>
+          <span class="text-[10px] font-extrabold leading-tight">Início</span>
+        </button>
+        <button type="button" data-android-nav="tab-btn-courses" data-android-sec="section-courses" class="android-nav-item flex flex-col items-center justify-center gap-0.5 py-1 rounded-2xl cursor-pointer transition-all">
+          <span class="android-nav-pill px-4 py-1 rounded-full transition-colors">
+            <i data-lucide="book-open" class="w-4 h-4"></i>
+          </span>
+          <span class="text-[10px] font-extrabold leading-tight">Cursos</span>
+        </button>
+        <button type="button" data-android-nav="tab-btn-jobs" data-android-sec="section-jobs" class="android-nav-item flex flex-col items-center justify-center gap-0.5 py-1 rounded-2xl cursor-pointer transition-all">
+          <span class="android-nav-pill px-4 py-1 rounded-full transition-colors">
+            <i data-lucide="briefcase" class="w-4 h-4"></i>
+          </span>
+          <span class="text-[10px] font-extrabold leading-tight">Vagas</span>
+        </button>
+        <button type="button" data-android-nav="tab-btn-blog" data-android-sec="section-blog" class="android-nav-item flex flex-col items-center justify-center gap-0.5 py-1 rounded-2xl cursor-pointer transition-all">
+          <span class="android-nav-pill px-4 py-1 rounded-full transition-colors">
+            <i data-lucide="newspaper" class="w-4 h-4"></i>
+          </span>
+          <span class="text-[10px] font-extrabold leading-tight">Blog</span>
+        </button>
+        <button type="button" id="admin-android-more-btn" class="android-nav-item flex flex-col items-center justify-center gap-0.5 py-1 rounded-2xl cursor-pointer transition-all">
+          <span class="android-nav-pill px-4 py-1 rounded-full transition-colors">
+            <i data-lucide="layout-grid" class="w-4 h-4"></i>
+          </span>
+          <span class="text-[10px] font-extrabold leading-tight">Módulos</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- FAB (Floating Action Button) estilo Material Design 3 -->
+    <div id="admin-android-fab-wrap" class="fixed bottom-20 right-4 md:bottom-6 md:right-6 z-40 flex flex-col items-end gap-2">
+      <div id="admin-android-fab-menu" class="hidden flex-col items-end gap-2 mb-1">
+        <button type="button" id="fab-action-course" class="viewer-hide flex items-center gap-2 px-3.5 py-2.5 rounded-2xl bg-white border border-slate-200 shadow-lg text-xs font-black text-slate-800 hover:bg-slate-50 active:scale-95 transition-all cursor-pointer">
+          <span class="w-7 h-7 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center"><i data-lucide="book-plus" class="w-4 h-4"></i></span>
+          <span>Novo Curso</span>
+        </button>
+        <button type="button" id="fab-action-blog" class="viewer-hide flex items-center gap-2 px-3.5 py-2.5 rounded-2xl bg-white border border-slate-200 shadow-lg text-xs font-black text-slate-800 hover:bg-slate-50 active:scale-95 transition-all cursor-pointer">
+          <span class="w-7 h-7 rounded-xl bg-blue-100 text-[#002776] flex items-center justify-center"><i data-lucide="pen-square" class="w-4 h-4"></i></span>
+          <span>Novo Artigo</span>
+        </button>
+        <button type="button" id="fab-action-search" class="flex items-center gap-2 px-3.5 py-2.5 rounded-2xl bg-white border border-slate-200 shadow-lg text-xs font-black text-slate-800 hover:bg-slate-50 active:scale-95 transition-all cursor-pointer">
+          <span class="w-7 h-7 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center"><i data-lucide="search" class="w-4 h-4"></i></span>
+          <span>Buscar Módulo</span>
+        </button>
+      </div>
+      <button type="button" id="admin-android-fab" aria-label="Ações rápidas" aria-expanded="false" class="w-14 h-14 rounded-2xl bg-[#002776] hover:bg-[#001a4e] text-white shadow-[0_6px_20px_rgba(0,39,118,0.38)] flex items-center justify-center active:scale-90 transition-all cursor-pointer">
+        <i data-lucide="plus" id="admin-android-fab-icon" class="w-6 h-6 transition-transform duration-200"></i>
+      </button>
+    </div>
   </div>
 
   <!-- ======================================================== -->
@@ -4935,19 +5072,53 @@ Sitemap: https://vocepodetudo.com/sitemap.xml</pre>
       <form id="admin-user-form" class="space-y-5 mt-5">
         <input type="hidden" id="user-form-id" value="">
 
-        <!-- Dados Básicos -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Dados Básicos e Perfil -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div>
             <label for="user-form-username" class="block text-[11px] font-black uppercase tracking-wider text-slate-700 mb-1">Login (Usuário) *</label>
             <input type="text" id="user-form-username" required minlength="3" maxlength="50" placeholder="ex: joao.editor" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-900 focus:outline-none focus:border-[#002776]">
           </div>
           <div>
-            <label for="user-form-fullname" class="block text-[11px] font-black uppercase tracking-wider text-slate-700 mb-1">Nome Completo</label>
-            <input type="text" id="user-form-fullname" maxlength="120" placeholder="Ex: João Silva" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-medium text-slate-900 focus:outline-none focus:border-[#002776]">
+            <label for="user-form-firstname" class="block text-[11px] font-black uppercase tracking-wider text-slate-700 mb-1">Nome</label>
+            <input type="text" id="user-form-firstname" maxlength="80" placeholder="Ex: João" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-medium text-slate-900 focus:outline-none focus:border-[#002776]">
+          </div>
+          <div>
+            <label for="user-form-lastname" class="block text-[11px] font-black uppercase tracking-wider text-slate-700 mb-1">Sobrenome</label>
+            <input type="text" id="user-form-lastname" maxlength="80" placeholder="Ex: Silva" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-medium text-slate-900 focus:outline-none focus:border-[#002776]">
           </div>
           <div>
             <label for="user-form-email" class="block text-[11px] font-black uppercase tracking-wider text-slate-700 mb-1">E-mail</label>
             <input type="email" id="user-form-email" maxlength="150" placeholder="joao@vocepodetudo.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-medium text-slate-900 focus:outline-none focus:border-[#002776]">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div>
+            <label for="user-form-jobtitle" class="block text-[11px] font-black uppercase tracking-wider text-slate-700 mb-1">Cargo / Função</label>
+            <input type="text" id="user-form-jobtitle" maxlength="120" placeholder="Ex: Editor de Conteúdo" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-medium text-slate-900 focus:outline-none focus:border-[#002776]">
+          </div>
+          <div>
+            <label for="user-form-department" class="block text-[11px] font-black uppercase tracking-wider text-slate-700 mb-1">Área / Departamento</label>
+            <input type="text" id="user-form-department" maxlength="100" placeholder="Ex: Editorial & Curadoria" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-medium text-slate-900 focus:outline-none focus:border-[#002776]">
+          </div>
+          <div>
+            <label for="user-form-phone" class="block text-[11px] font-black uppercase tracking-wider text-slate-700 mb-1">Telefone / WhatsApp</label>
+            <input type="text" id="user-form-phone" maxlength="40" placeholder="(11) 99999-9999" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-medium text-slate-900 focus:outline-none focus:border-[#002776]">
+          </div>
+          <div>
+            <label for="user-form-linkedin" class="block text-[11px] font-black uppercase tracking-wider text-slate-700 mb-1">LinkedIn (URL)</label>
+            <input type="url" id="user-form-linkedin" maxlength="255" placeholder="https://linkedin.com/in/..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-medium text-slate-900 focus:outline-none focus:border-[#002776]">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div>
+            <label for="user-form-avatar" class="block text-[11px] font-black uppercase tracking-wider text-slate-700 mb-1">Foto de Perfil (URL)</label>
+            <input type="text" id="user-form-avatar" maxlength="255" placeholder="https://... ou assets/..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-medium text-slate-900 focus:outline-none focus:border-[#002776]">
+          </div>
+          <div class="lg:col-span-2">
+            <label for="user-form-bio" class="block text-[11px] font-black uppercase tracking-wider text-slate-700 mb-1">Sobre si (Minibiografia)</label>
+            <input type="text" id="user-form-bio" maxlength="1000" placeholder="Breve descrição sobre atuação, especialidades e responsabilidades" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-medium text-slate-900 focus:outline-none focus:border-[#002776]">
           </div>
         </div>
 
@@ -5020,6 +5191,98 @@ Sitemap: https://vocepodetudo.com/sitemap.xml</pre>
         <div class="flex items-center justify-end gap-2.5 pt-2 border-t border-slate-100">
           <button type="button" id="btn-cancel-user-modal" class="px-4 py-2.5 rounded-xl text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 cursor-pointer">Cancelar</button>
           <button type="submit" id="btn-save-user-modal" class="px-5 py-2.5 rounded-xl text-xs font-black text-white bg-[#002776] hover:bg-[#001d59] shadow-sm cursor-pointer">Salvar Usuário</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- MODAL: MEU PERFIL (AUTOEDIÇÃO DO USUÁRIO LOGADO)         -->
+  <!-- ======================================================== -->
+  <div id="admin-my-profile-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="my-profile-modal-title">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-5 sm:p-7 shadow-2xl border-2 border-slate-200 relative animate-fade-in max-h-[92vh] overflow-y-auto custom-scrollbar flex flex-col">
+      <div class="flex items-center justify-between gap-3 pb-4 border-b border-slate-100">
+        <div class="flex items-center gap-3 min-w-0">
+          <div id="my-profile-avatar-preview" class="w-12 h-12 rounded-2xl bg-[#002776]/10 text-[#002776] font-black flex items-center justify-center uppercase text-sm overflow-hidden border border-slate-200 flex-shrink-0">
+            VP
+          </div>
+          <div class="min-w-0">
+            <h3 id="my-profile-modal-title" class="text-lg font-black text-slate-900 flex items-center gap-2 flex-wrap">
+              <span>Meu Perfil</span>
+              <span id="my-profile-role-badge" class="px-2 py-0.5 rounded-lg text-[10px] font-black bg-blue-100 text-[#002776] border border-blue-200">—</span>
+            </h3>
+            <p id="my-profile-account-meta" class="text-xs text-slate-500 font-medium truncate">Atualize suas informações pessoais e profissionais no painel.</p>
+          </div>
+        </div>
+        <button id="btn-close-my-profile" type="button" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 cursor-pointer flex-shrink-0" aria-label="Fechar Meu Perfil">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <form id="admin-my-profile-form" class="space-y-4 mt-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="my-profile-firstname" class="block text-[11px] font-black uppercase tracking-wider text-slate-700 mb-1">Nome *</label>
+            <input type="text" id="my-profile-firstname" required maxlength="80" placeholder="Seu nome" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-900 focus:outline-none focus:border-[#002776]">
+          </div>
+          <div>
+            <label for="my-profile-lastname" class="block text-[11px] font-black uppercase tracking-wider text-slate-700 mb-1">Sobrenome</label>
+            <input type="text" id="my-profile-lastname" maxlength="80" placeholder="Seu sobrenome" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-medium text-slate-900 focus:outline-none focus:border-[#002776]">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="my-profile-jobtitle" class="block text-[11px] font-black uppercase tracking-wider text-slate-700 mb-1">Cargo / Função</label>
+            <input type="text" id="my-profile-jobtitle" maxlength="120" placeholder="Ex: Editor-Chefe, Analista de Conteúdo" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-medium text-slate-900 focus:outline-none focus:border-[#002776]">
+          </div>
+          <div>
+            <label for="my-profile-department" class="block text-[11px] font-black uppercase tracking-wider text-slate-700 mb-1">Área / Departamento</label>
+            <input type="text" id="my-profile-department" maxlength="100" placeholder="Ex: Editorial, Operações, Suporte" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-medium text-slate-900 focus:outline-none focus:border-[#002776]">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="my-profile-email" class="block text-[11px] font-black uppercase tracking-wider text-slate-700 mb-1">E-mail de Contato</label>
+            <input type="email" id="my-profile-email" maxlength="150" placeholder="voce@vocepodetudo.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-medium text-slate-900 focus:outline-none focus:border-[#002776]">
+          </div>
+          <div>
+            <label for="my-profile-phone" class="block text-[11px] font-black uppercase tracking-wider text-slate-700 mb-1">Telefone / WhatsApp</label>
+            <input type="text" id="my-profile-phone" maxlength="40" placeholder="(11) 99999-9999" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-medium text-slate-900 focus:outline-none focus:border-[#002776]">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="my-profile-linkedin" class="block text-[11px] font-black uppercase tracking-wider text-slate-700 mb-1">LinkedIn (URL)</label>
+            <input type="url" id="my-profile-linkedin" maxlength="255" placeholder="https://linkedin.com/in/seu-perfil" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-medium text-slate-900 focus:outline-none focus:border-[#002776]">
+          </div>
+          <div>
+            <label for="my-profile-avatar" class="block text-[11px] font-black uppercase tracking-wider text-slate-700 mb-1">Foto de Perfil (URL)</label>
+            <input type="text" id="my-profile-avatar" maxlength="255" placeholder="https://... ou assets/..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-medium text-slate-900 focus:outline-none focus:border-[#002776]">
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label for="my-profile-bio" class="block text-[11px] font-black uppercase tracking-wider text-slate-700">Sobre si (Minibiografia)</label>
+            <span id="my-profile-bio-count" class="text-[10px] font-bold text-slate-400">0/1000</span>
+          </div>
+          <textarea id="my-profile-bio" rows="3" maxlength="1000" placeholder="Conte um pouco sobre sua experiência, responsabilidades e áreas de atuação no Você Pode Tudo..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-medium text-slate-900 focus:outline-none focus:border-[#002776] resize-y"></textarea>
+        </div>
+
+        <div id="my-profile-error" class="hidden text-xs font-bold text-rose-700 bg-rose-50 border border-rose-200 p-3 rounded-xl"></div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pt-3 border-t border-slate-100">
+          <button type="button" id="btn-my-profile-security" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 cursor-pointer">
+            <i data-lucide="key-round" class="w-3.5 h-3.5"></i>
+            <span>Alterar Senha / 2FA</span>
+          </button>
+          <div class="flex items-center justify-end gap-2">
+            <button type="button" id="btn-cancel-my-profile" class="px-4 py-2.5 rounded-xl text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 cursor-pointer">Cancelar</button>
+            <button type="submit" id="btn-save-my-profile" class="px-5 py-2.5 rounded-xl text-xs font-black text-white bg-[#009639] hover:bg-[#007a2e] shadow-sm cursor-pointer">Salvar Meu Perfil</button>
+          </div>
         </div>
       </form>
     </div>
@@ -5523,6 +5786,21 @@ Sitemap: https://vocepodetudo.com/sitemap.xml</pre>
           <div>
             <label for="admin-job-apply-url" class="block font-black text-slate-700 mb-1">Link de Inscrição Oficial *</label>
             <input type="url" id="admin-job-apply-url" required placeholder="https://..." class="w-full px-3 py-2 rounded-xl border border-slate-300 font-medium text-slate-900 focus:outline-none focus:border-[#002776]">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label for="admin-job-created-at" class="block font-black text-slate-700 mb-1">Data de Inclusão</label>
+            <input type="date" id="admin-job-created-at" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-medium text-slate-900 focus:outline-none focus:border-[#002776]">
+          </div>
+          <div>
+            <label for="admin-job-valid-until" class="block font-black text-slate-700 mb-1">Data de Validade <span class="font-normal text-slate-400">(Vazio = contínua)</span></label>
+            <input type="date" id="admin-job-valid-until" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-medium text-slate-900 focus:outline-none focus:border-[#002776]">
+          </div>
+          <div>
+            <label for="admin-job-deadline" class="block font-black text-slate-700 mb-1">Rótulo de Prazo</label>
+            <input type="text" id="admin-job-deadline" placeholder="Ex: Inscrições Abertas" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-medium text-slate-900 focus:outline-none focus:border-[#002776]">
           </div>
         </div>
 
@@ -6126,13 +6404,14 @@ Sitemap: https://vocepodetudo.com/sitemap.xml</pre>
 
   <!-- SCRIPT CENTRAL DA ADMINISTRAÇÃO (com Cache-Busting v=5.40.0) -->
   <script defer src="./src/course-cert.js?v=5.40.0"></script>
-  <script defer src="./src/admin.js?v=5.40.0"></script>
+  <script defer src="./src/admin.js?v=5.52.0"></script>
   <script defer src="./src/admin/blog.js?v=5.30.0"></script>
   <script defer src="./src/admin/newsletter-push.js?v=5.24.0"></script>
   <script defer src="./src/admin/operations-marketing.js?v=5.19.7"></script>
   <script defer src="./src/admin/seo-panel.js?v=5.19.6"></script>
   <script defer src="./src/admin/social-links.js?v=5.19.6"></script>
-  <script defer src="./src/admin/users.js?v=5.24.0"></script>
+  <script defer src="./src/admin/users.js?v=5.52.0"></script>
+  <script defer src="./src/admin/command-center.js?v=5.42.4"></script>
   <script>
     // Garantir que a área administrativa não seja afetada por Service Worker
     if ('serviceWorker' in navigator) {

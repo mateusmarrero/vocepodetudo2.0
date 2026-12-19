@@ -50,7 +50,15 @@ function formatAdminUserRow(array $row): array {
         'id' => (int)$row['id'],
         'username' => (string)$row['username'],
         'full_name' => (string)($row['full_name'] ?? ''),
+        'first_name' => (string)($row['first_name'] ?? ''),
+        'last_name' => (string)($row['last_name'] ?? ''),
         'email' => (string)($row['email'] ?? ''),
+        'job_title' => (string)($row['job_title'] ?? ''),
+        'department' => (string)($row['department'] ?? ''),
+        'bio' => (string)($row['bio'] ?? ''),
+        'phone' => (string)($row['phone'] ?? ''),
+        'linkedin_url' => (string)($row['linkedin_url'] ?? ''),
+        'avatar_url' => (string)($row['avatar_url'] ?? ''),
         'role' => (string)($row['role'] ?? 'custom'),
         'permissions' => resolveUserPermissions($row),
         'is_active' => !empty($row['is_active']),
@@ -104,13 +112,145 @@ function parseOptionalExpiresAt($raw): ?string {
     return date('Y-m-d H:i:s', $ts);
 }
 
+/**
+ * Valida e normaliza campos de perfil pessoal do usuário administrativo.
+ */
+function sanitizeAdminProfileInput(array $input, array $existing = [], string $fallbackUsername = ''): array {
+    $hasFirst = array_key_exists('first_name', $input);
+    $hasLast = array_key_exists('last_name', $input);
+    $firstName = trim((string)($hasFirst ? $input['first_name'] : ($existing['first_name'] ?? '')));
+    $lastName = trim((string)($hasLast ? $input['last_name'] : ($existing['last_name'] ?? '')));
+    $rawFullName = trim((string)($input['full_name'] ?? ($existing['full_name'] ?? '')));
+
+    if (mb_strlen($firstName) > 80 || mb_strlen($lastName) > 80) {
+        jsonResponse(['error' => true, 'message' => 'Nome e sobrenome devem ter no máximo 80 caracteres cada.'], 400);
+    }
+
+    if ($hasFirst || $hasLast) {
+        $combined = trim($firstName . ' ' . $lastName);
+        $fullName = $combined !== '' ? $combined : ($rawFullName !== '' ? $rawFullName : $fallbackUsername);
+    } else {
+        $fullName = $rawFullName !== '' ? $rawFullName : $fallbackUsername;
+    }
+    if (mb_strlen($fullName) > 120) {
+        $fullName = mb_substr($fullName, 0, 120);
+    }
+
+    $email = trim((string)(array_key_exists('email', $input) ? $input['email'] : ($existing['email'] ?? '')));
+    if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        jsonResponse(['error' => true, 'message' => 'Informe um endereço de e-mail válido.'], 400);
+    }
+
+    $jobTitle = trim((string)(array_key_exists('job_title', $input) ? $input['job_title'] : ($existing['job_title'] ?? '')));
+    if (mb_strlen($jobTitle) > 120) {
+        jsonResponse(['error' => true, 'message' => 'O cargo deve ter no máximo 120 caracteres.'], 400);
+    }
+
+    $department = trim((string)(array_key_exists('department', $input) ? $input['department'] : ($existing['department'] ?? '')));
+    if (mb_strlen($department) > 100) {
+        jsonResponse(['error' => true, 'message' => 'O departamento/área deve ter no máximo 100 caracteres.'], 400);
+    }
+
+    $phone = trim((string)(array_key_exists('phone', $input) ? $input['phone'] : ($existing['phone'] ?? '')));
+    if (mb_strlen($phone) > 40) {
+        jsonResponse(['error' => true, 'message' => 'O telefone/WhatsApp deve ter no máximo 40 caracteres.'], 400);
+    }
+
+    $bio = trim((string)(array_key_exists('bio', $input) ? $input['bio'] : ($existing['bio'] ?? '')));
+    if (mb_strlen($bio) > 1000) {
+        jsonResponse(['error' => true, 'message' => 'O campo "Sobre si" deve ter no máximo 1000 caracteres.'], 400);
+    }
+
+    $linkedinUrl = trim((string)(array_key_exists('linkedin_url', $input) ? $input['linkedin_url'] : ($existing['linkedin_url'] ?? '')));
+    if ($linkedinUrl !== '') {
+        if (mb_strlen($linkedinUrl) > 255 || !preg_match('#^https?://#i', $linkedinUrl) || !filter_var($linkedinUrl, FILTER_VALIDATE_URL)) {
+            jsonResponse(['error' => true, 'message' => 'Informe uma URL válida do LinkedIn iniciando com http:// ou https://.'], 400);
+        }
+    }
+
+    $avatarUrl = trim((string)(array_key_exists('avatar_url', $input) ? $input['avatar_url'] : ($existing['avatar_url'] ?? '')));
+    if ($avatarUrl !== '') {
+        $isHttp = preg_match('#^https?://#i', $avatarUrl) && filter_var($avatarUrl, FILTER_VALIDATE_URL);
+        $isRelativeSafe = preg_match('#^(/|\./)?[a-zA-Z0-9._/\-]+$#', $avatarUrl) && !str_contains($avatarUrl, '..');
+        if (mb_strlen($avatarUrl) > 255 || (!$isHttp && !$isRelativeSafe)) {
+            jsonResponse(['error' => true, 'message' => 'Informe uma URL válida (https://...) ou caminho relativo seguro para a foto de perfil.'], 400);
+        }
+    }
+
+    return [
+        'first_name' => $firstName !== '' ? $firstName : null,
+        'last_name' => $lastName !== '' ? $lastName : null,
+        'full_name' => $fullName,
+        'email' => $email !== '' ? $email : null,
+        'job_title' => $jobTitle !== '' ? $jobTitle : null,
+        'department' => $department !== '' ? $department : null,
+        'phone' => $phone !== '' ? $phone : null,
+        'bio' => $bio !== '' ? $bio : null,
+        'linkedin_url' => $linkedinUrl !== '' ? $linkedinUrl : null,
+        'avatar_url' => $avatarUrl !== '' ? $avatarUrl : null,
+    ];
+}
+
 $pdo = getDBConnection();
 ensureAdminUsersSchema($pdo);
 
 switch ($action) {
+    case 'my_profile':
+        $auth = requireAdmin(true);
+        $selfId = (int)($auth['uid'] ?? 0);
+        if ($selfId <= 0) {
+            jsonResponse(['error' => true, 'message' => 'Sessão inválida.'], 401);
+        }
+
+        $stmt = $pdo->prepare("SELECT id, username, full_name, first_name, last_name, email, job_title, department, bio, phone, linkedin_url, avatar_url, role, permissions, is_active, expires_at, must_change_password, token_version, notes, totp_enabled, last_login_at, last_login_ip, created_by, created_at, updated_at FROM admin_users WHERE id = ? LIMIT 1");
+        $stmt->execute([$selfId]);
+        $existing = $stmt->fetch();
+        if (!$existing) {
+            jsonResponse(['error' => true, 'message' => 'Usuário não encontrado.'], 404);
+        }
+
+        if ($method === 'GET') {
+            jsonResponse([
+                'success' => true,
+                'profile' => formatAdminUserRow($existing)
+            ]);
+        }
+
+        if ($method !== 'POST' && $method !== 'PUT') {
+            jsonResponse(['error' => true, 'message' => 'Método não permitido.'], 405);
+        }
+
+        $profile = sanitizeAdminProfileInput($input, $existing, (string)$existing['username']);
+        $upd = $pdo->prepare("UPDATE admin_users SET first_name = ?, last_name = ?, full_name = ?, email = ?, job_title = ?, department = ?, phone = ?, bio = ?, linkedin_url = ?, avatar_url = ? WHERE id = ?");
+        $upd->execute([
+            $profile['first_name'],
+            $profile['last_name'],
+            $profile['full_name'],
+            $profile['email'],
+            $profile['job_title'],
+            $profile['department'],
+            $profile['phone'],
+            $profile['bio'],
+            $profile['linkedin_url'],
+            $profile['avatar_url'],
+            $selfId
+        ]);
+
+        $stmt->execute([$selfId]);
+        $updated = $stmt->fetch();
+
+        logUserAdminAudit($pdo, (string)$auth['user'], 'user_self_profile_update', "Atualizou o próprio perfil ({$profile['full_name']})");
+
+        jsonResponse([
+            'success' => true,
+            'message' => 'Suas informações de perfil foram atualizadas com sucesso!',
+            'profile' => formatAdminUserRow($updated)
+        ]);
+        break;
+
     case 'list':
         $auth = requireAdminPermission('users', 'view');
-        $stmt = $pdo->query("SELECT id, username, full_name, email, role, permissions, is_active, expires_at, must_change_password, token_version, notes, totp_enabled, last_login_at, last_login_ip, created_by, created_at, updated_at FROM admin_users ORDER BY (username = 'admin') DESC, id ASC");
+        $stmt = $pdo->query("SELECT id, username, full_name, first_name, last_name, email, job_title, department, bio, phone, linkedin_url, avatar_url, role, permissions, is_active, expires_at, must_change_password, token_version, notes, totp_enabled, last_login_at, last_login_ip, created_by, created_at, updated_at FROM admin_users ORDER BY (username = 'admin') DESC, id ASC");
         $rows = $stmt->fetchAll();
         $users = array_map('formatAdminUserRow', $rows);
 
@@ -130,8 +270,7 @@ switch ($action) {
         $auth = requireAdminPermission('users', 'create_edit');
 
         $username = trim((string)($input['username'] ?? ''));
-        $fullName = trim((string)($input['full_name'] ?? ''));
-        $email = trim((string)($input['email'] ?? ''));
+        $profile = sanitizeAdminProfileInput($input, [], $username);
         $password = (string)($input['password'] ?? '');
         $role = trim((string)($input['role'] ?? 'custom'));
         $isActive = isset($input['is_active']) ? (int)!empty($input['is_active']) : 1;
@@ -144,9 +283,6 @@ switch ($action) {
         }
         if (strtolower($username) === 'administrador') {
             jsonResponse(['error' => true, 'message' => 'O identificador "administrador" é reservado pelo sistema.'], 400);
-        }
-        if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
-            jsonResponse(['error' => true, 'message' => 'Informe um endereço de e-mail válido.'], 400);
         }
         if (strlen(trim($password)) < 8) {
             jsonResponse(['error' => true, 'message' => 'A senha inicial deve ter no mínimo 8 caracteres.'], 400);
@@ -189,11 +325,19 @@ switch ($action) {
         $passwordHash = password_hash($password, PASSWORD_BCRYPT);
         $permsJson = json_encode($permissionsMatrix, JSON_UNESCAPED_UNICODE);
 
-        $ins = $pdo->prepare("INSERT INTO admin_users (username, full_name, email, password_hash, role, permissions, is_active, expires_at, must_change_password, token_version, notes, created_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?)");
+        $ins = $pdo->prepare("INSERT INTO admin_users (username, full_name, first_name, last_name, email, job_title, department, phone, bio, linkedin_url, avatar_url, password_hash, role, permissions, is_active, expires_at, must_change_password, token_version, notes, created_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?)");
         $ins->execute([
             $username,
-            $fullName !== '' ? $fullName : $username,
-            $email !== '' ? $email : null,
+            $profile['full_name'],
+            $profile['first_name'],
+            $profile['last_name'],
+            $profile['email'],
+            $profile['job_title'],
+            $profile['department'],
+            $profile['phone'],
+            $profile['bio'],
+            $profile['linkedin_url'],
+            $profile['avatar_url'],
             $passwordHash,
             $role,
             $permsJson,
@@ -244,8 +388,7 @@ switch ($action) {
         }
 
         $username = trim((string)($input['username'] ?? $existing['username']));
-        $fullName = trim((string)($input['full_name'] ?? ($existing['full_name'] ?? '')));
-        $email = trim((string)($input['email'] ?? ($existing['email'] ?? '')));
+        $profile = sanitizeAdminProfileInput($input, $existing, $username);
         $password = (string)($input['password'] ?? '');
         $role = trim((string)($input['role'] ?? ($existing['role'] ?? 'custom')));
         $isActive = isset($input['is_active']) ? (int)!empty($input['is_active']) : (int)$existing['is_active'];
@@ -262,9 +405,6 @@ switch ($action) {
 
         if (!preg_match('/^[a-zA-Z0-9._-]{3,50}$/', $username)) {
             jsonResponse(['error' => true, 'message' => 'O nome de usuário deve ter entre 3 e 50 caracteres válidos.'], 400);
-        }
-        if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
-            jsonResponse(['error' => true, 'message' => 'Informe um endereço de e-mail válido.'], 400);
         }
 
         $dupStmt = $pdo->prepare("SELECT id FROM admin_users WHERE LOWER(username) = LOWER(?) AND id != ? LIMIT 1");
@@ -322,8 +462,16 @@ switch ($action) {
         $passwordSql = '';
         $params = [
             $username,
-            $fullName !== '' ? $fullName : $username,
-            $email !== '' ? $email : null,
+            $profile['full_name'],
+            $profile['first_name'],
+            $profile['last_name'],
+            $profile['email'],
+            $profile['job_title'],
+            $profile['department'],
+            $profile['phone'],
+            $profile['bio'],
+            $profile['linkedin_url'],
+            $profile['avatar_url'],
             $role,
             json_encode($permissionsMatrix, JSON_UNESCAPED_UNICODE),
             $isActive,
@@ -348,7 +496,7 @@ switch ($action) {
         $params[] = $newTokenVersion;
         $params[] = $targetId;
 
-        $sql = "UPDATE admin_users SET username = ?, full_name = ?, email = ?, role = ?, permissions = ?, is_active = ?, expires_at = ?, must_change_password = ?, notes = ?{$passwordSql}, token_version = ? WHERE id = ?";
+        $sql = "UPDATE admin_users SET username = ?, full_name = ?, first_name = ?, last_name = ?, email = ?, job_title = ?, department = ?, phone = ?, bio = ?, linkedin_url = ?, avatar_url = ?, role = ?, permissions = ?, is_active = ?, expires_at = ?, must_change_password = ?, notes = ?{$passwordSql}, token_version = ? WHERE id = ?";
         $upd = $pdo->prepare($sql);
         $upd->execute($params);
 

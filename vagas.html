@@ -655,12 +655,12 @@
       </nav>
 
       <!-- Lado Direito Enxuto -->
-      <div class="flex items-center gap-1.5 flex-shrink-0">
+      <div class="flex items-center gap-2 flex-shrink-0">
         <!-- Botão Modo Claro / Escuro -->
         <button
           type="button"
           id="btn-dark-mode-toggle"
-          class="inline-flex items-center justify-center gap-1.5 px-2.5 h-9 rounded-lg text-xs font-bold text-slate-700 hover:text-amber-600 bg-slate-100 hover:bg-slate-200 border border-slate-200 dark:bg-slate-800 dark:text-amber-300 dark:border-slate-700 dark:hover:bg-slate-700 transition-all cursor-pointer shadow-2xs flex-shrink-0 whitespace-nowrap"
+          class="inline-flex items-center justify-center gap-1.5 w-10 h-10 rounded-lg text-xs font-bold text-slate-700 hover:text-amber-600 bg-slate-100 hover:bg-slate-200 border border-slate-200 dark:bg-slate-800 dark:text-amber-300 dark:border-slate-700 dark:hover:bg-slate-700 transition-all cursor-pointer shadow-2xs flex-shrink-0 whitespace-nowrap"
           title="Alternar Modo Claro / Escuro"
           aria-label="Alternar Modo Claro ou Escuro"
         >
@@ -670,7 +670,7 @@
 
         <a
           href="/"
-          class="hidden sm:inline-flex items-center gap-1.5 px-3 h-9 rounded-lg text-xs font-bold text-white bg-[#009639] hover:bg-[#007a2f] transition-all shadow-2xs whitespace-nowrap"
+          class="hidden sm:inline-flex items-center gap-1.5 px-3 h-10 rounded-lg text-xs font-bold text-white bg-[#009639] hover:bg-[#007a2f] transition-all shadow-2xs whitespace-nowrap"
         >
           <span>Explorar Cursos</span>
         </a>
@@ -679,7 +679,7 @@
         <button
           id="mobile-nav-toggle-btn"
           type="button"
-          class="lg:hidden p-2 rounded-lg text-slate-700 dark:text-slate-200 hover:text-[#009639] hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer"
+          class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg text-slate-700 dark:text-slate-200 hover:text-[#009639] hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer"
           aria-label="Abrir Menu Principal"
           aria-expanded="false"
           aria-controls="mobile-nav-drawer"
@@ -889,7 +889,7 @@
               type="text" 
               id="jobs-search-input" 
               placeholder="Buscar vaga por cargo, empresa ou cidade..." 
-              class="w-full pl-10 pr-10 py-2.5 rounded-xl text-xs sm:text-sm bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-600 font-medium text-slate-900 dark:text-white focus:outline-none focus:border-[#002776] dark:focus:border-blue-400 shadow-2xs transition-all"
+              class="w-full h-10 pl-10 pr-10 rounded-lg text-xs sm:text-sm bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-600 font-medium text-slate-900 dark:text-white focus:outline-none focus:border-[#002776] dark:focus:border-blue-400 shadow-2xs transition-all"
               autocomplete="off"
               aria-label="Buscar vagas por cargo, empresa ou cidade"
             >
@@ -906,7 +906,7 @@
           <button 
             type="submit" 
             id="jobs-search-btn" 
-            class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black bg-[#002776] hover:bg-blue-900 text-white shadow-sm transition-all flex items-center gap-1.5 flex-shrink-0 cursor-pointer active:scale-95 border border-blue-900"
+            class="h-10 px-4 rounded-lg text-xs sm:text-sm font-black bg-[#002776] hover:bg-blue-900 text-white shadow-sm transition-all flex items-center gap-1.5 flex-shrink-0 cursor-pointer active:scale-95 border border-blue-900"
             title="Buscar vagas"
             aria-label="Buscar vagas"
           >
@@ -922,7 +922,7 @@
             <label for="jobs-filter-modality" class="text-xs font-bold text-slate-600 dark:text-slate-300 hidden sm:inline">Modalidade:</label>
             <select 
               id="jobs-filter-modality" 
-              class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-slate-800 dark:text-slate-200 focus:outline-none focus:border-[#002776]"
+              class="h-10 px-3 rounded-lg text-xs font-bold bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-slate-800 dark:text-slate-200 focus:outline-none focus:border-[#002776]"
             >
               <option value="all">Todas as Modalidades</option>
               <option value="remoto">100% Remoto (Home Office)</option>
@@ -931,31 +931,31 @@
             </select>
           </div>
 
-          <span id="jobs-count-badge" class="px-3 py-2 rounded-xl text-xs font-black bg-blue-50 dark:bg-blue-950/60 text-[#002776] dark:text-blue-300 border border-blue-200 dark:border-blue-800 flex-shrink-0">
+          <span id="jobs-count-badge" class="inline-flex items-center h-10 px-3 rounded-lg text-xs font-black bg-blue-50 dark:bg-blue-950/60 text-[#002776] dark:text-blue-300 border border-blue-200 dark:border-blue-800 flex-shrink-0">
             Carregando vagas...
           </span>
         </div>
       </div>
 
       <!-- Pílulas de Filtro Rápido por Tipo de Contrato -->
-      <div class="flex items-center gap-1.5 overflow-x-auto pb-1 pt-1 custom-scrollbar text-xs">
+      <div class="flex items-center gap-2 overflow-x-auto pb-1 pt-1 custom-scrollbar text-xs">
         <span class="text-slate-400 font-bold uppercase text-[10px] mr-1 hidden sm:inline">Contrato:</span>
-        <button type="button" class="job-type-pill active px-3.5 py-1.5 rounded-xl font-bold bg-[#002776] text-white transition-all cursor-pointer shadow-2xs" data-type="all">
+        <button type="button" class="job-type-pill active inline-flex items-center h-10 px-3.5 rounded-lg whitespace-nowrap font-bold bg-[#002776] text-white transition-all cursor-pointer shadow-2xs" data-type="all">
           Todas as Oportunidades
         </button>
-        <button type="button" class="job-type-pill px-3.5 py-1.5 rounded-xl font-bold bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-600 border border-slate-200 dark:border-slate-600 transition-all cursor-pointer" data-type="estagio">
+        <button type="button" class="job-type-pill inline-flex items-center h-10 px-3.5 rounded-lg whitespace-nowrap font-bold bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-600 border border-slate-200 dark:border-slate-600 transition-all cursor-pointer" data-type="estagio">
           🎓 Estágio
         </button>
-        <button type="button" class="job-type-pill px-3.5 py-1.5 rounded-xl font-bold bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-600 border border-slate-200 dark:border-slate-600 transition-all cursor-pointer" data-type="jovem_aprendiz">
+        <button type="button" class="job-type-pill inline-flex items-center h-10 px-3.5 rounded-lg whitespace-nowrap font-bold bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-600 border border-slate-200 dark:border-slate-600 transition-all cursor-pointer" data-type="jovem_aprendiz">
           🌱 Jovem Aprendiz
         </button>
-        <button type="button" class="job-type-pill px-3.5 py-1.5 rounded-xl font-bold bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-600 border border-slate-200 dark:border-slate-600 transition-all cursor-pointer" data-type="junior">
+        <button type="button" class="job-type-pill inline-flex items-center h-10 px-3.5 rounded-lg whitespace-nowrap font-bold bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-600 border border-slate-200 dark:border-slate-600 transition-all cursor-pointer" data-type="junior">
           🚀 Júnior / Primeiro Emprego
         </button>
-        <button type="button" class="job-type-pill px-3.5 py-1.5 rounded-xl font-bold bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-600 border border-slate-200 dark:border-slate-600 transition-all cursor-pointer" data-type="trainee">
+        <button type="button" class="job-type-pill inline-flex items-center h-10 px-3.5 rounded-lg whitespace-nowrap font-bold bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-600 border border-slate-200 dark:border-slate-600 transition-all cursor-pointer" data-type="trainee">
           ⭐ Trainee
         </button>
-        <button type="button" class="job-type-pill px-3.5 py-1.5 rounded-xl font-bold bg-white dark:bg-slate-700 text-sky-800 dark:text-sky-300 hover:bg-sky-50 dark:hover:bg-slate-600 border border-sky-200 dark:border-sky-800 transition-all cursor-pointer" data-type="pcd">
+        <button type="button" class="job-type-pill inline-flex items-center h-10 px-3.5 rounded-lg whitespace-nowrap font-bold bg-white dark:bg-slate-700 text-sky-800 dark:text-sky-300 hover:bg-sky-50 dark:hover:bg-slate-600 border border-sky-200 dark:border-sky-800 transition-all cursor-pointer" data-type="pcd">
           ♿ Vagas PcD
         </button>
       </div>
@@ -1031,7 +1031,7 @@
       <i data-lucide="briefcase" class="w-10 h-10 text-slate-300 mx-auto mb-3"></i>
       <h3 class="text-base font-black text-slate-800 dark:text-white mb-1">Nenhuma oportunidade encontrada com esses filtros</h3>
       <p class="text-xs text-slate-500 dark:text-slate-400 max-w-sm mx-auto mb-4">Tente trocar de modalidade ou limpar a busca textual para visualizar outras vagas abertas.</p>
-      <button type="button" id="jobs-reset-filters-btn" class="px-4 py-2 rounded-xl text-xs font-black bg-[#002776] text-white hover:bg-blue-900 transition-all cursor-pointer">
+      <button type="button" id="jobs-reset-filters-btn" class="inline-flex items-center h-10 px-4 rounded-lg text-xs font-black bg-[#002776] text-white hover:bg-blue-900 transition-all cursor-pointer">
         Ver Todas as Vagas
       </button>
     </div>

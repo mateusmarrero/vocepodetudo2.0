@@ -302,6 +302,29 @@
   window.vptAlert = vptAlert;
   window.vptConfirm = vptConfirm;
   window.vptPrompt = vptPrompt;
+  function syncUserProfileState(data = {}) {
+    state.userProfile = {
+      id: Number(data.user_id || data.id || state.userProfile?.id || 0),
+      username: data.username || state.username || '',
+      full_name: data.full_name || state.userProfile?.full_name || '',
+      first_name: data.first_name ?? state.userProfile?.first_name ?? '',
+      last_name: data.last_name ?? state.userProfile?.last_name ?? '',
+      email: data.email ?? state.userProfile?.email ?? '',
+      job_title: data.job_title ?? state.userProfile?.job_title ?? '',
+      department: data.department ?? state.userProfile?.department ?? '',
+      bio: data.bio ?? state.userProfile?.bio ?? '',
+      phone: data.phone ?? state.userProfile?.phone ?? '',
+      linkedin_url: data.linkedin_url ?? state.userProfile?.linkedin_url ?? '',
+      avatar_url: data.avatar_url ?? state.userProfile?.avatar_url ?? '',
+      role: data.role || state.userRole || 'viewer'
+    };
+    const labelEl = document.getElementById('panel-my-profile-label');
+    if (labelEl) {
+      const displayName = (state.userProfile.first_name || state.userProfile.full_name || state.username || '').trim();
+      labelEl.textContent = displayName && displayName !== 'admin' ? displayName : 'Meu Perfil';
+    }
+  }
+
   window.VPTAdmin = {
     API_BASE,
     SECURITY,
@@ -316,7 +339,8 @@
     downloadWithAuth,
     sanitizeUrl,
     openBlogViewsModal,
-    hasPermission
+    hasPermission,
+    syncUserProfileState
   };
   window.VptAdmin = window.VPTAdmin;
 
@@ -352,6 +376,7 @@
             sessionStorage.setItem('vpt_admin_role', state.userRole);
             sessionStorage.setItem('vpt_admin_username', state.username);
             sessionStorage.setItem('vpt_admin_permissions', JSON.stringify(state.userPermissions));
+            syncUserProfileState(data);
             showPanelScreen();
             applyRolePermissions();
             loadAllDashboardData();
@@ -617,6 +642,7 @@
             sessionStorage.setItem('vpt_admin_role', state.userRole);
             sessionStorage.setItem('vpt_admin_username', state.username);
             sessionStorage.setItem('vpt_admin_permissions', JSON.stringify(state.userPermissions));
+            syncUserProfileState(data);
             if (data.must_change_password) {
               setTimeout(() => showToast('Atenção: altere sua senha na aba Segurança.', 'warning'), 600);
             }
@@ -2865,6 +2891,16 @@
     document.getElementById('tab-btn-system')?.addEventListener('click', () => {
       load2faStatus();
     });
+
+    // Botão de atalho do topo para Meu Perfil
+    const topMyProfileBtn = document.getElementById('panel-my-profile-btn');
+    if (topMyProfileBtn) {
+      topMyProfileBtn.addEventListener('click', () => {
+        if (typeof window.openMyProfileModal === 'function') {
+          window.openMyProfileModal();
+        }
+      });
+    }
 
     // Botão de atalho do topo para trocar senha
     const topChangePwBtn = document.getElementById('panel-change-pw-btn');

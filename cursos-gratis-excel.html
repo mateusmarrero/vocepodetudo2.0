@@ -58,9 +58,8 @@
   <!-- Fonte Oficial Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
-</head>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  </head>
 <body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col transition-colors">
   <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#ffcc29] focus:text-slate-950 focus:font-black focus:rounded-xl focus:shadow-2xl focus:outline-none focus:ring-4 focus:ring-blue-600">Ir para o conteúdo principal</a>
   
@@ -181,11 +180,21 @@
         <h1 class="text-2xl sm:text-4xl font-black mb-3 leading-tight">
           Cursos Grátis de Microsoft Excel: Do Básico ao Avançado
         </h1>
-        <p class="text-sm sm:text-base text-emerald-100 font-medium mb-6 leading-relaxed">
+        <p class="text-sm sm:text-base text-emerald-100 font-medium mb-4 leading-relaxed">
           Aprenda a construir planilhas, aplicar fórmulas essenciais (SOMA, SE, PROCV, XLOOKUP), criar gráficos profissionais e tabelas dinâmicas. Tudo 100% gratuito através das melhores plataformas oficiais.
         </p>
+        <div class="flex flex-wrap gap-2 mb-5 text-[11px] font-bold text-white/95">
+          <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/15">100% Online e Gratuito</span>
+          <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/15">Instituições Verificadas</span>
+          <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/15">Sem Cadastro no Portal</span>
+          <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/15">Acesso pelo Celular</span>
+        </div>
         <div class="flex flex-wrap items-center gap-3">
-          <a href="curriculo" class="px-5 py-2.5 rounded-xl font-black text-xs bg-[#ffcc29] hover:bg-amber-300 text-slate-950 transition-all shadow-md flex items-center gap-2">
+          <a href="#cursos-lista" class="px-5 py-2.5 rounded-xl font-black text-xs bg-[#ffcc29] hover:bg-amber-300 text-slate-950 transition-all shadow-md flex items-center gap-2">
+            <i data-lucide="arrow-down" class="w-4 h-4"></i>
+            <span>Ver Cursos de Excel</span>
+          </a>
+          <a href="curriculo" class="px-5 py-2.5 rounded-xl font-black text-xs bg-white/15 hover:bg-white/25 text-white border border-white/20 transition-all flex items-center gap-2">
             <i data-lucide="file-text" class="w-4 h-4"></i>
             <span>Destacar Excel no Currículo</span>
           </a>
@@ -198,7 +207,7 @@
     </section>
 
     <!-- Grid de Cursos Selecionados -->
-    <section class="mb-12" aria-label="Lista de Cursos de Excel">
+    <section id="cursos-lista" class="mb-12" aria-label="Lista de Cursos de Excel">
       <div class="flex items-center justify-between mb-6">
         <div>
           <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white flex items-center gap-2">
@@ -476,6 +485,40 @@
           <h2 class="text-base font-black text-slate-900 dark:text-white">Do Básico ao Dashboard sem Pagar Nada</h2>
           <p class="text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-400">
             Inicie pelo módulo básico para dominar atalhos e fórmulas essenciais, avance para o nível intermediário com análise de indicadores e complemente sua formação com <a href="/cursos-gratis-administracao" class="text-[#00702a] dark:text-emerald-400 font-bold underline">Administração</a> e <a href="/cursos-gratis-ia" class="text-[#00702a] dark:text-emerald-400 font-bold underline">Inteligência Artificial</a> aplicada à produtividade.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Perguntas Frequentes (Quebra de Objeções) -->
+    <section class="mt-8 pt-8 border-t border-slate-200 dark:border-slate-800 space-y-5" aria-label="Dúvidas frequentes sobre os cursos de Excel">
+      <div>
+        <h2 class="text-lg sm:text-xl font-black text-slate-900 dark:text-white">Dúvidas Frequentes Antes de Começar</h2>
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Respostas rápidas sobre gratuidade, certificação e acesso aos cursos de Excel.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <article class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-1.5">
+          <h3 class="text-sm font-black text-slate-900 dark:text-white">O certificado dos cursos de Excel é gratuito mesmo?</h3>
+          <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+            Sim na grande maioria das opções curadas de instituições como Fundação Bradesco e EV.G. Quando alguma plataforma externa cobra taxa opcional de emissão, sinalizamos antes de você sair do portal.
+          </p>
+        </article>
+        <article class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-1.5">
+          <h3 class="text-sm font-black text-slate-900 dark:text-white">Preciso pagar ou criar conta aqui no Você Pode Tudo?</h3>
+          <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+            Não. O acesso no portal é 100% livre e sem login: você escolhe o curso e vai direto para a página oficial da instituição emissora fazer sua inscrição gratuita.
+          </p>
+        </article>
+        <article class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-1.5">
+          <h3 class="text-sm font-black text-slate-900 dark:text-white">Nunca usei Excel. Consigo acompanhar?</h3>
+          <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+            Sim. Comece pelos módulos básicos listados acima e avance no seu ritmo pelo celular ou computador até dominar fórmulas como SE, PROCV e tabelas dinâmicas.
+          </p>
+        </article>
+        <article class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-1.5">
+          <h3 class="text-sm font-black text-slate-900 dark:text-white">Como aproveitar o certificado na busca por emprego?</h3>
+          <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+            Inclua o curso concluído e a instituição no <a href="/curriculo" class="text-[#00702a] dark:text-emerald-400 font-bold underline">Criador de Currículo ATS</a>, treine no <a href="/simulador-entrevista" class="text-[#00702a] dark:text-emerald-400 font-bold underline">Simulador de Entrevista</a> e confira o <a href="/vagas" class="text-[#00702a] dark:text-emerald-400 font-bold underline">Mural de Vagas</a>.
           </p>
         </article>
       </div>

@@ -1496,9 +1496,11 @@
             <span class="text-slate-300">•</span>
             <span class="inline-flex items-center gap-1 font-bold text-[#00702a]">
               <i data-lucide="${course.verifiedAt ? 'shield-check' : 'layers'}" class="w-3.5 h-3.5 text-[#009639]"></i>
-              ${(course.realReviewsCount && course.realReviewsCount > 0 && course.rating)
-                ? (course.rating.toFixed(1) + ' (' + course.realReviewsCount + ')')
-                : (formatCourseVerifiedDateBr(course.verifiedAt) ? ('Verif. ' + formatCourseVerifiedDateBr(course.verifiedAt)) : 'Curadoria')}
+              ${formatCourseVerifiedDateBr(course.verifiedAt)
+                ? ('Verif.: ' + formatCourseVerifiedDateBr(course.verifiedAt))
+                : ((course.realReviewsCount && course.realReviewsCount > 0 && course.rating)
+                  ? (course.rating.toFixed(1) + ' (' + course.realReviewsCount + ')')
+                  : 'Curadoria')}
             </span>
           </div>
 
@@ -3038,9 +3040,11 @@ function renderCourses(resetPagination = true) {
 
     const toggleBtn = document.getElementById('btn-dark-mode-toggle');
     if (toggleBtn) {
+      const sunSvg = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="dark-mode-icon" class="w-3.5 h-3.5 text-amber-400 flex-shrink-0" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>';
+      const moonSvg = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="dark-mode-icon" class="w-3.5 h-3.5 text-slate-700 flex-shrink-0" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>';
       toggleBtn.innerHTML = isDark 
-        ? '<i data-lucide="sun" id="dark-mode-icon" class="w-3.5 h-3.5 text-amber-400 flex-shrink-0"></i><span id="dark-mode-label" class="hidden xl:inline text-amber-300 font-bold">Claro</span>' 
-        : '<i data-lucide="moon" id="dark-mode-icon" class="w-3.5 h-3.5 text-slate-700 flex-shrink-0"></i><span id="dark-mode-label" class="hidden xl:inline">Escuro</span>';
+        ? `${sunSvg}<span id="dark-mode-label" class="hidden xl:inline text-amber-300 font-bold">Claro</span>` 
+        : `${moonSvg}<span id="dark-mode-label" class="hidden xl:inline">Escuro</span>`;
       toggleBtn.title = isDark ? 'Alternar para Modo Claro' : 'Alternar para Modo Escuro (Noturno)';
       toggleBtn.setAttribute('aria-label', isDark ? 'Ativar Modo Claro' : 'Ativar Modo Escuro');
     }
@@ -3082,8 +3086,13 @@ function renderCourses(resetPagination = true) {
       }
     }
 
-    if (window.lucide && typeof window.lucide.createIcons === 'function' && lightThemeBtn?.parentElement) {
-      window.lucide.createIcons({ root: lightThemeBtn.parentElement });
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      if (toggleBtn) window.lucide.createIcons({ root: toggleBtn });
+      const mobileIconWrap = document.getElementById('mobile-dark-mode-icon-wrap');
+      if (mobileIconWrap) window.lucide.createIcons({ root: mobileIconWrap });
+      if (lightThemeBtn?.parentElement) {
+        window.lucide.createIcons({ root: lightThemeBtn.parentElement });
+      }
     }
   }
 

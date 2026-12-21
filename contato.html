@@ -55,9 +55,8 @@
   <!-- Fonte Oficial Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
-</head>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  </head>
 <body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col font-sans transition-colors duration-200">
   <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#ffcc29] focus:text-slate-950 focus:font-black focus:rounded-xl focus:shadow-2xl focus:outline-none focus:ring-4 focus:ring-blue-600">Ir para o conteúdo principal</a>
 
@@ -464,6 +463,34 @@
             ></textarea>
           </div>
 
+                    <!-- Honeypot Anti-Spam (invisível para humanos) -->
+          <div class="hidden" aria-hidden="true">
+            <label for="contact-website-hp">Não preencha este campo</label>
+            <input type="text" id="contact-website-hp" name="website_hp" tabindex="-1" autocomplete="off">
+          </div>
+
+          <!-- Desafio Anti-Bot (CAPTCHA) -->
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <label for="contact-captcha-answer" id="contact-captcha-question" class="text-xs font-black text-slate-700 uppercase tracking-wider">
+                Verificação Anti-Spam: carregando...
+              </label>
+              <button type="button" id="btn-refresh-contact-captcha" class="text-xs font-bold text-[#00702a] hover:underline cursor-pointer">
+                Trocar
+              </button>
+            </div>
+            <input type="hidden" id="contact-captcha-token" value="">
+            <input
+              type="text"
+              id="contact-captcha-answer"
+              required
+              inputmode="numeric"
+              autocomplete="off"
+              placeholder="Digite o resultado da soma"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-bold text-slate-900 text-xs sm:text-sm focus:outline-none focus:border-[#009639] focus:ring-1 focus:ring-[#009639] transition-all bg-white"
+            >
+          </div>
+
           <div id="contact-alert" class="hidden text-xs font-bold p-3.5 rounded-xl border transition-all"></div>
 
           <button 
@@ -662,6 +689,32 @@
     const contactForm = document.getElementById('contact-form');
     const contactAlert = document.getElementById('contact-alert');
     const submitBtn = document.getElementById('contact-submit-btn');
+    const contactCaptchaQ = document.getElementById('contact-captcha-question');
+    const contactCaptchaToken = document.getElementById('contact-captcha-token');
+    const contactCaptchaAns = document.getElementById('contact-captcha-answer');
+    const refreshContactCaptchaBtn = document.getElementById('btn-refresh-contact-captcha');
+
+    async function loadContactCaptcha() {
+      if (!contactCaptchaQ || !contactCaptchaToken) return;
+      try {
+        const res = await fetch('api/contact.php?action=challenge', { cache: 'no-store' });
+        const data = await res.json();
+        if (data && data.success && data.challenge_token) {
+          contactCaptchaQ.textContent = `Verificação Anti-Spam: ${data.question}`;
+          contactCaptchaToken.value = data.challenge_token;
+          if (contactCaptchaAns) contactCaptchaAns.value = '';
+        }
+      } catch (e) {
+        contactCaptchaQ.textContent = 'Verificação indisponível — clique em Trocar';
+      }
+    }
+
+    if (contactForm && contactCaptchaQ) {
+      loadContactCaptcha();
+      if (refreshContactCaptchaBtn) {
+        refreshContactCaptchaBtn.addEventListener('click', loadContactCaptcha);
+      }
+    }
 
     if (contactForm) {
       contactForm.addEventListener('submit', async function (e) {
@@ -671,9 +724,12 @@
         const email = document.getElementById('contact-email').value.trim();
         const assunto = document.getElementById('contact-subject').value;
         const mensagem = document.getElementById('contact-message').value.trim();
+        const website_hp = document.getElementById('contact-website-hp')?.value || '';
+        const captcha_token = contactCaptchaToken?.value.trim() || '';
+        const captcha_answer = contactCaptchaAns?.value.trim() || '';
 
-        if (!nome || !email || !mensagem) {
-          showAlert('Por favor, preencha todos os campos obrigatórios.', 'error');
+        if (!nome || !email || !mensagem || !captcha_answer) {
+          showAlert('Por favor, preencha todos os campos obrigatórios e a verificação anti-spam.', 'error');
           return;
         }
 
@@ -684,14 +740,16 @@
           const res = await fetch('api/contact.php', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ nome, email, assunto, mensagem })
+            body: JSON.stringify({ nome, email, assunto, mensagem, website_hp, captcha_token, captcha_answer, form_origin: 'contato' })
           });
 
           const data = await res.json().catch(() => null);
           if (res.ok && data && data.success) {
             showAlert('🎉 Mensagem enviada com sucesso! Nossa equipe retornará em breve.', 'success');
             contactForm.reset();
+            loadContactCaptcha();
           } else {
+            if (data && data.refresh_captcha) loadContactCaptcha();
             showAlert((data && data.message) || 'Ocorreu um erro ao enviar. Tente novamente ou escreva para contato@vocepodetudo.com.', 'error');
           }
         } catch (err) {

@@ -205,9 +205,9 @@ if (!$post) {
       <title><?= htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8') ?></title>
       <meta name="robots" content="noindex, follow">
   <!-- Tailwind CSS Pré-compilado (Performance Máxima) -->
-  <link rel="stylesheet" href="/src/tailwind.css?v=5.47.0">
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.53.4">
       <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-      <link rel="stylesheet" href="/src/style.css?v=5.47.0">
+      <link rel="stylesheet" href="/src/style.css?v=5.53.4">
     </head>
     <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between antialiased">
   <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#ffcc29] focus:text-slate-950 focus:font-black focus:rounded-xl focus:shadow-2xl focus:outline-none focus:ring-4 focus:ring-blue-600">Ir para o conteúdo principal</a>
@@ -235,11 +235,11 @@ if (!$post) {
           O conteúdo que você tentou acessar pode ter sido atualizado ou mudado de link. Mas temos dezenas de outros artigos práticos de carreira prontos para você.
         </p>
         <div class="flex flex-wrap items-center justify-center gap-3">
-          <a href="/blog" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md transition-all flex items-center gap-2">
+          <a href="/blog" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md transition-colors flex items-center gap-2">
             <i data-lucide="compass" class="w-4 h-4"></i>
             <span>Explorar Todos os Artigos</span>
           </a>
-          <a href="/" class="px-6 py-3 rounded-xl bg-white hover:bg-slate-100 text-slate-700 font-bold text-sm border border-slate-200 shadow-xs transition-all flex items-center gap-2">
+          <a href="/" class="px-6 py-3 rounded-xl bg-white hover:bg-slate-100 text-slate-700 font-bold text-sm border border-slate-200 shadow-xs transition-colors flex items-center gap-2">
             <i data-lucide="home" class="w-4 h-4"></i>
             <span>Ir para o Início</span>
           </a>
@@ -255,7 +255,7 @@ if (!$post) {
         });
       </script>
       <!-- VLibras Widget Oficial (Componente Único) -->
-  <script defer src="/src/vlibras.js?v=5.50.0"></script>
+  <script defer src="/src/vlibras.js?v=5.53.4"></script>
 </body>
     </html>
     <?php
@@ -660,17 +660,16 @@ if ($isPreview) {
   <!-- Resource Hints & Fonte Oficial Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
-
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  
   <!-- Tailwind CSS Pré-compilado (Performance Máxima) -->
-  <link rel="stylesheet" href="/src/tailwind.css?v=5.47.0">
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.53.4">
 
   <!-- Lucide Icons -->
   <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
   <!-- Estilos Globais -->
-  <link rel="stylesheet" href="/src/style.css?v=5.47.0">
+  <link rel="stylesheet" href="/src/style.css?v=5.53.4">
 
   <!-- Estilos Ricos de Leitura Tipográfica e Impressão -->
   <style>
@@ -1026,10 +1025,10 @@ if ($isPreview) {
   <?php endif; ?>
 
   <!-- Barra de Progresso de Leitura Fixa no Topo -->
-  <div id="reading-progress-bar" class="fixed top-0 left-0 h-1 bg-gradient-to-r from-emerald-500 via-teal-400 to-[#FFDF00] z-50 transition-all duration-150 w-0"></div>
+  <div id="reading-progress-bar" class="fixed top-0 left-0 h-1 bg-gradient-to-r from-emerald-500 via-teal-400 to-[#FFDF00] z-50 transition-colors duration-150 w-0"></div>
 
   <!-- Barra de Utilidades do Topo -->
-  <aside class="bg-gradient-to-r from-[#005e24] via-[#008031] to-[#005e24] text-white border-b-2 border-[#ffcc29] text-xs py-1.5 px-3 select-none relative z-40 max-w-full overflow-x-clip">
+  <aside class="bg-gradient-to-r from-[#005e24] via-[#008031] to-[#005e24] text-white border-b-2 border-[#ffcc29] text-xs py-2 px-3 select-none relative z-40 max-w-full">
     <div class="max-w-7xl mx-auto flex items-center justify-between gap-2 flex-wrap">
       <div class="flex items-center gap-2 flex-wrap min-w-0">
         <a href="/blog" class="inline-flex items-center gap-1 text-white hover:text-[#ffdf00] font-black transition-colors whitespace-nowrap" title="Voltar ao Blog">
@@ -1146,7 +1145,7 @@ if ($isPreview) {
             <button 
               type="button" 
               id="article-tts-play-btn" 
-              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition-all shadow-xs cursor-pointer"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition-colors shadow-xs cursor-pointer"
               title="Escutar este artigo em voz alta"
             >
               <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
@@ -1226,10 +1225,10 @@ if ($isPreview) {
           <p class="text-xs text-slate-500">Sua avaliação nos ajuda a produzir conteúdos cada vez melhores.</p>
         </div>
         <div class="flex items-center gap-2" id="reaction-btns-container">
-          <button type="button" onclick="handleReaction(true)" class="px-4 py-2 rounded-xl bg-white hover:bg-emerald-50 hover:border-emerald-400 text-slate-700 hover:text-emerald-700 font-bold text-xs border border-slate-200 transition-all flex items-center gap-1.5 cursor-pointer shadow-2xs">
+          <button type="button" onclick="handleReaction(true)" class="px-4 py-2 rounded-xl bg-white hover:bg-emerald-50 hover:border-emerald-400 text-slate-700 hover:text-emerald-700 font-bold text-xs border border-slate-200 transition-colors flex items-center gap-1.5 cursor-pointer shadow-2xs">
             <span>👍 Sim, ajudou muito!</span>
           </button>
-          <button type="button" onclick="handleReaction(false)" class="px-4 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-600 font-bold text-xs border border-slate-200 transition-all cursor-pointer shadow-2xs">
+          <button type="button" onclick="handleReaction(false)" class="px-4 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-600 font-bold text-xs border border-slate-200 transition-colors cursor-pointer shadow-2xs">
             <span>👎 Precisa melhorar</span>
           </button>
         </div>
@@ -1251,7 +1250,7 @@ if ($isPreview) {
           </div>
           <a 
             href="<?= $ctaConfig['url'] ?>" 
-            class="px-6 py-3.5 rounded-2xl bg-[#ffdf00] hover:bg-yellow-400 text-slate-950 font-black text-xs sm:text-sm shadow-md hover:scale-105 active:scale-95 transition-all flex items-center gap-2 flex-shrink-0 cursor-pointer"
+            class="px-6 py-3.5 rounded-2xl bg-[#ffdf00] hover:bg-yellow-400 text-slate-950 font-black text-xs sm:text-sm shadow-md hover:scale-105 active:scale-95 transition-[colors,transform] flex items-center gap-2 flex-shrink-0 cursor-pointer"
           >
             <i data-lucide="<?= $ctaConfig['icon'] ?>" class="w-4 h-4"></i>
             <span><?= $ctaConfig['btn'] ?></span>
@@ -1437,7 +1436,7 @@ if ($isPreview) {
           $relUrl = '/artigo/' . urlencode((string)($rel['slug'] ?? $rel['id']));
           $relCover = !empty($rel['cover_image']) ? $rel['cover_image'] : '/assets/logo-icon.png';
         ?>
-        <article class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-xs hover:shadow-md hover:border-emerald-500/50 transition-all flex flex-col justify-between group">
+        <article class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-xs hover:shadow-md hover:border-emerald-500/50 transition-[colors,box-shadow] flex flex-col justify-between group">
           <div>
             <a href="<?= $relUrl ?>" class="block h-36 w-full overflow-hidden bg-slate-100 relative">
               <img 
@@ -1474,7 +1473,7 @@ if ($isPreview) {
             </div>
           </div>
           <div class="p-4 pt-0">
-            <a href="<?= $relUrl ?>" class="w-full py-2 rounded-xl text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-600 hover:text-white transition-all text-center flex items-center justify-center gap-1">
+            <a href="<?= $relUrl ?>" class="w-full py-2 rounded-xl text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-600 hover:text-white transition-colors text-center flex items-center justify-center gap-1">
               <span>Ler Artigo</span>
               <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
             </a>
@@ -1496,7 +1495,7 @@ if ($isPreview) {
     class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 shadow-[0_-4px_20px_rgba(0,0,0,0.06)] px-2 py-1.5"
     aria-label="Navegação Rápida Mobile"
   >
-    <div class="max-w-md mx-auto grid grid-cols-5 gap-1 text-center">
+    <div class="max-w-md mx-auto grid grid-cols-6 gap-1 text-center">
       <a href="/" class="flex flex-col items-center justify-center py-1 rounded-xl text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">
         <i data-lucide="home" class="w-5 h-5"></i>
         <span class="text-[10px] font-bold mt-0.5 leading-none">Início</span>
@@ -1513,6 +1512,10 @@ if ($isPreview) {
         <i data-lucide="book-open" class="w-5 h-5"></i>
         <span class="text-[10px] font-bold mt-0.5 leading-none">Blog</span>
       </a>
+      <a href="https://chat.whatsapp.com/FN9jb73jdKs1UYq0BbIC3j" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center py-1 rounded-xl text-[#15803d] dark:text-emerald-400 transition-colors" aria-label="Grupo Oficial do WhatsApp">
+        <i data-lucide="message-circle" class="w-5 h-5"></i>
+        <span class="text-[10px] font-bold mt-0.5 leading-none">Grupo</span>
+      </a>
       <a href="/aluno" class="flex flex-col items-center justify-center py-1 rounded-xl text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">
         <i data-lucide="user" class="w-5 h-5"></i>
         <span class="text-[10px] font-bold mt-0.5 leading-none">Aluno</span>
@@ -1523,14 +1526,14 @@ if ($isPreview) {
   <!-- Botão Flutuante do WhatsApp -->
   <aside 
     id="floating-whatsapp-widget" 
-    class="fixed bottom-16 sm:bottom-6 right-4 sm:right-6 z-40 flex items-center"
+    class="hidden md:flex fixed bottom-6 right-6 z-40 items-center"
     aria-label="Grupo Oficial do WhatsApp"
   >
     <a 
       href="https://chat.whatsapp.com/FN9jb73jdKs1UYq0BbIC3j" 
       target="_blank" 
       rel="noopener noreferrer" 
-      class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#25D366] hover:bg-[#20ba59] text-white flex items-center justify-center shadow-2xl hover:scale-110 active:scale-95 transition-all duration-300 border-2 border-white focus:outline-none cursor-pointer"
+      class="w-10 h-10 md:w-14 md:h-14 rounded-full bg-[#25D366] hover:bg-[#20ba59] text-white flex items-center justify-center shadow-2xl hover:scale-110 active:scale-95 transition-[colors,transform] duration-300 border-2 border-white focus:outline-none cursor-pointer"
       title="Entrar na Comunidade Oficial do WhatsApp"
     >
       <svg class="w-7 h-7 fill-current text-white flex-shrink-0" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
@@ -1538,24 +1541,28 @@ if ($isPreview) {
   </aside>
 
   <!-- Container de Toast Flutuante -->
-  <div id="article-toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-slate-900/95 text-white px-4 py-2.5 rounded-2xl shadow-xl text-xs font-bold transition-all duration-300 opacity-0 pointer-events-none flex items-center gap-2 border border-slate-700">
+  <div id="article-toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-slate-900/95 text-white px-4 py-2.5 rounded-2xl shadow-xl text-xs font-bold transition-[colors,transform] duration-300 opacity-0 pointer-events-none flex items-center gap-2 border border-slate-700">
     <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
     <span id="article-toast-msg">Link copiado com sucesso!</span>
   </div>
 
   <!-- Scripts Interativos da Página Própria do Artigo -->
+  <script type="application/json" id="vpt-article-boot"><?= json_encode(['trackView' => (!$isPreview && !empty($post['id'])), 'postId' => (int)($post['id'] ?? 0), 'title' => (string)$title, 'url' => (string)$canonicalUrl], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
   <script>
     // Inicializar ícones Lucide e registrar visualização humana de forma assíncrona
     document.addEventListener('DOMContentLoaded', () => {
       if (window.lucide) window.lucide.createIcons();
-      <?php if (!$isPreview && !empty($post['id'])): ?>
-      fetch('/api/blog.php?action=track_view', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ id: <?= (int)$post['id'] ?> }),
-        keepalive: true
-      }).catch(() => {});
-      <?php endif; ?>
+      try {
+        const boot = JSON.parse(document.getElementById('vpt-article-boot')?.textContent || '{}');
+        if (boot.trackView && boot.postId) {
+          fetch('/api/blog.php?action=track_view', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ id: boot.postId }),
+            keepalive: true
+          }).catch(() => {});
+        }
+      } catch (e) {}
     });
 
     // Barra de Progresso de Leitura
@@ -1666,10 +1673,11 @@ if ($isPreview) {
       if (navigator.share) {
         nativeShareBtn.addEventListener('click', async () => {
           try {
+            const bootShare = (() => { try { return JSON.parse(document.getElementById('vpt-article-boot')?.textContent || '{}'); } catch (e) { return {}; } })();
             await navigator.share({
-              title: <?= json_encode($title) ?>,
-              text: <?= json_encode('Confira este excelente artigo no Você Pode Tudo: "' . $title . '"') ?>,
-              url: <?= json_encode($canonicalUrl) ?>
+              title: bootShare.title || document.title,
+              text: 'Confira este excelente artigo no Você Pode Tudo: "' + (bootShare.title || document.title) + '"',
+              url: bootShare.url || window.location.href
             });
           } catch (e) {}
         });
@@ -1786,6 +1794,6 @@ if ($isPreview) {
     if (ttsStopBtn) ttsStopBtn.addEventListener('click', stopArticleSpeech);
   </script>
   <!-- VLibras Widget Oficial (Componente Único) -->
-  <script defer src="/src/vlibras.js?v=5.50.0"></script>
+  <script defer src="/src/vlibras.js?v=5.53.4"></script>
 </body>
 </html>

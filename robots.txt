@@ -33,15 +33,8 @@ Allow: /
 Allow: /src/
 Allow: /assets/
 
-# Bloquear diretórios internos, APIs e dados sensíveis
+# Bloquear rotas de API e parâmetros de pré-visualização
 Disallow: /api/
-Disallow: /backups/
-Disallow: /curadoria_pendente/
-Disallow: /scratch/
-Disallow: /.git/
-Disallow: /admin.html
-Disallow: /painel-gestao
-Disallow: /gestao-interna
 Disallow: /*?*preview=true
 Disallow: /*?*admin=true
 

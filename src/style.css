@@ -131,10 +131,10 @@ html.high-contrast textarea {
   box-shadow: 0 6px 16px -6px rgba(15, 23, 42, 0.10);
 }
 
-/* Espaçamento inferior mobile para a Barra de Navegação Inferior */
+/* Espaçamento inferior mobile para a Barra de Navegação Inferior e flutuantes */
 @media (max-width: 767.98px) {
   body {
-    padding-bottom: 64px;
+    padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px));
   }
 }
 
@@ -178,6 +178,23 @@ html.high-contrast textarea {
   z-index: 99999 !important;
 }
 
+@media (max-width: 767px) {
+  [vw] [vw-access-button] {
+    top: auto !important;
+    bottom: 4.75rem !important;
+    right: 0.35rem !important;
+    transform: scale(0.82) !important;
+    transform-origin: bottom right !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #visual-accessibility-widget,
+  [vw] [vw-access-button] {
+    transition: none !important;
+  }
+}
+
 /* Widget Flutuante de Acessibilidade Visual */
 #visual-accessibility-widget {
   position: fixed;
@@ -185,15 +202,15 @@ html.high-contrast textarea {
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* No Mobile (< 768px): Canto inferior direito compacto (abaixo do VLibras) para NÃO cobrir o início dos links dos cartões ("Página da instituição: ...") */
+/* No Mobile (< 768px): Canto inferior esquerdo compacto para NÃO cobrir textos dos cartões nem colidir com o VLibras */
 @media (max-width: 767px) {
   #visual-accessibility-widget {
-    left: auto !important;
-    right: 0.75rem !important;
+    left: 0.75rem !important;
+    right: auto !important;
     top: auto !important;
     bottom: 0.75rem !important;
     transform: none !important;
-    opacity: 0.92;
+    opacity: 0.94;
   }
 
   #visual-accessibility-toggle-btn {
@@ -211,7 +228,7 @@ html.high-contrast textarea {
   #visual-accessibility-widget {
     right: 0.75rem !important;
     left: auto !important;
-    bottom: 5.75rem;
+    bottom: 4.75rem;
     top: auto !important;
     transform: none;
     max-width: calc(100vw - 1.5rem);

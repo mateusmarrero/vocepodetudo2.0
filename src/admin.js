@@ -377,6 +377,17 @@
             sessionStorage.setItem('vpt_admin_username', state.username);
             sessionStorage.setItem('vpt_admin_permissions', JSON.stringify(state.userPermissions));
             syncUserProfileState(data);
+            if (!document.getElementById('admin-panel')) {
+              if (!sessionStorage.getItem('vpt_admin_ssr_reload')) {
+                sessionStorage.setItem('vpt_admin_ssr_reload', '1');
+                window.location.reload();
+                return;
+              }
+              sessionStorage.removeItem('vpt_admin_ssr_reload');
+              showAuthScreen();
+              return;
+            }
+            sessionStorage.removeItem('vpt_admin_ssr_reload');
             showPanelScreen();
             applyRolePermissions();
             loadAllDashboardData();
@@ -503,11 +514,13 @@
   function showPanelScreen() {
     const authScreen = document.getElementById('auth-screen');
     const adminPanel = document.getElementById('admin-panel');
-    if (authScreen) authScreen.classList.add('hidden');
-    if (adminPanel) {
-      adminPanel.classList.remove('hidden');
-      adminPanel.classList.add('flex');
+    if (!adminPanel) {
+      if (authScreen) authScreen.classList.remove('hidden');
+      return;
     }
+    if (authScreen) authScreen.classList.add('hidden');
+    adminPanel.classList.remove('hidden');
+    adminPanel.classList.add('flex');
     if (window.lucide) window.lucide.createIcons();
   }
 
@@ -548,6 +561,32 @@
     const passField = document.getElementById('admin-pass-field');
     const userField = document.getElementById('admin-user-field');
     const errorMsg = document.getElementById('auth-error-msg');
+    const captchaQuestionEl = document.getElementById('admin-captcha-question');
+    const captchaTokenEl = document.getElementById('admin-captcha-token');
+    const captchaAnswerEl = document.getElementById('admin-captcha-answer');
+    const refreshCaptchaBtn = document.getElementById('btn-refresh-admin-captcha');
+
+    async function loadAdminCaptchaChallenge() {
+      if (!captchaQuestionEl || !captchaTokenEl) return;
+      try {
+        const res = await fetch(`${API_BASE}/auth.php?action=challenge`, { cache: 'no-store' });
+        const data = await res.json();
+        if (data && data.success && data.challenge_token) {
+          captchaQuestionEl.textContent = `Verificação: ${data.question}`;
+          captchaTokenEl.value = data.challenge_token;
+          if (captchaAnswerEl) captchaAnswerEl.value = '';
+        }
+      } catch (e) {
+        captchaQuestionEl.textContent = 'Verificação indisponível — clique em Trocar';
+      }
+    }
+
+    if (form && captchaQuestionEl) {
+      loadAdminCaptchaChallenge();
+      if (refreshCaptchaBtn) {
+        refreshCaptchaBtn.addEventListener('click', loadAdminCaptchaChallenge);
+      }
+    }
 
     if (togglePassBtn && passField) {
       const setPassVisibility = (visible) => {
@@ -600,8 +639,15 @@
 
         const totpField = document.getElementById('admin-2fa-field');
         const totpCode = totpField ? totpField.value.trim() : '';
+        const captchaToken = captchaTokenEl ? captchaTokenEl.value.trim() : '';
+        const captchaAnswer = captchaAnswerEl ? captchaAnswerEl.value.trim() : '';
 
-        const payload = { username: username || 'admin', password };
+        const payload = {
+          username: username || 'admin',
+          password,
+          captcha_token: captchaToken,
+          captcha_answer: captchaAnswer
+        };
         if (totpCode) {
           payload.totp_code = totpCode;
         }
@@ -668,10 +714,16 @@
           const container2fa = document.getElementById('admin-2fa-container');
           if (container2fa) container2fa.classList.add('hidden');
           form.reset();
+          if (!document.getElementById('admin-panel')) {
+            showToast('Autenticado! Carregando painel...', 'success');
+            window.location.reload();
+            return;
+          }
           showPanelScreen();
           showToast('Bem-vindo ao Painel de Administração Oficial!', 'success');
           loadAllDashboardData();
         } else {
+          loadAdminCaptchaChallenge();
           const lockedSecs = registerFailedAttempt();
           updateLockoutUI();
           if (lockedSecs > 0) {
@@ -684,7 +736,10 @@
     // Logout do Painel
     const logoutBtn = document.getElementById('panel-logout-btn');
     if (logoutBtn) {
-      logoutBtn.addEventListener('click', () => {
+      logoutBtn.addEventListener('click', async () => {
+        try {
+          await fetch(`${API_BASE}/auth.php?action=logout`, { method: 'POST', credentials: 'same-origin' });
+        } catch (e) {}
         state.isAuthenticated = false;
         state.token = '';
         state.userPermissions = {};
@@ -695,8 +750,7 @@
         sessionStorage.removeItem('vpt_admin_role');
         sessionStorage.removeItem('vpt_admin_username');
         sessionStorage.removeItem('vpt_admin_permissions');
-        showAuthScreen();
-        showToast('Sessão administrativa encerrada com segurança.', 'info');
+        window.location.reload();
       });
     }
   }

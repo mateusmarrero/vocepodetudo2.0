@@ -1759,12 +1759,12 @@
       "legalBasis": "Lei Federal nº 9.394/1996 (LDB) e Decreto nº 5.154/2004"
     },
     "resumeTips": {
-      "formattedText": "• Introdução à Ciência da Computação com Python — USP (Acesso Aberto) (35h)",
+      "formattedText": "• Introdução à Ciência da Computação com Python — USP (Acesso Aberto) (42h)",
       "atsKeywords": [
         "Introdução à Ciência da Computação com Python",
         "USP (Acesso Aberto)",
         "Tecnologia",
-        "35h",
+        "42h",
         "USP",
         "Python"
       ],
@@ -1809,7 +1809,7 @@
         "Trabalhar com laços simples, repetições encaixadas e listas em exercícios avaliativos."
       ],
       "prerequisites": "Matemática de ensino médio e familiaridade básica com computador; indicado como nível intermediário (quem parte do zero absoluto tende a aproveitar melhor fazendo lógica antes).",
-      "realisticDuration": "Com carga de referência de 35 horas no catálogo (e 9 módulos na plataforma), estudando 1h/dia de segunda a sexta o curso leva cerca de 7 semanas (ou 3 a 4 semanas estudando 2h/dia).",
+      "realisticDuration": "Com carga de referência de 42 horas no catálogo (e 9 módulos na plataforma), estudando 1h/dia de segunda a sexta o curso leva cerca de 8 a 9 semanas (ou 4 a 5 semanas estudando 2h/dia).",
       "certificateHowItWorks": "Aulas gratuitas no modo ouvinte; a emissão de certificado na plataforma hospedeira (coursera.org) é opcional e paga — confirme o valor vigente antes de optar pela emissão.",
       "sourceUrl": "https://www.coursera.org/learn/ciencia-computacao-python-conceitos",
       "relatedReasons": [

@@ -1472,7 +1472,7 @@
             </span>
             <div class="flex flex-wrap gap-2">
               ${result.recommendedCourses.map(c => `
-                <a href="${c.url}" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 text-[#002776] dark:text-blue-300 border border-slate-200 dark:border-slate-700 hover:border-emerald-500 transition-colors shadow-xs">
+                <a href="${c.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 text-[#002776] dark:text-blue-300 border border-slate-200 dark:border-slate-700 hover:border-emerald-500 transition-colors shadow-xs">
                   <i data-lucide="book-open" class="w-3.5 h-3.5 text-emerald-600"></i>
                   <span>${c.title}</span>
                 </a>

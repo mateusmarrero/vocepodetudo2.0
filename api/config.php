@@ -435,6 +435,46 @@ function requireAdmin($allowViewer = false, $module = null, $action = null) {
 }
 
 /**
+ * Verifica silenciosamente (sem encerrar com JSON 401) se há sessão administrativa válida via cookie HttpOnly.
+ * Usado por admin.php para decidir se renderiza apenas a tela de login ou o painel completo.
+ */
+function vptGetAuthenticatedAdminSilent(): ?array {
+    $token = (string)($_COOKIE['vpt_auth_token'] ?? '');
+    if ($token === '') return null;
+
+    $userData = verifyToken($token, JWT_SECRET);
+    if (!is_array($userData)) return null;
+
+    $isStudent = (isset($userData['role']) && $userData['role'] === 'student') || isset($userData['sub']);
+    $role = (string)($userData['role'] ?? '');
+    $allowedRoles = ['super_admin', 'admin', 'editor', 'moderator', 'viewer', 'custom'];
+    if ($isStudent || empty($userData['user']) || !in_array($role, $allowedRoles, true)) {
+        return null;
+    }
+
+    $pdo = function_exists('tryGetDBConnection') ? tryGetDBConnection() : null;
+    if (!($pdo instanceof PDO)) return null;
+
+    try {
+        ensureAdminUsersSchema($pdo);
+        $stmt = $pdo->prepare("SELECT id, username, full_name, role, permissions, is_active, expires_at, must_change_password, token_version FROM admin_users WHERE id = ? LIMIT 1");
+        $stmt->execute([(int)($userData['uid'] ?? 0)]);
+        $dbUser = $stmt->fetch();
+        if (!$dbUser || empty($dbUser['is_active'])) return null;
+        if (!empty($dbUser['expires_at']) && strtotime((string)$dbUser['expires_at']) <= time()) return null;
+        if ((int)($userData['tv'] ?? 1) !== (int)($dbUser['token_version'] ?? 1)) return null;
+
+        $userData['role'] = !empty($dbUser['role']) ? (string)$dbUser['role'] : $role;
+        $userData['user'] = $dbUser['username'];
+        $userData['full_name'] = $dbUser['full_name'] ?? $dbUser['username'];
+        $userData['permissions'] = resolveUserPermissions($dbUser);
+        return $userData;
+    } catch (Throwable $e) {
+        return null;
+    }
+}
+
+/**
  * Helper explícito para exigir permissão granular em um módulo e ação
  */
 function requireAdminPermission(string $module, string $action = 'view'): array {

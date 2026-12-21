@@ -427,9 +427,9 @@
     if (loc) parts.push(`<span>${escapeHtml(loc)}</span>`);
     if (data.telefone) parts.push(`<span>${escapeHtml(data.telefone)}</span>`);
     if (data.email) parts.push(`<a href="mailto:${escapeHtml(data.email)}" class="hover:underline">${escapeHtml(data.email)}</a>`);
-    if (data.linkedin) parts.push(`<a href="${escapeHtml(data.linkedin)}" target="_blank" rel="noopener" class="hover:underline">LinkedIn</a>`);
-    if (data.portfolio) parts.push(`<a href="${escapeHtml(data.portfolio)}" target="_blank" rel="noopener" class="hover:underline">Portfólio</a>`);
-    if (data.github) parts.push(`<a href="${escapeHtml(data.github)}" target="_blank" rel="noopener" class="hover:underline">GitHub</a>`);
+    if (data.linkedin) parts.push(`<a href="${escapeHtml(data.linkedin)}" target="_blank" rel="noopener noreferrer" class="hover:underline">LinkedIn</a>`);
+    if (data.portfolio) parts.push(`<a href="${escapeHtml(data.portfolio)}" target="_blank" rel="noopener noreferrer" class="hover:underline">Portfólio</a>`);
+    if (data.github) parts.push(`<a href="${escapeHtml(data.github)}" target="_blank" rel="noopener noreferrer" class="hover:underline">GitHub</a>`);
     return parts.join(` <span class="text-slate-400 mx-1">${separator}</span> `);
   }
 
@@ -788,7 +788,7 @@
                 <div class="p-2 bg-slate-50 rounded border border-slate-200">
                   <div class="flex justify-between items-center">
                     <span class="font-mono text-xs font-bold text-slate-900">${escapeHtml(p.titulo)}</span>
-                    ${p.link ? `<a href="${escapeHtml(p.link)}" target="_blank" class="cv-link-repo">[Ver Código/Demo]</a>` : ''}
+                    ${p.link ? `<a href="${escapeHtml(p.link)}" target="_blank" rel="noopener noreferrer" class="cv-link-repo">[Ver Código/Demo]</a>` : ''}
                   </div>
                   ${p.descricao ? `<p class="cv-desc text-xs mt-1 text-slate-600">${escapeHtml(p.descricao)}</p>` : ''}
                 </div>
@@ -1130,7 +1130,7 @@
                 <div class="border-2 border-slate-900 p-3 rounded-lg">
                   <div class="flex justify-between items-center">
                     <span class="font-black text-sm text-slate-900">${escapeHtml(p.titulo)}</span>
-                    ${p.link ? `<a href="${escapeHtml(p.link)}" target="_blank" class="text-xs font-bold underline">Acessar Case ↗</a>` : ''}
+                    ${p.link ? `<a href="${escapeHtml(p.link)}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold underline">Acessar Case ↗</a>` : ''}
                   </div>
                   ${p.descricao ? `<p class="cv-desc text-xs mt-1 text-slate-700">${escapeHtml(p.descricao)}</p>` : ''}
                 </div>
@@ -2595,7 +2595,7 @@
                   ` : ''}
                 </div>
                 <div class="mt-2 pt-2 border-t border-slate-100 flex items-center justify-between">
-                  <a href="${escapeHtml(sc.url)}" target="_blank" rel="noopener" class="text-[11px] text-blue-600 hover:underline flex items-center gap-1">
+                  <a href="${escapeHtml(sc.url)}" target="_blank" rel="noopener noreferrer" class="text-[11px] text-blue-600 hover:underline flex items-center gap-1">
                     <span>Ver curso</span>
                     <i data-lucide="external-link" class="w-3 h-3"></i>
                   </a>

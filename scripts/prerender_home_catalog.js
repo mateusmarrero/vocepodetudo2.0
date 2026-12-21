@@ -85,9 +85,12 @@ function buildSsrCardHtml(course, index) {
   const categoryLabel = escapeHTML(
     course.categoryName || ((course.category || 'Curso Gratuito').charAt(0).toUpperCase() + (course.category || 'Curso Gratuito').slice(1))
   );
-  const metaRight = (course.realReviewsCount && course.realReviewsCount > 0 && course.rating)
-    ? `${Number(course.rating).toFixed(1)} (${course.realReviewsCount})`
-    : (formatCourseVerifiedDateBr(course.verifiedAt) ? `Verif. ${formatCourseVerifiedDateBr(course.verifiedAt)}` : 'Curadoria');
+  const verifiedBr = formatCourseVerifiedDateBr(course.verifiedAt);
+  const metaRight = verifiedBr
+    ? `Verif.: ${verifiedBr}`
+    : ((course.realReviewsCount && course.realReviewsCount > 0 && course.rating)
+      ? `${Number(course.rating).toFixed(1)} (${course.realReviewsCount})`
+      : 'Curadoria');
   const imgLoading = index < 2 ? 'eager' : 'lazy';
   const imgPriority = index < 2 ? ' fetchpriority="high"' : '';
 
@@ -202,21 +205,27 @@ function main() {
   }
 
   const sorted = sortRecommended(courses);
-  const top12 = sorted.slice(0, 12);
+  const top36 = sorted.slice(0, 36);
   const ssrBlock = [
     '        <!-- SSR_CATALOG_START -->',
-    ...top12.map((c, idx) => buildSsrCardHtml(c, idx)),
+    ...top36.map((c, idx) => buildSsrCardHtml(c, idx)),
     '        <!-- SSR_CATALOG_END -->'
   ].join('\n');
 
   let html = fs.readFileSync(INDEX_PATH, 'utf8');
 
-  // 1. Atualiza o texto inicial do contador de resultados e data do catálogo
+  // 1. Atualiza o texto inicial do contador de resultados e data do catálogo (fonte única de verdade)
   html = html.replace(
     /(<div id="results-count-text"[^>]*>)[\s\S]*?(<\/div>)/,
-    `$1\n          Mostrando ${top12.length} de ${courses.length} cursos gratuitos disponíveis\n        $2`
+    `$1\n          Mostrando ${top36.length} de ${courses.length} cursos gratuitos disponíveis\n        $2`
   );
-  const catalogDate = (coursesModule && coursesModule.catalogUpdatedAt) || '17/12/2026';
+  const maxIso = courses.reduce((acc, c) => {
+    const v = String(c.verifiedAt || '').trim();
+    return /^\d{4}-\d{2}-\d{2}$/.test(v) && v > acc ? v : acc;
+  }, '');
+  const catalogDate = maxIso
+    ? formatCourseVerifiedDateBr(maxIso)
+    : ((coursesModule && coursesModule.catalogUpdatedAt) || '17/12/2026');
   html = html.replace(
     /(<span id="stat-catalog-updated"[^>]*>)[\s\S]*?(<\/span>)/,
     `$1Catálogo: ${escapeHTML(catalogDate)}$2`
@@ -236,7 +245,7 @@ function main() {
   }
 
   fs.writeFileSync(INDEX_PATH, html, 'utf8');
-  console.log(`[prerender:home] ${top12.length} cursos pré-renderizados em index.html (total catálogo: ${courses.length}).`);
+  console.log(`[prerender:home] ${top36.length} cursos pré-renderizados em index.html (total catálogo: ${courses.length}).`);
 }
 
 main();

@@ -73,6 +73,7 @@ async function deploy() {
       { local: 'vaga.php', remote: 'vaga.php' },
       { local: 'index.html', remote: 'index.html' },
       { local: 'midia-kit.html', remote: 'midia-kit.html' },
+      { local: 'admin.php', remote: 'admin.php' },
       { local: 'admin.html', remote: 'admin.html' },
       { local: 'aluno.html', remote: 'aluno.html' },
       { local: 'curriculo.html', remote: 'curriculo.html' },

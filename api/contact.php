@@ -78,6 +78,7 @@ if ($isAdminReq || isset($_GET['admin']) || $isAdminAction) {
     // 2. ATUALIZAR STATUS DA MENSAGEM (ex: nao_lida -> lida, respondida, arquivada)
     if ($action === 'update_status' && $_SERVER['REQUEST_METHOD'] === 'POST') {
         $input = json_decode(file_get_contents('php://input'), true);
+
         $id = trim((string) ($input['id'] ?? ''));
         $newStatus = trim((string) ($input['status'] ?? 'lida'));
 
@@ -108,6 +109,7 @@ if ($isAdminReq || isset($_GET['admin']) || $isAdminAction) {
     // 3. EXCLUIR MENSAGEM
     if ($action === 'delete' && $_SERVER['REQUEST_METHOD'] === 'POST') {
         $input = json_decode(file_get_contents('php://input'), true);
+
         $id = trim((string) ($input['id'] ?? ''));
 
         $initialCount = count($contacts);
@@ -124,6 +126,7 @@ if ($isAdminReq || isset($_GET['admin']) || $isAdminAction) {
     // 4. REGISTRAR RESPOSTA ENVIADA AO VISITANTE
     if ($action === 'reply' && $_SERVER['REQUEST_METHOD'] === 'POST') {
         $input = json_decode(file_get_contents('php://input'), true);
+
         $id = trim((string) ($input['id'] ?? ''));
         $replyText = trim((string) ($input['reply_text'] ?? ''));
 
@@ -178,6 +181,24 @@ if ($isAdminReq || isset($_GET['admin']) || $isAdminAction) {
 // -------------------------------------------------------------
 // ENVIO PÚBLICO DE MENSAGEM (FORMULÁRIO DE CONTATO)
 // -------------------------------------------------------------
+if ($_SERVER['REQUEST_METHOD'] === 'GET' && ($_GET['action'] ?? '') === 'challenge') {
+    $a = random_int(2, 9);
+    $b = random_int(2, 9);
+    $payload = [
+        'ans' => (string)($a + $b),
+        'exp' => time() + 900,
+        'nonce' => bin2hex(random_bytes(8))
+    ];
+    $b64 = rtrim(strtr(base64_encode(json_encode($payload)), '+/', '-_'), '=');
+    $sig = hash_hmac('sha256', 'vpt_contact_cap|' . $b64, JWT_SECRET);
+    echo json_encode([
+        'success' => true,
+        'question' => "Quanto é {$a} + {$b}?",
+        'challenge_token' => $b64 . '.' . $sig
+    ]);
+    exit;
+}
+
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);
     echo json_encode(['success' => false, 'message' => 'Método não permitido']);
@@ -187,6 +208,38 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 vptEnforceRateLimit('contact_submit', vptGetClientIp(), 5, 600);
 
 $input = json_decode(file_get_contents('php://input'), true);
+
+// Honeypot anti-spam
+if (!empty($input['website_hp'])) {
+    http_response_code(400);
+    echo json_encode(['success' => false, 'message' => 'Solicitação rejeitada pela proteção anti-spam.']);
+    exit;
+}
+
+// Desafio anti-bot (obrigatório para o formulário /contato ou quando enviado)
+$formOrigin = (string)($input['form_origin'] ?? '');
+$captchaToken = trim((string)($input['captcha_token'] ?? ''));
+$captchaAnswer = trim((string)($input['captcha_answer'] ?? ''));
+if ($formOrigin === 'contato' || $captchaToken !== '') {
+    $capOk = false;
+    $parts = explode('.', $captchaToken, 2);
+    if (count($parts) === 2) {
+        [$b64, $sig] = $parts;
+        $expectedSig = hash_hmac('sha256', 'vpt_contact_cap|' . $b64, JWT_SECRET);
+        if (hash_equals($expectedSig, $sig)) {
+            $rawCap = base64_decode(strtr($b64, '-_', '+/'), true);
+            $capData = $rawCap ? json_decode($rawCap, true) : null;
+            if (is_array($capData) && !empty($capData['exp']) && (int)$capData['exp'] >= time()) {
+                $capOk = hash_equals((string)($capData['ans'] ?? ''), $captchaAnswer);
+            }
+        }
+    }
+    if (!$capOk) {
+        http_response_code(400);
+        echo json_encode(['success' => false, 'message' => 'Verificação anti-spam incorreta ou expirada. Responda o cálculo novamente.', 'refresh_captcha' => true]);
+        exit;
+    }
+}
 
 $nome = mb_substr(trim(str_replace(["\r", "\n", "\0"], ' ', (string) ($input['nome'] ?? ''))), 0, 120);
 $email = trim(str_replace(["\r", "\n", "\0"], '', (string) ($input['email'] ?? '')));

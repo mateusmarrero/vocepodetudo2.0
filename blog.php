@@ -183,7 +183,7 @@ function renderBlogCardHtml(array $post, array $catLabels): string {
             . '</div>';
     }
 
-    return '<article class="bg-white dark:bg-slate-800 rounded-3xl border border-slate-200 dark:border-slate-700 overflow-hidden shadow-sm hover:shadow-xl hover:border-emerald-500/50 transition-all flex flex-col justify-between group">'
+    return '<article class="bg-white dark:bg-slate-800 rounded-3xl border border-slate-200 dark:border-slate-700 overflow-hidden shadow-sm hover:shadow-xl hover:border-emerald-500/50 transition-[colors,box-shadow] flex flex-col justify-between group">'
         . '<div>'
         . $coverHtml
         . '<div class="p-5 sm:p-6">'
@@ -196,8 +196,8 @@ function renderBlogCardHtml(array $post, array $catLabels): string {
         . '<div class="flex items-center gap-2 shrink-0">' . $pubDateHtml . '</div>'
         . '</div></div></div>'
         . '<div class="px-5 pb-5 flex gap-2 items-center">'
-        . '<a href="' . blogEscape($articleHref) . '" class="flex-1 py-2.5 px-3 rounded-xl text-xs font-black text-white bg-[#005e24] hover:bg-[#00471b] active:scale-98 transition-all cursor-pointer text-center flex items-center justify-center gap-2 shadow-sm hover:shadow-md" title="Ler artigo completo em página dedicada"><span>Ler Artigo Completo</span><i data-lucide="arrow-right" class="w-4 h-4 text-[#ffdf00]"></i></a>'
-        . '<button type="button" class="read-post-btn px-3.5 py-2.5 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-700 hover:bg-emerald-50 dark:hover:bg-emerald-950/50 hover:text-[#005e24] dark:hover:text-emerald-300 border border-slate-200 dark:border-slate-600 transition-all cursor-pointer flex items-center justify-center shadow-2xs hover:scale-105 active:scale-95" data-post-id="' . $post['id'] . '" title="Pré-visualizar em tela cheia (modal)" aria-label="Abrir pré-visualização rápida do artigo"><i data-lucide="maximize-2" class="w-4 h-4 text-slate-700 dark:text-slate-200 pointer-events-none"></i></button>'
+        . '<a href="' . blogEscape($articleHref) . '" class="flex-1 py-2.5 px-3 rounded-xl text-xs font-black text-white bg-[#005e24] hover:bg-[#00471b] active:scale-98 transition-[colors,transform,box-shadow] cursor-pointer text-center flex items-center justify-center gap-2 shadow-sm hover:shadow-md" title="Ler artigo completo em página dedicada"><span>Ler Artigo Completo</span><i data-lucide="arrow-right" class="w-4 h-4 text-[#ffdf00]"></i></a>'
+        . '<button type="button" class="read-post-btn px-3.5 py-2.5 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-700 hover:bg-emerald-50 dark:hover:bg-emerald-950/50 hover:text-[#005e24] dark:hover:text-emerald-300 border border-slate-200 dark:border-slate-600 transition-[colors,transform] cursor-pointer flex items-center justify-center shadow-2xs hover:scale-105 active:scale-95" data-post-id="' . $post['id'] . '" title="Pré-visualizar em tela cheia (modal)" aria-label="Abrir pré-visualização rápida do artigo"><i data-lucide="maximize-2" class="w-4 h-4 text-slate-700 dark:text-slate-200 pointer-events-none"></i></button>'
         . '</div></article>';
 }
 
@@ -207,7 +207,7 @@ function renderBlogCardHtml(array $post, array $catLabels): string {
 function renderBlogPaginationHtml(int $currentPage, int $totalPages, int $remaining, string $cat, string $query): string {
     $parts = [];
     if ($remaining > 0) {
-        $parts[] = '<button type="button" id="blog-load-more-btn" class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl text-xs sm:text-sm font-black bg-white dark:bg-slate-800 text-[#005e24] dark:text-emerald-300 border-2 border-[#005e24] dark:border-emerald-600 hover:bg-emerald-50 dark:hover:bg-slate-700 shadow-sm transition-all cursor-pointer">'
+        $parts[] = '<button type="button" id="blog-load-more-btn" class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl text-xs sm:text-sm font-black bg-white dark:bg-slate-800 text-[#005e24] dark:text-emerald-300 border-2 border-[#005e24] dark:border-emerald-600 hover:bg-emerald-50 dark:hover:bg-slate-700 shadow-sm transition-colors cursor-pointer">'
             . '<i data-lucide="plus-circle" class="w-4 h-4"></i>'
             . '<span>Carregar mais artigos (' . $remaining . ' restante' . ($remaining === 1 ? '' : 's') . ')</span>'
             . '</button>';
@@ -402,9 +402,8 @@ $ssrStatePayload = [
   <link rel="dns-prefetch" href="https://unpkg.com">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
-
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  
   <!-- Favicon & PWA Icons -->
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-icon.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
@@ -419,13 +418,13 @@ $ssrStatePayload = [
   <meta name="apple-mobile-web-app-title" content="Você Pode Tudo">
 
   <!-- Tailwind CSS Pré-compilado (Performance Máxima) -->
-  <link rel="stylesheet" href="/src/tailwind.css?v=5.47.0">
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.53.4">
 
   <!-- Lucide Icons -->
   <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
   <!-- Estilos Globais -->
-  <link rel="stylesheet" href="/src/style.css?v=5.47.0">
+  <link rel="stylesheet" href="/src/style.css?v=5.53.4">
 
   <style>
     /* Estilos Ricos de Leitura para o Conteúdo do Artigo */
@@ -569,7 +568,7 @@ $ssrStatePayload = [
   <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#ffcc29] focus:text-slate-950 focus:font-black focus:rounded-xl focus:shadow-2xl focus:outline-none focus:ring-4 focus:ring-blue-600">Ir para o conteúdo principal</a>
 
   <!-- Barra de Utilidades do Topo -->
-  <aside class="bg-[#003819] text-emerald-50 border-b border-emerald-900/60 text-xs py-1.5 px-3 select-none relative z-30 max-w-full overflow-x-clip">
+  <aside class="bg-[#003819] text-emerald-50 border-b border-emerald-900/60 text-xs py-2 px-3 select-none relative z-30 max-w-full">
     <div class="max-w-7xl mx-auto flex items-center justify-between gap-2 flex-wrap">
       <div class="flex items-center gap-2 flex-wrap min-w-0">
         <a href="/" class="inline-flex items-center gap-1 text-white hover:text-[#ffdf00] font-black transition-colors whitespace-nowrap" title="Voltar ao portal principal de cursos">
@@ -648,7 +647,7 @@ $ssrStatePayload = [
           <button 
             type="button" 
             id="blog-search-btn" 
-            class="h-10 px-5 rounded-lg text-xs sm:text-sm font-black bg-[#ffcc29] text-slate-950 hover:bg-[#ffdf00] transition-all cursor-pointer shadow-sm flex items-center justify-center gap-1.5 flex-shrink-0"
+            class="h-10 px-5 rounded-lg text-xs sm:text-sm font-black bg-[#ffcc29] text-slate-950 hover:bg-[#ffdf00] transition-colors cursor-pointer shadow-sm flex items-center justify-center gap-1.5 flex-shrink-0"
           >
             <span>Buscar</span>
           </button>
@@ -674,66 +673,39 @@ $ssrStatePayload = [
         </span>
       </div>
 
-      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3" id="blog-themes-grid">
-        <button type="button" class="theme-summary-card p-3 rounded-2xl bg-teal-50/70 dark:bg-teal-950/40 hover:bg-teal-100/80 dark:hover:bg-teal-900/50 border border-teal-200/80 dark:border-teal-800/60 text-left transition-all hover:scale-[1.02] cursor-pointer group flex flex-col justify-between" data-target-category="academico">
-          <div class="w-7 h-7 rounded-lg bg-teal-600 text-white flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
-            <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-2.5 sm:gap-3" id="blog-themes-grid">
+<?php
+$themeMetaMap = [
+    'primeiro_emprego' => ['icon' => 'award', 'card' => 'bg-emerald-50/70 dark:bg-emerald-950/40 hover:bg-emerald-100/80 dark:hover:bg-emerald-900/50 border-emerald-200/80 dark:border-emerald-800/60', 'badge' => 'bg-[#009639]', 'title' => 'text-emerald-950 dark:text-emerald-200', 'sub' => 'text-[#005e24] dark:text-emerald-400'],
+    'curriculo_linkedin' => ['icon' => 'file-check-2', 'card' => 'bg-blue-50/70 dark:bg-blue-950/40 hover:bg-blue-100/80 dark:hover:bg-blue-900/50 border-blue-200/80 dark:border-blue-800/60', 'badge' => 'bg-blue-600', 'title' => 'text-blue-950 dark:text-blue-200', 'sub' => 'text-blue-700 dark:text-blue-400'],
+    'academico' => ['icon' => 'graduation-cap', 'card' => 'bg-teal-50/70 dark:bg-teal-950/40 hover:bg-teal-100/80 dark:hover:bg-teal-900/50 border-teal-200/80 dark:border-teal-800/60', 'badge' => 'bg-teal-600', 'title' => 'text-teal-950 dark:text-teal-200', 'sub' => 'text-teal-700 dark:text-teal-400'],
+    'entrevistas' => ['icon' => 'message-square', 'card' => 'bg-blue-50/70 dark:bg-blue-950/40 hover:bg-blue-100/80 dark:hover:bg-blue-900/50 border-blue-200/80 dark:border-blue-800/60', 'badge' => 'bg-[#002776]', 'title' => 'text-[#002776] dark:text-blue-200', 'sub' => 'text-[#002776] dark:text-blue-300'],
+    'tecnologia' => ['icon' => 'cpu', 'card' => 'bg-cyan-50/70 dark:bg-cyan-950/40 hover:bg-cyan-100/80 dark:hover:bg-cyan-900/50 border-cyan-200/80 dark:border-cyan-800/60', 'badge' => 'bg-cyan-600', 'title' => 'text-cyan-950 dark:text-cyan-200', 'sub' => 'text-cyan-700 dark:text-cyan-400'],
+    'carreira' => ['icon' => 'briefcase', 'card' => 'bg-amber-50/70 dark:bg-amber-950/40 hover:bg-amber-100/80 dark:hover:bg-amber-900/50 border-amber-200/80 dark:border-amber-800/60', 'badge' => 'bg-amber-600', 'title' => 'text-amber-950 dark:text-amber-200', 'sub' => 'text-amber-700 dark:text-amber-400'],
+    'estudos' => ['icon' => 'book-open', 'card' => 'bg-indigo-50/70 dark:bg-indigo-950/40 hover:bg-indigo-100/80 dark:hover:bg-indigo-900/50 border-indigo-200/80 dark:border-indigo-800/60', 'badge' => 'bg-indigo-600', 'title' => 'text-indigo-950 dark:text-indigo-200', 'sub' => 'text-indigo-700 dark:text-indigo-400'],
+    'estudos_e_ferramentas' => ['icon' => 'wrench', 'card' => 'bg-emerald-50/70 dark:bg-emerald-950/40 hover:bg-emerald-100/80 dark:hover:bg-emerald-900/50 border-emerald-200/80 dark:border-emerald-800/60', 'badge' => 'bg-emerald-700', 'title' => 'text-emerald-950 dark:text-emerald-200', 'sub' => 'text-emerald-700 dark:text-emerald-400'],
+    'direitos' => ['icon' => 'scale', 'card' => 'bg-rose-50/70 dark:bg-rose-950/40 hover:bg-rose-100/80 dark:hover:bg-rose-900/50 border-rose-200/80 dark:border-rose-800/60', 'badge' => 'bg-rose-600', 'title' => 'text-rose-950 dark:text-rose-200', 'sub' => 'text-rose-700 dark:text-rose-400'],
+    'dicas' => ['icon' => 'lightbulb', 'card' => 'bg-yellow-50/70 dark:bg-yellow-950/40 hover:bg-yellow-100/80 dark:hover:bg-yellow-900/50 border-yellow-200/80 dark:border-yellow-800/60', 'badge' => 'bg-yellow-600', 'title' => 'text-yellow-950 dark:text-yellow-200', 'sub' => 'text-yellow-800 dark:text-yellow-400'],
+    'cidadania_digital' => ['icon' => 'shield-check', 'card' => 'bg-sky-50/70 dark:bg-sky-950/40 hover:bg-sky-100/80 dark:hover:bg-sky-900/50 border-sky-200/80 dark:border-sky-800/60', 'badge' => 'bg-sky-600', 'title' => 'text-sky-950 dark:text-sky-200', 'sub' => 'text-sky-700 dark:text-sky-400'],
+    'produtividade' => ['icon' => 'zap', 'card' => 'bg-orange-50/70 dark:bg-orange-950/40 hover:bg-orange-100/80 dark:hover:bg-orange-900/50 border-orange-200/80 dark:border-orange-800/60', 'badge' => 'bg-orange-600', 'title' => 'text-orange-950 dark:text-orange-200', 'sub' => 'text-orange-700 dark:text-orange-400'],
+    'acessibilidade' => ['icon' => 'accessibility', 'card' => 'bg-sky-50/70 dark:bg-sky-950/40 hover:bg-sky-100/80 dark:hover:bg-sky-900/50 border-sky-200/80 dark:border-sky-800/60', 'badge' => 'bg-sky-700', 'title' => 'text-sky-950 dark:text-sky-200', 'sub' => 'text-sky-700 dark:text-sky-400'],
+    'empreendedorismo' => ['icon' => 'trending-up', 'card' => 'bg-emerald-50/70 dark:bg-emerald-950/40 hover:bg-emerald-100/80 dark:hover:bg-emerald-900/50 border-emerald-200/80 dark:border-emerald-800/60', 'badge' => 'bg-[#00702a]', 'title' => 'text-emerald-950 dark:text-emerald-200', 'sub' => 'text-emerald-700 dark:text-emerald-400'],
+];
+foreach ($pillOrder as $pillKey => $pillLabel):
+    if ($pillKey === 'todos' || empty($categoryCounts[$pillKey])) continue;
+    $tMeta = $themeMetaMap[$pillKey] ?? ['icon' => 'folder', 'card' => 'bg-slate-50/70 dark:bg-slate-800/70 hover:bg-slate-100 dark:hover:bg-slate-700/70 border-slate-200 dark:border-slate-700', 'badge' => 'bg-slate-700', 'title' => 'text-slate-900 dark:text-white', 'sub' => 'text-slate-600 dark:text-slate-400'];
+    $catCount = (int)$categoryCounts[$pillKey];
+?>
+        <button type="button" class="theme-summary-card p-3 rounded-2xl border text-left transition-[colors,transform] hover:scale-[1.02] cursor-pointer group flex flex-col justify-between <?= $tMeta['card'] ?>" data-target-category="<?= blogEscape($pillKey) ?>">
+          <div class="w-7 h-7 rounded-lg text-white flex items-center justify-center mb-2 group-hover:scale-110 transition-transform <?= $tMeta['badge'] ?>">
+            <i data-lucide="<?= blogEscape($tMeta['icon']) ?>" class="w-4 h-4"></i>
           </div>
           <div>
-            <span class="block text-xs font-black text-teal-950 dark:text-teal-200 leading-snug">Vida Acadêmica & Lattes</span>
-            <span class="text-[10px] text-teal-700 dark:text-teal-400 font-medium">Lattes, ABNT & Artigos</span>
+            <span class="block text-xs font-black leading-snug <?= $tMeta['title'] ?>"><?= blogEscape($pillLabel) ?></span>
+            <span class="text-[10px] font-medium <?= $tMeta['sub'] ?>"><?= $catCount ?> <?= $catCount === 1 ? 'artigo' : 'artigos' ?></span>
           </div>
         </button>
-
-        <button type="button" class="theme-summary-card p-3 rounded-2xl bg-blue-50/70 dark:bg-blue-950/40 hover:bg-blue-100/80 dark:hover:bg-blue-900/50 border border-blue-200/80 dark:border-blue-800/60 text-left transition-all hover:scale-[1.02] cursor-pointer group flex flex-col justify-between" data-target-category="curriculo_linkedin">
-          <div class="w-7 h-7 rounded-lg bg-blue-600 text-white flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
-            <i data-lucide="file-check-2" class="w-4 h-4"></i>
-          </div>
-          <div>
-            <span class="block text-xs font-black text-blue-950 dark:text-blue-200 leading-snug">Currículo & LinkedIn</span>
-            <span class="text-[10px] text-blue-700 dark:text-blue-400 font-medium">Modelos ATS & Perfil</span>
-          </div>
-        </button>
-
-        <button type="button" class="theme-summary-card p-3 rounded-2xl bg-blue-50/70 dark:bg-blue-950/40 hover:bg-blue-100/80 dark:hover:bg-blue-900/50 border border-blue-200/80 dark:border-blue-800/60 text-left transition-all hover:scale-[1.02] cursor-pointer group flex flex-col justify-between" data-target-category="entrevistas">
-          <div class="w-7 h-7 rounded-lg bg-[#002776] text-white flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
-            <i data-lucide="message-square" class="w-4 h-4"></i>
-          </div>
-          <div>
-            <span class="block text-xs font-black text-[#002776] dark:text-blue-200 leading-snug">Entrevistas & RH</span>
-            <span class="text-[10px] text-[#002776] dark:text-blue-300 font-medium">Método STAR & Testes</span>
-          </div>
-        </button>
-
-        <button type="button" class="theme-summary-card p-3 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/40 hover:bg-emerald-100/80 dark:hover:bg-emerald-900/50 border border-emerald-200/80 dark:border-emerald-800/60 text-left transition-all hover:scale-[1.02] cursor-pointer group flex flex-col justify-between" data-target-category="primeiro_emprego">
-          <div class="w-7 h-7 rounded-lg bg-[#009639] text-white flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
-            <i data-lucide="award" class="w-4 h-4"></i>
-          </div>
-          <div>
-            <span class="block text-xs font-black text-emerald-950 dark:text-emerald-200 leading-snug">Primeiro Emprego</span>
-            <span class="text-[10px] text-[#005e24] dark:text-emerald-400 font-medium">Estágio & Aprendiz</span>
-          </div>
-        </button>
-
-        <button type="button" class="theme-summary-card p-3 rounded-2xl bg-cyan-50/70 dark:bg-cyan-950/40 hover:bg-cyan-100/80 dark:hover:bg-cyan-900/50 border border-cyan-200/80 dark:border-cyan-800/60 text-left transition-all hover:scale-[1.02] cursor-pointer group flex flex-col justify-between" data-target-category="tecnologia">
-          <div class="w-7 h-7 rounded-lg bg-cyan-600 text-white flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
-            <i data-lucide="cpu" class="w-4 h-4"></i>
-          </div>
-          <div>
-            <span class="block text-xs font-black text-cyan-950 dark:text-cyan-200 leading-snug">Carreira em TI</span>
-            <span class="text-[10px] text-cyan-700 dark:text-cyan-400 font-medium">Código, IA & Tech</span>
-          </div>
-        </button>
-
-        <button type="button" class="theme-summary-card p-3 rounded-2xl bg-rose-50/70 dark:bg-rose-950/40 hover:bg-rose-100/80 dark:hover:bg-rose-900/50 border border-rose-200/80 dark:border-rose-800/60 text-left transition-all hover:scale-[1.02] cursor-pointer group flex flex-col justify-between" data-target-category="direitos">
-          <div class="w-7 h-7 rounded-lg bg-rose-600 text-white flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
-            <i data-lucide="scale" class="w-4 h-4"></i>
-          </div>
-          <div>
-            <span class="block text-xs font-black text-rose-950 dark:text-rose-200 leading-snug">Direitos CLT</span>
-            <span class="text-[10px] text-rose-700 dark:text-rose-400 font-medium">Rescisão, Férias & 13º</span>
-          </div>
-        </button>
+<?php endforeach; ?>
       </div>
     </section>
 
@@ -748,7 +720,7 @@ $ssrStatePayload = [
         : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700';
     $hiddenCls = $isAvailable ? '' : ' hidden';
 ?>
-        <button type="button" class="blog-cat-btn inline-flex items-center h-10 px-3.5 rounded-lg text-xs font-black transition-all cursor-pointer whitespace-nowrap <?= $stateCls . $hiddenCls ?>" data-category="<?= blogEscape($pillKey) ?>">
+        <button type="button" class="blog-cat-btn inline-flex items-center h-10 px-3.5 rounded-lg text-xs font-black transition-colors cursor-pointer whitespace-nowrap <?= $stateCls . $hiddenCls ?>" data-category="<?= blogEscape($pillKey) ?>">
           <?= blogEscape($pillLabel) ?>
         </button>
 <?php endforeach; ?>
@@ -823,7 +795,7 @@ $trackCalloutTitle = $activeTrackInfo ? $activeTrackInfo['label'] : 'Trilhas Gui
       <i data-lucide="book-open" class="w-10 h-10 text-slate-300 mx-auto mb-3"></i>
       <h3 class="text-base font-black text-slate-800 dark:text-white mb-1">Nenhum artigo encontrado com esses critérios</h3>
       <p class="text-xs text-slate-500 dark:text-slate-400 max-w-sm mx-auto mb-4">Tente selecionar outra categoria ou buscar por termos mais genéricos.</p>
-      <button type="button" id="blog-reset-filters-btn" class="inline-flex items-center h-10 px-4 rounded-lg text-xs font-black bg-[#005e24] text-white hover:bg-emerald-900 transition-all cursor-pointer">
+      <button type="button" id="blog-reset-filters-btn" class="inline-flex items-center h-10 px-4 rounded-lg text-xs font-black bg-[#005e24] text-white hover:bg-emerald-900 transition-colors cursor-pointer">
         Ver Todos os Artigos
       </button>
     </div>
@@ -851,14 +823,14 @@ $trackCalloutTitle = $activeTrackInfo ? $activeTrackInfo['label'] : 'Trilhas Gui
         <div class="flex items-center gap-3 flex-wrap justify-center flex-shrink-0">
           <a 
             href="vagas" 
-            class="px-5 py-3 rounded-2xl font-black text-xs sm:text-sm bg-[#ffdf00] text-slate-950 hover:bg-amber-300 transition-all shadow-lg flex items-center gap-2"
+            class="px-5 py-3 rounded-2xl font-black text-xs sm:text-sm bg-[#ffdf00] text-slate-950 hover:bg-amber-300 transition-colors shadow-lg flex items-center gap-2"
           >
             <i data-lucide="briefcase" class="w-4 h-4 text-slate-950"></i>
             <span>Explorar Mural de Vagas</span>
           </a>
           <a 
             href="curriculo" 
-            class="px-5 py-3 rounded-2xl font-bold text-xs sm:text-sm bg-white/10 hover:bg-white/20 text-white border border-white/20 transition-all flex items-center gap-2"
+            class="px-5 py-3 rounded-2xl font-bold text-xs sm:text-sm bg-white/10 hover:bg-white/20 text-white border border-white/20 transition-colors flex items-center gap-2"
           >
             <i data-lucide="file-check-2" class="w-4 h-4 text-emerald-400"></i>
             <span>Criar Currículo ATS</span>
@@ -895,7 +867,7 @@ $trackCalloutTitle = $activeTrackInfo ? $activeTrackInfo['label'] : 'Trilhas Gui
       </div>
 
       <div class="w-full h-1 bg-slate-100 dark:bg-slate-800 relative flex-shrink-0">
-        <div id="blog-reader-progress-bar" class="h-full bg-gradient-to-r from-[#009639] via-[#ffcc29] to-[#002776] w-0 transition-all duration-75"></div>
+        <div id="blog-reader-progress-bar" class="h-full bg-gradient-to-r from-[#009639] via-[#ffcc29] to-[#002776] w-0 transition-colors duration-75"></div>
       </div>
 
       <div id="blog-reader-scroll-container" class="p-5 sm:p-8 overflow-y-auto space-y-6 custom-scrollbar flex-1 text-slate-800 dark:text-slate-200">
@@ -929,7 +901,7 @@ $trackCalloutTitle = $activeTrackInfo ? $activeTrackInfo['label'] : 'Trilhas Gui
 
         <div id="blog-reader-toolbar" class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 p-3 bg-slate-50 dark:bg-slate-800/60 rounded-2xl border border-slate-200 dark:border-slate-700">
           <div class="flex items-center gap-2 flex-wrap">
-            <button type="button" id="blog-tts-play-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition-all shadow-xs cursor-pointer">
+            <button type="button" id="blog-tts-play-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition-colors shadow-xs cursor-pointer">
               <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
               <span id="blog-tts-label">Ouvir Artigo</span>
             </button>
@@ -951,13 +923,13 @@ $trackCalloutTitle = $activeTrackInfo ? $activeTrackInfo['label'] : 'Trilhas Gui
 
           <div class="flex items-center gap-1.5 flex-wrap">
             <span class="text-[11px] font-bold text-slate-400 mr-1">Compartilhar:</span>
-            <button type="button" id="blog-share-whatsapp-btn" class="p-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white transition-all cursor-pointer shadow-2xs" title="Compartilhar no WhatsApp">
+            <button type="button" id="blog-share-whatsapp-btn" class="p-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white transition-colors cursor-pointer shadow-2xs" title="Compartilhar no WhatsApp">
               <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
             </button>
-            <button type="button" id="blog-share-linkedin-btn" class="p-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white transition-all cursor-pointer shadow-2xs" title="Compartilhar no LinkedIn">
+            <button type="button" id="blog-share-linkedin-btn" class="p-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white transition-colors cursor-pointer shadow-2xs" title="Compartilhar no LinkedIn">
               <i data-lucide="linkedin" class="w-3.5 h-3.5"></i>
             </button>
-            <button type="button" id="blog-share-telegram-btn" class="p-1.5 rounded-lg bg-sky-500 hover:bg-sky-600 text-white transition-all cursor-pointer shadow-2xs" title="Compartilhar no Telegram">
+            <button type="button" id="blog-share-telegram-btn" class="p-1.5 rounded-lg bg-sky-500 hover:bg-sky-600 text-white transition-colors cursor-pointer shadow-2xs" title="Compartilhar no Telegram">
               <i data-lucide="send" class="w-3.5 h-3.5"></i>
             </button>
             <button type="button" id="blog-share-copy-btn" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 font-bold text-xs transition-colors cursor-pointer" title="Copiar Link">
@@ -1024,14 +996,14 @@ $trackCalloutTitle = $activeTrackInfo ? $activeTrackInfo['label'] : 'Trilhas Gui
           <button 
             type="submit" 
             id="blog-newsletter-submit-btn" 
-            class="w-full sm:w-auto px-6 py-3 rounded-xl font-black text-xs sm:text-sm bg-[#ffcc29] hover:bg-amber-300 text-slate-950 transition-all shadow-lg flex items-center justify-center gap-2 cursor-pointer flex-shrink-0 active:scale-95"
+            class="w-full sm:w-auto px-6 py-3 rounded-xl font-black text-xs sm:text-sm bg-[#ffcc29] hover:bg-amber-300 text-slate-950 transition-[colors,transform] shadow-lg flex items-center justify-center gap-2 cursor-pointer flex-shrink-0 active:scale-95"
           >
             <i data-lucide="send" class="w-4 h-4 text-slate-950"></i>
             <span>Assinar Newsletter</span>
           </button>
         </form>
 
-        <div id="blog-newsletter-feedback" class="hidden mt-3 text-xs font-bold p-2.5 rounded-xl transition-all"></div>
+        <div id="blog-newsletter-feedback" class="hidden mt-3 text-xs font-bold p-2.5 rounded-xl transition-colors"></div>
 
         <p class="text-[11px] text-slate-300 mt-3 font-medium">
           Ao assinar, você concorda com o envio de boletins conforme nossa <a href="/politica-privacidade" class="underline font-bold text-white hover:text-[#ffcc29]">Política de Privacidade</a>. Cancele a qualquer momento com 1 clique.
@@ -1041,7 +1013,7 @@ $trackCalloutTitle = $activeTrackInfo ? $activeTrackInfo['label'] : 'Trilhas Gui
   </section>
 
   <!-- Toast de Notificações -->
-  <div id="toast" class="fixed bottom-6 right-6 z-50 transform transition-all duration-300 translate-y-24 opacity-0 flex items-center gap-2 px-4 py-3 rounded-2xl shadow-2xl text-xs font-black text-white bg-[#009639]"></div>
+  <div id="toast" class="fixed bottom-6 right-6 z-50 transform transition-[colors,transform] duration-300 translate-y-24 opacity-0 flex items-center gap-2 px-4 py-3 rounded-2xl shadow-2xl text-xs font-black text-white bg-[#009639]"></div>
 
   <?php include __DIR__ . '/includes/footer-publico.php'; ?>
   <script defer src="/src/shared-shell.js?v=5.41.0"></script>
@@ -1071,7 +1043,7 @@ $trackCalloutTitle = $activeTrackInfo ? $activeTrackInfo['label'] : 'Trilhas Gui
     class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 shadow-[0_-4px_20px_rgba(0,0,0,0.06)] px-2 py-1.5"
     aria-label="Navegação Rápida Mobile"
   >
-    <div class="max-w-md mx-auto grid grid-cols-5 gap-1 text-center">
+    <div class="max-w-md mx-auto grid grid-cols-6 gap-1 text-center">
       <a href="/" class="flex flex-col items-center justify-center py-1 rounded-xl text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">
         <i data-lucide="home" class="w-5 h-5"></i>
         <span class="text-[10px] font-bold mt-0.5 leading-none">Início</span>
@@ -1088,6 +1060,10 @@ $trackCalloutTitle = $activeTrackInfo ? $activeTrackInfo['label'] : 'Trilhas Gui
         <i data-lucide="book-open" class="w-5 h-5"></i>
         <span class="text-[10px] font-bold mt-0.5 leading-none">Blog</span>
       </a>
+      <a href="https://chat.whatsapp.com/FN9jb73jdKs1UYq0BbIC3j" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center py-1 rounded-xl text-[#15803d] dark:text-emerald-400 transition-colors" aria-label="Grupo Oficial do WhatsApp">
+        <i data-lucide="message-circle" class="w-5 h-5"></i>
+        <span class="text-[10px] font-bold mt-0.5 leading-none">Grupo</span>
+      </a>
       <a href="/aluno" class="flex flex-col items-center justify-center py-1 rounded-xl text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">
         <i data-lucide="user" class="w-5 h-5"></i>
         <span class="text-[10px] font-bold mt-0.5 leading-none">Aluno</span>
@@ -1096,9 +1072,18 @@ $trackCalloutTitle = $activeTrackInfo ? $activeTrackInfo['label'] : 'Trilhas Gui
   </nav>
 
   <!-- Hidratação SSR instantânea para src/blog.js (evita chamadas /api/ bloqueadas pelo Googlebot) -->
+  <script type="application/json" id="vpt-blog-ssr-data"><?= json_encode(['posts' => $allPublishedPosts, 'state' => $ssrStatePayload], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
   <script>
-    window.__BLOG_SSR_POSTS__ = <?= json_encode($allPublishedPosts, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) ?>;
-    window.__BLOG_SSR_STATE__ = <?= json_encode($ssrStatePayload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) ?>;
+    (function() {
+      try {
+        var ssr = JSON.parse(document.getElementById('vpt-blog-ssr-data')?.textContent || '{}');
+        window.__BLOG_SSR_POSTS__ = Array.isArray(ssr.posts) ? ssr.posts : [];
+        window.__BLOG_SSR_STATE__ = ssr.state || {};
+      } catch (e) {
+        window.__BLOG_SSR_POSTS__ = [];
+        window.__BLOG_SSR_STATE__ = {};
+      }
+    })();
   </script>
 
   <!-- Script da Página do Blog com Cache Busting Ativo -->
@@ -1116,14 +1101,14 @@ $trackCalloutTitle = $activeTrackInfo ? $activeTrackInfo['label'] : 'Trilhas Gui
   <!-- Botão Flutuante Oficial do WhatsApp -->
   <aside 
     id="floating-whatsapp-widget" 
-    class="fixed bottom-20 md:bottom-6 right-4 sm:right-6 z-40 flex items-center"
+    class="hidden md:flex fixed bottom-6 right-6 z-40 items-center"
     aria-label="Grupo Oficial do WhatsApp"
   >
     <a 
       href="https://chat.whatsapp.com/FN9jb73jdKs1UYq0BbIC3j" 
       target="_blank" 
       rel="noopener noreferrer" 
-      class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#15803d] hover:bg-[#166534] text-white flex items-center justify-center shadow-2xl hover:scale-110 active:scale-95 transition-all duration-300 border-2 border-white focus:outline-none focus:ring-4 focus:ring-emerald-400/50 cursor-pointer relative group"
+      class="w-10 h-10 md:w-14 md:h-14 rounded-full bg-[#15803d] hover:bg-[#166534] text-white flex items-center justify-center shadow-2xl hover:scale-110 active:scale-95 transition-[colors,transform] duration-300 border-2 border-white focus:outline-none focus:ring-4 focus:ring-emerald-400/50 cursor-pointer relative group"
       title="Entrar no Grupo Oficial do WhatsApp"
       aria-label="Entrar no Grupo Oficial do WhatsApp"
     >
@@ -1166,6 +1151,6 @@ $trackCalloutTitle = $activeTrackInfo ? $activeTrackInfo['label'] : 'Trilhas Gui
     });
   </script>
   <!-- VLibras Widget Oficial (Componente Único) -->
-  <script defer src="/src/vlibras.js?v=5.50.0"></script>
+  <script defer src="/src/vlibras.js?v=5.53.4"></script>
 </body>
 </html>

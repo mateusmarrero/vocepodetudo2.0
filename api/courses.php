@@ -216,19 +216,22 @@ switch ($action) {
                         $canonicalCertStatus = $catItem['certificateStatus'] ?? ($canonicalHasFree ? 'free' : 'none');
                         $canonicalCertNote = $catItem['certificateNote'] ?? ($c['certificateNote'] ?: ($canonicalHasFree ? 'Certificado 100% Gratuito' : 'Modo Ouvinte Gratuito'));
                         $canonicalHasVerifiedSyllabus = (bool)($catItem['hasVerifiedSyllabus'] ?? false);
+                        $canonicalWorkloadHours = isset($catItem['workloadHours']) ? (int)$catItem['workloadHours'] : (int)$c['workloadHours'];
 
                         if (
                             trim((string)$c['provider']) !== trim((string)$canonicalProvider) ||
                             trim((string)($c['description'] ?? '')) !== trim($canonicalDescription) ||
                             (int)(bool)$c['hasFreeCertificate'] !== ($canonicalHasFree ? 1 : 0) ||
-                            trim((string)($c['certificateNote'] ?? '')) !== trim((string)$canonicalCertNote)
+                            trim((string)($c['certificateNote'] ?? '')) !== trim((string)$canonicalCertNote) ||
+                            (int)$c['workloadHours'] !== $canonicalWorkloadHours
                         ) {
                             $toSyncDb[] = [
                                 'id' => $cid,
                                 'provider' => $canonicalProvider,
                                 'description' => $canonicalDescription,
                                 'has_free_certificate' => $canonicalHasFree ? 1 : 0,
-                                'certificate_note' => $canonicalCertNote
+                                'certificate_note' => $canonicalCertNote,
+                                'workload_hours' => $canonicalWorkloadHours
                             ];
                         }
                     } else {
@@ -241,6 +244,7 @@ switch ($action) {
                         $canonicalCertStatus = $canonicalHasFree ? 'free' : 'none';
                         $canonicalCertNote = $c['certificateNote'] ?: ($canonicalHasFree ? 'Certificado 100% Gratuito' : 'Modo Ouvinte Gratuito');
                         $canonicalHasVerifiedSyllabus = false;
+                        $canonicalWorkloadHours = (int)$c['workloadHours'];
                     }
 
                         $rawTags = !empty($c['tags']) ? (json_decode($c['tags'], true) ?: array_map('trim', explode(',', $c['tags']))) : [];
@@ -261,7 +265,7 @@ switch ($action) {
                         'categoryName' => getCourseCategoryName($normCat),
                         'description' => $canonicalDescription,
                         'url' => $c['url'],
-                        'workloadHours' => (int) $c['workloadHours'],
+                        'workloadHours' => $canonicalWorkloadHours,
                         'hasFreeCertificate' => $certMeta['hasFreeCertificate'],
                         'certificateStatus' => $certMeta['status'],
                         'certificateNote' => $canonicalCertNote ?: $certMeta['defaultNote'],
@@ -279,13 +283,14 @@ switch ($action) {
 
                 if (!empty($toSyncDb)) {
                     try {
-                        $syncStmt = $pdo->prepare("UPDATE courses SET provider = ?, description = ?, has_free_certificate = ?, certificate_note = ? WHERE id = ?");
+                        $syncStmt = $pdo->prepare("UPDATE courses SET provider = ?, description = ?, has_free_certificate = ?, certificate_note = ?, workload_hours = ? WHERE id = ?");
                         foreach ($toSyncDb as $syncRow) {
                             $syncStmt->execute([
                                 $syncRow['provider'],
                                 $syncRow['description'],
                                 $syncRow['has_free_certificate'],
                                 $syncRow['certificate_note'],
+                                $syncRow['workload_hours'],
                                 $syncRow['id']
                             ]);
                         }
@@ -375,8 +380,20 @@ switch ($action) {
         $limit = isset($_GET['limit']) ? max(1, min(100, (int)$_GET['limit'])) : null;
         $totalCourses = count($courses);
 
-        $catalogMtime = file_exists($cacheFile) ? @filemtime($cacheFile) : false;
-        $catalogUpdatedAt = $catalogMtime ? date('d/m/Y', $catalogMtime) : null;
+        $maxVerifiedIso = '';
+        foreach ($courses as $cItem) {
+            $vAt = trim((string)($cItem['verifiedAt'] ?? ''));
+            if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $vAt) && $vAt > $maxVerifiedIso) {
+                $maxVerifiedIso = $vAt;
+            }
+        }
+        if ($maxVerifiedIso !== '') {
+            [$y, $m, $d] = explode('-', $maxVerifiedIso);
+            $catalogUpdatedAt = "$d/$m/$y";
+        } else {
+            $catalogMtime = file_exists($cacheFile) ? @filemtime($cacheFile) : false;
+            $catalogUpdatedAt = $catalogMtime ? date('d/m/Y', $catalogMtime) : null;
+        }
         header('Cache-Control: no-cache, must-revalidate');
 
         if ($page !== null && $limit !== null) {

@@ -119,6 +119,34 @@ function clearAuthRateLimit($ip) {
     }
 }
 
+function vptCreateAdminChallenge(): array {
+    $a = random_int(2, 9);
+    $b = random_int(2, 9);
+    $payload = [
+        'ans' => (string)($a + $b),
+        'exp' => time() + 600,
+        'nonce' => bin2hex(random_bytes(8))
+    ];
+    $b64 = rtrim(strtr(base64_encode(json_encode($payload)), '+/', '-_'), '=');
+    $sig = hash_hmac('sha256', 'vpt_adm_cap|' . $b64, JWT_SECRET);
+    return [
+        'question' => "Quanto é {$a} + {$b}?",
+        'challenge_token' => $b64 . '.' . $sig
+    ];
+}
+
+function vptVerifyAdminChallenge(string $token, string $answer): bool {
+    $parts = explode('.', trim($token), 2);
+    if (count($parts) !== 2) return false;
+    [$b64, $sig] = $parts;
+    $expectedSig = hash_hmac('sha256', 'vpt_adm_cap|' . $b64, JWT_SECRET);
+    if (!hash_equals($expectedSig, $sig)) return false;
+    $raw = base64_decode(strtr($b64, '-_', '+/'), true);
+    $data = $raw ? json_decode($raw, true) : null;
+    if (!is_array($data) || empty($data['exp']) || (int)$data['exp'] < time()) return false;
+    return hash_equals((string)($data['ans'] ?? ''), trim($answer));
+}
+
 $action = $_GET['action'] ?? 'login';
 $method = $_SERVER['REQUEST_METHOD'];
 
@@ -130,6 +158,11 @@ if (!is_array($inputData)) {
 }
 
 switch ($action) {
+    case 'challenge':
+        $ch = vptCreateAdminChallenge();
+        jsonResponse(['success' => true, 'question' => $ch['question'], 'challenge_token' => $ch['challenge_token']]);
+        break;
+
     case 'login':
         if ($method !== 'POST') {
             jsonResponse(['error' => true, 'message' => 'Método não permitido. Utilize POST para autenticação.'], 405);
@@ -137,9 +170,17 @@ switch ($action) {
 
         $username = trim($inputData['username'] ?? '');
         $password = trim($inputData['password'] ?? '');
+        $captchaToken = trim((string)($inputData['captcha_token'] ?? ''));
+        $captchaAnswer = trim((string)($inputData['captcha_answer'] ?? ''));
         $clientIp = getClientIp();
 
         checkAuthRateLimit($clientIp);
+
+        if ($captchaToken === '' || $captchaAnswer === '' || !vptVerifyAdminChallenge($captchaToken, $captchaAnswer)) {
+            recordAuthFailure($clientIp);
+            usleep(250000);
+            jsonResponse(['error' => true, 'message' => 'Verificação anti-bot incorreta ou expirada. Responda novamente.', 'refresh_captcha' => true], 400);
+        }
 
         if (empty($password)) {
             jsonResponse(['error' => true, 'message' => 'Informe a senha de acesso.'], 400);
@@ -276,6 +317,13 @@ switch ($action) {
 
     case 'verify':
         $userData = requireAdmin(true); // Valida sessão em tempo real no banco
+        if (empty($_COOKIE['vpt_auth_token']) && function_exists('vptSetAuthCookies')) {
+            $headersV = function_exists('getallheaders') ? getallheaders() : [];
+            $authV = $headersV['Authorization'] ?? $headersV['authorization'] ?? $_SERVER['HTTP_AUTHORIZATION'] ?? $_SERVER['REDIRECT_HTTP_AUTHORIZATION'] ?? '';
+            if (preg_match('/Bearer\s(\S+)/', $authV, $mV)) {
+                vptSetAuthCookies('vpt_auth_token', $mV[1], 43200);
+            }
+        }
         jsonResponse([
             'success' => true,
             'valid' => true,

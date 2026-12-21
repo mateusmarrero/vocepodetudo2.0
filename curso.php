@@ -217,11 +217,11 @@ if (!$course) {
           O curso que você buscou pode ter sido atualizado ou o link está incorreto. Mas não se preocupe: temos <?= $notFoundTotal ?> cursos com aulas gratuitas (<?= $notFoundFreeCert ?> com certificado grátis) esperando por você!
         </p>
         <div class="flex flex-wrap items-center justify-center gap-3">
-          <a href="/" class="px-5 py-2.5 rounded-xl font-bold text-sm bg-[#009639] hover:bg-emerald-700 text-white shadow-md transition-all flex items-center gap-2">
+          <a href="/" class="px-5 py-2.5 rounded-xl font-bold text-sm bg-[#009639] hover:bg-emerald-700 text-white shadow-md transition-colors flex items-center gap-2">
             <i data-lucide="search" class="w-4 h-4"></i>
             <span>Ver Catálogo Completo</span>
           </a>
-          <a href="/curriculo" class="px-5 py-2.5 rounded-xl font-bold text-sm bg-slate-200 hover:bg-slate-300 text-slate-800 transition-all flex items-center gap-2">
+          <a href="/curriculo" class="px-5 py-2.5 rounded-xl font-bold text-sm bg-slate-200 hover:bg-slate-300 text-slate-800 transition-colors flex items-center gap-2">
             <i data-lucide="file-text" class="w-4 h-4"></i>
             <span>Criador de Currículos</span>
           </a>
@@ -231,7 +231,15 @@ if (!$course) {
       <footer class="bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-500">
         <p>© <?= date('Y') ?> Você Pode Tudo. Todos os direitos reservados.</p>
       </footer>
-      <script>lucide.createIcons();</script>
+      <script type="application/json" id="vpt-course-boot"><?= json_encode([
+    'resumeText' => "• {$course['title']} — {$course['provider']} (Carga Horária: {$workload}h)",
+    'courseId' => (string)($course['id'] ?? ''),
+    'courseTitle' => (string)($course['title'] ?? ''),
+    'courseProvider' => (string)($course['provider'] ?? ''),
+    'courseCategory' => (string)($course['categoryName'] ?? $course['category'] ?? 'Geral'),
+    'courseUrl' => (string)$courseUrl
+  ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
+  <script>lucide.createIcons();</script>
       <!-- VLibras Widget Oficial (Componente Único) -->
   <script defer src="/src/vlibras.js?v=5.50.0"></script>
 </body>
@@ -409,9 +417,8 @@ foreach ($faqs as $faqItem) {
   <link rel="preconnect" href="https://unpkg.com" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
-
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  
   <!-- Tailwind CSS Pré-compilado (Performance Máxima) -->
   <link rel="stylesheet" href="/src/tailwind.css?v=5.47.0">
   <link rel="stylesheet" href="/src/style.css?v=5.47.0">
@@ -421,7 +428,15 @@ foreach ($faqs as $faqItem) {
   <script src="/src/cookie-banner.js?v=5.21.0"></script>
 
   <!-- Google AdSense Oficial -->
-    <script>
+    <script type="application/json" id="vpt-course-boot"><?= json_encode([
+    'resumeText' => "• {$course['title']} — {$course['provider']} (Carga Horária: {$workload}h)",
+    'courseId' => (string)($course['id'] ?? ''),
+    'courseTitle' => (string)($course['title'] ?? ''),
+    'courseProvider' => (string)($course['provider'] ?? ''),
+    'courseCategory' => (string)($course['categoryName'] ?? $course['category'] ?? 'Geral'),
+    'courseUrl' => (string)$courseUrl
+  ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
+  <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     (function(){var c=null;try{c=localStorage.getItem('vpt_lgpd_consent');}catch(e){}var g=(c==='all')?'granted':'denied';gtag('consent','default',{'ad_storage':g,'ad_user_data':g,'ad_personalization':g,'analytics_storage':g,'wait_for_update':500});})();
@@ -1257,15 +1272,15 @@ foreach ($faqs as $faqItem) {
           <p class="text-xs sm:text-sm text-slate-600 mb-4">Compartilhe o link desta página de curso gratuito com quem precisa de oportunidade profissional:</p>
           
           <div class="flex flex-wrap items-center gap-2.5">
-            <a href="<?= $whatsappShareUrl ?>" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-[#25D366] hover:bg-emerald-600 text-white shadow-xs transition-all flex items-center gap-2">
+            <a href="<?= $whatsappShareUrl ?>" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-[#25D366] hover:bg-emerald-600 text-white shadow-xs transition-colors flex items-center gap-2">
               <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
               <span>WhatsApp</span>
             </a>
-            <a href="<?= $telegramShareUrl ?>" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-[#0088cc] hover:bg-sky-600 text-white shadow-xs transition-all flex items-center gap-2">
+            <a href="<?= $telegramShareUrl ?>" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-[#0088cc] hover:bg-sky-600 text-white shadow-xs transition-colors flex items-center gap-2">
               <i data-lucide="send" class="w-4 h-4"></i>
               <span>Telegram</span>
             </a>
-            <button id="copy-course-link-btn" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 transition-all flex items-center gap-2">
+            <button id="copy-course-link-btn" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 transition-colors flex items-center gap-2">
               <i data-lucide="link" class="w-4 h-4"></i>
               <span>Copiar Link da Página</span>
             </button>
@@ -1385,7 +1400,7 @@ foreach ($faqs as $faqItem) {
             $rcHours = (int)($rc['workloadHours'] ?? 20);
             $rcCertMeta = vptGetCourseCertMeta($rc);
           ?>
-            <article class="bg-white rounded-2xl border border-slate-200 hover:border-[#009639] p-4 transition-all hover:shadow-lg flex flex-col justify-between group">
+            <article class="bg-white rounded-2xl border border-slate-200 hover:border-[#009639] p-4 transition-[colors,box-shadow] hover:shadow-lg flex flex-col justify-between group">
               <div>
                 <a href="<?= $rcUrl ?>" class="block relative w-full aspect-video rounded-xl overflow-hidden bg-slate-100 mb-3 border border-slate-200">
                   <img src="<?= $rcImg ?>" alt="<?= $rcTitle ?>" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=400&q=80';">
@@ -1444,6 +1459,14 @@ foreach ($faqs as $faqItem) {
   <script defer src="/src/shared-shell.js?v=5.41.0"></script>
 
   <!-- Script de Inicialização dos Ícones e Interações -->
+  <script type="application/json" id="vpt-course-boot"><?= json_encode([
+    'resumeText' => "• {$course['title']} — {$course['provider']} (Carga Horária: {$workload}h)",
+    'courseId' => (string)($course['id'] ?? ''),
+    'courseTitle' => (string)($course['title'] ?? ''),
+    'courseProvider' => (string)($course['provider'] ?? ''),
+    'courseCategory' => (string)($course['categoryName'] ?? $course['category'] ?? 'Geral'),
+    'courseUrl' => (string)$courseUrl
+  ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
   <script>
     document.addEventListener('DOMContentLoaded', function() {
       if (window.lucide) window.lucide.createIcons();
@@ -1470,7 +1493,9 @@ foreach ($faqs as $faqItem) {
       var copyCvBtn = document.getElementById('copy-cv-text-btn');
       if (copyCvBtn) {
         copyCvBtn.addEventListener('click', function() {
-          var textToCopy = <?= json_encode("• {$course['title']} — {$course['provider']} (Carga Horária: {$workload}h)", JSON_UNESCAPED_UNICODE) ?>;
+          var bootEl = document.getElementById('vpt-course-boot');
+          var bootData = bootEl ? JSON.parse(bootEl.textContent || '{}') : {};
+          var textToCopy = bootData.resumeText || '';
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(textToCopy).then(function() {
               copyCvBtn.textContent = 'Copiado!';
@@ -1554,14 +1579,16 @@ foreach ($faqs as $faqItem) {
       }
 
       function sendCourseBeacon(eventType, clickPage) {
+        var bootEl = document.getElementById('vpt-course-boot');
+        var bootData = bootEl ? JSON.parse(bootEl.textContent || '{}') : {};
         var origin = getOriginPayload();
         var params = new URLSearchParams({
           action: 'track',
           event: eventType,
-          course_id: <?= json_encode((string)($course['id'] ?? ''), JSON_UNESCAPED_UNICODE) ?>,
-          course_title: <?= json_encode((string)($course['title'] ?? ''), JSON_UNESCAPED_UNICODE) ?>,
-          course_provider: <?= json_encode((string)($course['provider'] ?? ''), JSON_UNESCAPED_UNICODE) ?>,
-          course_category: <?= json_encode((string)($course['categoryName'] ?? $course['category'] ?? 'Geral'), JSON_UNESCAPED_UNICODE) ?>,
+          course_id: bootData.courseId || '',
+          course_title: bootData.courseTitle || '',
+          course_provider: bootData.courseProvider || '',
+          course_category: bootData.courseCategory || 'Geral',
           traffic_source: origin.traffic_source || '',
           referrer: origin.referrer || '',
           utm_source: origin.utm_source || '',
@@ -1581,7 +1608,8 @@ foreach ($faqs as $faqItem) {
       sendCourseBeacon('pageview_course', 'Página Interna do Curso');
 
       // Registrar clique nos botões oficiais de inscrição
-      var officialBtns = document.querySelectorAll('a[href="<?= $courseUrl ?>"]');
+      var bootDataMain = (function(){ try { return JSON.parse(document.getElementById('vpt-course-boot')?.textContent || '{}'); } catch (e) { return {}; } })();
+      var officialBtns = bootDataMain.courseUrl ? document.querySelectorAll('a[href="' + bootDataMain.courseUrl.replace(/"/g, '\\"') + '"]') : [];
       officialBtns.forEach(function(btn) {
         btn.addEventListener('click', function() {
           sendCourseBeacon('course_click', 'Página do Curso (Botão Oficial)');

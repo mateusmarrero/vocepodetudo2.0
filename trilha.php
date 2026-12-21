@@ -187,9 +187,8 @@ $schemaGraph = [
   <link rel="preconnect" href="https://unpkg.com" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
-
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  
   <link rel="stylesheet" href="/src/tailwind.css?v=5.47.0">
   <link rel="stylesheet" href="/src/style.css?v=5.47.0">
   <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
@@ -462,11 +461,12 @@ $schemaGraph = [
   <?php include __DIR__ . '/includes/footer-publico.php'; ?>
   <script defer src="/src/shared-shell.js?v=5.41.0"></script>
 
+  <script type="application/json" id="vpt-trilha-boot"><?= json_encode(['slug' => $track['slug']], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
   <script>
     document.addEventListener('DOMContentLoaded', function() {
       if (window.lucide) window.lucide.createIcons();
 
-      var trackSlug = <?= json_encode($track['slug'], JSON_UNESCAPED_UNICODE) ?>;
+      var trackSlug = (function(){ try { return (JSON.parse(document.getElementById('vpt-trilha-boot')?.textContent || '{}').slug) || ''; } catch (e) { return ''; } })();
       var storageKey = 'vpt_trilha_progress_v1';
       var checkboxes = Array.prototype.slice.call(document.querySelectorAll('.track-step-checkbox'));
       var progressLabel = document.getElementById('track-progress-label');

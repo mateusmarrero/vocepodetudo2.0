@@ -98,148 +98,100 @@ const categories = [
 ];
 
 const tracks = [
-  {
-    "id": "primeiro-emprego",
-    "title": "Primeiro Emprego",
-    "description": "Do zero ao primeiro contracheque: currículo atraente, preparação para entrevistas, direitos trabalhistas e etiqueta corporativa.",
-    "icon": "briefcase",
-    "duration": "40h",
-    "badge": "Iniciante ao Mercado",
-    "color": "emerald",
-    "courses": [
-      "curriculo-ats",
-      "preparacao-entrevistas",
-      "direitos-trabalhistas",
-      "comunicacao-profissional",
-      "etiqueta-corporativa",
-      "financas-pessoais",
-      "trabalho-equipe",
-      "planejamento-carreira"
-    ]
-  },
-  {
-    "id": "informatica-basica",
-    "title": "Informática Básica Essencial",
-    "description": "Domine as ferramentas do dia a dia: Windows, Word, Excel, PowerPoint, internet segura e e-mail corporativo.",
-    "icon": "monitor",
-    "duration": "30h",
-    "badge": "Ferramentas de Escritório",
-    "color": "blue",
-    "courses": [
-      "windows-basico",
-      "word-basico",
-      "excel-basico",
-      "powerpoint-basico",
-      "internet-email",
-      "seguranca-digital"
-    ]
-  },
-  {
-    "id": "tecnologia",
-    "title": "Formação Desenvolvedor Fullstack",
-    "description": "Inicie na programação moderna: lógica de algoritmos, Git/GitHub, HTML5/CSS3, JavaScript, Python, banco de dados SQL e APIs.",
-    "icon": "code",
-    "duration": "80h",
-    "badge": "Carreira Dev",
-    "color": "indigo",
-    "courses": [
-      "logica-programacao",
-      "git-github",
-      "html-css",
-      "javascript-basico",
-      "cv-python3",
-      "banco-dados-sql",
-      "api-rest",
-      "react-basico",
-      "deploy-cloud",
-      "carreira-dev"
-    ]
-  },
-  {
-    "id": "ciberseguranca",
-    "title": "Cibersegurança & Defesa Digital",
-    "description": "Trilha de segurança da informação: fundamentos de redes, Hackers do Bem, ciberdefesa da Cisco e proteção de dados Microsoft.",
-    "icon": "shield-check",
-    "duration": "120h",
-    "badge": "Alta Demanda",
-    "color": "emerald",
-    "courses": [
-      "hdb-formacao-completa",
-      "hdb-nivelamento",
-      "cisco-ciberseguranca",
-      "cisco-redes",
-      "ms-cybersecurity",
-      "fb-seguranca-info"
-    ]
-  },
-  {
-    "id": "ia-cloud",
-    "title": "Inteligência Artificial & Nuvem",
-    "description": "Capacite-se com as gigantes globais: Oracle Next Education (ONE), IA Generativa da Microsoft, AWS Cloud e Google Cloud AI.",
-    "icon": "cpu",
-    "duration": "60h",
-    "badge": "Futuro Tech",
-    "color": "purple",
-    "courses": [
-      "oracle-one-tech",
-      "oracle-oci-foundations",
-      "ms-ia-generativa",
-      "ms-powerbi",
-      "aws-cloud-practitioner",
-      "google-ia-generativa"
-    ]
-  },
-  {
-    "id": "empreendedorismo",
-    "title": "Empreendedorismo & Criação de Negócios",
-    "description": "Da ideia ao faturamento: modelo Canvas, finanças para novos negócios, formalização de MEI e estratégias de vendas.",
-    "icon": "lightbulb",
-    "duration": "50h",
-    "badge": "Próprio Negócio",
-    "color": "amber",
-    "courses": [
-      "canvas-negocio",
-      "validacao-ideia",
-      "financas-empreendedor",
-      "marketing-digital",
-      "vendas-atendimento",
-      "formalizacao-mei",
-      "gestao-pequenos-negocios"
-    ]
-  },
-  {
-    "id": "concursos-publicos",
-    "title": "Concursos Públicos & Carreiras de Estado",
-    "description": "Preparação para editais federais, estaduais e municipais: LGPD, Ética Pública (ENAP), Redação Nota 1000 e Matemática Básica.",
-    "icon": "landmark",
-    "duration": "50h",
-    "badge": "Aprovação",
-    "color": "blue",
-    "courses": [
-      "evg-lgpd",
-      "evg-etica",
-      "evg-gestao-tempo",
-      "bcb-financas-pessoais",
-      "ifrs-redacao-enem",
-      "ifrs-matematica"
-    ]
-  },
-  {
-    "id": "melhorar-curriculo",
-    "title": "Melhorar Meu Currículo & Imagem Profissional",
-    "description": "Destaque-se nos processos seletivos: currículo otimizado para robôs (ATS), LinkedIn campeão, portfólio digital e networking.",
-    "icon": "file-text",
-    "duration": "20h",
-    "badge": "Empregabilidade Rápida",
-    "color": "sky",
-    "courses": [
-      "curriculo-ats",
-      "linkedin-profissional",
-      "portfolio-digital",
-      "carta-apresentacao",
-      "networking-efetivo"
-    ]
-  }
+    {
+        "id": "primeiro-emprego",
+        "title": "Primeiro Emprego",
+        "description": "Do computador básico à entrevista de emprego, em ordem lógica para conquistar sua primeira oportunidade formal.",
+        "icon": "briefcase",
+        "duration": "59h",
+        "badge": "Iniciante",
+        "color": "emerald",
+        "courses": [
+            "windows-basico",
+            "word-basico",
+            "curriculo-ats",
+            "linkedin-profissional",
+            "preparacao-entrevistas"
+        ]
+    },
+    {
+        "id": "tecnologia-do-zero",
+        "title": "TI do Zero",
+        "description": "Construa base sólida em lógica, Git e GitHub, desenvolvimento web e programação em Python.",
+        "icon": "code-2",
+        "duration": "155h",
+        "badge": "Iniciante",
+        "color": "blue",
+        "courses": [
+            "fb-logica",
+            "git-github",
+            "html-css",
+            "cv-javascript",
+            "cv-python3"
+        ]
+    },
+    {
+        "id": "administracao-e-gestao",
+        "title": "Administração e Gestão",
+        "description": "Da base administrativa e planilhas no Excel até gestão do tempo e projetos.",
+        "icon": "building-2",
+        "duration": "115h",
+        "badge": "Iniciante a Intermediário",
+        "color": "amber",
+        "courses": [
+            "administracao-fgv",
+            "excel-basico",
+            "evg-gestao-tempo",
+            "gestao-projetos-fgv"
+        ]
+    },
+    {
+        "id": "atendimento-e-vendas",
+        "title": "Atendimento e Vendas",
+        "description": "Comunicação, técnicas de vendas, direitos do consumidor, redes sociais e sucesso do cliente.",
+        "icon": "shopping-bag",
+        "duration": "82h",
+        "badge": "Iniciante a Intermediário",
+        "color": "sky",
+        "courses": [
+            "ifrs-comunicacao-e-atendimento-ao-cliente",
+            "vendas-atendimento",
+            "fgv-relacoes-de-consumo-cdc",
+            "orango-vender-redes",
+            "sebrae-customer-success"
+        ]
+    },
+    {
+        "id": "financas-e-negocios",
+        "title": "Finanças e Negócios",
+        "description": "Organização pessoal, matemática financeira, fluxo de caixa e economia empresarial.",
+        "icon": "wallet",
+        "duration": "75h",
+        "badge": "Iniciante a Intermediário",
+        "color": "teal",
+        "courses": [
+            "bcb-financas-pessoais",
+            "ifrs-matematica-financeira",
+            "sebrae-gestao-financeira-caixa",
+            "fgv-financas-e-economia-empresarial"
+        ]
+    },
+    {
+        "id": "servico-publico-concursos",
+        "title": "Serviço Público e Concursos",
+        "description": "Matemática básica, redação, ética no serviço público, SEI! 4.0 e Nova Lei de Licitações.",
+        "icon": "landmark",
+        "duration": "125h",
+        "badge": "Iniciante a Intermediário",
+        "color": "rose",
+        "courses": [
+            "ifrs-matematica",
+            "ifrs-redacao-enem",
+            "evg-etica",
+            "evg-sei-usar-4",
+            "evg-nova-lei-licitacoes-14133"
+        ]
+    }
 ];
 
 function buildProviders(courses) {
@@ -768,7 +720,7 @@ const localCourses = [
     "categoryName": "Tecnologia",
     "description": "Curso da Universidade de São Paulo (USP) ministrado por docentes do IME-USP com foco no rigor computacional e resolução de problemas.",
     "url": "https://www.coursera.org/learn/ciencia-computacao-python-conceitos",
-    "workloadHours": 35,
+    "workloadHours": 42,
     "hasFreeCertificate": false,
     "certificateNote": "Aulas gratuitas • Certificado opcional pago na plataforma",
     "level": "Intermediário",
@@ -1202,7 +1154,7 @@ const localCourses = [
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "google-atelie-digital",
-    "verifiedAt": null,
+    "verifiedAt": "2026-12-17",
     "hasVerifiedSyllabus": false
   },
   {
@@ -3600,7 +3552,7 @@ const localCourses = [
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "fiocruz",
-    "verifiedAt": null,
+    "verifiedAt": "2026-12-17",
     "hasVerifiedSyllabus": false
   },
   {
@@ -4098,7 +4050,7 @@ const localCourses = [
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "none",
     "institutionId": "gov-br",
-    "verifiedAt": null,
+    "verifiedAt": "2026-12-17",
     "hasVerifiedSyllabus": false
   },
   {
@@ -4846,7 +4798,7 @@ const localCourses = [
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "senac",
-    "verifiedAt": null,
+    "verifiedAt": "2026-12-17",
     "hasVerifiedSyllabus": false
   },
   {
@@ -5822,7 +5774,7 @@ const localCourses = [
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "senai",
-    "verifiedAt": null,
+    "verifiedAt": "2026-12-17",
     "hasVerifiedSyllabus": false
   },
   {
@@ -6018,7 +5970,7 @@ const localCourses = [
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "fiocruz",
-    "verifiedAt": null,
+    "verifiedAt": "2026-12-17",
     "hasVerifiedSyllabus": false
   },
   {
@@ -7639,7 +7591,7 @@ const localCourses = [
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "kultivi",
-    "verifiedAt": null,
+    "verifiedAt": "2026-12-17",
     "hasVerifiedSyllabus": false
   },
   {
@@ -7886,7 +7838,7 @@ const localCourses = [
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aeb-escola-virtual-gov-br",
-    "verifiedAt": null,
+    "verifiedAt": "2026-12-17",
     "hasVerifiedSyllabus": true
   },
   {
@@ -7918,7 +7870,7 @@ const localCourses = [
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aeb-escola-virtual-gov-br",
-    "verifiedAt": null,
+    "verifiedAt": "2026-12-17",
     "hasVerifiedSyllabus": true
   },
   {
@@ -7950,7 +7902,7 @@ const localCourses = [
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aeb-escola-virtual-gov-br",
-    "verifiedAt": null,
+    "verifiedAt": "2026-12-17",
     "hasVerifiedSyllabus": true
   },
   {
@@ -7983,7 +7935,7 @@ const localCourses = [
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aeb-escola-virtual-gov-br",
-    "verifiedAt": null,
+    "verifiedAt": "2026-12-17",
     "hasVerifiedSyllabus": true
   },
   {
@@ -8016,7 +7968,7 @@ const localCourses = [
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aeb-escola-virtual-gov-br",
-    "verifiedAt": null,
+    "verifiedAt": "2026-12-17",
     "hasVerifiedSyllabus": true
   },
   {
@@ -8049,7 +8001,7 @@ const localCourses = [
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aeb-escola-virtual-gov-br",
-    "verifiedAt": null,
+    "verifiedAt": "2026-12-17",
     "hasVerifiedSyllabus": true
   },
   {
@@ -8082,7 +8034,7 @@ const localCourses = [
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aeb-escola-virtual-gov-br",
-    "verifiedAt": null,
+    "verifiedAt": "2026-12-17",
     "hasVerifiedSyllabus": true
   },
   {
@@ -8114,7 +8066,7 @@ const localCourses = [
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aeb-escola-virtual-gov-br",
-    "verifiedAt": null,
+    "verifiedAt": "2026-12-17",
     "hasVerifiedSyllabus": true
   },
   {
@@ -8146,7 +8098,7 @@ const localCourses = [
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aeb-escola-virtual-gov-br",
-    "verifiedAt": null,
+    "verifiedAt": "2026-12-17",
     "hasVerifiedSyllabus": true
   },
   {
@@ -8178,7 +8130,7 @@ const localCourses = [
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aeb-escola-virtual-gov-br",
-    "verifiedAt": null,
+    "verifiedAt": "2026-12-17",
     "hasVerifiedSyllabus": true
   },
   {
@@ -8211,7 +8163,7 @@ const localCourses = [
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aeb-escola-virtual-gov-br",
-    "verifiedAt": null,
+    "verifiedAt": "2026-12-17",
     "hasVerifiedSyllabus": true
   },
   {
@@ -8243,7 +8195,7 @@ const localCourses = [
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aeb-escola-virtual-gov-br",
-    "verifiedAt": null,
+    "verifiedAt": "2026-12-17",
     "hasVerifiedSyllabus": true
   },
   {
@@ -8275,7 +8227,7 @@ const localCourses = [
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aeb-escola-virtual-gov-br",
-    "verifiedAt": null,
+    "verifiedAt": "2026-12-17",
     "hasVerifiedSyllabus": true
   },
   {
@@ -8307,7 +8259,7 @@ const localCourses = [
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aeb-escola-virtual-gov-br",
-    "verifiedAt": null,
+    "verifiedAt": "2026-12-17",
     "hasVerifiedSyllabus": true
   },
   {
@@ -8339,7 +8291,7 @@ const localCourses = [
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aeb-escola-virtual-gov-br",
-    "verifiedAt": null,
+    "verifiedAt": "2026-12-17",
     "hasVerifiedSyllabus": true
   },
   {
@@ -8371,7 +8323,7 @@ const localCourses = [
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aeb-escola-virtual-gov-br",
-    "verifiedAt": null,
+    "verifiedAt": "2026-12-17",
     "hasVerifiedSyllabus": true
   },
   {
@@ -8404,7 +8356,7 @@ const localCourses = [
     "curator": "Moises Souza — Curadoria Inclusiva & Parceira",
     "certificateStatus": "free",
     "institutionId": "aeb-escola-virtual-gov-br",
-    "verifiedAt": null,
+    "verifiedAt": "2026-12-17",
     "hasVerifiedSyllabus": true
   },
   {
@@ -8437,7 +8389,7 @@ const localCourses = [
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aeb-escola-virtual-gov-br",
-    "verifiedAt": null,
+    "verifiedAt": "2026-12-17",
     "hasVerifiedSyllabus": true
   },
   {
@@ -8469,7 +8421,7 @@ const localCourses = [
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aeb-escola-virtual-gov-br",
-    "verifiedAt": null,
+    "verifiedAt": "2026-12-17",
     "hasVerifiedSyllabus": true
   },
   {
@@ -8501,7 +8453,7 @@ const localCourses = [
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aeb-escola-virtual-gov-br",
-    "verifiedAt": null,
+    "verifiedAt": "2026-12-17",
     "hasVerifiedSyllabus": true
   },
   {
@@ -8534,7 +8486,7 @@ const localCourses = [
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aeb-escola-virtual-gov-br",
-    "verifiedAt": null,
+    "verifiedAt": "2026-12-17",
     "hasVerifiedSyllabus": true
   },
   {
@@ -8566,7 +8518,7 @@ const localCourses = [
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aeb-escola-virtual-gov-br",
-    "verifiedAt": null,
+    "verifiedAt": "2026-12-17",
     "hasVerifiedSyllabus": true
   },
   {
@@ -8598,7 +8550,7 @@ const localCourses = [
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aeb-escola-virtual-gov-br",
-    "verifiedAt": null,
+    "verifiedAt": "2026-12-17",
     "hasVerifiedSyllabus": true
   },
   {
@@ -8630,7 +8582,7 @@ const localCourses = [
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aeb-escola-virtual-gov-br",
-    "verifiedAt": null,
+    "verifiedAt": "2026-12-17",
     "hasVerifiedSyllabus": true
   },
   {
@@ -8663,7 +8615,7 @@ const localCourses = [
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aeb-escola-virtual-gov-br",
-    "verifiedAt": null,
+    "verifiedAt": "2026-12-17",
     "hasVerifiedSyllabus": true
   },
   {
@@ -8695,7 +8647,7 @@ const localCourses = [
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aeb-escola-virtual-gov-br",
-    "verifiedAt": null,
+    "verifiedAt": "2026-12-17",
     "hasVerifiedSyllabus": true
   },
   {
@@ -8727,7 +8679,7 @@ const localCourses = [
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aeb-escola-virtual-gov-br",
-    "verifiedAt": null,
+    "verifiedAt": "2026-12-17",
     "hasVerifiedSyllabus": true
   },
   {
@@ -8759,7 +8711,7 @@ const localCourses = [
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aeb-escola-virtual-gov-br",
-    "verifiedAt": null,
+    "verifiedAt": "2026-12-17",
     "hasVerifiedSyllabus": true
   },
   {
@@ -8791,7 +8743,7 @@ const localCourses = [
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aeb-escola-virtual-gov-br",
-    "verifiedAt": null,
+    "verifiedAt": "2026-12-17",
     "hasVerifiedSyllabus": true
   },
   {
@@ -8823,7 +8775,7 @@ const localCourses = [
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aeb-escola-virtual-gov-br",
-    "verifiedAt": null,
+    "verifiedAt": "2026-12-17",
     "hasVerifiedSyllabus": true
   },
   {
@@ -8855,7 +8807,7 @@ const localCourses = [
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aeb-escola-virtual-gov-br",
-    "verifiedAt": null,
+    "verifiedAt": "2026-12-17",
     "hasVerifiedSyllabus": true
   },
   {
@@ -8888,7 +8840,7 @@ const localCourses = [
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aeb-escola-virtual-gov-br",
-    "verifiedAt": null,
+    "verifiedAt": "2026-12-17",
     "hasVerifiedSyllabus": true
   },
   {
@@ -8921,7 +8873,7 @@ const localCourses = [
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aeb-escola-virtual-gov-br",
-    "verifiedAt": null,
+    "verifiedAt": "2026-12-17",
     "hasVerifiedSyllabus": true
   },
   {
@@ -8953,7 +8905,7 @@ const localCourses = [
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aeb-escola-virtual-gov-br",
-    "verifiedAt": null,
+    "verifiedAt": "2026-12-17",
     "hasVerifiedSyllabus": true
   },
   {
@@ -8985,7 +8937,7 @@ const localCourses = [
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aeb-escola-virtual-gov-br",
-    "verifiedAt": null,
+    "verifiedAt": "2026-12-17",
     "hasVerifiedSyllabus": true
   },
   {
@@ -9017,7 +8969,7 @@ const localCourses = [
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aeb-escola-virtual-gov-br",
-    "verifiedAt": null,
+    "verifiedAt": "2026-12-17",
     "hasVerifiedSyllabus": true
   },
   {
@@ -9050,7 +9002,7 @@ const localCourses = [
     "curator": "Mateus S. Marrero — Fundador e Responsável Editorial",
     "certificateStatus": "free",
     "institutionId": "aeb-escola-virtual-gov-br",
-    "verifiedAt": null,
+    "verifiedAt": "2026-12-17",
     "hasVerifiedSyllabus": true
   },
   {
@@ -18259,7 +18211,7 @@ if (typeof window !== 'undefined') {
     providers: providers,
     institutions: institutions,
     tracks: tracks,
-    catalogUpdatedAt: "17/12/2026",
+    catalogUpdatedAt: "18/12/2026",
     courses: localCourses
   };
 }
@@ -18271,7 +18223,7 @@ if (typeof module !== 'undefined' && module.exports) {
     providers: providers,
     institutions: institutions,
     tracks: tracks,
-    catalogUpdatedAt: "17/12/2026",
+    catalogUpdatedAt: "18/12/2026",
     localCourses: localCourses,
     courses: localCourses,
     COURSES: localCourses

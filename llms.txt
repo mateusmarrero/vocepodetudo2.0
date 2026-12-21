@@ -1,10 +1,10 @@
 # Você Pode Tudo (vocepodetudo.com)
 
-> Portal brasileiro gratuito de curadoria educacional, qualificação profissional e ferramentas de carreira. Centraliza 538 cursos online gratuitos (527 com certificado gratuito) de 55 instituições públicas e privadas (Fundação Bradesco, EV.G / Gov.br, Microsoft Learn, Oracle ONE, Cisco, Hackers do Bem, USP, FGV), além de 8 trilhas guiadas e ferramentas interativas gratuitas para estudantes e trabalhadores.
+> Portal brasileiro gratuito de curadoria educacional, qualificação profissional e ferramentas de carreira. Centraliza 538 cursos online gratuitos (527 com certificado gratuito) de 55 instituições públicas e privadas (Fundação Bradesco, EV.G / Gov.br, Microsoft Learn, Oracle ONE, Cisco, Hackers do Bem, USP, FGV), além de 6 trilhas guiadas e ferramentas interativas gratuitas para estudantes e trabalhadores.
 
 ## Páginas Principais & Catálogo
 - [Página Inicial & Catálogo de Cursos](https://vocepodetudo.com/): Busca e filtros de 538 cursos gratuitos (527 com certificado gratuito) em 55 instituições.
-- [Blog de Carreira & Empregabilidade](https://vocepodetudo.com/blog): 96 artigos publicados sobre primeiro emprego, currículo ATS, entrevistas, direitos CLT e tecnologia.
+- [Blog de Carreira & Empregabilidade](https://vocepodetudo.com/blog): 107 artigos publicados sobre primeiro emprego, currículo ATS, entrevistas, direitos CLT e tecnologia.
 - [Mural de Vagas](https://vocepodetudo.com/vagas): Guia de vagas de emprego, estágio e Jovem Aprendiz.
 - [Vagas Jovem Aprendiz 2026](https://vocepodetudo.com/vagas-jovem-aprendiz-2026): Orientações, direitos e links oficiais para Jovem Aprendiz.
 

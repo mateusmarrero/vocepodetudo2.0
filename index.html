@@ -894,7 +894,7 @@
   </header>
 
   <!-- Banner Hero Editorial Split -->
-  <section class="vpt-hero-surface relative py-10 sm:py-12 border-b border-slate-200 dark:border-slate-800">
+  <section class="vpt-hero-surface relative overflow-hidden bg-gradient-to-br from-emerald-50/60 via-white to-blue-50/50 dark:from-slate-900 dark:via-slate-900 dark:to-emerald-950/20 py-10 sm:py-12 border-b border-slate-200 dark:border-slate-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
 
       <!-- Coluna Esquerda: Proposta de Valor Editorial -->
@@ -908,8 +908,8 @@
           <span>Aulas gratuitas em todos • <span data-stat="free-certs" class="font-semibold tabular-nums">527</span> com certificado grátis</span>
         </div>
 
-        <h1 class="text-3xl sm:text-4xl lg:text-[2.5rem] font-bold text-slate-900 dark:text-white tracking-tight leading-[1.15]">
-          538 Cursos Gratuitos no Brasil — <span class="text-[#008031] dark:text-emerald-400">527 com Certificado Grátis</span>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 dark:text-white tracking-tight leading-[1.08]">
+          538 Cursos Gratuitos no Brasil — <span class="bg-gradient-to-r from-[#00702a] to-[#009639] bg-clip-text text-transparent dark:from-emerald-400 dark:to-teal-300">527 com Certificado Grátis</span>
         </h1>
 
         <p class="max-w-2xl text-sm sm:text-base text-slate-600 dark:text-slate-300 font-normal leading-relaxed">
@@ -917,11 +917,11 @@
         </p>
 
         <div class="flex flex-wrap items-center gap-3 pt-2">
-          <a href="#catalog-view" class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#008031] hover:bg-[#006827] text-white font-semibold text-sm transition-colors">
+          <a href="#catalog-view" class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#008031] hover:bg-[#006827] text-white font-semibold text-sm shadow-md shadow-emerald-900/15 hover:shadow-lg hover:-translate-y-0.5 transition-[colors,transform,box-shadow]">
             <i data-lucide="compass" class="w-4 h-4"></i>
             <span>Explorar Catálogo Gratuito</span>
           </a>
-          <a href="/curriculo" class="inline-flex items-center gap-2 px-4 py-3 rounded-lg bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 font-semibold text-sm border border-slate-300 dark:border-slate-700 transition-colors">
+          <a href="/curriculo" class="inline-flex items-center gap-2 px-4 py-3 rounded-lg bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 font-semibold text-sm border border-slate-300 dark:border-slate-700 shadow-sm hover:shadow transition-[colors,box-shadow]">
             <i data-lucide="file-check-2" class="w-4 h-4 text-[#002776] dark:text-blue-400"></i>
             <span>Criar Currículo ATS</span>
           </a>
@@ -979,7 +979,7 @@
     <div id="catalog-view">
 
       <!-- Hub de Ações Rápidas: 4 Cards de Ferramentas em Destaque -->
-      <section class="mb-8" aria-label="Ferramentas Principais em Destaque">
+      <section class="mb-6" aria-label="Ferramentas Principais em Destaque">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
 
           <!-- Card 1: Criador de Currículos -->
@@ -991,7 +991,7 @@
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5 flex-wrap">
                   <h2 class="text-base font-black text-slate-900 dark:text-white leading-tight">Criador de Currículos</h2>
-                  <span class="text-[9px] font-black text-white bg-[#00702a] px-2 py-0.5 rounded-full uppercase tracking-wide">12 Modelos</span>
+                  <span class="text-xs font-semibold text-[#00702a] dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 px-2 py-0.5 rounded-full">12 Modelos</span>
                 </div>
                 <p class="text-xs text-slate-600 dark:text-slate-300 mt-1.5 leading-snug font-medium">Modelos ATS modernos em PDF A4 sem cadastro.</p>
               </div>
@@ -1011,7 +1011,7 @@
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5 flex-wrap">
                   <h2 class="text-base font-black text-slate-900 dark:text-white leading-tight">Mural de Vagas</h2>
-                  <span class="text-[9px] font-black text-white bg-[#002776] px-2 py-0.5 rounded-full uppercase tracking-wide">Abertas</span>
+                  <span class="text-xs font-semibold text-[#002776] dark:text-blue-300 bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 px-2 py-0.5 rounded-full">Abertas</span>
                 </div>
                 <p class="text-xs text-slate-600 dark:text-slate-300 mt-1.5 leading-snug font-medium">Estágio, Jovem Aprendiz e oportunidades Júnior.</p>
               </div>
@@ -1031,7 +1031,7 @@
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5 flex-wrap">
                   <h2 class="text-base font-black text-slate-900 dark:text-white leading-tight">Teste Vocacional</h2>
-                  <span class="text-[9px] font-black text-slate-950 bg-[#ffcc29] px-2 py-0.5 rounded-full uppercase tracking-wide">12 Perguntas</span>
+                  <span class="text-xs font-semibold text-amber-900 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800 px-2 py-0.5 rounded-full">12 Perguntas</span>
                 </div>
                 <p class="text-xs text-slate-600 dark:text-slate-300 mt-1.5 leading-snug font-medium">Descubra seu perfil e receba uma trilha ideal.</p>
               </div>
@@ -1051,7 +1051,7 @@
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5 flex-wrap">
                   <h2 class="text-base font-black text-slate-900 dark:text-white leading-tight">Blog de Carreira</h2>
-                  <span class="text-[9px] font-black text-white bg-emerald-700 px-2 py-0.5 rounded-full uppercase tracking-wide">Artigos</span>
+                  <span class="text-xs font-semibold text-teal-800 dark:text-teal-300 bg-teal-50 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800 px-2 py-0.5 rounded-full">Artigos</span>
                 </div>
                 <p class="text-xs text-slate-600 dark:text-slate-300 mt-1.5 leading-snug font-medium">Guias de currículo ATS, entrevistas e direitos CLT.</p>
               </div>
@@ -1066,7 +1066,7 @@
       </section>
 
       <!-- Bloco: Comece por um objetivo (Trilhas Guiadas SSR) -->
-      <section class="mb-8 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-4 sm:p-6 shadow-xs" aria-labelledby="home-trilhas-heading">
+      <section class="mb-6 bg-gradient-to-b from-white to-slate-50/60 dark:from-slate-800 dark:to-slate-800/90 rounded-2xl border border-slate-200 dark:border-slate-700 p-4 sm:p-6 shadow-sm" aria-labelledby="home-trilhas-heading">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
           <div>
             <span class="text-xs font-semibold text-[#008031] dark:text-emerald-400 block">Não sabe por onde começar?</span>
@@ -5534,7 +5534,7 @@
     <section class="mt-10 pt-8 border-t border-slate-200/90" aria-label="Guias Editoriais e Curadoria Própria">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
         <div>
-          <span class="text-[11px] font-black uppercase tracking-wider text-[#00702a] block mb-1">Curadoria Independente</span>
+          <span class="text-xs font-semibold text-[#00702a] block mb-1">Curadoria Independente</span>
           <h2 class="text-lg sm:text-xl font-black text-slate-900">Guias Editoriais para Escolher Melhor</h2>
         </div>
         <a href="/blog" class="text-xs font-bold text-[#002776] hover:underline">Ler artigos de carreira &rarr;</a>

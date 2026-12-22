@@ -188,7 +188,6 @@
 
     const AUTOPLAY_INTERVAL_MS = 4200;
     const SLIDE_DURATION_MS = 850;
-    const prefersReducedMotion = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     function easeInOutCubic(t) {
       return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -200,7 +199,7 @@
         animFrameId = null;
       }
 
-      if (prefersReducedMotion() || durationMs <= 0) {
+      if (durationMs <= 0) {
         track.scrollLeft = targetLeft;
         return;
       }
@@ -245,7 +244,7 @@
 
     function startAutoplay() {
       stopAutoplay();
-      if (prefersReducedMotion() || posts.length <= getVisibleCount()) return;
+      if (posts.length <= getVisibleCount()) return;
       autoplayTimer = setInterval(() => {
         if (isPaused || document.hidden) return;
         const totalPages = getTotalPages();

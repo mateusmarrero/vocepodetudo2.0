@@ -48,7 +48,7 @@
   <meta name="apple-mobile-web-app-title" content="Você Pode Tudo">
 
   <!-- Tailwind CSS Pré-compilado (Performance Máxima) -->
-  <link rel="stylesheet" href="/src/tailwind.css?v=5.58.0">
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.59.0">
 
   <!-- Lucide Icons -->
   <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
@@ -540,7 +540,7 @@
   <!-- Fonte Oficial Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
   </head>
 <body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col font-sans transition-colors duration-200">
   <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#ffcc29] focus:text-slate-950 focus:font-black focus:rounded-xl focus:shadow-2xl focus:outline-none focus:ring-4 focus:ring-blue-600">Ir para o conteúdo principal</a>
@@ -813,51 +813,52 @@
   <!-- Conteúdo Principal -->
   <main id="main-content" tabindex="-1" class="max-w-7xl mx-auto px-3 sm:px-6 py-6 sm:py-8 flex-1 w-full">
 
-    <!-- Hero Banner do Mural de Vagas -->
-    <section class="bg-gradient-to-br from-[#002776] via-[#091a42] to-[#005e24] rounded-3xl p-6 sm:p-10 text-white shadow-xl border-4 border-[#ffcc29] relative overflow-hidden mb-8">
-      <div class="absolute -right-10 -bottom-10 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
-      <div class="max-w-3xl relative z-10">
+    <!-- Hero Editorial do Mural de Vagas -->
+    <section class="vpt-hero-surface rounded-2xl border border-stone-200/90 dark:border-slate-800 shadow-sm relative overflow-hidden mb-8">
+      <div class="h-1.5 w-full flex" aria-hidden="true">
+        <span class="flex-1 bg-[#008031]"></span>
+        <span class="w-16 bg-[#ffcc29]"></span>
+        <span class="w-24 bg-[#002776]"></span>
+      </div>
+      <div class="p-6 sm:p-10 max-w-3xl">
         <div class="flex items-center gap-2.5 mb-3.5 flex-wrap">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-black bg-[#ffcc29] text-slate-950 shadow-sm uppercase tracking-wider">
-            <i data-lucide="briefcase" class="w-3.5 h-3.5 text-slate-950"></i>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg text-xs font-extrabold bg-blue-50 dark:bg-blue-950/70 text-[#002776] dark:text-blue-300 border border-blue-200 dark:border-blue-800 uppercase tracking-wider">
+            <i data-lucide="briefcase" class="w-3.5 h-3.5"></i>
             <span>Mural de Oportunidades 2026</span>
           </div>
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 backdrop-blur-xs">
-            <span class="relative flex h-2 w-2">
-              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
-            </span>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg text-xs font-bold bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-200 dark:border-emerald-800 text-[#006827] dark:text-emerald-300">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
             <span>Mural atualizado hoje • Oportunidades no ar</span>
           </div>
         </div>
-        <h1 class="text-2xl sm:text-4xl font-black mb-3 text-white leading-tight">
+        <h1 class="font-editorial text-2xl sm:text-4xl font-extrabold mb-3 text-slate-900 dark:text-white leading-tight">
           Vagas, Estágios e Início de Carreira Verificados
         </h1>
-        <p class="text-sm sm:text-base text-slate-200 font-medium leading-relaxed mb-6">
-          Conecte suas qualificações diretamente com quem contrata. Oportunidades verificadas de <strong>Estágio</strong>, <strong>Jovem Aprendiz</strong>, <strong>Trainee</strong> e <strong>Primeiro Emprego</strong> com inscrição 100% gratuita nas fontes oficiais.
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 font-medium leading-relaxed mb-6">
+          Oportunidades conferidas de <strong>Estágio</strong>, <strong>Jovem Aprendiz</strong>, <strong>Trainee</strong> e <strong>Primeiro Emprego</strong>, com inscrição gratuita direto no site de cada empresa.
         </p>
 
-        <div class="flex items-center gap-3 flex-wrap text-xs font-bold">
-          <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 backdrop-blur border border-white/20">
-            <i data-lucide="check-circle" class="w-4 h-4 text-[#ffdf00]"></i>
+        <div class="flex items-center gap-2.5 flex-wrap text-xs font-bold">
+          <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-700 text-slate-700 dark:text-slate-200">
+            <i data-lucide="check-circle" class="w-4 h-4 text-[#008031] dark:text-emerald-400"></i>
             <span>Candidatura 100% Gratuita</span>
           </div>
-          <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 backdrop-blur border border-white/20">
-            <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i>
-            <span>Fontes e Empresas Oficiais</span>
+          <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-700 text-slate-700 dark:text-slate-200">
+            <i data-lucide="shield-check" class="w-4 h-4 text-[#002776] dark:text-blue-400"></i>
+            <span>Fontes Verificadas</span>
           </div>
-          <a href="curriculo" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#ffdf00] text-slate-950 hover:bg-amber-300 transition-colors shadow-sm">
-            <i data-lucide="file-check-2" class="w-4 h-4 text-slate-950"></i>
-            <span>Turbinar Meu Currículo</span>
+          <a href="curriculo" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#008031] text-white hover:bg-[#006827] transition-colors shadow-xs">
+            <i data-lucide="file-check-2" class="w-4 h-4"></i>
+            <span>Montar Meu Currículo</span>
           </a>
           <!-- Botão Buscar Vagas no Hero -->
           <a 
             href="#jobs-search-section" 
             id="hero-btn-buscar-vagas" 
-            class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/20 hover:bg-white/30 text-white backdrop-blur border border-white/25 transition-[colors,transform] shadow-sm active:scale-95 cursor-pointer"
+            class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-stone-100 dark:hover:bg-slate-700 text-slate-800 dark:text-white border border-stone-300 dark:border-slate-600 transition-[colors,transform] shadow-2xs active:scale-95 cursor-pointer"
             title="Ir direto para a busca de vagas"
           >
-            <i data-lucide="search" class="w-4 h-4 text-[#ffdf00]"></i>
+            <i data-lucide="search" class="w-4 h-4 text-[#002776] dark:text-blue-300"></i>
             <span>Buscar Vagas</span>
           </a>
           <!-- Botão WhatsApp no Hero de Vagas -->

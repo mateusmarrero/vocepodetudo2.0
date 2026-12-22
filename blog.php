@@ -402,7 +402,7 @@ $ssrStatePayload = [
   <link rel="dns-prefetch" href="https://unpkg.com">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
   
   <!-- Favicon & PWA Icons -->
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-icon.png">
@@ -418,7 +418,7 @@ $ssrStatePayload = [
   <meta name="apple-mobile-web-app-title" content="Você Pode Tudo">
 
   <!-- Tailwind CSS Pré-compilado (Performance Máxima) -->
-  <link rel="stylesheet" href="/src/tailwind.css?v=5.58.0">
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.59.0">
 
   <!-- Lucide Icons -->
   <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
@@ -610,23 +610,27 @@ $ssrStatePayload = [
   <!-- Conteúdo Principal -->
   <main id="main-content" tabindex="-1" class="max-w-7xl mx-auto px-3 sm:px-6 py-6 sm:py-8 flex-1 w-full">
 
-    <!-- Hero Banner do Blog Editorial -->
-    <section class="bg-gradient-to-br from-[#005e24] via-[#00471b] to-[#091a42] rounded-3xl p-6 sm:p-10 text-white shadow-xl border-4 border-[#ffcc29] relative overflow-hidden mb-8">
-      <div class="absolute -right-10 -bottom-10 w-64 h-64 bg-emerald-400/10 rounded-full blur-3xl pointer-events-none"></div>
-      <div class="relative z-10 max-w-3xl">
-        <div class="flex items-center gap-2 mb-3">
-          <span class="px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-[#ffcc29] text-slate-950 flex items-center gap-1.5 shadow-sm">
-            <i data-lucide="book-open" class="w-3.5 h-3.5 text-slate-950"></i>
-            <span>Central Editorial & Conteúdo</span>
+    <!-- Hero Editorial do Blog -->
+    <section class="vpt-hero-surface rounded-2xl border border-stone-200/90 dark:border-slate-800 shadow-sm relative overflow-hidden mb-8">
+      <div class="h-1.5 w-full flex" aria-hidden="true">
+        <span class="flex-1 bg-[#008031]"></span>
+        <span class="w-16 bg-[#ffcc29]"></span>
+        <span class="w-24 bg-[#002776]"></span>
+      </div>
+      <div class="p-6 sm:p-10 max-w-3xl">
+        <div class="flex items-center gap-2 mb-3 flex-wrap">
+          <span class="px-3 py-1 rounded-lg text-xs font-extrabold uppercase tracking-wider bg-emerald-50 dark:bg-emerald-950/70 text-[#006827] dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 inline-flex items-center gap-1.5">
+            <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+            <span>Central Editorial &amp; Conteúdo</span>
           </span>
-          <span class="text-xs font-bold text-emerald-200 hidden sm:inline">• Artigos, Entrevistas & Empregabilidade</span>
+          <span class="text-xs font-semibold text-slate-600 dark:text-slate-300 hidden sm:inline">Artigos, Entrevistas &amp; Empregabilidade</span>
         </div>
 
-        <h1 class="text-2xl sm:text-4xl font-black mb-3 tracking-tight leading-tight">
-          Blog do Futuro Profissional: Dicas Práticas para Conquistar sua Vaga
+        <h1 class="font-editorial text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mb-3 tracking-tight leading-tight">
+          Blog de Carreira: Guias sobre Currículo, Entrevistas e Emprego
         </h1>
-        <p class="text-emerald-100 text-xs sm:text-sm font-medium leading-relaxed max-w-2xl mb-6">
-          Orientações diretas ao ponto escritas para quem busca o primeiro emprego, jovem aprendiz, estágio ou transição de carreira em tecnologia e negócios.
+        <p class="text-slate-600 dark:text-slate-300 text-xs sm:text-sm font-medium leading-relaxed max-w-2xl mb-6">
+          Artigos escritos para quem busca o primeiro emprego, jovem aprendiz, estágio ou mudança de área.
         </p>
 
         <!-- Barra de Busca Rápida de Artigos -->
@@ -641,13 +645,13 @@ $ssrStatePayload = [
               aria-label="Buscar artigos do blog"
               value="<?= blogEscape($activeQuery) ?>"
               placeholder="Buscar artigo (ex.: currículo, LinkedIn)" 
-              class="w-full h-10 pl-10 pr-4 rounded-lg text-xs sm:text-sm bg-white/95 dark:bg-slate-900/90 text-slate-900 dark:text-white font-medium placeholder-slate-400 border border-white/20 shadow-inner focus:outline-none focus:ring-2 focus:ring-[#ffcc29]"
+              class="w-full h-10 pl-10 pr-4 rounded-xl text-xs sm:text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-white font-medium placeholder-slate-400 border border-stone-300 dark:border-slate-700 shadow-2xs focus:outline-none focus:ring-2 focus:ring-[#008031]"
             >
           </div>
           <button 
             type="button" 
             id="blog-search-btn" 
-            class="h-10 px-5 rounded-lg text-xs sm:text-sm font-black bg-[#ffcc29] text-slate-950 hover:bg-[#ffdf00] transition-colors cursor-pointer shadow-sm flex items-center justify-center gap-1.5 flex-shrink-0"
+            class="h-10 px-5 rounded-xl text-xs sm:text-sm font-extrabold bg-[#008031] text-white hover:bg-[#006827] transition-colors cursor-pointer shadow-xs flex items-center justify-center gap-1.5 flex-shrink-0"
           >
             <span>Buscar</span>
           </button>

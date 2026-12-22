@@ -1,8 +1,38 @@
 {
     "success": true,
     "source": "Agência Brasil (EBC)",
-    "updated": "2026-12-22T18:29:10-03:00",
+    "updated": "2026-12-22T20:23:52-03:00",
     "items": [
+        {
+            "title": "BC comunica exposição de dados de 471 mil chaves Pix",
+            "link": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/bc-comunica-exposicao-de-dados-de-471-mil-chaves-pix",
+            "date": "Tue, 22 Dec 2026 19:49:00 -0300"
+        },
+        {
+            "title": "Governo não encontra novas manchas de óleo no mar do Nordeste",
+            "link": "https://agenciabrasil.ebc.com.br/meio-ambiente/noticia/2026-12/governo-nao-encontra-novas-manchas-de-oleo-no-mar-do-nordeste",
+            "date": "Tue, 22 Dec 2026 18:58:00 -0300"
+        },
+        {
+            "title": "Rio espera receber 1,1 milhão de turistas nas próximas duas semanas",
+            "link": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/rio-espera-receber-11-milhao-de-turistas-nas-proximas-duas-semanas",
+            "date": "Tue, 22 Dec 2026 18:47:00 -0300"
+        },
+        {
+            "title": "Policiais são denunciados por obstruir câmeras na Operação Contenção",
+            "link": "https://agenciabrasil.ebc.com.br/justica/noticia/2026-12/policiais-sao-denunciados-por-obstruir-cameras-na-operacao-contencao",
+            "date": "Tue, 22 Dec 2026 18:02:00 -0300"
+        },
+        {
+            "title": "Celina envia à Câmara projeto para executar reestruturação do BRB",
+            "link": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/celina-envia-camara-projeto-para-executar-reestruturacao-do-brb",
+            "date": "Tue, 22 Dec 2026 18:01:00 -0300"
+        },
+        {
+            "title": "Goiás registra primeira morte por Mpox; 26 casos são investigados",
+            "link": "https://agenciabrasil.ebc.com.br/saude/noticia/2026-12/goias-registra-primeira-morte-por-mpox-26-casos-sao-investigados",
+            "date": "Tue, 22 Dec 2026 18:00:00 -0300"
+        },
         {
             "title": "Mostra com 80 obras de Picasso circula pelo país e chega ao Rio",
             "link": "https://agenciabrasil.ebc.com.br/cultura/noticia/2026-12/mostra-com-80-obras-de-picasso-circula-pelo-pais-e-chega-ao-rio",
@@ -22,36 +52,6 @@
             "title": "Anvisa proíbe venda de incensos, cosméticos e produto médico",
             "link": "https://agenciabrasil.ebc.com.br/saude/noticia/2026-12/anvisa-proibe-venda-de-incensos-cosmeticos-e-produto-medico",
             "date": "Tue, 22 Dec 2026 17:16:00 -0300"
-        },
-        {
-            "title": "Brasileira se torna primeira mestra surdocega da América Latina",
-            "link": "https://agenciabrasil.ebc.com.br/educacao/noticia/2026-12/brasileira-se-torna-primeira-mestra-surdocega-da-america-latina",
-            "date": "Tue, 22 Dec 2026 16:54:00 -0300"
-        },
-        {
-            "title": "Com 3.379 casos de Mpox, Brasil reforça importância da vacinação",
-            "link": "https://agenciabrasil.ebc.com.br/saude/noticia/2026-12/brasil-com-3379-casos-de--mpox-em-2026-brasil-reforca-importancia-vacinacao",
-            "date": "Tue, 22 Dec 2026 14:33:00 -0300"
-        },
-        {
-            "title": "Seis em cada dez roubos na capital paulista têm celulares como alvo",
-            "link": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/seis-em-cada-dez-roubos-na-capital-paulista-tem-celulares-como-alvo",
-            "date": "Tue, 22 Dec 2026 14:01:00 -0300"
-        },
-        {
-            "title": "Ministro defende frente ampla com lealdade a Lula no Congresso",
-            "link": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/ministro-defende-frente-ampla-com-lealdade-lula-no-congresso",
-            "date": "Tue, 22 Dec 2026 12:43:00 -0300"
-        },
-        {
-            "title": "Papa nomeia cardeal Sergio da Rocha como arcebispo de São Paulo",
-            "link": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/papa-nomeia-cardeal-sergio-da-rocha-como-arcebispo-de-sao-paulo",
-            "date": "Tue, 22 Dec 2026 12:19:00 -0300"
-        },
-        {
-            "title": "Semana de Natal terá grande volume de chuva no Sul e seca no Nordeste",
-            "link": "https://agenciabrasil.ebc.com.br/meio-ambiente/noticia/2026-12/semana-de-natal-tera-grande-volume-de-chuva-no-sul-e-seca-no-nordeste",
-            "date": "Tue, 22 Dec 2026 12:19:00 -0300"
         }
     ]
 }

@@ -45,11 +45,13 @@ h1, h2, h3 {
   letter-spacing: -0.02em;
 }
 
-body {
+body,
+body.bg-slate-50 {
   background-color: #faf9f5;
 }
 
-html.dark body {
+html.dark body,
+html.dark body.bg-slate-50 {
   background-color: #0b1120;
 }
 
@@ -259,41 +261,41 @@ html.high-contrast textarea {
   transition: transform 200ms var(--ease-out), opacity 200ms var(--ease-out);
 }
 
-/* No Mobile (< 768px): Canto inferior esquerdo compacto para NÃO cobrir textos dos cartões nem colidir com o VLibras */
+/* No Mobile (< 768px): Canto inferior esquerdo compacto acima da barra inferior para NÃO cobrir textos nem colidir com o VLibras */
 @media (max-width: 767px) {
   #visual-accessibility-widget {
     left: 0.75rem !important;
     right: auto !important;
     top: auto !important;
-    bottom: 0.75rem !important;
+    bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px)) !important;
     transform: none !important;
-    opacity: 0.94;
+    opacity: 0.96;
   }
 
   #visual-accessibility-toggle-btn {
     min-height: 0 !important;
     border-radius: 9999px !important;
     border: 2px solid #ffcc29 !important;
-    padding: 0.4rem !important;
+    padding: 0.45rem !important;
     box-shadow: 0 6px 18px rgba(0, 39, 118, 0.32) !important;
   }
 }
 
-/* No Desktop (>= 768px): Posicionado na lateral DIREITA, com margem vertical garantida abaixo do VLibras */
+/* No Desktop (>= 768px): Canto inferior direito com folga segura da borda (sem corte e sem invadir os cards) */
 @media (min-width: 768px) {
-  /* Pílula inteira dentro da viewport (folga de 0.75rem da borda direita) */
   #visual-accessibility-widget {
-    right: 0.75rem !important;
+    right: 1rem !important;
     left: auto !important;
-    bottom: 4.75rem;
+    bottom: 1rem !important;
     top: auto !important;
-    transform: none;
-    max-width: calc(100vw - 1.5rem);
+    transform: none !important;
+    max-width: calc(100vw - 2rem);
   }
 
   #visual-accessibility-toggle-btn {
     border-radius: 1rem !important;
     border: 2px solid #ffcc29 !important;
+    box-shadow: 0 10px 24px -6px rgba(0, 39, 118, 0.38) !important;
   }
 }
 

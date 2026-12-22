@@ -1,7 +1,7 @@
 {
     "summary": {
-        "total_visits": 17,
-        "home_views": 16,
+        "total_visits": 36,
+        "home_views": 35,
         "tracks_views": 0,
         "course_clicks": 0,
         "total_favorites": 0,
@@ -12,27 +12,27 @@
         "unique_clicks_today": 0
     },
     "locations_brazil_states": {
-        "SP": 16
+        "SP": 35
     },
     "locations_brazil_cities": {
-        "São Paulo": 16
+        "São Paulo": 35
     },
     "locations_world": {
-        "Brasil": 17
+        "Brasil": 36
     },
     "top_courses": [],
     "career_test_areas": [],
     "traffic_sources": {
-        "Acesso Direto": 17
+        "Acesso Direto": 36
     },
     "click_traffic_sources": [],
     "click_origins_pages": [],
     "device_types": {
-        "Computador (Desktop)": 17
+        "Computador (Desktop)": 36
     },
     "utm_campaigns": [],
     "recent_clicks": [],
-    "last_updated": "2026-12-22T18:30:55-03:00",
+    "last_updated": "2026-12-22T20:23:52-03:00",
     "timeseries_hourly": {
         "2026-12-21 12": {
             "views": 4,
@@ -43,7 +43,15 @@
             "clicks": 0
         },
         "2026-12-22 18": {
-            "views": 8,
+            "views": 22,
+            "clicks": 0
+        },
+        "2026-12-22 19": {
+            "views": 4,
+            "clicks": 0
+        },
+        "2026-12-22 20": {
+            "views": 1,
             "clicks": 0
         }
     },
@@ -55,7 +63,7 @@
             "unique_clicks": 0
         },
         "2026-12-22": {
-            "views": 10,
+            "views": 29,
             "clicks": 0,
             "unique_visitors": 2,
             "unique_clicks": 0
@@ -64,7 +72,9 @@
     "hour_of_day_views": {
         "12": 4,
         "17": 2,
-        "18": 8
+        "18": 22,
+        "19": 4,
+        "20": 1
     },
     "daily_visitor_hashes": {
         "2026-12-21": {

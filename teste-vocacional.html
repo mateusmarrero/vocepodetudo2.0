@@ -38,7 +38,7 @@
   <meta name="theme-color" content="#009639">
 
   <!-- Tailwind CSS Pré-compilado (Performance Máxima) -->
-  <link rel="stylesheet" href="/src/tailwind.css?v=5.58.0">
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.59.0">
 
   <!-- Lucide Icons -->
   <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
@@ -74,7 +74,7 @@
   <!-- Fonte Oficial Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
   </head>
 <body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col font-sans transition-colors duration-200">
   <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#ffcc29] focus:text-slate-950 focus:font-black focus:rounded-xl focus:shadow-2xl focus:outline-none focus:ring-4 focus:ring-blue-600">Ir para o conteúdo principal</a>
@@ -178,18 +178,23 @@
     </div>
   </header>
 
-  <!-- Banner de Destaque -->
-  <section class="bg-gradient-to-r from-[#002776] via-[#001f5c] to-[#005e24] text-white py-8 sm:py-12 border-b-4 border-[#ffcc29]">
-    <div class="max-w-4xl mx-auto px-4 text-center space-y-3">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-black uppercase tracking-wider">
+  <!-- Banner Editorial -->
+  <section class="vpt-hero-surface border-b border-stone-200 dark:border-slate-800 relative">
+    <div class="h-1 w-full flex" aria-hidden="true">
+      <span class="flex-1 bg-[#008031]"></span>
+      <span class="w-16 bg-[#ffcc29]"></span>
+      <span class="w-24 bg-[#002776]"></span>
+    </div>
+    <div class="max-w-4xl mx-auto px-4 py-8 sm:py-11 text-center space-y-3">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-200 dark:border-emerald-800 text-[#006827] dark:text-emerald-300 text-xs font-extrabold uppercase tracking-wider">
         <i data-lucide="compass" class="w-3.5 h-3.5"></i>
         <span>Orientação de Carreira Sem Custo</span>
       </div>
-      <h1 class="text-2xl sm:text-4xl font-black text-white tracking-tight">
-        Descubra Seu Perfil e Sua Trilha de Sucesso
+      <h1 class="font-editorial text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+        Descubra sua Área e o que Estudar Primeiro
       </h1>
-      <p class="text-sm sm:text-base text-slate-200 max-w-2xl mx-auto">
-        Responda perguntas simples sobre seu jeito de agir, preferências e interesses. No final, receba um plano de estudos estruturado com os melhores cursos gratuitos do Brasil.
+      <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-2xl mx-auto">
+        Responda a 12 perguntas rápidas sobre seus interesses e rotina. Ao final, veja áreas compatíveis e uma lista de cursos gratuitos para começar.
       </p>
     </div>
   </section>
@@ -266,7 +271,7 @@
             Tecnologia & Informática
           </h2>
           <p id="tv-res-primary-tagline" class="text-sm sm:text-base text-emerald-200 font-bold">
-            Construindo o futuro com código, dados e inteligência digital.
+            Áreas ligadas a programação, dados, redes e ferramentas digitais.
           </p>
         </div>
 

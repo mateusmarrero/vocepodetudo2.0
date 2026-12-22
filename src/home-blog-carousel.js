@@ -182,6 +182,78 @@
 
     let posts = [];
     let currentPage = 0;
+    let autoplayTimer = null;
+    let animFrameId = null;
+    let isPaused = false;
+
+    const AUTOPLAY_INTERVAL_MS = 4200;
+    const SLIDE_DURATION_MS = 850;
+    const prefersReducedMotion = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function easeInOutCubic(t) {
+      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    }
+
+    function smoothScrollTo(targetLeft, durationMs) {
+      if (animFrameId) {
+        cancelAnimationFrame(animFrameId);
+        animFrameId = null;
+      }
+
+      if (prefersReducedMotion() || durationMs <= 0) {
+        track.scrollLeft = targetLeft;
+        return;
+      }
+
+      const startLeft = track.scrollLeft;
+      const distance = targetLeft - startLeft;
+      if (Math.abs(distance) < 1) {
+        track.scrollLeft = targetLeft;
+        return;
+      }
+
+      const prevSnap = track.style.scrollSnapType;
+      const prevBehavior = track.style.scrollBehavior;
+      track.style.scrollSnapType = 'none';
+      track.style.scrollBehavior = 'auto';
+
+      let startTime = null;
+      function step(now) {
+        if (startTime === null) startTime = now;
+        const elapsed = now - startTime;
+        const progress = Math.min(1, elapsed / durationMs);
+        track.scrollLeft = startLeft + distance * easeInOutCubic(progress);
+
+        if (progress < 1) {
+          animFrameId = requestAnimationFrame(step);
+        } else {
+          animFrameId = null;
+          track.style.scrollSnapType = prevSnap;
+          track.style.scrollBehavior = prevBehavior;
+        }
+      }
+
+      animFrameId = requestAnimationFrame(step);
+    }
+
+    function stopAutoplay() {
+      if (autoplayTimer) {
+        clearInterval(autoplayTimer);
+        autoplayTimer = null;
+      }
+    }
+
+    function startAutoplay() {
+      stopAutoplay();
+      if (prefersReducedMotion() || posts.length <= getVisibleCount()) return;
+      autoplayTimer = setInterval(() => {
+        if (isPaused || document.hidden) return;
+        const totalPages = getTotalPages();
+        if (totalPages <= 1) return;
+        const next = (currentPage + 1) % totalPages;
+        goToPage(next, true);
+      }, AUTOPLAY_INTERVAL_MS);
+    }
 
     function getTotalPages() {
       const visible = getVisibleCount();
@@ -233,7 +305,7 @@
       }
     }
 
-    function goToPage(pageIndex) {
+    function goToPage(pageIndex, fromAutoplay = false) {
       const totalPages = getTotalPages();
       const target = Math.max(0, Math.min(totalPages - 1, pageIndex));
       currentPage = target;
@@ -242,9 +314,10 @@
       const visible = getVisibleCount();
       const targetSlide = slides[target * visible];
       if (targetSlide) {
-        track.scrollTo({ left: targetSlide.offsetLeft - track.offsetLeft, behavior: 'smooth' });
+        smoothScrollTo(targetSlide.offsetLeft - track.offsetLeft, SLIDE_DURATION_MS);
       }
       updateControlsUI();
+      if (!fromAutoplay) startAutoplay();
     }
 
     function syncPageFromScroll() {
@@ -321,7 +394,9 @@
           window.lucide.createIcons({ root: track });
         }
         updateControlsUI();
+        startAutoplay();
       } catch (_err) {
+        stopAutoplay();
         showErrorState();
       }
     }
@@ -354,14 +429,41 @@
 
     let scrollTimer = null;
     track.addEventListener('scroll', () => {
+      if (animFrameId) return;
       if (scrollTimer) clearTimeout(scrollTimer);
       scrollTimer = setTimeout(syncPageFromScroll, 80);
     }, { passive: true });
 
+    section.addEventListener('mouseenter', () => { isPaused = true; });
+    section.addEventListener('mouseleave', () => { isPaused = false; });
+    section.addEventListener('focusin', () => { isPaused = true; });
+    section.addEventListener('focusout', (e) => {
+      if (!section.contains(e.relatedTarget)) isPaused = false;
+    });
+    track.addEventListener('pointerdown', () => {
+      if (animFrameId) {
+        cancelAnimationFrame(animFrameId);
+        animFrameId = null;
+        track.style.scrollSnapType = '';
+        track.style.scrollBehavior = '';
+      }
+      isPaused = true;
+    }, { passive: true });
+    track.addEventListener('pointerup', () => { isPaused = false; startAutoplay(); }, { passive: true });
+    track.addEventListener('pointercancel', () => { isPaused = false; }, { passive: true });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stopAutoplay();
+      else startAutoplay();
+    });
+
     let resizeTimer = null;
     window.addEventListener('resize', () => {
       if (resizeTimer) clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(updateControlsUI, 120);
+      resizeTimer = setTimeout(() => {
+        updateControlsUI();
+        startAutoplay();
+      }, 120);
     });
 
     loadPosts();

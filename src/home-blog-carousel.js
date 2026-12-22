@@ -137,27 +137,29 @@
              height="360"
              loading="lazy"
              decoding="async"
-             class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
+             class="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500"
              onerror="this.parentElement.innerHTML='<div class=\\'w-full h-full flex items-center justify-center bg-[#f4efe4] dark:bg-slate-800 text-[#002776] dark:text-blue-300\\'><svg class=\\'w-10 h-10 opacity-40\\' viewBox=\\'0 0 24 24\\' fill=\\'none\\' stroke=\\'currentColor\\' stroke-width=\\'2\\'><path d=\\'M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z\\'/><path d=\\'M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z\\'/></svg></div>'"
            >
+           <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-slate-950/60 via-slate-950/15 to-transparent pointer-events-none"></div>
+           ${catLabel ? `<span class="absolute left-3 bottom-2.5 inline-block text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-white/95 dark:bg-slate-900/95 text-[#006827] dark:text-emerald-300 border border-stone-200/90 dark:border-slate-700 shadow-sm">${catLabel}</span>` : ''}
          </a>`
       : `<a href="${href}" tabindex="-1" aria-hidden="true" class="block relative w-full h-44 bg-[#f4efe4] dark:bg-slate-800 flex items-center justify-center text-[#002776] dark:text-blue-300">
            <i data-lucide="book-open" class="w-10 h-10 opacity-40" aria-hidden="true"></i>
+           ${catLabel ? `<span class="absolute left-3 bottom-2.5 inline-block text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-white/95 dark:bg-slate-900/95 text-[#006827] dark:text-emerald-300 border border-stone-200/90 dark:border-slate-700 shadow-sm">${catLabel}</span>` : ''}
          </a>`;
 
     return `
-      <article class="vpt-blog-slide vpt-tool-card bg-white dark:bg-slate-900 rounded-xl border border-stone-200 dark:border-slate-700 hover:border-[#008031] dark:hover:border-emerald-500 overflow-hidden flex flex-col justify-between group">
+      <article class="vpt-blog-slide bg-white dark:bg-slate-900 rounded-xl border border-stone-200/90 dark:border-slate-700 border-b-2 border-b-stone-300/90 dark:border-b-slate-600 hover:border-[#008031] dark:hover:border-emerald-500 overflow-hidden flex flex-col justify-between group">
         <div>
           ${mediaBlock}
-          <div class="p-4 sm:p-5 space-y-2.5">
-            ${catLabel ? `<span class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/60 text-[#006827] dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">${catLabel}</span>` : ''}
+          <div class="p-4 sm:p-5 space-y-2">
             <h3 class="font-editorial text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-snug line-clamp-2">
               <a href="${href}" class="hover:text-[#008031] dark:hover:text-emerald-400 transition-colors focus:outline-none focus:underline">${title}</a>
             </h3>
             ${excerpt ? `<p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-2">${excerpt}</p>` : ''}
           </div>
         </div>
-        <div class="px-4 sm:px-5 pb-4 pt-3 border-t border-stone-100 dark:border-slate-800 flex items-center justify-between gap-2 text-xs">
+        <div class="px-4 sm:p-5 sm:py-3.5 py-3 bg-stone-50/60 dark:bg-slate-800/30 border-t border-stone-100 dark:border-slate-800 flex items-center justify-between gap-2 text-xs">
           ${dateLabel ? `<time datetime="${isoDate}" class="text-slate-500 dark:text-slate-400 font-medium tabular-nums">${escapeHTML(dateLabel)}</time>` : '<span></span>'}
           <a href="${href}" class="inline-flex items-center gap-1 font-extrabold text-[#002776] dark:text-blue-400 hover:text-[#008031] dark:hover:text-emerald-400 group-hover:underline">
             <span>Ler artigo</span>

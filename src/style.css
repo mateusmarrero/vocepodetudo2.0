@@ -11,6 +11,28 @@
   --br-blue: #002776;
   --br-blue-dark: #001a4e;
   --br-blue-light: #e0f2fe;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a,
+[role="button"],
+select,
+summary {
+  touch-action: manipulation;
+}
+
+@media (pointer: coarse) {
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
 }
 
 /* Tipografia Editorial e Números Tabulares */
@@ -127,8 +149,10 @@ html.high-contrast textarea {
   position: relative;
 }
 
-.course-card:hover {
-  box-shadow: 0 6px 16px -6px rgba(15, 23, 42, 0.10);
+@media (hover: hover) and (pointer: fine) {
+  .course-card:hover {
+    box-shadow: 0 6px 16px -6px rgba(15, 23, 42, 0.10);
+  }
 }
 
 /* Espaçamento inferior mobile para a Barra de Navegação Inferior e flutuantes */
@@ -166,8 +190,8 @@ html.high-contrast textarea {
 }
 
 .animate-fade-in-up {
-  animation: fadeInUp 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
-  animation-delay: calc(var(--stagger-index, 0) * 35ms);
+  animation: fadeInUp 0.22s var(--ease-out) both;
+  animation-delay: calc(var(--stagger-index, 0) * 24ms);
 }
 
 /* ==============================================================
@@ -199,7 +223,7 @@ html.high-contrast textarea {
 #visual-accessibility-widget {
   position: fixed;
   z-index: 99998;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 200ms var(--ease-out), opacity 200ms var(--ease-out);
 }
 
 /* No Mobile (< 768px): Canto inferior esquerdo compacto para NÃO cobrir textos dos cartões nem colidir com o VLibras */
@@ -242,6 +266,11 @@ html.high-contrast textarea {
 
 #visual-accessibility-backdrop {
   z-index: 2147483640;
+}
+
+#visual-accessibility-panel,
+#mobile-nav-drawer {
+  overscroll-behavior-y: contain;
 }
 
 #visual-accessibility-panel {
@@ -651,22 +680,35 @@ html.dark #mobile-nav-drawer {
 .course-card,
 .job-card,
 .admin-card-hover {
-  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease !important;
-  will-change: transform, box-shadow;
+  transition: transform 0.24s var(--ease-out), box-shadow 0.24s var(--ease-out), border-color 0.2s ease !important;
 }
 
-.course-card:hover,
-.job-card:hover,
-.admin-card-hover:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 14px 30px -8px rgba(0, 39, 118, 0.14), 0 6px 14px -4px rgba(0, 150, 57, 0.08) !important;
-  border-color: #009639 !important;
+@media (hover: hover) and (pointer: fine) {
+  .course-card:hover,
+  .job-card:hover,
+  .admin-card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px -8px rgba(0, 39, 118, 0.14), 0 6px 14px -4px rgba(0, 150, 57, 0.08) !important;
+    border-color: #009639 !important;
+  }
+
+  .dark .course-card:hover,
+  .dark .job-card:hover {
+    box-shadow: 0 14px 30px -8px rgba(0, 0, 0, 0.5), 0 6px 14px -4px rgba(59, 130, 246, 0.2) !important;
+    border-color: #3b82f6 !important;
+  }
 }
 
-.dark .course-card:hover,
-.dark .job-card:hover {
-  box-shadow: 0 14px 30px -8px rgba(0, 0, 0, 0.5), 0 6px 14px -4px rgba(59, 130, 246, 0.2) !important;
-  border-color: #3b82f6 !important;
+.course-card:active,
+.job-card:active,
+.admin-card-hover:active {
+  transform: scale(0.985);
+}
+
+button:not(:disabled):active,
+a.course-access-link:active,
+.toggle-course-details-btn:active {
+  transform: scale(0.97);
 }
 
 /* Linha de Destaque Sutil no Topo dos Cards */
@@ -687,9 +729,11 @@ html.dark #mobile-nav-drawer {
   pointer-events: none;
 }
 
-.course-card:hover::before,
-.job-card:hover::before {
-  opacity: 1;
+@media (hover: hover) and (pointer: fine) {
+  .course-card:hover::before,
+  .job-card:hover::before {
+    opacity: 1;
+  }
 }
 
 /* Botão Voltar ao Topo Flutuante */
@@ -727,7 +771,7 @@ html.dark .course-card.is-expanded {
 /* Transição do Botão de Expansão */
 .toggle-course-details-btn {
   cursor: pointer;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 160ms var(--ease-out);
 }
 
 .toggle-course-details-btn .toggle-chevron {
@@ -760,9 +804,8 @@ html.dark .toggle-course-details-btn[aria-expanded="true"] {
   grid-template-rows: 0fr;
   opacity: 0;
   overflow: hidden;
-  transition: grid-template-rows 0.26s cubic-bezier(0.16, 1, 0.3, 1),
-              opacity 0.2s ease;
-  will-change: grid-template-rows, opacity;
+  transition: grid-template-rows 0.24s var(--ease-out),
+              opacity 0.18s ease;
 }
 
 .course-expanded-details > .course-expanded-inner {

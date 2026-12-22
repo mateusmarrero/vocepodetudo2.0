@@ -1,32 +1,61 @@
 {
     "summary": {
-        "total_visits": 3,
-        "home_views": 2,
+        "total_visits": 7,
+        "home_views": 6,
         "tracks_views": 0,
         "course_clicks": 0,
         "total_favorites": 0,
-        "career_tests_count": 0
+        "career_tests_count": 0,
+        "unique_visitors_total": 1,
+        "unique_visitors_today": 1,
+        "unique_clicks_total": 0,
+        "unique_clicks_today": 0
     },
     "locations_brazil_states": {
-        "SP": 2
+        "SP": 6
     },
     "locations_brazil_cities": {
-        "São Paulo": 2
+        "São Paulo": 6
     },
     "locations_world": {
-        "Brasil": 3
+        "Brasil": 7
     },
     "top_courses": [],
     "career_test_areas": [],
     "traffic_sources": {
-        "Acesso Direto": 3
+        "Acesso Direto": 7
     },
     "click_traffic_sources": [],
     "click_origins_pages": [],
     "device_types": {
-        "Computador (Desktop)": 3
+        "Computador (Desktop)": 7
     },
     "utm_campaigns": [],
     "recent_clicks": [],
-    "last_updated": "2026-12-02T19:57:15-03:00"
+    "last_updated": "2026-12-21T12:44:38-03:00",
+    "timeseries_hourly": {
+        "2026-12-21 12": {
+            "views": 4,
+            "clicks": 0
+        }
+    },
+    "timeseries_daily": {
+        "2026-12-21": {
+            "views": 4,
+            "clicks": 0,
+            "unique_visitors": 1,
+            "unique_clicks": 0
+        }
+    },
+    "hour_of_day_views": {
+        "12": 4
+    },
+    "daily_visitor_hashes": {
+        "2026-12-21": {
+            "45f184aa7b3ca1d4": 1
+        }
+    },
+    "daily_click_hashes": {
+        "2026-12-21": []
+    }
 }

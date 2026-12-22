@@ -38,7 +38,7 @@ $vptIsAuthenticated = ($vptAdminSession !== null);
   <link rel="icon" type="image/png" href="/assets/logo-icon.png">
   
   <!-- Tailwind CSS Pré-compilado (Performance Máxima) -->
-  <link rel="stylesheet" href="/src/tailwind.css?v=5.56.0">
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.57.0">
 
   <!-- Lucide Icons (Versão Fixada para Integridade e Segurança) -->
   <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
@@ -49,7 +49,7 @@ $vptIsAuthenticated = ($vptAdminSession !== null);
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
   <!-- Estilos Globais do Portal Você Pode Tudo -->
-  <link rel="stylesheet" href="/src/style.css?v=5.56.0">
+  <link rel="stylesheet" href="/src/style.css?v=5.57.0">
 
   <style nonce="<?= $vptCspNonce ?>">
     body {

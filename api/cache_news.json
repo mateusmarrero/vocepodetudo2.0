@@ -1,8 +1,18 @@
 {
     "success": true,
     "source": "Agência Brasil (EBC)",
-    "updated": "2026-12-22T17:51:47-03:00",
+    "updated": "2026-12-22T18:17:24-03:00",
     "items": [
+        {
+            "title": "Fla e Palmeiras abrem 2027 com decisão da Supercopa Rei em Brasília",
+            "link": "https://agenciabrasil.ebc.com.br/esportes/noticia/2026-12/fla-e-palmeiras-abrem-2027-com-decisao-da-supercopa-rei-em-brasilia",
+            "date": "Tue, 22 Dec 2026 17:25:00 -0300"
+        },
+        {
+            "title": "Com 34,9°C, São Paulo tem recorde de calor do ano nesta terça-feira",
+            "link": "https://agenciabrasil.ebc.com.br/meio-ambiente/noticia/2026-12/com-349degc-sao-paulo-tem-recorde-de-calor-do-ano-nesta-terca-feira",
+            "date": "Tue, 22 Dec 2026 17:21:00 -0300"
+        },
         {
             "title": "Anvisa proíbe venda de incensos, cosméticos e produto médico",
             "link": "https://agenciabrasil.ebc.com.br/saude/noticia/2026-12/anvisa-proibe-venda-de-incensos-cosmeticos-e-produto-medico",
@@ -42,16 +52,6 @@
             "title": "Moraes reduz pena de mais 50 condenados por tentativa de golpe",
             "link": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/moraes-reduz-pena-de-mais-50-condenados-por-tentativa-de-golpe",
             "date": "Tue, 22 Dec 2026 11:59:00 -0300"
-        },
-        {
-            "title": "Recesso parlamentar começa nesta quarta-feira",
-            "link": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/recesso-parlamentar-comeca-nesta-quarta-feira",
-            "date": "Tue, 22 Dec 2026 11:39:00 -0300"
-        },
-        {
-            "title": "Identidade visual da plataforma SouGov passa por mudança",
-            "link": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/identidade-visual-da-plataforma-sougov-passa-por-mudanca",
-            "date": "Tue, 22 Dec 2026 11:28:00 -0300"
         }
     ]
 }

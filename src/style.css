@@ -53,28 +53,38 @@ html.dark body {
   background-color: #0b1120;
 }
 
+/* Superfície Editorial Quente e Viva para Hero */
 .vpt-hero-surface {
-  background-color: #f4f1ea;
-  background-image: radial-gradient(rgba(15, 23, 42, 0.055) 1px, transparent 1px);
-  background-size: 20px 20px;
+  background-color: #f5f0e6;
+  background-image:
+    radial-gradient(rgba(0, 39, 118, 0.055) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(255, 204, 41, 0.07) 0%, rgba(250, 249, 245, 0) 100%);
+  background-size: 20px 20px, 100% 100%;
 }
 
 html.dark .vpt-hero-surface {
   background-color: #0f172a;
   background-image: radial-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+  background-size: 20px 20px;
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* Superfície Editorial Limpa para Hero (Almanac / Unslop) */
-.vpt-hero-surface {
-  background-color: #f8fafc;
+.vpt-tool-card {
+  transition: transform 180ms var(--ease-out), box-shadow 180ms var(--ease-out), border-color 180ms var(--ease-out), background-color 180ms var(--ease-out);
 }
 
-html.dark .vpt-hero-surface {
-  background-color: #0f172a;
+@media (hover: hover) and (pointer: fine) {
+  .vpt-tool-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px -12px rgba(15, 23, 42, 0.18);
+  }
+}
+
+.vpt-tool-card:active {
+  transform: scale(0.985);
 }
 
 html.high-contrast .vpt-hero-surface {

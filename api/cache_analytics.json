@@ -1,41 +1,45 @@
 {
     "summary": {
-        "total_visits": 7,
-        "home_views": 6,
+        "total_visits": 8,
+        "home_views": 7,
         "tracks_views": 0,
         "course_clicks": 0,
         "total_favorites": 0,
         "career_tests_count": 0,
-        "unique_visitors_total": 1,
+        "unique_visitors_total": 2,
         "unique_visitors_today": 1,
         "unique_clicks_total": 0,
         "unique_clicks_today": 0
     },
     "locations_brazil_states": {
-        "SP": 6
+        "SP": 7
     },
     "locations_brazil_cities": {
-        "São Paulo": 6
+        "São Paulo": 7
     },
     "locations_world": {
-        "Brasil": 7
+        "Brasil": 8
     },
     "top_courses": [],
     "career_test_areas": [],
     "traffic_sources": {
-        "Acesso Direto": 7
+        "Acesso Direto": 8
     },
     "click_traffic_sources": [],
     "click_origins_pages": [],
     "device_types": {
-        "Computador (Desktop)": 7
+        "Computador (Desktop)": 8
     },
     "utm_campaigns": [],
     "recent_clicks": [],
-    "last_updated": "2026-12-21T12:44:38-03:00",
+    "last_updated": "2026-12-22T17:51:47-03:00",
     "timeseries_hourly": {
         "2026-12-21 12": {
             "views": 4,
+            "clicks": 0
+        },
+        "2026-12-22 17": {
+            "views": 1,
             "clicks": 0
         }
     },
@@ -45,17 +49,28 @@
             "clicks": 0,
             "unique_visitors": 1,
             "unique_clicks": 0
+        },
+        "2026-12-22": {
+            "views": 1,
+            "clicks": 0,
+            "unique_visitors": 1,
+            "unique_clicks": 0
         }
     },
     "hour_of_day_views": {
-        "12": 4
+        "12": 4,
+        "17": 1
     },
     "daily_visitor_hashes": {
         "2026-12-21": {
             "45f184aa7b3ca1d4": 1
+        },
+        "2026-12-22": {
+            "2525697e8d835c78": 1
         }
     },
     "daily_click_hashes": {
-        "2026-12-21": []
+        "2026-12-21": [],
+        "2026-12-22": []
     }
 }

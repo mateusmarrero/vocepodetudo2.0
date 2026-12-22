@@ -32,8 +32,8 @@ if (!$inst) {
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <title>Instituição Não Encontrada — Você Pode Tudo</title>
       <meta name="robots" content="noindex, follow">
-      <link rel="stylesheet" href="/src/tailwind.css?v=5.55.0">
-      <link rel="stylesheet" href="/src/style.css?v=5.55.0">
+      <link rel="stylesheet" href="/src/tailwind.css?v=5.56.0">
+      <link rel="stylesheet" href="/src/style.css?v=5.56.0">
     </head>
     <body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col justify-between antialiased">
       <main class="max-w-xl mx-auto px-4 py-16 text-center flex-1 flex flex-col items-center justify-center">
@@ -103,8 +103,8 @@ $schemaGraph = [
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
   
-  <link rel="stylesheet" href="/src/tailwind.css?v=5.55.0">
-  <link rel="stylesheet" href="/src/style.css?v=5.55.0">
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.56.0">
+  <link rel="stylesheet" href="/src/style.css?v=5.56.0">
   <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
   <script src="/src/cookie-banner.js?v=5.21.0"></script>

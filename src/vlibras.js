@@ -42,10 +42,10 @@
       var style = document.createElement('style');
       style.id = 'vpt-vlibras-aspect-fix';
       style.textContent =
-        '#vlibras-access { overflow: hidden; border-radius: 8px; top: auto !important; bottom: calc(1rem + env(safe-area-inset-bottom, 0px)) !important; right: 0.5rem !important; transform: scale(0.85) !important; transform-origin: bottom right !important; }' +
+        '#vlibras-access { overflow: hidden; border-radius: 8px; top: auto !important; bottom: calc(1rem + env(safe-area-inset-bottom, 0px)) !important; right: 0.5rem !important; z-index: 40 !important; transform: scale(0.85) !important; transform-origin: bottom right !important; }' +
         '#vlibras-access:has(#vlibras-button:focus-visible) { overflow: visible; }' +
         '#vlibras-popup { width: 150px !important; min-width: 150px !important; height: 40px !important; flex-shrink: 0 !important; object-fit: contain !important; }' +
-        '@media (max-width: 767px) { #vlibras-access { top: auto !important; bottom: calc(4.1rem + env(safe-area-inset-bottom, 0px)) !important; right: 2px !important; transform: scale(0.72) !important; transform-origin: bottom right !important; } }' +
+        '@media (max-width: 767px) { #vlibras-access { top: auto !important; bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px)) !important; right: 0.5rem !important; transform: scale(0.68) !important; transform-origin: bottom right !important; } }' +
         '@media (prefers-reduced-motion: reduce) { #vlibras-access, #vlibras-button, #vlibras-popup { transition: none !important; animation: none !important; } }';
       host.shadowRoot.appendChild(style);
     }

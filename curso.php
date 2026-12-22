@@ -187,20 +187,7 @@ if (!$course) {
     </head>
     <body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col justify-between">
   <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#ffcc29] focus:text-slate-950 focus:font-black focus:rounded-xl focus:shadow-2xl focus:outline-none focus:ring-4 focus:ring-blue-600">Ir para o conteúdo principal</a>
-      <header class="bg-white border-b border-slate-200 py-4 px-6 shadow-xs">
-        <div class="max-w-7xl mx-auto flex items-center justify-between">
-          <a href="/" class="flex items-center gap-2.5">
-            <img src="/assets/logo-icon.png" alt="Logo Você Pode Tudo" class="h-8 w-auto">
-            <span class="text-base font-black tracking-tight text-slate-900">
-              Você<span class="text-[#009639]">Pode</span><span class="text-[#ffcc29]">Tudo</span>
-            </span>
-          </a>
-          <a href="/#catalog-view" class="text-xs font-bold text-emerald-700 hover:text-emerald-800 flex items-center gap-1.5">
-            <span>Explorar Cursos Gratuitos</span>
-            <i data-lucide="arrow-right" class="w-4 h-4"></i>
-          </a>
-        </div>
-      </header>
+      <?php include __DIR__ . '/includes/header-publico.php'; ?>
 
       <main id="main-content" tabindex="-1" class="max-w-2xl mx-auto px-4 py-16 text-center flex-1 flex flex-col items-center justify-center">
         <?php
@@ -228,9 +215,7 @@ if (!$course) {
         </div>
       </main>
 
-      <footer class="bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-500">
-        <p>© <?= date('Y') ?> Você Pode Tudo. Todos os direitos reservados.</p>
-      </footer>
+      <?php include __DIR__ . '/includes/footer-publico.php'; ?>
       <script type="application/json" id="vpt-course-boot"><?= json_encode([
     'resumeText' => "• {$course['title']} — {$course['provider']} (Carga Horária: {$workload}h)",
     'courseId' => (string)($course['id'] ?? ''),
@@ -1450,7 +1435,7 @@ foreach ($faqs as $faqItem) {
       rel="noopener noreferrer" 
       class="touch-target px-4 py-3 rounded-lg font-semibold text-xs bg-[#008031] hover:bg-[#006827] text-white flex items-center justify-center gap-1.5 flex-shrink-0 transition-colors"
     >
-      <span>Acessar Curso</span>
+      <span><?= (trim((string)parse_url($courseUrl, PHP_URL_PATH), '/') === '') ? 'Site da instituição' : 'Acessar Curso' ?></span>
       <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
     </a>
   </div>

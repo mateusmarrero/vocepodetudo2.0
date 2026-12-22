@@ -1199,6 +1199,48 @@ body.admin-dark #admin-android-bottom-nav {
   border-top-color: #1f2937 !important;
 }
 
+/* ============================================================ */
+/* CARROSSEL DE ARTIGOS DO BLOG NA HOME ("Aprenda algo novo")   */
+/* ============================================================ */
+.vpt-blog-track {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  touch-action: pan-x pan-y;
+}
+
+.vpt-blog-track::-webkit-scrollbar {
+  display: none;
+}
+
+.vpt-blog-slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+@media (min-width: 640px) {
+  .vpt-blog-slide {
+    flex: 0 0 calc((100% - 1rem) / 2);
+  }
+}
+
+@media (min-width: 1024px) {
+  .vpt-blog-slide {
+    flex: 0 0 calc((100% - 2rem) / 3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vpt-blog-track {
+    scroll-behavior: auto;
+  }
+}
+
 body.admin-dark #admin-android-fab-menu button {
   background-color: #1e293b !important;
   border-color: #334155 !important;

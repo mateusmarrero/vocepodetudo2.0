@@ -1,8 +1,13 @@
 {
     "success": true,
     "source": "Agência Brasil (EBC)",
-    "updated": "2026-12-22T18:17:24-03:00",
+    "updated": "2026-12-22T18:29:10-03:00",
     "items": [
+        {
+            "title": "Mostra com 80 obras de Picasso circula pelo país e chega ao Rio",
+            "link": "https://agenciabrasil.ebc.com.br/cultura/noticia/2026-12/mostra-com-80-obras-de-picasso-circula-pelo-pais-e-chega-ao-rio",
+            "date": "Tue, 22 Dec 2026 17:47:00 -0300"
+        },
         {
             "title": "Fla e Palmeiras abrem 2027 com decisão da Supercopa Rei em Brasília",
             "link": "https://agenciabrasil.ebc.com.br/esportes/noticia/2026-12/fla-e-palmeiras-abrem-2027-com-decisao-da-supercopa-rei-em-brasilia",
@@ -47,11 +52,6 @@
             "title": "Semana de Natal terá grande volume de chuva no Sul e seca no Nordeste",
             "link": "https://agenciabrasil.ebc.com.br/meio-ambiente/noticia/2026-12/semana-de-natal-tera-grande-volume-de-chuva-no-sul-e-seca-no-nordeste",
             "date": "Tue, 22 Dec 2026 12:19:00 -0300"
-        },
-        {
-            "title": "Moraes reduz pena de mais 50 condenados por tentativa de golpe",
-            "link": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/moraes-reduz-pena-de-mais-50-condenados-por-tentativa-de-golpe",
-            "date": "Tue, 22 Dec 2026 11:59:00 -0300"
         }
     ]
 }

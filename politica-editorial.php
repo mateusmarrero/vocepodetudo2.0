@@ -35,11 +35,11 @@ $additionalTeam = vptGetPublicEditorialTeam($pdo);
   <meta name="theme-color" content="#009639">
 
   <!-- Tailwind CSS Pré-compilado (Performance Máxima) -->
-  <link rel="stylesheet" href="/src/tailwind.css?v=5.57.0">
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.58.0">
 
   <!-- Lucide Icons -->
   <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <link rel="stylesheet" href="/src/style.css?v=5.57.0">
+  <link rel="stylesheet" href="/src/style.css?v=5.58.0">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Diretrizes Editoriais & Equipe de Especialistas — Você Pode Tudo">
   <meta name="twitter:image" content="https://vocepodetudo.com/assets/og-banner.jpg">

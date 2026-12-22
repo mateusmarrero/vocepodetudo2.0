@@ -3,7 +3,7 @@
  * Resiliente, seguro e com expurgo ativo de cache.
  */
 
-const CACHE_NAME = 'vocepodetudo-pwa-v5.57.0';
+const CACHE_NAME = 'vocepodetudo-pwa-v5.58.0';
 
 const PRECACHE_ASSETS = [
   '/',

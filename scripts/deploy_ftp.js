@@ -175,6 +175,7 @@ async function deploy() {
       { local: 'src/curriculo.css', remote: 'src/curriculo.css' },
       { local: 'src/vagas.js', remote: 'src/vagas.js' },
       { local: 'src/blog.js', remote: 'src/blog.js' },
+      { local: 'src/home-blog-carousel.js', remote: 'src/home-blog-carousel.js' },
       { local: 'src/calculadora.js', remote: 'src/calculadora.js' },
       { local: 'src/simulador.js', remote: 'src/simulador.js' },
       { local: 'src/teste-vocacional.js', remote: 'src/teste-vocacional.js' },

@@ -100,8 +100,6 @@ function buildSsrCardHtml(course, index) {
           style="--stagger-index: ${clampedStagger};"
           aria-label="${safeTitle}"
           data-course-id="${escapeHTML(course.id)}"
-          tabindex="0"
-          role="region"
         >
           <div>
             <a href="${coursePageUrl}" class="block relative w-full aspect-video rounded-lg overflow-hidden bg-slate-100 mb-4 border border-slate-200 cursor-pointer" title="Ver página e detalhes do curso ${safeTitle}">

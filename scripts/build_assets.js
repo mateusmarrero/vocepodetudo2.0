@@ -26,7 +26,7 @@ function collectHomeIconNames() {
     'stethoscope', 'scale', 'sprout', 'palette', 'languages', 'wrench', 'users',
     'flame', 'zap', 'rocket', 'help-circle', 'mail', 'message-circle', 'eye',
     'eye-off', 'type', 'contrast', 'rotate-ccw', 'sliders', 'list', 'layout-grid',
-    'folder', 'tag', 'bookmark', 'play', 'lock', 'unlock', 'shield', 'shield-alert',
+    'folder', 'tag', 'bookmark', 'play', 'pause', 'lock', 'unlock', 'shield', 'shield-alert',
     'trash-2', 'plus', 'minus', 'arrow-up', 'arrow-left', 'refresh-cw'
   ]);
 

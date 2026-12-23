@@ -26,11 +26,11 @@ if (!$track || empty($track['steps'])) {
     <html lang="pt-BR">
     <head>
       <meta charset="UTF-8">
-      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
       <title>Trilha Não Encontrada — Você Pode Tudo</title>
       <meta name="robots" content="noindex, follow">
       <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-icon.png">
-      <link rel="stylesheet" href="/src/tailwind.css?v=5.59.0">
+      <link rel="stylesheet" href="/src/tailwind.css?v=5.63.0">
       <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     </head>
     <body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col justify-between">
@@ -57,9 +57,9 @@ if (!$track || empty($track['steps'])) {
         </div>
       </main>
       <?php include __DIR__ . '/includes/footer-publico.php'; ?>
-      <script defer src="/src/shared-shell.js?v=5.41.0"></script>
+      <script defer src="/src/shared-shell.js?v=5.63.0"></script>
       <script>document.addEventListener('DOMContentLoaded', function(){ if (window.lucide) window.lucide.createIcons(); });</script>
-      <script defer src="/src/vlibras.js?v=5.50.0"></script>
+      <script defer src="/src/vlibras.js?v=5.63.0"></script>
     </body>
     </html>
     <?php
@@ -160,7 +160,7 @@ $schemaGraph = [
 <html lang="pt-BR" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title><?= $seoTitle ?></title>
   <meta name="description" content="<?= $seoDesc ?>">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -187,10 +187,10 @@ $schemaGraph = [
   <link rel="preconnect" href="https://unpkg.com" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
   
-  <link rel="stylesheet" href="/src/tailwind.css?v=5.59.0">
-  <link rel="stylesheet" href="/src/style.css?v=5.58.0">
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.63.0">
+  <link rel="stylesheet" href="/src/style.min.css?v=5.63.0">
   <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
   <script src="/src/cookie-banner.js?v=5.21.0"></script>
@@ -459,7 +459,7 @@ $schemaGraph = [
   </main>
 
   <?php include __DIR__ . '/includes/footer-publico.php'; ?>
-  <script defer src="/src/shared-shell.js?v=5.41.0"></script>
+  <script defer src="/src/shared-shell.js?v=5.63.0"></script>
 
   <script type="application/json" id="vpt-trilha-boot"><?= json_encode(['slug' => $track['slug']], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
   <script>
@@ -587,6 +587,6 @@ $schemaGraph = [
       }
     });
   </script>
-  <script defer src="/src/vlibras.js?v=5.50.0"></script>
+  <script defer src="/src/vlibras.js?v=5.63.0"></script>
 </body>
 </html>

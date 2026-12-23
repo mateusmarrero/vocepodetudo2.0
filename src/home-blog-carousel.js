@@ -174,6 +174,7 @@
     const section = document.getElementById('home-blog-carousel-section');
     const track = document.getElementById('home-blog-carousel-track');
     const statusBox = document.getElementById('home-blog-carousel-status');
+    const pauseBtn = document.getElementById('home-blog-pause-btn');
     const prevBtn = document.getElementById('home-blog-prev-btn');
     const nextBtn = document.getElementById('home-blog-next-btn');
     const dotsWrap = document.getElementById('home-blog-carousel-dots');
@@ -187,9 +188,23 @@
     let autoplayTimer = null;
     let animFrameId = null;
     let isPaused = false;
+    let userPaused = false;
 
     const AUTOPLAY_INTERVAL_MS = 4200;
     const SLIDE_DURATION_MS = 850;
+    const prefersReducedMotion = () => Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+    function updatePauseBtnUI() {
+      if (!pauseBtn) return;
+      const effectivelyPaused = userPaused || prefersReducedMotion();
+      pauseBtn.setAttribute('aria-pressed', String(effectivelyPaused));
+      pauseBtn.setAttribute('aria-label', effectivelyPaused ? 'Retomar rotação automática dos artigos' : 'Pausar rotação automática dos artigos');
+      pauseBtn.setAttribute('title', effectivelyPaused ? 'Retomar rotação automática' : 'Pausar rotação automática');
+      pauseBtn.innerHTML = `<i data-lucide="${effectivelyPaused ? 'play' : 'pause'}" class="w-4 h-4" aria-hidden="true"></i>`;
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons({ root: pauseBtn });
+      }
+    }
 
     function easeInOutCubic(t) {
       return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -201,7 +216,7 @@
         animFrameId = null;
       }
 
-      if (durationMs <= 0) {
+      if (durationMs <= 0 || prefersReducedMotion()) {
         track.scrollLeft = targetLeft;
         return;
       }
@@ -246,9 +261,10 @@
 
     function startAutoplay() {
       stopAutoplay();
-      if (posts.length <= getVisibleCount()) return;
+      updatePauseBtnUI();
+      if (userPaused || prefersReducedMotion() || posts.length <= getVisibleCount()) return;
       autoplayTimer = setInterval(() => {
-        if (isPaused || document.hidden) return;
+        if (isPaused || userPaused || prefersReducedMotion() || document.hidden) return;
         const totalPages = getTotalPages();
         if (totalPages <= 1) return;
         const next = (currentPage + 1) % totalPages;
@@ -300,7 +316,7 @@
         let dotsHtml = '';
         for (let i = 0; i < totalPages; i++) {
           const isActive = i === currentPage;
-          dotsHtml += `<button type="button" data-carousel-page="${i}" aria-label="Ir para página ${i + 1} de ${totalPages}" aria-selected="${isActive ? 'true' : 'false'}" role="tab" class="h-2 rounded-full transition-all cursor-pointer ${isActive ? 'w-6 bg-[#008031] dark:bg-emerald-400' : 'w-2 bg-stone-300 dark:bg-slate-600 hover:bg-stone-400'}"></button>`;
+          dotsHtml += `<button type="button" data-carousel-page="${i}" aria-label="Ir para página ${i + 1} de ${totalPages}" aria-selected="${isActive ? 'true' : 'false'}" tabindex="${isActive ? '0' : '-1'}" role="tab" class="w-7 h-7 inline-flex items-center justify-center rounded-full cursor-pointer focus-visible:outline-none"><span aria-hidden="true" class="block h-2 rounded-full transition-[width,background-color] duration-200 ${isActive ? 'w-6 bg-[#008031] dark:bg-emerald-400' : 'w-2 bg-stone-400 dark:bg-slate-500 hover:bg-stone-500'}"></span></button>`;
         }
         dotsWrap.innerHTML = dotsHtml;
       }
@@ -402,6 +418,16 @@
       }
     }
 
+    pauseBtn?.addEventListener('click', () => {
+      userPaused = !userPaused;
+      if (userPaused) {
+        stopAutoplay();
+        updatePauseBtnUI();
+      } else {
+        startAutoplay();
+      }
+    });
+
     prevBtn?.addEventListener('click', () => goToPage(currentPage - 1));
     nextBtn?.addEventListener('click', () => goToPage(currentPage + 1));
 
@@ -410,6 +436,23 @@
       if (!btn) return;
       const idx = Number(btn.getAttribute('data-carousel-page'));
       if (!Number.isNaN(idx)) goToPage(idx);
+    });
+
+    dotsWrap?.addEventListener('keydown', (e) => {
+      const totalPages = getTotalPages();
+      if (totalPages <= 1) return;
+      let targetIdx = null;
+      if (e.key === 'ArrowRight') targetIdx = (currentPage + 1) % totalPages;
+      else if (e.key === 'ArrowLeft') targetIdx = (currentPage - 1 + totalPages) % totalPages;
+      else if (e.key === 'Home') targetIdx = 0;
+      else if (e.key === 'End') targetIdx = totalPages - 1;
+      if (targetIdx !== null) {
+        e.preventDefault();
+        e.stopPropagation();
+        goToPage(targetIdx);
+        const targetDot = dotsWrap.querySelector(`[data-carousel-page="${targetIdx}"]`);
+        if (targetDot) targetDot.focus();
+      }
     });
 
     section.addEventListener('keydown', (e) => {

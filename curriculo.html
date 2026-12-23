@@ -2,7 +2,7 @@
 <html lang="pt-BR" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   
   <!-- SEO Completo e Metadados Sociais -->
   <title>Criador de Currículos Profissional Grátis — Você Pode Tudo</title>
@@ -49,8 +49,8 @@
   <meta name="apple-mobile-web-app-title" content="Você Pode Tudo">
 
   <!-- Tailwind CSS Pré-compilado (Performance Máxima) -->
-  <link rel="stylesheet" href="/src/tailwind.css?v=5.59.0">
-  <link rel="stylesheet" href="/src/style.css?v=5.58.0">
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.63.0">
+  <link rel="stylesheet" href="/src/style.min.css?v=5.63.0">
 
   <!-- Lucide Icons (Versão Fixada para Integridade e Segurança) -->
   <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
@@ -59,7 +59,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
 
   <!-- Estilos Dedicados do Criador de Currículos -->
-  <link rel="stylesheet" href="./src/curriculo.css?v=5.31.4">
+  <link rel="stylesheet" href="./src/curriculo.css?v=5.63.0">
 
   <!-- Dados Estruturados Schema.org -->
   <script type="application/ld+json">
@@ -185,19 +185,14 @@
           onclick="document.getElementById('import-json-input').click()"
           title="Carregar um backup salvo anteriormente"
         >
-          <span class="hidden sm:inline">Carregar </span>Restaurar
+          Importar Backup<span class="hidden sm:inline"> (.json)</span>
         </button>
         <input type="file" id="import-json-input" aria-label="Importar currículo salvo em arquivo JSON" class="hidden" accept=".json" onchange="if(this.files[0]) window.cvApp.importFromJson(this.files[0])">
         <span class="text-white/40">|</span>
         <!-- Botão Limpar Dados -->
         <button 
           type="button" 
-          class="font-bold text-rose-200 hover:text-rose-400 cursor-pointer"
-          onclick="window.cvApp.clearAllData()"
-          title="Apagar dados salvos no navegador"
-        >
-          Limpar
-        </button>
+          class="font-bold text-rose-100 hover:text-white px-2 py-0.5 rounded border border-rose-300/40 bg-rose-950/30 hover:bg-rose-800/60 transition-colors cursor-pointer" onclick="window.cvApp.clearAllData()" title="Apagar dados salvos no navegador">Apagar Dados</button>
       </div>
     </div>
   </aside>
@@ -384,7 +379,7 @@
       
       <!-- Navegação de Etapas (1 a 9) com Rolagem Horizontal Suave -->
       <div class="bg-white rounded-2xl p-2.5 border border-slate-200 shadow-sm max-w-full min-w-0 overflow-hidden">
-        <div class="flex items-center gap-1 overflow-x-auto pb-1 text-xs font-bold scrollbar-none w-full max-w-full">
+        <div id="cv-steps-scroller" class="vpt-scroll-fade-x flex items-center gap-1 overflow-x-auto pb-1 pr-6 text-xs font-bold scrollbar-none w-full max-w-full" onscroll="this.classList.toggle('is-scrolled-end', this.scrollLeft + this.clientWidth >= this.scrollWidth - 8)">
           <button type="button" class="step-tab-btn flex-shrink-0 px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer" onclick="window.cvApp.goToStep(1)">1. Contato</button>
           <button type="button" class="step-tab-btn flex-shrink-0 px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer" onclick="window.cvApp.goToStep(2)">2. Objetivo</button>
           <button type="button" class="step-tab-btn flex-shrink-0 px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer" onclick="window.cvApp.goToStep(3)">3. Resumo</button>
@@ -811,7 +806,7 @@
 
   <!-- Scripts da Aplicação -->
   <script src="./src/data/courses.js?v=5.42.0"></script>
-  <script src="./src/curriculo.js?v=5.32.0"></script>
+  <script src="./src/curriculo.js?v=5.63.0"></script>
   <script src="./src/cookie-banner.js?v=5.09.0"></script>
 
   <!-- Botão Flutuante Oficial do WhatsApp (Apenas Ícone Circular na Lateral) -->
@@ -840,6 +835,6 @@
   </aside>
 
   <!-- VLibras Widget Oficial (Componente Único) -->
-  <script defer src="/src/vlibras.js?v=5.50.0"></script>
+  <script defer src="/src/vlibras.js?v=5.63.0"></script>
 </body>
 </html>

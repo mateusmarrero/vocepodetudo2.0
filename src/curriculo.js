@@ -1705,7 +1705,7 @@
       renderCurrentStep();
       updateLivePreview();
       updateAuditView();
-      showNotice('Dados limpos com sucesso.', 'success');
+      showNotice('Dados do currículo apagados.', 'success');
     });
   }
 
@@ -3792,6 +3792,14 @@ E-mail: ${email}`;
         state.currentStep = stepNumber;
         saveToLocalStorage();
         renderCurrentStep();
+        const scroller = document.getElementById('cv-steps-scroller');
+        if (scroller) {
+          const activeTab = scroller.querySelectorAll('.step-tab-btn')[stepNumber - 1];
+          const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (activeTab && typeof activeTab.scrollIntoView === 'function') {
+            activeTab.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', inline: 'center', block: 'nearest' });
+          }
+        }
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     },

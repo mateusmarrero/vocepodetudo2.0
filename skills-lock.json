@@ -1,10 +1,45 @@
 {
   "skills": {
+    "beautiful-shadows": {
+      "commit": "e822e1e038c94172ed35ecf986c81249795bb7a8",
+      "computedHash": "fc3d904fbe5d14ae18ed8eb5b10e90c561a8093558c93f1a2252361b195d8da1",
+      "skillPath": "agent-skills/web-design/beautiful-shadows/SKILL.md",
+      "source": "MengTo/Skills",
+      "sourceType": "github"
+    },
+    "clean-minimal-beige-light-mode": {
+      "commit": "e822e1e038c94172ed35ecf986c81249795bb7a8",
+      "computedHash": "610d4f1f9cd7db63df3fe9e7d9858513118f423a7ac4f8a4fd66564ee6d43781",
+      "skillPath": "agent-skills/web-design/clean-minimal-beige-light-mode/SKILL.md",
+      "source": "MengTo/Skills",
+      "sourceType": "github"
+    },
+    "glass-dark-ui": {
+      "commit": "e822e1e038c94172ed35ecf986c81249795bb7a8",
+      "computedHash": "8392c1d894523aca29e4bc343d4a538a0d67e6b76461749f18695b998b6a4dd9",
+      "skillPath": "agent-skills/web-design/glass-dark-ui/SKILL.md",
+      "source": "MengTo/Skills",
+      "sourceType": "github"
+    },
     "liquid-glass": {
       "commit": "eb79ea775ff7f099145a2731c4468dc756337fbf",
       "computedHash": "10482c48910afc98a3dde724ad2bc4510db19c51f8d133a20d663f05d36c51f9",
       "skillPath": "skills/liquid-glass/SKILL.md",
       "source": "bilalgursen/liquid-glass",
+      "sourceType": "github"
+    },
+    "no-ai-design-slop": {
+      "commit": "e822e1e038c94172ed35ecf986c81249795bb7a8",
+      "computedHash": "9c83a9f3855b69dab04224cec2bfc821107d3f0d1da2f5584bdfc550807446b3",
+      "skillPath": "agent-skills/ui/no-ai-design-slop/SKILL.md",
+      "source": "MengTo/Skills",
+      "sourceType": "github"
+    },
+    "web-design-engineer": {
+      "commit": "bd5d426380cf7cded41104f271a819be55c6068b",
+      "computedHash": "1d3f366508b8684f44a647c80c7396c766f9ea896fba63ab64016def2d279de5",
+      "skillPath": "skills/web-design-engineer/SKILL.md",
+      "source": "ConardLi/garden-skills",
       "sourceType": "github"
     }
   },

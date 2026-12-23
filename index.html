@@ -2,7 +2,7 @@
 <html lang="pt-BR" class="scroll-smooth font-size-normal">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   
   <!-- SEO Básico & Otimização para Mecanismos de Busca (Google, Bing) -->
   <title>Você Pode Tudo — 538 Cursos Gratuitos no Brasil (527 com Certificado Grátis)</title>
@@ -219,10 +219,10 @@
   </script>
 
   <!-- Tailwind CSS Pré-compilado (Performance Máxima) -->
-  <link rel="stylesheet" href="/src/tailwind.css?v=5.59.0">
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.63.0">
 
   <!-- Lucide Icons (Bundle Local Leve) -->
-  <script defer src="/src/lucide-home.min.js?v=5.54.2"></script>
+  <script defer src="/src/lucide-home.min.js?v=5.63.0"></script>
 
   <!-- Google Consent Mode v2 (LGPD Padrão Defensivo antes do AdSense) -->
   <script>
@@ -274,7 +274,7 @@
   </script>
 
   <!-- Estilos Personalizados e Acessibilidade -->
-  <link rel="stylesheet" href="/src/style.min.css?v=5.59.0">
+  <link rel="stylesheet" href="/src/style.min.css?v=5.63.0">
 
   <!-- Google Rich Snippets: Schema.org Course Catalog -->
   <script type="application/ld+json">
@@ -962,12 +962,22 @@
 
         <div class="flex items-center justify-between sm:justify-end gap-3 flex-shrink-0">
           <div id="home-blog-carousel-controls" class="hidden flex items-center gap-2">
-            <span id="home-blog-carousel-counter" class="text-xs font-semibold text-slate-500 dark:text-slate-400 tabular-nums mr-1"></span>
+            <span id="home-blog-carousel-counter" class="text-xs font-semibold text-slate-600 dark:text-slate-300 tabular-nums mr-1"></span>
+            <button
+              type="button"
+              id="home-blog-pause-btn"
+              aria-label="Pausar rotação automática dos artigos"
+              aria-pressed="false"
+              title="Pausar rotação automática"
+              class="w-10 h-10 rounded-lg bg-white dark:bg-slate-900 border border-stone-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:border-[#008031] hover:text-[#008031] shadow-sm hover:shadow-md active:scale-[0.96] flex items-center justify-center transition-[color,border-color,box-shadow,transform] cursor-pointer"
+            >
+              <i data-lucide="pause" class="w-4 h-4" aria-hidden="true"></i>
+            </button>
             <button
               type="button"
               id="home-blog-prev-btn"
               aria-label="Artigos anteriores"
-              class="w-9 h-9 rounded-lg bg-white dark:bg-slate-900 border border-stone-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:border-[#008031] hover:text-[#008031] shadow-sm hover:shadow-md active:scale-95 disabled:opacity-40 disabled:shadow-none disabled:cursor-not-allowed flex items-center justify-center transition-all cursor-pointer"
+              class="w-10 h-10 rounded-lg bg-white dark:bg-slate-900 border border-stone-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:border-[#008031] hover:text-[#008031] shadow-sm hover:shadow-md active:scale-[0.96] disabled:opacity-40 disabled:shadow-none disabled:cursor-not-allowed flex items-center justify-center transition-[color,border-color,box-shadow,transform] cursor-pointer"
             >
               <i data-lucide="arrow-left" class="w-4 h-4" aria-hidden="true"></i>
             </button>
@@ -975,7 +985,7 @@
               type="button"
               id="home-blog-next-btn"
               aria-label="Próximos artigos"
-              class="w-9 h-9 rounded-lg bg-white dark:bg-slate-900 border border-stone-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:border-[#008031] hover:text-[#008031] shadow-sm hover:shadow-md active:scale-95 disabled:opacity-40 disabled:shadow-none disabled:cursor-not-allowed flex items-center justify-center transition-all cursor-pointer"
+              class="w-10 h-10 rounded-lg bg-white dark:bg-slate-900 border border-stone-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:border-[#008031] hover:text-[#008031] shadow-sm hover:shadow-md active:scale-[0.96] disabled:opacity-40 disabled:shadow-none disabled:cursor-not-allowed flex items-center justify-center transition-[color,border-color,box-shadow,transform] cursor-pointer"
             >
               <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
             </button>
@@ -1035,33 +1045,33 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
 
           <!-- Ferramenta 1: Criador de Currículos -->
-          <article id="curriculo-home-banner" class="vpt-tool-card bg-white dark:bg-slate-900 rounded-xl p-4 sm:p-5 border border-stone-200 dark:border-slate-700 border-t-4 border-t-[#008031] hover:border-[#008031] dark:hover:border-emerald-500 flex flex-col justify-between gap-3.5 group">
-            <div class="space-y-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-[#008031] text-white shadow-xs">
+          <article id="curriculo-home-banner" class="vpt-tool-card bg-white dark:bg-slate-900 rounded-xl p-4 sm:p-5 border border-stone-200 dark:border-slate-700 border-t-4 border-t-[#008031] hover:border-[#008031] dark:hover:border-emerald-500 flex flex-col justify-between gap-3.5 group h-full">
+            <div class="space-y-2.5 flex-1">
+              <div class="flex items-center justify-between gap-2 min-w-0">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-[#008031] text-white shadow-xs shrink-0">
                   <i data-lucide="file-check-2" class="w-4.5 h-4.5" aria-hidden="true"></i>
                 </span>
-                <span class="text-[11px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/60 text-[#006827] dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">12 modelos ATS</span>
+                <span class="text-[11px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/60 text-[#006827] dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 whitespace-nowrap shrink-0">12 modelos ATS</span>
               </div>
               <div>
                 <h2 class="font-editorial text-lg font-bold text-slate-900 dark:text-white leading-snug">Criador de Currículos</h2>
                 <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mt-1">Modelos prontos em PDF A4, sem cadastro obrigatório.</p>
               </div>
             </div>
-            <a href="curriculo" class="inline-flex items-center justify-between gap-1.5 text-xs font-extrabold text-[#00702a] dark:text-emerald-400 group-hover:underline pt-2.5 border-t border-stone-100 dark:border-slate-800">
+            <a href="curriculo" class="mt-auto inline-flex items-center justify-between gap-1.5 text-xs font-extrabold text-[#00702a] dark:text-emerald-400 group-hover:underline pt-2.5 border-t border-stone-100 dark:border-slate-800">
               <span>Criar currículo grátis</span>
               <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" aria-hidden="true"></i>
             </a>
           </article>
 
           <!-- Ferramenta 2: Mural de Vagas -->
-          <article id="vagas-home-banner" class="vpt-tool-card bg-white dark:bg-slate-900 rounded-xl p-4 sm:p-5 border border-stone-200 dark:border-slate-700 border-t-4 border-t-[#002776] hover:border-[#002776] dark:hover:border-blue-500 flex flex-col justify-between gap-3.5 group">
-            <div class="space-y-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-[#002776] text-white shadow-xs">
+          <article id="vagas-home-banner" class="vpt-tool-card bg-white dark:bg-slate-900 rounded-xl p-4 sm:p-5 border border-stone-200 dark:border-slate-700 border-t-4 border-t-[#002776] hover:border-[#002776] dark:hover:border-blue-500 flex flex-col justify-between gap-3.5 group h-full">
+            <div class="space-y-2.5 flex-1">
+              <div class="flex items-center justify-between gap-2 min-w-0">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-[#002776] text-white shadow-xs shrink-0">
                   <i data-lucide="briefcase" class="w-4.5 h-4.5" aria-hidden="true"></i>
                 </span>
-                <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-blue-50 dark:bg-blue-950/60 text-[#002776] dark:text-blue-300 border border-blue-200 dark:border-blue-800">
+                <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-blue-50 dark:bg-blue-950/60 text-[#002776] dark:text-blue-300 border border-blue-200 dark:border-blue-800 whitespace-nowrap shrink-0">
                   <span class="w-1.5 h-1.5 rounded-full bg-emerald-500" aria-hidden="true"></span>
                   <span>Vagas abertas</span>
                 </span>
@@ -1071,47 +1081,47 @@
                 <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mt-1">Estágio, Jovem Aprendiz e oportunidades Júnior.</p>
               </div>
             </div>
-            <a href="vagas" class="inline-flex items-center justify-between gap-1.5 text-xs font-extrabold text-[#002776] dark:text-blue-400 group-hover:underline pt-2.5 border-t border-stone-100 dark:border-slate-800">
+            <a href="vagas" class="mt-auto inline-flex items-center justify-between gap-1.5 text-xs font-extrabold text-[#002776] dark:text-blue-400 group-hover:underline pt-2.5 border-t border-stone-100 dark:border-slate-800">
               <span>Ver vagas abertas</span>
               <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" aria-hidden="true"></i>
             </a>
           </article>
 
           <!-- Ferramenta 3: Teste Vocacional -->
-          <article id="career-test-home-card" class="vpt-tool-card bg-white dark:bg-slate-900 rounded-xl p-4 sm:p-5 border border-stone-200 dark:border-slate-700 border-t-4 border-t-[#eab308] hover:border-[#d97706] dark:hover:border-amber-500 flex flex-col justify-between gap-3.5 group">
-            <div class="space-y-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-[#ffcc29] text-slate-950 shadow-xs">
+          <article id="career-test-home-card" class="vpt-tool-card bg-white dark:bg-slate-900 rounded-xl p-4 sm:p-5 border border-stone-200 dark:border-slate-700 border-t-4 border-t-[#eab308] hover:border-[#d97706] dark:hover:border-amber-500 flex flex-col justify-between gap-3.5 group h-full">
+            <div class="space-y-2.5 flex-1">
+              <div class="flex items-center justify-between gap-2 min-w-0">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-[#ffcc29] text-slate-950 shadow-xs shrink-0">
                   <i data-lucide="target" class="w-4.5 h-4.5" aria-hidden="true"></i>
                 </span>
-                <span class="text-[11px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-amber-50 dark:bg-amber-950/60 text-amber-900 dark:text-amber-300 border border-amber-300/80 dark:border-amber-800">12 perguntas</span>
+                <span class="text-[11px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-amber-50 dark:bg-amber-950/60 text-amber-900 dark:text-amber-300 border border-amber-300/80 dark:border-amber-800 whitespace-nowrap shrink-0">12 perguntas</span>
               </div>
               <div>
                 <h2 class="font-editorial text-lg font-bold text-slate-900 dark:text-white leading-snug">Teste Vocacional</h2>
                 <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mt-1">Veja quais áreas combinam com você e o que estudar primeiro.</p>
               </div>
             </div>
-            <a id="start-career-test-home-btn" href="/teste-vocacional" class="inline-flex items-center justify-between gap-1.5 text-xs font-extrabold text-amber-900 dark:text-amber-400 group-hover:underline pt-2.5 border-t border-stone-100 dark:border-slate-800 cursor-pointer">
+            <a id="start-career-test-home-btn" href="/teste-vocacional" class="mt-auto inline-flex items-center justify-between gap-1.5 text-xs font-extrabold text-amber-900 dark:text-amber-400 group-hover:underline pt-2.5 border-t border-stone-100 dark:border-slate-800 cursor-pointer">
               <span>Fazer teste gratuito</span>
               <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" aria-hidden="true"></i>
             </a>
           </article>
 
           <!-- Ferramenta 4: Blog de Carreira -->
-          <article id="blog-home-banner" class="vpt-tool-card bg-white dark:bg-slate-900 rounded-xl p-4 sm:p-5 border border-stone-200 dark:border-slate-700 border-t-4 border-t-[#c2410c] hover:border-[#c2410c] dark:hover:border-orange-500 flex flex-col justify-between gap-3.5 group">
-            <div class="space-y-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-[#c2410c] text-white shadow-xs">
+          <article id="blog-home-banner" class="vpt-tool-card bg-white dark:bg-slate-900 rounded-xl p-4 sm:p-5 border border-stone-200 dark:border-slate-700 border-t-4 border-t-[#c2410c] hover:border-[#c2410c] dark:hover:border-orange-500 flex flex-col justify-between gap-3.5 group h-full">
+            <div class="space-y-2.5 flex-1">
+              <div class="flex items-center justify-between gap-2 min-w-0">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-[#c2410c] text-white shadow-xs shrink-0">
                   <i data-lucide="book-open" class="w-4.5 h-4.5" aria-hidden="true"></i>
                 </span>
-                <span class="text-[11px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-orange-50 dark:bg-orange-950/60 text-[#9a3412] dark:text-orange-300 border border-orange-200 dark:border-orange-800">Guias práticos</span>
+                <span class="text-[11px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-orange-50 dark:bg-orange-950/60 text-[#9a3412] dark:text-orange-300 border border-orange-200 dark:border-orange-800 whitespace-nowrap shrink-0">Guias práticos</span>
               </div>
               <div>
                 <h2 class="font-editorial text-lg font-bold text-slate-900 dark:text-white leading-snug">Blog de Carreira</h2>
                 <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mt-1">Artigos sobre currículo, entrevistas e direitos CLT.</p>
               </div>
             </div>
-            <a href="blog" class="inline-flex items-center justify-between gap-1.5 text-xs font-extrabold text-[#c2410c] dark:text-orange-400 group-hover:underline pt-2.5 border-t border-stone-100 dark:border-slate-800">
+            <a href="blog" class="mt-auto inline-flex items-center justify-between gap-1.5 text-xs font-extrabold text-[#c2410c] dark:text-orange-400 group-hover:underline pt-2.5 border-t border-stone-100 dark:border-slate-800">
               <span>Explorar artigos</span>
               <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" aria-hidden="true"></i>
             </a>
@@ -1365,8 +1375,6 @@
           style="--stagger-index: 0;"
           aria-label="Business Model Canvas na Prática"
           data-course-id="canvas-negocio"
-          tabindex="0"
-          role="region"
         >
           <div>
             <a href="/curso/canvas-negocio" class="block relative w-full aspect-video rounded-lg overflow-hidden bg-slate-100 mb-4 border border-slate-200 cursor-pointer" title="Ver página e detalhes do curso Business Model Canvas na Prática">
@@ -1479,8 +1487,6 @@
           style="--stagger-index: 1;"
           aria-label="Hackers do Bem: Formação Nacional em Cibersegurança"
           data-course-id="hdb-formacao-completa"
-          tabindex="0"
-          role="region"
         >
           <div>
             <a href="/curso/hdb-formacao-completa" class="block relative w-full aspect-video rounded-lg overflow-hidden bg-slate-100 mb-4 border border-slate-200 cursor-pointer" title="Ver página e detalhes do curso Hackers do Bem: Formação Nacional em Cibersegurança">
@@ -1593,8 +1599,6 @@
           style="--stagger-index: 2;"
           aria-label="Letramento Digital e Produtividade com Microsoft 365"
           data-course-id="mte-microsoft-letramento-digital"
-          tabindex="0"
-          role="region"
         >
           <div>
             <a href="/curso/mte-microsoft-letramento-digital" class="block relative w-full aspect-video rounded-lg overflow-hidden bg-slate-100 mb-4 border border-slate-200 cursor-pointer" title="Ver página e detalhes do curso Letramento Digital e Produtividade com Microsoft 365">
@@ -1707,8 +1711,6 @@
           style="--stagger-index: 3;"
           aria-label="Marketing Digital para Pequenos Negócios"
           data-course-id="marketing-digital"
-          tabindex="0"
-          role="region"
         >
           <div>
             <a href="/curso/marketing-digital" class="block relative w-full aspect-video rounded-lg overflow-hidden bg-slate-100 mb-4 border border-slate-200 cursor-pointer" title="Ver página e detalhes do curso Marketing Digital para Pequenos Negócios">
@@ -1821,8 +1823,6 @@
           style="--stagger-index: 4;"
           aria-label="Oracle Next Education (ONE): Formação em IA e Programação"
           data-course-id="oracle-one-tech"
-          tabindex="0"
-          role="region"
         >
           <div>
             <a href="/curso/oracle-one-tech" class="block relative w-full aspect-video rounded-lg overflow-hidden bg-slate-100 mb-4 border border-slate-200 cursor-pointer" title="Ver página e detalhes do curso Oracle Next Education (ONE): Formação em IA e Programação">
@@ -1935,8 +1935,6 @@
           style="--stagger-index: 5;"
           aria-label="Primeiros Socorros e Suporte Básico de Vida"
           data-course-id="einstein-primeiros-socorros-sbv"
-          tabindex="0"
-          role="region"
         >
           <div>
             <a href="/curso/einstein-primeiros-socorros-sbv" class="block relative w-full aspect-video rounded-lg overflow-hidden bg-slate-100 mb-4 border border-slate-200 cursor-pointer" title="Ver página e detalhes do curso Primeiros Socorros e Suporte Básico de Vida">
@@ -2049,8 +2047,6 @@
           style="--stagger-index: 5;"
           aria-label="Proprofissão (Programação Full Stack)"
           data-course-id="proa-proprofissao"
-          tabindex="0"
-          role="region"
         >
           <div>
             <a href="/curso/proa-proprofissao" class="block relative w-full aspect-video rounded-lg overflow-hidden bg-slate-100 mb-4 border border-slate-200 cursor-pointer" title="Ver página e detalhes do curso Proprofissão (Programação Full Stack)">
@@ -2163,8 +2159,6 @@
           style="--stagger-index: 5;"
           aria-label="Python 3 Mundo 1, 2 e 3 (Completo)"
           data-course-id="cv-python3"
-          tabindex="0"
-          role="region"
         >
           <div>
             <a href="/curso/cv-python3" class="block relative w-full aspect-video rounded-lg overflow-hidden bg-slate-100 mb-4 border border-slate-200 cursor-pointer" title="Ver página e detalhes do curso Python 3 Mundo 1, 2 e 3 (Completo)">
@@ -2277,8 +2271,6 @@
           style="--stagger-index: 5;"
           aria-label="Análise e Visualização de Dados Profissional com Power BI"
           data-course-id="ms-powerbi"
-          tabindex="0"
-          role="region"
         >
           <div>
             <a href="/curso/ms-powerbi" class="block relative w-full aspect-video rounded-lg overflow-hidden bg-slate-100 mb-4 border border-slate-200 cursor-pointer" title="Ver página e detalhes do curso Análise e Visualização de Dados Profissional com Power BI">
@@ -2391,8 +2383,6 @@
           style="--stagger-index: 5;"
           aria-label="Astronomia Básica (com Audiodescrição e Tradução em Libras)"
           data-course-id="aeb-astronomia-basica-libras-audiodescricao"
-          tabindex="0"
-          role="region"
         >
           <div>
             <a href="/curso/aeb-astronomia-basica-libras-audiodescricao" class="block relative w-full aspect-video rounded-lg overflow-hidden bg-slate-100 mb-4 border border-slate-200 cursor-pointer" title="Ver página e detalhes do curso Astronomia Básica (com Audiodescrição e Tradução em Libras)">
@@ -2505,8 +2495,6 @@
           style="--stagger-index: 5;"
           aria-label="Atenção Integral à Saúde da Pessoa Idosa"
           data-course-id="unasus-idoso"
-          tabindex="0"
-          role="region"
         >
           <div>
             <a href="/curso/unasus-idoso" class="block relative w-full aspect-video rounded-lg overflow-hidden bg-slate-100 mb-4 border border-slate-200 cursor-pointer" title="Ver página e detalhes do curso Atenção Integral à Saúde da Pessoa Idosa">
@@ -2619,8 +2607,6 @@
           style="--stagger-index: 5;"
           aria-label="AWS Cloud Practitioner Essentials em Português"
           data-course-id="aws-cloud-practitioner"
-          tabindex="0"
-          role="region"
         >
           <div>
             <a href="/curso/aws-cloud-practitioner" class="block relative w-full aspect-video rounded-lg overflow-hidden bg-slate-100 mb-4 border border-slate-200 cursor-pointer" title="Ver página e detalhes do curso AWS Cloud Practitioner Essentials em Português">
@@ -2733,8 +2719,6 @@
           style="--stagger-index: 5;"
           aria-label="Big Data &amp; Analytics (Nano Course)"
           data-course-id="fiap-on-big-data-analytics"
-          tabindex="0"
-          role="region"
         >
           <div>
             <a href="/curso/fiap-on-big-data-analytics" class="block relative w-full aspect-video rounded-lg overflow-hidden bg-slate-100 mb-4 border border-slate-200 cursor-pointer" title="Ver página e detalhes do curso Big Data &amp; Analytics (Nano Course)">
@@ -2847,8 +2831,6 @@
           style="--stagger-index: 5;"
           aria-label="Biossegurança e Boas Práticas em Serviços de Beleza e Estética"
           data-course-id="aprendamais-biosseguranca-estetica"
-          tabindex="0"
-          role="region"
         >
           <div>
             <a href="/curso/aprendamais-biosseguranca-estetica" class="block relative w-full aspect-video rounded-lg overflow-hidden bg-slate-100 mb-4 border border-slate-200 cursor-pointer" title="Ver página e detalhes do curso Biossegurança e Boas Práticas em Serviços de Beleza e Estética">
@@ -2961,8 +2943,6 @@
           style="--stagger-index: 5;"
           aria-label="Biossegurança e Controle de Infecções em Serviços de Saúde"
           data-course-id="anvisa-biosseguranca-controle-infeccao"
-          tabindex="0"
-          role="region"
         >
           <div>
             <a href="/curso/anvisa-biosseguranca-controle-infeccao" class="block relative w-full aspect-video rounded-lg overflow-hidden bg-slate-100 mb-4 border border-slate-200 cursor-pointer" title="Ver página e detalhes do curso Biossegurança e Controle de Infecções em Serviços de Saúde">
@@ -3075,8 +3055,6 @@
           style="--stagger-index: 5;"
           aria-label="Bootcamps Gratuitos de Tecnologia com Bolsas de Emprego"
           data-course-id="dio-bootcamps"
-          tabindex="0"
-          role="region"
         >
           <div>
             <a href="/curso/dio-bootcamps" class="block relative w-full aspect-video rounded-lg overflow-hidden bg-slate-100 mb-4 border border-slate-200 cursor-pointer" title="Ver página e detalhes do curso Bootcamps Gratuitos de Tecnologia com Bolsas de Emprego">
@@ -3189,8 +3167,6 @@
           style="--stagger-index: 5;"
           aria-label="Cuidados Paliativos na Atenção Primária à Saúde"
           data-course-id="unasus-cuidados-paliativos-aps"
-          tabindex="0"
-          role="region"
         >
           <div>
             <a href="/curso/unasus-cuidados-paliativos-aps" class="block relative w-full aspect-video rounded-lg overflow-hidden bg-slate-100 mb-4 border border-slate-200 cursor-pointer" title="Ver página e detalhes do curso Cuidados Paliativos na Atenção Primária à Saúde">
@@ -3303,8 +3279,6 @@
           style="--stagger-index: 5;"
           aria-label="Currículo Estratégico e Otimização para Robôs ATS"
           data-course-id="curriculo-ats"
-          tabindex="0"
-          role="region"
         >
           <div>
             <a href="/curso/curriculo-ats" class="block relative w-full aspect-video rounded-lg overflow-hidden bg-slate-100 mb-4 border border-slate-200 cursor-pointer" title="Ver página e detalhes do curso Currículo Estratégico e Otimização para Robôs ATS">
@@ -3417,8 +3391,6 @@
           style="--stagger-index: 5;"
           aria-label="Curso Completo de Inglês: Do Zero à Fluência"
           data-course-id="kultivi-ingles-completo-fluencia"
-          tabindex="0"
-          role="region"
         >
           <div>
             <a href="/curso/kultivi-ingles-completo-fluencia" class="block relative w-full aspect-video rounded-lg overflow-hidden bg-slate-100 mb-4 border border-slate-200 cursor-pointer" title="Ver página e detalhes do curso Curso Completo de Inglês: Do Zero à Fluência">
@@ -3531,8 +3503,6 @@
           style="--stagger-index: 5;"
           aria-label="Cybersecurity (Nano Course)"
           data-course-id="fiap-on-cybersecurity"
-          tabindex="0"
-          role="region"
         >
           <div>
             <a href="/curso/fiap-on-cybersecurity" class="block relative w-full aspect-video rounded-lg overflow-hidden bg-slate-100 mb-4 border border-slate-200 cursor-pointer" title="Ver página e detalhes do curso Cybersecurity (Nano Course)">
@@ -3645,8 +3615,6 @@
           style="--stagger-index: 5;"
           aria-label="Educação Financeira: Se Liga Finanças"
           data-course-id="sicoob-educacao-financeira"
-          tabindex="0"
-          role="region"
         >
           <div>
             <a href="/curso/sicoob-educacao-financeira" class="block relative w-full aspect-video rounded-lg overflow-hidden bg-slate-100 mb-4 border border-slate-200 cursor-pointer" title="Ver página e detalhes do curso Educação Financeira: Se Liga Finanças">
@@ -3759,8 +3727,6 @@
           style="--stagger-index: 5;"
           aria-label="Excel do Básico ao Avançado com Tabelas Dinâmicas"
           data-course-id="fb-excel-completo"
-          tabindex="0"
-          role="region"
         >
           <div>
             <a href="/curso/fb-excel-completo" class="block relative w-full aspect-video rounded-lg overflow-hidden bg-slate-100 mb-4 border border-slate-200 cursor-pointer" title="Ver página e detalhes do curso Excel do Básico ao Avançado com Tabelas Dinâmicas">
@@ -3873,8 +3839,6 @@
           style="--stagger-index: 5;"
           aria-label="Finanças e Economia Empresarial"
           data-course-id="fgv-financas-e-economia-empresarial"
-          tabindex="0"
-          role="region"
         >
           <div>
             <a href="/curso/fgv-financas-e-economia-empresarial" class="block relative w-full aspect-video rounded-lg overflow-hidden bg-slate-100 mb-4 border border-slate-200 cursor-pointer" title="Ver página e detalhes do curso Finanças e Economia Empresarial">
@@ -3987,8 +3951,6 @@
           style="--stagger-index: 5;"
           aria-label="Fundamentos de Inteligência Artificial e Azure AI"
           data-course-id="mte-microsoft-azure-ia-900"
-          tabindex="0"
-          role="region"
         >
           <div>
             <a href="/curso/mte-microsoft-azure-ia-900" class="block relative w-full aspect-video rounded-lg overflow-hidden bg-slate-100 mb-4 border border-slate-200 cursor-pointer" title="Ver página e detalhes do curso Fundamentos de Inteligência Artificial e Azure AI">
@@ -4101,8 +4063,6 @@
           style="--stagger-index: 5;"
           aria-label="Fundamentos de Inteligência Artificial e IA Generativa (Azure AI)"
           data-course-id="ms-ia-generativa"
-          tabindex="0"
-          role="region"
         >
           <div>
             <a href="/curso/ms-ia-generativa" class="block relative w-full aspect-video rounded-lg overflow-hidden bg-slate-100 mb-4 border border-slate-200 cursor-pointer" title="Ver página e detalhes do curso Fundamentos de Inteligência Artificial e IA Generativa (Azure AI)">
@@ -4215,8 +4175,6 @@
           style="--stagger-index: 5;"
           aria-label="Fundamentos do Marketing Digital e Negócios Online"
           data-course-id="google-marketing-digital"
-          tabindex="0"
-          role="region"
         >
           <div>
             <a href="/curso/google-marketing-digital" class="block relative w-full aspect-video rounded-lg overflow-hidden bg-slate-100 mb-4 border border-slate-200 cursor-pointer" title="Ver página e detalhes do curso Fundamentos do Marketing Digital e Negócios Online">
@@ -4329,8 +4287,6 @@
           style="--stagger-index: 5;"
           aria-label="Gestão Ágil de Projetos com Scrum"
           data-course-id="evg-gestao-agil-scrum"
-          tabindex="0"
-          role="region"
         >
           <div>
             <a href="/curso/evg-gestao-agil-scrum" class="block relative w-full aspect-video rounded-lg overflow-hidden bg-slate-100 mb-4 border border-slate-200 cursor-pointer" title="Ver página e detalhes do curso Gestão Ágil de Projetos com Scrum">
@@ -4443,8 +4399,6 @@
           style="--stagger-index: 5;"
           aria-label="Gestão de Finanças Pessoais: Método PLA-POU-CRÉ"
           data-course-id="bcb-financas-pessoais"
-          tabindex="0"
-          role="region"
         >
           <div>
             <a href="/curso/bcb-financas-pessoais" class="block relative w-full aspect-video rounded-lg overflow-hidden bg-slate-100 mb-4 border border-slate-200 cursor-pointer" title="Ver página e detalhes do curso Gestão de Finanças Pessoais: Método PLA-POU-CRÉ">
@@ -4557,8 +4511,6 @@
           style="--stagger-index: 5;"
           aria-label="Gestão de Projetos"
           data-course-id="gestao-projetos-fgv"
-          tabindex="0"
-          role="region"
         >
           <div>
             <a href="/curso/gestao-projetos-fgv" class="block relative w-full aspect-video rounded-lg overflow-hidden bg-slate-100 mb-4 border border-slate-200 cursor-pointer" title="Ver página e detalhes do curso Gestão de Projetos">
@@ -4671,8 +4623,6 @@
           style="--stagger-index: 5;"
           aria-label="Hackers do Bem: Nivelamento em Redes e Sistemas Operacionais"
           data-course-id="hdb-nivelamento"
-          tabindex="0"
-          role="region"
         >
           <div>
             <a href="/curso/hdb-nivelamento" class="block relative w-full aspect-video rounded-lg overflow-hidden bg-slate-100 mb-4 border border-slate-200 cursor-pointer" title="Ver página e detalhes do curso Hackers do Bem: Nivelamento em Redes e Sistemas Operacionais">
@@ -4785,8 +4735,6 @@
           style="--stagger-index: 5;"
           aria-label="HTML5 e CSS3 na Prática"
           data-course-id="html-css"
-          tabindex="0"
-          role="region"
         >
           <div>
             <a href="/curso/html-css" class="block relative w-full aspect-video rounded-lg overflow-hidden bg-slate-100 mb-4 border border-slate-200 cursor-pointer" title="Ver página e detalhes do curso HTML5 e CSS3 na Prática">
@@ -4899,8 +4847,6 @@
           style="--stagger-index: 5;"
           aria-label="Inglês Básico 1 e 2 (Completo)"
           data-course-id="ifrs-ingles-1"
-          tabindex="0"
-          role="region"
         >
           <div>
             <a href="/curso/ifrs-ingles-1" class="block relative w-full aspect-video rounded-lg overflow-hidden bg-slate-100 mb-4 border border-slate-200 cursor-pointer" title="Ver página e detalhes do curso Inglês Básico 1 e 2 (Completo)">
@@ -5013,8 +4959,6 @@
           style="--stagger-index: 5;"
           aria-label="Inteligência Artificial e Computacional (Nano Course)"
           data-course-id="fiap-on-inteligencia-artificial-computacional"
-          tabindex="0"
-          role="region"
         >
           <div>
             <a href="/curso/fiap-on-inteligencia-artificial-computacional" class="block relative w-full aspect-video rounded-lg overflow-hidden bg-slate-100 mb-4 border border-slate-200 cursor-pointer" title="Ver página e detalhes do curso Inteligência Artificial e Computacional (Nano Course)">
@@ -5127,8 +5071,6 @@
           style="--stagger-index: 5;"
           aria-label="Inteligência Artificial e Inovação no Agronegócio"
           data-course-id="senar-ia-agro"
-          tabindex="0"
-          role="region"
         >
           <div>
             <a href="/curso/senar-ia-agro" class="block relative w-full aspect-video rounded-lg overflow-hidden bg-slate-100 mb-4 border border-slate-200 cursor-pointer" title="Ver página e detalhes do curso Inteligência Artificial e Inovação no Agronegócio">
@@ -5241,8 +5183,6 @@
           style="--stagger-index: 5;"
           aria-label="Inteligência Artificial para Simplificar o Dia a Dia"
           data-course-id="evg-ia-simplificar-dia-a-dia"
-          tabindex="0"
-          role="region"
         >
           <div>
             <a href="/curso/evg-ia-simplificar-dia-a-dia" class="block relative w-full aspect-video rounded-lg overflow-hidden bg-slate-100 mb-4 border border-slate-200 cursor-pointer" title="Ver página e detalhes do curso Inteligência Artificial para Simplificar o Dia a Dia">
@@ -5355,8 +5295,6 @@
           style="--stagger-index: 5;"
           aria-label="Introdução à Cibersegurança (Intro to Cybersecurity)"
           data-course-id="cisco-ciberseguranca"
-          tabindex="0"
-          role="region"
         >
           <div>
             <a href="/curso/cisco-ciberseguranca" class="block relative w-full aspect-video rounded-lg overflow-hidden bg-slate-100 mb-4 border border-slate-200 cursor-pointer" title="Ver página e detalhes do curso Introdução à Cibersegurança (Intro to Cybersecurity)">
@@ -5517,7 +5455,7 @@
         <div class="flex flex-col gap-2.5">
           <button 
             id="reset-filters-btn" 
-            class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#009639] hover:bg-[#00702a] text-white shadow transition-[colors,transform] active:scale-95 cursor-pointer"
+            class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#008031] hover:bg-[#006827] text-white shadow transition-[background-color,transform] active:scale-[0.96] cursor-pointer"
           >
             Limpar Todos os Filtros
           </button>
@@ -5905,7 +5843,7 @@
           >
           <button 
             id="share-modal-copy-btn" 
-            class="min-w-[104px] px-3.5 py-1.5 rounded-xl bg-[#009639] hover:bg-[#00702a] text-white text-xs font-bold transition-[colors,transform] active:scale-95 shadow-sm inline-flex items-center justify-center gap-1 flex-shrink-0 cursor-pointer"
+            class="min-w-[104px] px-3.5 py-1.5 rounded-xl bg-[#008031] hover:bg-[#006827] text-white text-xs font-bold transition-[background-color,transform] active:scale-[0.96] shadow-sm inline-flex items-center justify-center gap-1 flex-shrink-0 cursor-pointer"
           >
             <i data-lucide="copy" class="w-3.5 h-3.5"></i>
             <span>Copiar</span>
@@ -5979,7 +5917,7 @@
 
         <button 
           id="confirm-disclaimer-btn" 
-          class="w-full py-2.5 px-4 rounded-xl font-black text-xs sm:text-sm bg-[#009639] hover:bg-[#00702a] text-white shadow-md shadow-emerald-700/20 active:scale-98 transition-[colors,transform] flex items-center justify-center gap-2"
+          class="w-full py-2.5 px-4 rounded-xl font-black text-xs sm:text-sm bg-[#008031] hover:bg-[#006827] text-white shadow-md shadow-emerald-700/20 active:scale-[0.98] transition-[background-color,transform] flex items-center justify-center gap-2"
         >
           <span>Entendi e Quero Acessar os Cursos</span>
           <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-[#ffcc29]"></i>
@@ -6134,7 +6072,7 @@
         <button 
           id="close-lgpd-modal-action-btn"
           type="button"
-          class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black bg-[#009639] hover:bg-[#00702a] text-white shadow-sm transition-colors"
+          class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black bg-[#008031] hover:bg-[#006827] text-white shadow-sm transition-colors"
         >
           Entendido e Fechar
         </button>
@@ -6146,7 +6084,7 @@
   <div id="toast-container" class="fixed bottom-20 right-5 z-50 flex flex-col gap-2 max-w-sm pointer-events-none" aria-live="polite"></div>
 
   <!-- Integração Oficial com o VLibras (Componente Único /src/vlibras.js) -->
-  <script defer src="/src/vlibras.js?v=5.53.4"></script>
+  <script defer src="/src/vlibras.js?v=5.63.0"></script>
 
   <!-- Widget Flutuante de Acessibilidade Visual (Mobile e Desktop: canto inferior direito abaixo do VLibras) -->
   <aside 
@@ -6168,8 +6106,8 @@
         <i data-lucide="eye" class="w-4 h-4"></i>
       </div>
       <div class="hidden md:flex flex-col text-left leading-none pr-1">
-        <span class="text-[10px] font-black uppercase text-[#ffdf00] tracking-wider">Acessibilidade</span>
-        <span class="text-[9px] font-bold text-slate-200">Visual</span>
+        <span class="text-[11px] font-black uppercase text-[#ffdf00] tracking-wider">Acessibilidade</span>
+        <span class="text-[11px] font-bold text-slate-200">Visual</span>
       </div>
     </button>
   </aside>
@@ -6328,7 +6266,7 @@
         <button 
           id="btn-read-page" 
           type="button"
-          class="w-full py-2.5 px-3 rounded-xl font-black text-xs bg-emerald-600 hover:bg-emerald-700 text-white transition-colors shadow-sm flex items-center justify-center gap-1.5 cursor-pointer"
+          class="w-full py-2.5 px-3 rounded-xl font-black text-xs bg-[#008031] hover:bg-[#006827] text-white transition-colors shadow-sm flex items-center justify-center gap-1.5 cursor-pointer"
           title="Ouvir resumo da página em voz alta"
         >
           <i data-lucide="volume-2" class="w-3.5 h-3.5 text-[#ffdf00]"></i>
@@ -6511,7 +6449,7 @@
   <!-- Carregamento dos Scripts da Aplicação (defer + Cache-Busting v=5.40.0) -->
   <script defer src="/src/course-cert.js?v=5.40.1"></script>
   <script defer src="/src/data/courses.min.js?v=5.54.2"></script>
-  <script defer src="/src/app.min.js?v=5.54.2"></script>
-  <script defer src="/src/home-blog-carousel.js?v=5.58.3"></script>
+  <script defer src="/src/app.min.js?v=5.63.0"></script>
+  <script defer src="/src/home-blog-carousel.js?v=5.63.0"></script>
 </body>
 </html>

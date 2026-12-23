@@ -20,7 +20,7 @@ $vptIsAuthenticated = ($vptAdminSession !== null);
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   
   <!-- Resource Hints para Performance Extrema (FCP / LCP) -->
   <link rel="preconnect" href="https://unpkg.com" crossorigin>
@@ -38,7 +38,7 @@ $vptIsAuthenticated = ($vptAdminSession !== null);
   <link rel="icon" type="image/png" href="/assets/logo-icon.png">
   
   <!-- Tailwind CSS Pré-compilado (Performance Máxima) -->
-  <link rel="stylesheet" href="/src/tailwind.css?v=5.59.0">
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.63.0">
 
   <!-- Lucide Icons (Versão Fixada para Integridade e Segurança) -->
   <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
@@ -49,7 +49,7 @@ $vptIsAuthenticated = ($vptAdminSession !== null);
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
   <!-- Estilos Globais do Portal Você Pode Tudo -->
-  <link rel="stylesheet" href="/src/style.css?v=5.58.0">
+  <link rel="stylesheet" href="/src/style.min.css?v=5.63.0">
 
   <style nonce="<?= $vptCspNonce ?>">
     body {

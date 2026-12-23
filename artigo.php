@@ -201,13 +201,13 @@ if (!$post) {
     <html lang="pt-BR">
     <head>
       <meta charset="UTF-8">
-      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
       <title><?= htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8') ?></title>
       <meta name="robots" content="noindex, follow">
   <!-- Tailwind CSS Pré-compilado (Performance Máxima) -->
-  <link rel="stylesheet" href="/src/tailwind.css?v=5.59.0">
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.63.0">
       <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-      <link rel="stylesheet" href="/src/style.css?v=5.58.0">
+      <link rel="stylesheet" href="/src/style.min.css?v=5.63.0">
     </head>
     <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between antialiased">
   <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#ffcc29] focus:text-slate-950 focus:font-black focus:rounded-xl focus:shadow-2xl focus:outline-none focus:ring-4 focus:ring-blue-600">Ir para o conteúdo principal</a>
@@ -255,7 +255,7 @@ if (!$post) {
         });
       </script>
       <!-- VLibras Widget Oficial (Componente Único) -->
-  <script defer src="/src/vlibras.js?v=5.53.4"></script>
+  <script defer src="/src/vlibras.js?v=5.63.0"></script>
 </body>
     </html>
     <?php
@@ -603,7 +603,7 @@ if ($isPreview) {
 <html lang="pt-BR" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
   <!-- SEO Primário -->
   <title><?= htmlspecialchars($title, ENT_QUOTES, 'UTF-8') ?><?= $isPreview ? ' [PREVIEW]' : '' ?> — Você Pode Tudo</title>
@@ -663,13 +663,13 @@ if ($isPreview) {
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
   
   <!-- Tailwind CSS Pré-compilado (Performance Máxima) -->
-  <link rel="stylesheet" href="/src/tailwind.css?v=5.59.0">
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.63.0">
 
   <!-- Lucide Icons -->
   <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
   <!-- Estilos Globais -->
-  <link rel="stylesheet" href="/src/style.css?v=5.58.0">
+  <link rel="stylesheet" href="/src/style.min.css?v=5.63.0">
 
   <!-- Estilos Ricos de Leitura Tipográfica e Impressão -->
   <style>
@@ -1487,7 +1487,7 @@ if ($isPreview) {
   </main>
 
   <?php include __DIR__ . '/includes/footer-publico.php'; ?>
-  <script defer src="/src/shared-shell.js?v=5.41.0"></script>
+  <script defer src="/src/shared-shell.js?v=5.63.0"></script>
 
   <!-- Barra de Navegação Inferior Mobile -->
   <nav
@@ -1794,6 +1794,6 @@ if ($isPreview) {
     if (ttsStopBtn) ttsStopBtn.addEventListener('click', stopArticleSpeech);
   </script>
   <!-- VLibras Widget Oficial (Componente Único) -->
-  <script defer src="/src/vlibras.js?v=5.53.4"></script>
+  <script defer src="/src/vlibras.js?v=5.63.0"></script>
 </body>
 </html>

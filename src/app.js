@@ -74,6 +74,58 @@
 
   const fontSizes = ['font-size-small', 'font-size-normal', 'font-size-large', 'font-size-xlarge'];
 
+  // Acessibilidade de Diálogos (Focus Trap + Retorno de Foco WCAG 2.4.3)
+  function getFocusableElements(container) {
+    if (!container) return [];
+    const selector = 'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+    return Array.from(container.querySelectorAll(selector)).filter(el => {
+      if (el.closest('[inert]') || el.getAttribute('aria-hidden') === 'true') return false;
+      const style = window.getComputedStyle(el);
+      return style.display !== 'none' && style.visibility !== 'hidden';
+    });
+  }
+
+  function manageDialogAccessibility(dialogEl, isOpen, triggerEl) {
+    if (!dialogEl) return;
+    if (isOpen) {
+      dialogEl.__lastTrigger = (triggerEl && triggerEl instanceof HTMLElement)
+        ? triggerEl
+        : (document.activeElement instanceof HTMLElement ? document.activeElement : null);
+
+      if (!dialogEl.__trapHandler) {
+        dialogEl.__trapHandler = (e) => {
+          if (e.key !== 'Tab' || dialogEl.classList.contains('hidden')) return;
+          const focusables = getFocusableElements(dialogEl);
+          if (!focusables.length) return;
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (e.shiftKey) {
+            if (document.activeElement === first || !dialogEl.contains(document.activeElement)) {
+              e.preventDefault();
+              last.focus();
+            }
+          } else if (document.activeElement === last || !dialogEl.contains(document.activeElement)) {
+            e.preventDefault();
+            first.focus();
+          }
+        };
+        dialogEl.addEventListener('keydown', dialogEl.__trapHandler);
+      }
+
+      requestAnimationFrame(() => {
+        if (dialogEl.classList.contains('hidden')) return;
+        const focusables = getFocusableElements(dialogEl);
+        if (focusables.length) focusables[0].focus();
+      });
+    } else {
+      const trigger = dialogEl.__lastTrigger;
+      dialogEl.__lastTrigger = null;
+      if (trigger && typeof trigger.focus === 'function' && document.contains(trigger)) {
+        trigger.focus();
+      }
+    }
+  }
+
   // Notificação Toast
   function showToast(message, type = 'success') {
     const container = document.getElementById('toast-container');
@@ -86,7 +138,7 @@
       ? 'bg-blue-800 text-white' 
       : 'bg-rose-700 text-white';
 
-    toast.className = `flex items-center gap-2 px-4 py-3 rounded-xl shadow-2xl text-sm font-semibold ${bgClass} transform transition-all duration-300 translate-y-2 opacity-0 border border-white/20 z-50`;
+    toast.className = `flex items-center gap-2 px-4 py-3 rounded-xl shadow-2xl text-sm font-semibold ${bgClass} transform transition-[transform,opacity] duration-300 translate-y-2 opacity-0 border border-white/20 z-50`;
     toast.setAttribute('role', 'status');
     toast.setAttribute('aria-live', 'polite');
     toast.innerHTML = `
@@ -1029,7 +1081,9 @@
       }
     }
 
+    const triggerEl = document.activeElement;
     modal.classList.remove('hidden');
+    manageDialogAccessibility(modal, true, triggerEl);
   }
 
   // ==============================================================================
@@ -1399,8 +1453,6 @@
         style="--stagger-index: ${clampedStagger};"
         aria-label="${safeTitle}"
         data-course-id="${escapeHTML(course.id)}"
-        tabindex="0"
-        role="region"
       >
         <div>
           <!-- Capa do Curso com Imagem em Alta Resolução & Lazy Loading -->
@@ -1451,7 +1503,7 @@
 
               <button 
                 data-course-id="${escapeHTML(course.id)}"
-                class="fav-btn min-w-[36px] min-h-[36px] inline-flex items-center justify-center p-2 rounded-lg border transition-all active:scale-95 ${
+                class="fav-btn min-w-[36px] min-h-[36px] inline-flex items-center justify-center p-2 rounded-lg border transition-[color,background-color,border-color,transform] active:scale-[0.96] ${
                   isFav 
                     ? 'text-rose-600 bg-rose-50 border-rose-200' 
                     : 'text-slate-400 bg-slate-50 border-slate-200 hover:text-rose-600 hover:bg-rose-50'
@@ -2429,13 +2481,17 @@ function renderCourses(resetPagination = true) {
     // Modal de Reportar Link Quebrado
     openReportBtns.forEach(btn => {
       btn.addEventListener('click', () => {
-        if (reportModal) reportModal.classList.remove('hidden');
+        if (reportModal) {
+          reportModal.classList.remove('hidden');
+          manageDialogAccessibility(reportModal, true, btn);
+        }
       });
     });
 
     if (closeReportBtn && reportModal) {
       closeReportBtn.addEventListener('click', () => {
         reportModal.classList.add('hidden');
+        manageDialogAccessibility(reportModal, false);
       });
     }
 
@@ -2444,7 +2500,10 @@ function renderCourses(resetPagination = true) {
         e.preventDefault();
         showToast('Obrigado! Seu aviso de link foi registrado para moderação da equipe.', 'success');
         reportForm.reset();
-        if (reportModal) reportModal.classList.add('hidden');
+        if (reportModal) {
+          reportModal.classList.add('hidden');
+          manageDialogAccessibility(reportModal, false);
+        }
       });
     }
 
@@ -2457,6 +2516,7 @@ function renderCourses(resetPagination = true) {
     function closeDisclaimer() {
       if (disclaimerModal) {
         disclaimerModal.classList.add('hidden');
+        manageDialogAccessibility(disclaimerModal, false);
       }
     }
 
@@ -2465,6 +2525,7 @@ function renderCourses(resetPagination = true) {
     if (openDisclaimerFooterBtn && disclaimerModal) {
       openDisclaimerFooterBtn.addEventListener('click', () => {
         disclaimerModal.classList.remove('hidden');
+        manageDialogAccessibility(disclaimerModal, true, openDisclaimerFooterBtn);
         if (window.lucide && window.lucide.createIcons) {
           window.lucide.createIcons({ root: disclaimerModal });
         }
@@ -2480,6 +2541,7 @@ function renderCourses(resetPagination = true) {
     if (closeShareModalBtn && shareModal) {
       closeShareModalBtn.addEventListener('click', () => {
         shareModal.classList.add('hidden');
+        manageDialogAccessibility(shareModal, false);
       });
     }
 
@@ -2518,6 +2580,7 @@ function renderCourses(resetPagination = true) {
             closeDisclaimer();
           } else {
             modal.classList.add('hidden');
+            manageDialogAccessibility(modal, false);
           }
         }
       });
@@ -2535,12 +2598,18 @@ function renderCourses(resetPagination = true) {
           'report-modal',
           'welcome-disclaimer-modal',
           'share-course-modal',
+          'lgpd-modal',
+          'takedown-modal',
           'career-review-modal',
           'career-explore-modal'
         ];
         modals.forEach(id => {
           const el = document.getElementById(id);
-          if (el) el.classList.add('hidden');
+          if (el && !el.classList.contains('hidden')) {
+            el.classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+            manageDialogAccessibility(el, false);
+          }
         });
 
         if (window.speechSynthesis && window.speechSynthesis.speaking) {
@@ -3019,6 +3088,11 @@ function renderCourses(resetPagination = true) {
   }
 
   function applyTheme(isDark) {
+    const freezeStyle = document.createElement('style');
+    freezeStyle.setAttribute('data-vpt-theme-freeze', '1');
+    freezeStyle.textContent = '*,*::before,*::after{transition:none!important}';
+    document.head.appendChild(freezeStyle);
+
     document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
     let colorMeta = document.querySelector('meta[name="color-scheme"]');
     if (!colorMeta) {
@@ -3037,6 +3111,11 @@ function renderCourses(resetPagination = true) {
       document.body.classList.remove('dark');
       localStorage.setItem('vpt_theme', 'light');
     }
+
+    void document.body.offsetHeight;
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => freezeStyle.remove());
+    });
 
     const toggleBtn = document.getElementById('btn-dark-mode-toggle');
     if (toggleBtn) {
@@ -3078,11 +3157,11 @@ function renderCourses(resetPagination = true) {
     const darkThemeBtn = document.getElementById('btn-theme-dark');
     if (lightThemeBtn && darkThemeBtn) {
       if (isDark) {
-        lightThemeBtn.className = 'py-2 px-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-bold text-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer';
-        darkThemeBtn.className = 'py-2 px-2.5 rounded-xl border-2 border-sky-400 bg-slate-900 text-amber-300 font-black text-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer';
+        lightThemeBtn.className = 'py-2 px-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-bold text-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer';
+        darkThemeBtn.className = 'py-2 px-2.5 rounded-xl border-2 border-sky-400 bg-slate-900 text-amber-300 font-black text-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer';
       } else {
-        lightThemeBtn.className = 'py-2 px-2.5 rounded-xl border-2 border-amber-400 bg-amber-50 text-slate-900 font-black text-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer';
-        darkThemeBtn.className = 'py-2 px-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-bold text-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer';
+        lightThemeBtn.className = 'py-2 px-2.5 rounded-xl border-2 border-amber-400 bg-amber-50 text-slate-900 font-black text-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer';
+        darkThemeBtn.className = 'py-2 px-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-bold text-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer';
       }
     }
 
@@ -3449,7 +3528,7 @@ function renderCourses(resetPagination = true) {
     if (acceptAllBtn) {
       acceptAllBtn.addEventListener('click', () => {
         saveConsent('all');
-        showToast('Preferências de privacidade salvas com sucesso!', 'success');
+        showToast('Preferências de privacidade salvas.', 'success');
       });
     }
 
@@ -3462,7 +3541,9 @@ function renderCourses(resetPagination = true) {
 
     function openModal() {
       if (modal) {
+        const triggerEl = document.activeElement;
         modal.classList.remove('hidden');
+        manageDialogAccessibility(modal, true, triggerEl);
         if (window.lucide && window.lucide.createIcons) {
           window.lucide.createIcons({ root: modal });
         }
@@ -3470,7 +3551,10 @@ function renderCourses(resetPagination = true) {
     }
 
     function closeModal() {
-      if (modal) modal.classList.add('hidden');
+      if (modal) {
+        modal.classList.add('hidden');
+        manageDialogAccessibility(modal, false);
+      }
     }
 
     if (openPolicyBtn) openPolicyBtn.addEventListener('click', openModal);
@@ -3510,7 +3594,7 @@ function renderCourses(resetPagination = true) {
 
     if (!panel) return;
 
-    function openPanel() {
+    function openPanel(triggerEl) {
       panel.classList.remove('hidden');
       if (backdrop) backdrop.classList.remove('hidden');
       if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'true');
@@ -3519,18 +3603,21 @@ function renderCourses(resetPagination = true) {
       if (window.lucide && window.lucide.createIcons) {
         window.lucide.createIcons({ root: panel });
       }
+      manageDialogAccessibility(panel, true, triggerEl || toggleBtn);
     }
 
     function closePanel() {
+      if (panel.classList.contains('hidden')) return;
       panel.classList.add('hidden');
       if (backdrop) backdrop.classList.add('hidden');
       if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'false');
       if (topBarBtn) topBarBtn.setAttribute('aria-expanded', 'false');
+      manageDialogAccessibility(panel, false);
     }
 
-    function togglePanel() {
+    function togglePanel(triggerEl) {
       if (panel.classList.contains('hidden')) {
-        openPanel();
+        openPanel(triggerEl);
       } else {
         closePanel();
       }
@@ -3539,14 +3626,14 @@ function renderCourses(resetPagination = true) {
     if (toggleBtn) {
       toggleBtn.addEventListener('click', (e) => {
         e.stopPropagation();
-        togglePanel();
+        togglePanel(toggleBtn);
       });
     }
 
     if (topBarBtn) {
       topBarBtn.addEventListener('click', (e) => {
         e.stopPropagation();
-        togglePanel();
+        togglePanel(topBarBtn);
       });
     }
 
@@ -4164,6 +4251,7 @@ function renderCourses(resetPagination = true) {
         statusMsg.classList.add('hidden');
         statusMsg.replaceChildren();
       }
+      manageDialogAccessibility(modal, true, openBtn);
       const nameInput = document.getElementById('takedown-name');
       if (nameInput) setTimeout(() => nameInput.focus(), 50);
       if (window.lucide && window.lucide.createIcons) window.lucide.createIcons({ root: modal });
@@ -4172,7 +4260,7 @@ function renderCourses(resetPagination = true) {
     function closeModal() {
       modal.classList.add('hidden');
       document.body.classList.remove('overflow-hidden');
-      if (openBtn) openBtn.focus();
+      manageDialogAccessibility(modal, false);
     }
 
     if (openBtn) {

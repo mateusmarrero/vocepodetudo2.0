@@ -362,7 +362,7 @@ $ssrStatePayload = [
 <html lang="pt-BR" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   
   <!-- SEO Completo e Metadados Sociais -->
   <title><?= blogEscape($pageTitle) ?></title>
@@ -418,13 +418,13 @@ $ssrStatePayload = [
   <meta name="apple-mobile-web-app-title" content="Você Pode Tudo">
 
   <!-- Tailwind CSS Pré-compilado (Performance Máxima) -->
-  <link rel="stylesheet" href="/src/tailwind.css?v=5.59.0">
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.63.0">
 
   <!-- Lucide Icons -->
   <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
   <!-- Estilos Globais -->
-  <link rel="stylesheet" href="/src/style.css?v=5.58.0">
+  <link rel="stylesheet" href="/src/style.min.css?v=5.63.0">
 
   <style>
     /* Estilos Ricos de Leitura para o Conteúdo do Artigo */
@@ -1020,7 +1020,7 @@ $trackCalloutTitle = $activeTrackInfo ? $activeTrackInfo['label'] : 'Trilhas Gui
   <div id="toast" class="fixed bottom-6 right-6 z-50 transform transition-[colors,transform] duration-300 translate-y-24 opacity-0 flex items-center gap-2 px-4 py-3 rounded-2xl shadow-2xl text-xs font-black text-white bg-[#009639]"></div>
 
   <?php include __DIR__ . '/includes/footer-publico.php'; ?>
-  <script defer src="/src/shared-shell.js?v=5.41.0"></script>
+  <script defer src="/src/shared-shell.js?v=5.63.0"></script>
 
   <!-- Banner Flutuante PWA -->
   <div id="pwa-install-banner" class="fixed bottom-20 left-4 right-20 sm:bottom-6 sm:left-6 sm:right-auto sm:max-w-xs z-30 bg-slate-900/95 dark:bg-slate-950/95 backdrop-blur-md text-white p-2.5 sm:p-3 rounded-2xl shadow-xl border border-slate-700/80 hidden animate-fade-in flex items-center justify-between gap-2.5">
@@ -1155,6 +1155,6 @@ $trackCalloutTitle = $activeTrackInfo ? $activeTrackInfo['label'] : 'Trilhas Gui
     });
   </script>
   <!-- VLibras Widget Oficial (Componente Único) -->
-  <script defer src="/src/vlibras.js?v=5.53.4"></script>
+  <script defer src="/src/vlibras.js?v=5.63.0"></script>
 </body>
 </html>

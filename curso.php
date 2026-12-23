@@ -177,12 +177,12 @@ if (!$course) {
     <html lang="pt-BR">
     <head>
       <meta charset="UTF-8">
-      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
       <title>Curso Não Encontrado — Você Pode Tudo</title>
       <meta name="robots" content="noindex, follow">
       <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-icon.png">
   <!-- Tailwind CSS Pré-compilado (Performance Máxima) -->
-  <link rel="stylesheet" href="/src/tailwind.css?v=5.59.0">
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.63.0">
       <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     </head>
     <body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col justify-between">
@@ -226,7 +226,7 @@ if (!$course) {
   ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
   <script>lucide.createIcons();</script>
       <!-- VLibras Widget Oficial (Componente Único) -->
-  <script defer src="/src/vlibras.js?v=5.50.0"></script>
+  <script defer src="/src/vlibras.js?v=5.63.0"></script>
 </body>
     </html>
     <?php
@@ -361,7 +361,7 @@ foreach ($faqs as $faqItem) {
 <html lang="pt-BR" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   
   <!-- SEO & Meta Tags Oficiais do Google -->
   <title><?= $seoPageTitle ?></title>
@@ -405,8 +405,8 @@ foreach ($faqs as $faqItem) {
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
   
   <!-- Tailwind CSS Pré-compilado (Performance Máxima) -->
-  <link rel="stylesheet" href="/src/tailwind.css?v=5.59.0">
-  <link rel="stylesheet" href="/src/style.css?v=5.58.0">
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.63.0">
+  <link rel="stylesheet" href="/src/style.min.css?v=5.63.0">
   <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
   <!-- Consent Mode v2 & Banner LGPD -->
@@ -1441,7 +1441,7 @@ foreach ($faqs as $faqItem) {
   </div>
 
   <?php include __DIR__ . '/includes/footer-publico.php'; ?>
-  <script defer src="/src/shared-shell.js?v=5.41.0"></script>
+  <script defer src="/src/shared-shell.js?v=5.63.0"></script>
 
   <!-- Script de Inicialização dos Ícones e Interações -->
   <script type="application/json" id="vpt-course-boot"><?= json_encode([
@@ -1603,6 +1603,6 @@ foreach ($faqs as $faqItem) {
     });
   </script>
   <!-- VLibras Widget Oficial (Componente Único) -->
-  <script defer src="/src/vlibras.js?v=5.50.0"></script>
+  <script defer src="/src/vlibras.js?v=5.63.0"></script>
 </body>
 </html>

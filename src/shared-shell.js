@@ -7,8 +7,18 @@
   'use strict';
 
   function applyTheme(isDark) {
+    const freezeStyle = document.createElement('style');
+    freezeStyle.setAttribute('data-vpt-theme-freeze', '1');
+    freezeStyle.textContent = '*,*::before,*::after{transition:none!important}';
+    document.head.appendChild(freezeStyle);
+
     document.documentElement.classList.toggle('dark', isDark);
     document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+
+    void document.body.offsetHeight;
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => freezeStyle.remove());
+    });
 
     let colorMeta = document.querySelector('meta[name="color-scheme"]');
     if (!colorMeta) {
@@ -133,7 +143,19 @@
     }
   }
 
+  function applyPersistedFontSize() {
+    try {
+      const saved = localStorage.getItem('vocepodetudo_fontsize');
+      const fontSizes = ['font-size-small', 'font-size-normal', 'font-size-large', 'font-size-xlarge'];
+      const idx = saved !== null ? parseInt(saved, 10) : 1;
+      const cls = fontSizes[idx] || 'font-size-normal';
+      fontSizes.forEach(c => document.documentElement.classList.remove(c));
+      document.documentElement.classList.add(cls);
+    } catch (e) {}
+  }
+
   function init() {
+    applyPersistedFontSize();
     initDarkMode();
     initMobileNav();
     initIcons();

@@ -207,7 +207,7 @@ if (!$post) {
   <!-- Tailwind CSS Pré-compilado (Performance Máxima) -->
   <link rel="stylesheet" href="/src/tailwind.css?v=5.63.0">
       <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-      <link rel="stylesheet" href="/src/style.min.css?v=5.63.0">
+      <link rel="stylesheet" href="/src/style.min.css?v=5.64.0">
     </head>
     <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between antialiased">
   <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#ffcc29] focus:text-slate-950 focus:font-black focus:rounded-xl focus:shadow-2xl focus:outline-none focus:ring-4 focus:ring-blue-600">Ir para o conteúdo principal</a>
@@ -255,7 +255,7 @@ if (!$post) {
         });
       </script>
       <!-- VLibras Widget Oficial (Componente Único) -->
-  <script defer src="/src/vlibras.js?v=5.63.0"></script>
+  <script defer src="/src/vlibras.js?v=5.64.0"></script>
 </body>
     </html>
     <?php
@@ -669,7 +669,7 @@ if ($isPreview) {
   <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
   <!-- Estilos Globais -->
-  <link rel="stylesheet" href="/src/style.min.css?v=5.63.0">
+  <link rel="stylesheet" href="/src/style.min.css?v=5.64.0">
 
   <!-- Estilos Ricos de Leitura Tipográfica e Impressão -->
   <style>
@@ -1794,6 +1794,6 @@ if ($isPreview) {
     if (ttsStopBtn) ttsStopBtn.addEventListener('click', stopArticleSpeech);
   </script>
   <!-- VLibras Widget Oficial (Componente Único) -->
-  <script defer src="/src/vlibras.js?v=5.63.0"></script>
+  <script defer src="/src/vlibras.js?v=5.64.0"></script>
 </body>
 </html>

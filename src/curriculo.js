@@ -1798,6 +1798,33 @@
 
     // EXPORTAÇÃO REAL DE PDF (html2pdf.js + Fallback Nativo Window.print)
   // ==============================================================================
+  function showPostPdfRetentionToast() {
+    const existing = document.getElementById('cv-post-download-cta');
+    if (existing) existing.remove();
+
+    const box = document.createElement('aside');
+    box.id = 'cv-post-download-cta';
+    box.setAttribute('role', 'status');
+    box.setAttribute('aria-live', 'polite');
+    box.className = 'fixed bottom-20 md:bottom-6 left-4 right-4 sm:right-auto sm:max-w-sm z-40 bg-white dark:bg-slate-900 border-2 border-[#008031] rounded-2xl p-4 shadow-2xl text-slate-800 dark:text-slate-100 animate-fade-in';
+    box.innerHTML = `
+      <div class="flex items-start justify-between gap-2 mb-2.5">
+        <p class="text-xs sm:text-sm font-black text-[#00702a] dark:text-emerald-400 leading-snug">Currículo em PDF pronto! Próximo passo:</p>
+        <button type="button" id="cv-close-retention-cta" aria-label="Fechar sugestão" class="text-slate-500 hover:text-slate-800 dark:hover:text-white p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="flex flex-wrap gap-2 text-xs font-bold">
+        <a href="/vagas" class="px-3 py-1.5 rounded-lg bg-[#002776] hover:bg-[#001a4e] text-white transition-colors">Ver Vagas Abertas</a>
+        <a href="/simulador-entrevista" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 border border-slate-300 dark:border-slate-600 transition-colors">Treinar Entrevista</a>
+        <a href="https://chat.whatsapp.com/FN9jb73jdKs1UYq0BbIC3j" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-[#008031] hover:bg-[#006827] text-white transition-colors">Alertas no WhatsApp</a>
+      </div>
+    `;
+    document.body.appendChild(box);
+    const closeBtn = box.querySelector('#cv-close-retention-cta');
+    if (closeBtn) closeBtn.addEventListener('click', () => box.remove());
+  }
+
   function exportCurriculoToPdf() {
     syncGeneratedResumeToBackend();
     const element = document.getElementById('cv-paper-preview');
@@ -1832,6 +1859,7 @@
           exportBtn.disabled = false;
           exportBtn.innerHTML = originalText;
         }
+        showPostPdfRetentionToast();
       }).catch(err => {
         console.error('Falha ao gerar PDF via html2pdf:', err);
         fallbackPrintPdf();
@@ -1845,6 +1873,7 @@
         exportBtn.disabled = false;
         exportBtn.innerHTML = originalText;
       }
+      showPostPdfRetentionToast();
       showNotice('Abrindo caixa de diálogo de impressão. Selecione a opção "Salvar como PDF" no destino para salvar seu currículo.', 'info');
       window.print();
     }

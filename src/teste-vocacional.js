@@ -359,17 +359,43 @@
         `;
       }).join('');
     }
+    // Botão de Compartilhar no WhatsApp e Copiar Resultado (com UTM)
+    const shareUrlUtm = 'https://vocepodetudo.com/teste-vocacional?utm_source=whatsapp&utm_medium=share&utm_campaign=teste_vocacional';
+    const shareMessageText = `🎯 *Resultado do Meu Teste Vocacional — Você Pode Tudo*\n\n` +
+      `🏆 Minha principal vocação é: *${primary.title}* (${primary.percentage}% de afinidade)!\n` +
+      `📖 Minha trilha gratuita de aprendizagem já está montada com cursos e certificados gratuitos.\n\n` +
+      `Descubra a sua também no Você Pode Tudo:\n` +
+      shareUrlUtm;
 
-    // Botão de Compartilhar no WhatsApp
     const shareBtn = document.getElementById('tv-res-share-whatsapp-btn');
     if (shareBtn) {
       shareBtn.onclick = () => {
-        const text = `🎯 *Resultado do Meu Teste Vocacional — Você Pode Tudo*\n\n` +
-          `🏆 Minha principal vocação é: *${primary.title}* (${primary.percentage}% de afinidade)!\n` +
-          `📖 Minha Trilha Gratuita de Aprendizagem já está montada com cursos oficiais e certificados gratuitos.\n\n` +
-          `Descubra a sua também no Você Pode Tudo:\n` +
-          `https://vocepodetudo.com/teste-vocacional`;
-        window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank');
+        window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(shareMessageText)}`, '_blank', 'noopener,noreferrer');
+      };
+    }
+
+    const copyShareBtn = document.getElementById('tv-res-copy-share-btn');
+    if (copyShareBtn) {
+      copyShareBtn.onclick = async () => {
+        const plainShare = `Meu resultado no Teste Vocacional Você Pode Tudo: ${primary.title} (${primary.percentage}% de afinidade). Faça o seu gratuitamente: ${shareUrlUtm}`;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(plainShare);
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = plainShare;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            ta.remove();
+          }
+          const orig = copyShareBtn.innerHTML;
+          copyShareBtn.innerHTML = '<span>Copiado!</span>';
+          showToast('Link do resultado copiado!', 'info');
+          setTimeout(() => { copyShareBtn.innerHTML = orig; }, 1800);
+        } catch (err) {
+          showToast('Não foi possível copiar automaticamente.', 'warning');
+        }
       };
     }
 

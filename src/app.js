@@ -3668,49 +3668,16 @@ function renderCourses(resetPagination = true) {
       }
     });
 
-    // Alinhamento dinâmico automático com a posição do VLibras
+    // Limpa qualquer posicionamento inline antigo para manter o posicionamento 100% determinístico via CSS
     function alignWithVLibras() {
       if (!widget) return;
-      // No Mobile (< 768px): posicionado na lateral esquerda via CSS. Limpa estilos inline.
-      if (window.innerWidth < 768) {
-        widget.style.top = '';
-        widget.style.right = '';
-        widget.style.left = '';
-        return;
-      }
-
-      // No Desktop: lateral direita com folga vertical garantida abaixo do VLibras
-      let foundTop = null;
-      const vlibrasWrapper = document.getElementById('vlibras-access-wrapper') || document.querySelector('[vw]');
-      if (vlibrasWrapper && vlibrasWrapper.shadowRoot) {
-        const innerBtn = vlibrasWrapper.shadowRoot.querySelector('#vlibras-access');
-        if (innerBtn) {
-          const rect = innerBtn.getBoundingClientRect();
-          if (rect && rect.bottom > 0) {
-            foundTop = Math.round(rect.bottom + 12);
-          }
-        }
-      }
-      if (!foundTop) {
-        const vlibrasBtn = document.querySelector('[vw-access-button], .vw-access-button, [vw] div[vw-access-button]');
-        if (vlibrasBtn) {
-          const rect = vlibrasBtn.getBoundingClientRect();
-          if (rect && rect.height > 0 && rect.bottom > 0) {
-            foundTop = Math.round(rect.bottom + 12);
-          }
-        }
-      }
-      if (foundTop) {
-        widget.style.top = `${foundTop}px`;
-      } else {
-        widget.style.top = 'calc(50vh + 35px)';
-      }
+      widget.style.top = '';
+      widget.style.right = '';
+      widget.style.left = '';
+      widget.style.bottom = '';
     }
 
     alignWithVLibras();
-    setTimeout(alignWithVLibras, 500);
-    setTimeout(alignWithVLibras, 1500);
-    setTimeout(alignWithVLibras, 3000);
     window.addEventListener('resize', alignWithVLibras);
 
     updateVisualAccessibilityUI();

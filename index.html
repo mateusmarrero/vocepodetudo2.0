@@ -219,10 +219,10 @@
   </script>
 
   <!-- Tailwind CSS Pré-compilado (Performance Máxima) -->
-  <link rel="stylesheet" href="/src/tailwind.css?v=5.63.0">
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.64.0">
 
   <!-- Lucide Icons (Bundle Local Leve) -->
-  <script defer src="/src/lucide-home.min.js?v=5.63.0"></script>
+  <script defer src="/src/lucide-home.min.js?v=5.64.0"></script>
 
   <!-- Google Consent Mode v2 (LGPD Padrão Defensivo antes do AdSense) -->
   <script>
@@ -274,97 +274,7 @@
   </script>
 
   <!-- Estilos Personalizados e Acessibilidade -->
-  <link rel="stylesheet" href="/src/style.min.css?v=5.63.0">
-
-  <!-- Google Rich Snippets: Schema.org Course Catalog -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    "name": "Catálogo de Cursos Gratuitos no Brasil — Você Pode Tudo",
-    "description": "538 cursos online com aulas gratuitas (527 com certificado gratuito, 6 com certificado pago opcional e 5 em modo ouvinte sem certificado) de 55 instituições.",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "item": {
-          "@type": "Course",
-          "name": "Curso Gratuito de Inteligência Artificial para Todos",
-          "description": "Aprenda fundamentos práticos de IA generativa, ChatGPT e ferramentas de produtividade para o mercado de trabalho com certificado gratuito.",
-          "provider": {
-            "@type": "Organization",
-            "name": "Fundação Bradesco & Você Pode Tudo",
-            "sameAs": "https://vocepodetudo.com"
-          },
-          "offers": {
-            "@type": "Offer",
-            "category": "Free",
-            "price": "0",
-            "priceCurrency": "BRL"
-          },
-          "hasCourseInstance": {
-            "@type": "CourseInstance",
-            "courseMode": "online",
-            "courseWorkload": "PT20H"
-          },
-          "educationalCredentialAwarded": "Certificado de Conclusão Reconhecido"
-        }
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "item": {
-          "@type": "Course",
-          "name": "Curso de Excel do Básico ao Avançado",
-          "description": "Domine fórmulas, planilhas inteligentes, PROCV, tabelas dinâmicas e dashboards para áreas administrativas e financeiras.",
-          "provider": {
-            "@type": "Organization",
-            "name": "Fundação Bradesco",
-            "sameAs": "https://vocepodetudo.com"
-          },
-          "offers": {
-            "@type": "Offer",
-            "category": "Free",
-            "price": "0",
-            "priceCurrency": "BRL"
-          },
-          "hasCourseInstance": {
-            "@type": "CourseInstance",
-            "courseMode": "online",
-            "courseWorkload": "PT30H"
-          },
-          "educationalCredentialAwarded": "Certificado Gratuito Válido em Todo Brasil"
-        }
-      },
-      {
-        "@type": "ListItem",
-        "position": 3,
-        "item": {
-          "@type": "Course",
-          "name": "Programação Web e Desenvolvimento Full Stack",
-          "description": "Formação em HTML5, CSS3, JavaScript e lógica de programação para ingressar na área de tecnologia e desenvolvimento de software.",
-          "provider": {
-            "@type": "Organization",
-            "name": "SENAI & Você Pode Tudo",
-            "sameAs": "https://vocepodetudo.com"
-          },
-          "offers": {
-            "@type": "Offer",
-            "category": "Free",
-            "price": "0",
-            "priceCurrency": "BRL"
-          },
-          "hasCourseInstance": {
-            "@type": "CourseInstance",
-            "courseMode": "online",
-            "courseWorkload": "PT60H"
-          },
-          "educationalCredentialAwarded": "Certificado Técnico de Capacitação"
-        }
-      }
-    ]
-  }
-  </script>
+  <link rel="stylesheet" href="/src/style.min.css?v=5.64.0">
 
 </head>
 <body class="bg-[#faf9f5] text-slate-900 min-h-screen flex flex-col font-sans antialiased selection:bg-[#ffcc29] selection:text-slate-900 overflow-x-hidden w-full max-w-full">
@@ -1226,28 +1136,6 @@
           <button id="mobile-clear-search-btn" class="hidden absolute inset-y-0 right-0 px-2.5 min-w-[36px] min-h-[36px] items-center justify-center text-slate-400 hover:text-slate-600" aria-label="Limpar busca">
             <i data-lucide="x" class="w-4 h-4"></i>
           </button>
-        </div>
-      </div>
-
-      <!-- Seção de Trilhas de Aprendizagem Rápidas -->
-      <div class="mb-8">
-        <div class="flex items-center justify-between mb-3">
-          <h2 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <i data-lucide="compass" class="w-4 h-4 text-[#008031]"></i>
-            <span>Trilhas de aprendizagem guiadas</span>
-          </h2>
-          <button id="view-all-tracks-link" class="text-xs font-semibold text-[#008031] hover:underline flex items-center gap-1 cursor-pointer">
-            <span>Ver todas as 6 trilhas</span>
-            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-          </button>
-        </div>
-        <div 
-          id="tracks-container" 
-          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"
-          role="region"
-          aria-label="Trilhas de aprendizagem guiadas"
-        >
-          <!-- Injetado dinamicamente via JS -->
         </div>
       </div>
 
@@ -5548,6 +5436,39 @@
       </div>
     </section>
 
+        <!-- Retenção: Alertas Gratuitos de Novos Cursos & Vagas -->
+    <section class="mt-8 bg-[#f4efe4]/90 dark:bg-slate-900 rounded-2xl border border-stone-300/80 dark:border-slate-700 p-5 sm:p-6" aria-labelledby="home-retention-heading">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="space-y-1 max-w-2xl">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#00702a] dark:text-emerald-400 block">Acompanhe sem perder novidades</span>
+          <h2 id="home-retention-heading" class="font-editorial text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
+            Receba avisos de novos cursos gratuitos e vagas abertas
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            Entre no grupo gratuito no WhatsApp para acompanhar atualizações da curadoria ou use a Área do Aluno para salvar seus cursos favoritos.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5 flex-shrink-0">
+          <a
+            href="https://chat.whatsapp.com/FN9jb73jdKs1UYq0BbIC3j"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#008031] hover:bg-[#006827] text-white text-xs sm:text-sm font-bold shadow-xs transition-colors"
+          >
+            <svg class="w-4 h-4 fill-current flex-shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+            <span>Entrar no Grupo no WhatsApp</span>
+          </a>
+          <a
+            href="/aluno"
+            class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-[#002776] dark:text-blue-300 border border-stone-300 dark:border-slate-600 text-xs sm:text-sm font-bold transition-colors"
+          >
+            <i data-lucide="bookmark" class="w-4 h-4" aria-hidden="true"></i>
+            <span>Acessar Área do Aluno</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- Guias Editoriais & Curadoria Própria -->
     <section class="mt-10 pt-8 border-t border-stone-300/80 dark:border-slate-800" aria-label="Guias Editoriais e Curadoria Própria">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
@@ -6084,7 +6005,7 @@
   <div id="toast-container" class="fixed bottom-20 right-5 z-50 flex flex-col gap-2 max-w-sm pointer-events-none" aria-live="polite"></div>
 
   <!-- Integração Oficial com o VLibras (Componente Único /src/vlibras.js) -->
-  <script defer src="/src/vlibras.js?v=5.63.0"></script>
+  <script defer src="/src/vlibras.js?v=5.64.0"></script>
 
   <!-- Widget Flutuante de Acessibilidade Visual (Mobile e Desktop: canto inferior direito abaixo do VLibras) -->
   <aside 
@@ -6449,7 +6370,7 @@
   <!-- Carregamento dos Scripts da Aplicação (defer + Cache-Busting v=5.40.0) -->
   <script defer src="/src/course-cert.js?v=5.40.1"></script>
   <script defer src="/src/data/courses.min.js?v=5.54.2"></script>
-  <script defer src="/src/app.min.js?v=5.63.0"></script>
-  <script defer src="/src/home-blog-carousel.js?v=5.63.0"></script>
+  <script defer src="/src/app.min.js?v=5.64.0"></script>
+  <script defer src="/src/home-blog-carousel.js?v=5.64.0"></script>
 </body>
 </html>

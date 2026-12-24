@@ -322,6 +322,16 @@ html.high-contrast textarea {
   }
 }
 
+@media (min-width: 768px) {
+  [vw] [vw-access-button] {
+    top: auto !important;
+    bottom: 1rem !important;
+    right: 0.75rem !important;
+    transform: scale(0.85) !important;
+    transform-origin: bottom right !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   #visual-accessibility-widget,
   [vw] [vw-access-button] {
@@ -361,7 +371,7 @@ html.high-contrast textarea {
   #visual-accessibility-widget {
     right: 1rem !important;
     left: auto !important;
-    bottom: 4.5rem !important;
+    bottom: 5.25rem !important;
     top: auto !important;
     transform: none !important;
     max-width: calc(100vw - 2rem);
@@ -373,7 +383,9 @@ html.high-contrast textarea {
     border: 2px solid #ffcc29 !important;
     box-shadow: 0 10px 24px -6px rgba(0, 39, 118, 0.38) !important;
     white-space: nowrap;
+    width: auto;
     max-width: 100%;
+    overflow: visible;
   }
 }
 
@@ -1405,7 +1417,7 @@ body.admin-dark #admin-android-fab-menu button {
    ============================================================== */
 @media (min-width: 768px) {
   #floating-whatsapp-widget {
-    bottom: 4.75rem !important;
+    bottom: 5.25rem !important;
     right: 1rem !important;
     z-index: 45 !important;
   }

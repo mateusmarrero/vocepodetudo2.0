@@ -424,7 +424,7 @@ $ssrStatePayload = [
   <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
   <!-- Estilos Globais -->
-  <link rel="stylesheet" href="/src/style.min.css?v=5.63.0">
+  <link rel="stylesheet" href="/src/style.min.css?v=5.64.0">
 
   <style>
     /* Estilos Ricos de Leitura para o Conteúdo do Artigo */
@@ -1155,6 +1155,6 @@ $trackCalloutTitle = $activeTrackInfo ? $activeTrackInfo['label'] : 'Trilhas Gui
     });
   </script>
   <!-- VLibras Widget Oficial (Componente Único) -->
-  <script defer src="/src/vlibras.js?v=5.63.0"></script>
+  <script defer src="/src/vlibras.js?v=5.64.0"></script>
 </body>
 </html>

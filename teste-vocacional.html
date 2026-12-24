@@ -38,13 +38,13 @@
   <meta name="theme-color" content="#009639">
 
   <!-- Tailwind CSS Pré-compilado (Performance Máxima) -->
-  <link rel="stylesheet" href="/src/tailwind.css?v=5.63.0">
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.64.0">
 
   <!-- Lucide Icons -->
   <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
   <!-- Estilos Globais -->
-  <link rel="stylesheet" href="/src/style.min.css?v=5.63.0">
+  <link rel="stylesheet" href="/src/style.min.css?v=5.64.0">
 
   <!-- Dados Estruturados Schema.org -->
   <script type="application/ld+json">
@@ -320,14 +320,22 @@
         <h4 class="text-sm font-black uppercase tracking-wider text-slate-700 dark:text-slate-300">
           Próximos Passos & Compartilhamento
         </h4>
-        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
           <button 
             type="button" 
-            id="tv-res-share-whatsapp-btn" 
-            class="p-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black transition-all flex items-center justify-center gap-2 cursor-pointer shadow-xs"
+            id="tv-res-share-whatsapp-btn" class="p-3.5 rounded-xl bg-[#008031] hover:bg-[#006827] text-white text-xs font-black transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-xs"
           >
             <i data-lucide="share-2" class="w-4 h-4"></i>
             <span>Enviar no WhatsApp</span>
+          </button>
+
+          <button
+            type="button"
+            id="tv-res-copy-share-btn"
+            class="p-3.5 rounded-xl border-2 border-[#002776] bg-white dark:bg-slate-900 text-[#002776] dark:text-blue-300 hover:bg-blue-50 dark:hover:bg-slate-800 text-xs font-black transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-xs"
+          >
+            <i data-lucide="copy" class="w-4 h-4"></i>
+            <span>Copiar Resultado</span>
           </button>
 
           <button 
@@ -458,7 +466,7 @@
   <!-- Scripts -->
   <script src="./src/data/courses.js?v=5.42.0"></script>
   <script src="./src/data/career_quiz.js?v=5.31.7"></script>
-  <script src="./src/teste-vocacional.js?v=5.31.7"></script>
+  <script src="./src/teste-vocacional.js?v=5.64.0"></script>
   <script>
     if (window.lucide) {
       window.lucide.createIcons();
@@ -518,6 +526,6 @@
   </aside>
 
   <!-- VLibras Widget Oficial (Componente Único) -->
-  <script defer src="/src/vlibras.js?v=5.63.0"></script>
+  <script defer src="/src/vlibras.js?v=5.64.0"></script>
 </body>
 </html>

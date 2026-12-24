@@ -55,6 +55,21 @@ function getBlogCategoryLabels(): array {
 }
 
 /**
+ * Resolve o rótulo legível da categoria do artigo, com fallback seguro para categorias futuras.
+ */
+function resolveBlogCategoryLabel(string $rawCategory, array $catLabels): string {
+    $catKey = strtolower(trim($rawCategory));
+    if ($catKey !== '' && $catKey !== 'todos' && isset($catLabels[$catKey])) {
+        return $catLabels[$catKey];
+    }
+    if ($catKey !== '' && $catKey !== 'todos') {
+        $formatted = ucwords(str_replace(['_', '-'], ' ', $catKey));
+        return $formatted !== '' ? $formatted : 'Desenvolvimento Profissional';
+    }
+    return 'Desenvolvimento Profissional';
+}
+
+/**
  * Normaliza os campos de metadados de um post para listagem e hidratação SSR.
  */
 function normalizeBlogListPost(array $row): array {
@@ -152,8 +167,7 @@ function buildBlogPageUrl(int $page, string $cat, string $query): string {
  * Renderiza o HTML SSR de um card de artigo idêntico ao src/blog.js.
  */
 function renderBlogCardHtml(array $post, array $catLabels): string {
-    $catKey = $post['category'] ?: 'carreira';
-    $catLabel = $catLabels[$catKey] ?? 'Carreira';
+    $catLabel = resolveBlogCategoryLabel((string)($post['category'] ?? ''), $catLabels);
     $readMinutes = $post['read_time_minutes'] > 0 ? $post['read_time_minutes'] : 5;
     $readTime = $readMinutes . ' min de leitura';
     $rawPubDate = trim((string)($post['published_at'] ?? ''));
@@ -173,12 +187,12 @@ function renderBlogCardHtml(array $post, array $catLabels): string {
         $coverHtml = '<div class="h-48 w-full overflow-hidden bg-slate-100 relative">'
             . '<img src="' . blogEscape($post['cover_image']) . '" alt="' . blogEscape($post['title']) . '" loading="lazy" onerror="this.onerror=null; this.src=\'' . $fallbackImg . '\';" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">'
             . '<div class="absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent"></div>'
-            . '<span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-white/95 text-slate-900 shadow-sm">' . blogEscape($catLabel) . '</span>'
+            . '<span data-blog-category-badge="true" class="absolute top-3 left-3 z-10 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-white/95 text-slate-900 border border-slate-200/90 shadow-sm">' . blogEscape($catLabel) . '</span>'
             . '<span class="absolute bottom-3 right-3 px-2.5 py-0.5 rounded-md text-[10px] font-black bg-slate-900/80 text-white backdrop-blur-xs flex items-center gap-1"><i data-lucide="clock" class="w-3 h-3 text-[#ffdf00]"></i> ' . blogEscape($readTime) . '</span>'
             . '</div>';
     } else {
         $coverHtml = '<div class="h-40 w-full bg-gradient-to-br from-[#005e24] via-[#00471b] to-[#002776] p-4 flex flex-col justify-between relative">'
-            . '<span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-[#ffcc29] text-slate-950 self-start shadow-sm">' . blogEscape($catLabel) . '</span>'
+            . '<span data-blog-category-badge="true" class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-[#ffcc29] text-slate-950 self-start shadow-sm">' . blogEscape($catLabel) . '</span>'
             . '<span class="text-[10px] font-black text-emerald-100 flex items-center gap-1 self-end"><i data-lucide="clock" class="w-3 h-3"></i> ' . blogEscape($readTime) . '</span>'
             . '</div>';
     }
@@ -1075,23 +1089,11 @@ $trackCalloutTitle = $activeTrackInfo ? $activeTrackInfo['label'] : 'Trilhas Gui
     </div>
   </nav>
 
-  <!-- Hidratação SSR instantânea para src/blog.js (evita chamadas /api/ bloqueadas pelo Googlebot) -->
+  <!-- Hidratação SSR instantânea para src/blog.js (lida diretamente por blog.js sem script inline bloqueado por CSP) -->
   <script type="application/json" id="vpt-blog-ssr-data"><?= json_encode(['posts' => $allPublishedPosts, 'state' => $ssrStatePayload], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
-  <script>
-    (function() {
-      try {
-        var ssr = JSON.parse(document.getElementById('vpt-blog-ssr-data')?.textContent || '{}');
-        window.__BLOG_SSR_POSTS__ = Array.isArray(ssr.posts) ? ssr.posts : [];
-        window.__BLOG_SSR_STATE__ = ssr.state || {};
-      } catch (e) {
-        window.__BLOG_SSR_POSTS__ = [];
-        window.__BLOG_SSR_STATE__ = {};
-      }
-    })();
-  </script>
 
   <!-- Script da Página do Blog com Cache Busting Ativo -->
-  <script src="/src/blog.js?v=5.21.1"></script>
+  <script src="/src/blog.js?v=5.65.0"></script>
   <script>
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('./sw.js?v=5.14.0')

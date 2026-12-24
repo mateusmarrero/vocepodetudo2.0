@@ -47,6 +47,36 @@
     'dicas': 'Dicas Práticas'
   };
 
+  function getBlogCategoryLabel(rawCategory) {
+    const key = String(rawCategory || '').trim().toLowerCase();
+    if (key && key !== 'todos' && BLOG_CATEGORY_LABELS[key]) {
+      return BLOG_CATEGORY_LABELS[key];
+    }
+    if (key && key !== 'todos') {
+      const formatted = key
+        .replace(/[_-]+/g, ' ')
+        .replace(/\b\w/g, (ch) => ch.toUpperCase());
+      return formatted || 'Desenvolvimento Profissional';
+    }
+    return 'Desenvolvimento Profissional';
+  }
+
+  function readSsrBlogPayload() {
+    if (Array.isArray(window.__BLOG_SSR_POSTS__) && window.__BLOG_SSR_POSTS__.length > 0) {
+      return;
+    }
+    const el = document.getElementById('vpt-blog-ssr-data');
+    if (!el) return;
+    try {
+      const ssr = JSON.parse(el.textContent || '{}');
+      window.__BLOG_SSR_POSTS__ = Array.isArray(ssr.posts) ? ssr.posts : [];
+      window.__BLOG_SSR_STATE__ = ssr.state || {};
+    } catch (e) {
+      window.__BLOG_SSR_POSTS__ = [];
+      window.__BLOG_SSR_STATE__ = {};
+    }
+  }
+
   function escapeHTML(str) {
     if (str === null || str === undefined) return '';
     return String(str)
@@ -261,7 +291,7 @@
     const visiblePosts = filteredBlogPosts.slice(startIdx, endIdx);
 
     grid.innerHTML = visiblePosts.map(post => {
-      const catLabel = BLOG_CATEGORY_LABELS[post.category] || 'Carreira';
+      const catLabel = getBlogCategoryLabel(post.category);
       const readTime = post.read_time_minutes ? `${post.read_time_minutes} min de leitura` : '5 min de leitura';
       const articleHref = `/artigo/${encodeURIComponent(post.slug || post.id)}`;
       const pubDateHtml = formatBlogPubDateHtml(post);
@@ -269,8 +299,8 @@
         ? `<div class="h-48 w-full overflow-hidden bg-slate-100 relative">
              <img src="${escapeHTML(post.cover_image)}" alt="${escapeHTML(post.title)}" loading="lazy" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&auto=format&fit=crop&q=80';" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent"></div>
-             <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-white/95 text-slate-900 shadow-sm">
-               ${catLabel}
+             <span data-blog-category-badge="true" class="absolute top-3 left-3 z-10 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-white/95 text-slate-900 border border-slate-200/90 shadow-sm">
+               ${escapeHTML(catLabel)}
              </span>
              <span class="absolute bottom-3 right-3 px-2.5 py-0.5 rounded-md text-[10px] font-black bg-slate-900/80 text-white backdrop-blur-xs flex items-center gap-1">
                <i data-lucide="clock" class="w-3 h-3 text-[#ffdf00]"></i>
@@ -278,8 +308,8 @@
              </span>
            </div>`
         : `<div class="h-40 w-full bg-gradient-to-br from-[#005e24] via-[#00471b] to-[#002776] p-4 flex flex-col justify-between relative">
-             <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-[#ffcc29] text-slate-950 self-start shadow-sm">
-               ${catLabel}
+             <span data-blog-category-badge="true" class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-[#ffcc29] text-slate-950 self-start shadow-sm">
+               ${escapeHTML(catLabel)}
              </span>
              <span class="text-[10px] font-black text-emerald-100 flex items-center gap-1 self-end">
                <i data-lucide="clock" class="w-3 h-3"></i>
@@ -1216,7 +1246,8 @@
       }
     }
 
-    // Hidratação imediata via SSR (evita requisição extra /api/ bloqueada em rastreamento)
+    // Hidratação imediata via SSR (evita requisição extra /api/ e script inline bloqueado por CSP)
+    readSsrBlogPayload();
     if (Array.isArray(window.__BLOG_SSR_POSTS__) && window.__BLOG_SSR_POSTS__.length > 0) {
       blogData = window.__BLOG_SSR_POSTS__;
       filteredBlogPosts = [...blogData];
@@ -1227,7 +1258,8 @@
     try {
       const res = await fetch('api/blog.php?action=list&limit=500');
       if (res.ok) {
-        const data = await res.json();
+        const rawText = (await res.text()).replace(/^\uFEFF/, '');
+        const data = JSON.parse(rawText);
         if (data && data.success && Array.isArray(data.posts)) {
           blogData = data.posts;
           filteredBlogPosts = [...blogData];

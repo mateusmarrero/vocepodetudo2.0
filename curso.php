@@ -275,6 +275,8 @@ $hasRealRating = is_array($realRatingEntry) && (int)($realRatingEntry['count'] ?
 $rating = $hasRealRating ? number_format((float)$realRatingEntry['avg'], 1) : '0.0';
 $reviews = $hasRealRating ? (int)$realRatingEntry['count'] : 0;
 $courseUrl = htmlspecialchars((string)$course['url'], ENT_QUOTES, 'UTF-8');
+$rawCoursePath = trim((string)parse_url((string)$course['url'], PHP_URL_PATH), '/');
+$isGenericInstitutionHome = ($rawCoursePath === '');
 $canonicalUrl = 'https://vocepodetudo.com/curso/' . htmlspecialchars((string)$course['id'], ENT_QUOTES, 'UTF-8');
 $shareCertText = $certMeta['shareCertText'];
 $shareMessage = "Olha esse {$shareCertText} que encontrei no Você Pode Tudo: \"{$course['title']}\" ({$course['provider']}) com {$workload}h de conteúdo! Veja os detalhes: {$canonicalUrl}";
@@ -1302,16 +1304,22 @@ foreach ($faqs as $faqItem) {
             rel="noopener noreferrer" 
             class="touch-target w-full py-3.5 px-5 rounded-lg font-semibold text-sm text-center bg-[#008031] hover:bg-[#006827] text-white transition-colors flex items-center justify-center gap-2 mb-3 cursor-pointer"
           >
-            <span>Acessar no site da instituição</span>
+            <span><?= $isGenericInstitutionHome ? ('Página da instituição (' . $providerTag . ')') : 'Acessar no site da instituição' ?></span>
             <i data-lucide="external-link" class="w-4 h-4"></i>
           </a>
 
           <!-- Instruções de Acesso -->
           <div class="bg-slate-50 rounded-xl p-3 border border-slate-200 text-[11px] text-slate-600 mb-5 space-y-1">
             <p class="font-bold text-slate-800">Passo a Passo para Iniciar:</p>
+            <?php if ($isGenericInstitutionHome): ?>
+            <p>1. Clique no botão acima para abrir a página da instituição;</p>
+            <p>2. Faça seu cadastro/login gratuito em <strong><?= $provider ?></strong> e busque este curso no catálogo da plataforma;</p>
+            <p>3. Inicie suas aulas pelo celular ou computador.</p>
+            <?php else: ?>
             <p>1. Clique no botão acima para abrir o site da instituição;</p>
             <p>2. Crie ou acesse seu cadastro gratuito em <strong><?= $provider ?></strong>;</p>
             <p>3. Inicie suas aulas pelo celular ou computador.</p>
+            <?php endif; ?>
           </div>
 
           <!-- Itens Inclusos -->
@@ -1435,7 +1443,7 @@ foreach ($faqs as $faqItem) {
       rel="noopener noreferrer" 
       class="touch-target px-4 py-3 rounded-lg font-semibold text-xs bg-[#008031] hover:bg-[#006827] text-white flex items-center justify-center gap-1.5 flex-shrink-0 transition-colors"
     >
-      <span><?= (trim((string)parse_url($courseUrl, PHP_URL_PATH), '/') === '') ? 'Site da instituição' : 'Acessar Curso' ?></span>
+      <span><?= $isGenericInstitutionHome ? 'Página da instituição' : 'Acessar Curso' ?></span>
       <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
     </a>
   </div>

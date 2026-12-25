@@ -368,6 +368,12 @@
         >
           Vagas
         </a>
+        <a
+          href="/concursos"
+          class="inline-flex items-center px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:text-[#002776] hover:bg-slate-100 transition-colors whitespace-nowrap"
+        >
+          Concursos
+        </a>
 
         <!-- Menu Secundário Recolhido -->
         <div class="nav-cascata">
@@ -383,6 +389,10 @@
           </button>
           <div class="nav-cascata-menu w-64">
             <div class="bg-white rounded-xl shadow-xl border border-slate-200 p-1.5 space-y-0.5 text-xs">
+              <a href="/como-estudar-para-concursos" class="w-full text-left px-3 py-2 rounded-lg font-bold text-slate-700 hover:bg-slate-50 hover:text-[#002776] flex items-center gap-2">
+                <i data-lucide="book-open" class="w-3.5 h-3.5 text-[#002776]"></i>
+                <span>Como Estudar para Concursos</span>
+              </a>
               <a href="/trilhas" class="w-full text-left px-3 py-2 rounded-lg font-bold text-slate-700 hover:bg-slate-50 hover:text-[#002776] flex items-center gap-2">
                 <i data-lucide="compass" class="w-3.5 h-3.5 text-[#008031]"></i>
                 <span>Trilhas Guiadas</span>
@@ -672,6 +682,26 @@
               <span class="text-[9px] font-black bg-[#ffdf00] text-[#002776] px-1 py-0.5 rounded">Novo</span>
             </a>
             <a 
+              href="/concursos" 
+              class="w-full flex items-center justify-between p-2 rounded-lg bg-blue-50 dark:bg-blue-950/40 text-xs font-bold text-[#002776] dark:text-blue-300"
+            >
+              <div class="flex items-center gap-1.5">
+                <i data-lucide="landmark" class="w-3.5 h-3.5 text-[#002776] dark:text-blue-400"></i>
+                <span>Concursos Públicos</span>
+              </div>
+              <span class="text-[9px] font-black bg-[#ffdf00] text-[#002776] px-1 py-0.5 rounded">Ativos</span>
+            </a>
+            <a 
+              href="/como-estudar-para-concursos" 
+              class="w-full flex items-center justify-between p-2 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 text-xs font-bold text-[#00702a] dark:text-emerald-300"
+            >
+              <div class="flex items-center gap-1.5">
+                <i data-lucide="book-open" class="w-3.5 h-3.5 text-[#009639] dark:text-emerald-400"></i>
+                <span>Como Estudar para Concursos</span>
+              </div>
+              <span class="text-[9px] font-black bg-emerald-200 dark:bg-emerald-800 text-emerald-900 dark:text-emerald-100 px-1 py-0.5 rounded">Guia</span>
+            </a>
+            <a 
               href="blog" 
               class="w-full flex items-center justify-between p-2 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 text-xs font-bold text-[#00702a] dark:text-emerald-300"
               onclick="document.getElementById('mobile-nav-drawer').classList.add('hidden'); document.getElementById('blog-section')?.scrollIntoView({behavior:'smooth'});"
@@ -952,7 +982,7 @@
 
       <!-- Hub de Ferramentas de Carreira (Layout Editorial Vivo) -->
       <section class="mb-6" aria-label="Ferramentas Principais em Destaque">
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
 
           <!-- Ferramenta 1: Criador de Currículos -->
           <article id="curriculo-home-banner" class="vpt-tool-card bg-white dark:bg-slate-900 rounded-xl p-4 sm:p-5 border border-stone-200 dark:border-slate-700 border-t-4 border-t-[#008031] hover:border-[#008031] dark:hover:border-emerald-500 flex flex-col justify-between gap-3.5 group h-full">
@@ -993,6 +1023,29 @@
             </div>
             <a href="vagas" class="mt-auto inline-flex items-center justify-between gap-1.5 text-xs font-extrabold text-[#002776] dark:text-blue-400 group-hover:underline pt-2.5 border-t border-stone-100 dark:border-slate-800">
               <span>Ver vagas abertas</span>
+              <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" aria-hidden="true"></i>
+            </a>
+          </article>
+
+          <!-- Ferramenta: Concursos Públicos -->
+          <article id="concursos-home-banner" class="vpt-tool-card bg-white dark:bg-slate-900 rounded-xl p-4 sm:p-5 border border-stone-200 dark:border-slate-700 border-t-4 border-t-[#002776] hover:border-[#002776] dark:hover:border-blue-500 flex flex-col justify-between gap-3.5 group h-full">
+            <div class="space-y-2.5 flex-1">
+              <div class="flex items-center justify-between gap-2 min-w-0">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-[#002776] text-white shadow-xs shrink-0">
+                  <i data-lucide="landmark" class="w-4.5 h-4.5" aria-hidden="true"></i>
+                </span>
+                <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-blue-50 dark:bg-blue-950/60 text-[#002776] dark:text-blue-300 border border-blue-200 dark:border-blue-800 whitespace-nowrap shrink-0">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500" aria-hidden="true"></span>
+                  <span>Abertos</span>
+                </span>
+              </div>
+              <div>
+                <h2 class="font-editorial text-lg font-bold text-slate-900 dark:text-white leading-snug">Concursos Públicos</h2>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mt-1">Editais abertos e previstos, matérias e cursos de base.</p>
+              </div>
+            </div>
+            <a href="/concursos" class="mt-auto inline-flex items-center justify-between gap-1.5 text-xs font-extrabold text-[#002776] dark:text-blue-400 group-hover:underline pt-2.5 border-t border-stone-100 dark:border-slate-800">
+              <span>Ver concursos</span>
               <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" aria-hidden="true"></i>
             </a>
           </article>
@@ -5561,6 +5614,8 @@
         <div>
           <h3 class="text-xs font-black uppercase tracking-wider text-slate-900 mb-3.5">Ferramentas &amp; Conteúdo</h3>
           <ul class="space-y-2.5 text-xs font-semibold text-slate-600">
+            <li><a href="/concursos" class="hover:text-[#002776] font-bold text-[#002776] transition-colors">Concursos Públicos</a></li>
+            <li><a href="/como-estudar-para-concursos" class="hover:text-[#002776] transition-colors">Como Estudar para Concursos</a></li>
             <li><a href="/curriculo" class="hover:text-[#002776] transition-colors">Criador de Currículo ATS</a></li>
             <li><a href="/simulador-entrevista" class="hover:text-[#002776] transition-colors">Simulador de Entrevista STAR</a></li>
             <li><a href="/calculadora-trabalhista" class="hover:text-[#002776] transition-colors">Calculadora Trabalhista CLT</a></li>

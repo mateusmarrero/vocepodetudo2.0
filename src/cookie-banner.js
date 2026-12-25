@@ -55,10 +55,35 @@
     createBanner();
   };
 
+  // Helper global de rastreamento LGPD-safe (só dispara eventos se consent === 'all')
+  window.vptTrackEvent = function (eventName, params) {
+    if (!eventName) return;
+    let consent = null;
+    try {
+      consent = localStorage.getItem(STORAGE_KEY);
+    } catch (e) {}
+    if (consent !== 'all') return;
+    try {
+      gtag('event', String(eventName), Object.assign({ transport_type: 'beacon' }, params || {}));
+    } catch (e) {}
+  };
+
   document.addEventListener('click', function (e) {
-    if (e.target && e.target.closest && e.target.closest('.vpt-manage-cookies')) {
+    if (!e.target || !e.target.closest) return;
+    if (e.target.closest('.vpt-manage-cookies')) {
       e.preventDefault();
       window.vptOpenCookiePreferences();
+      return;
+    }
+    const trackedEl = e.target.closest('[data-track-event]');
+    if (trackedEl) {
+      const evName = trackedEl.getAttribute('data-track-event');
+      if (evName) {
+        window.vptTrackEvent(evName, {
+          label: trackedEl.getAttribute('data-track-label') || '',
+          location: window.location.pathname || '/'
+        });
+      }
     }
   });
 

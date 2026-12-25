@@ -3,7 +3,7 @@
  * Resiliente, seguro e com expurgo ativo de cache.
  */
 
-const CACHE_NAME = 'vocepodetudo-pwa-v5.66.0';
+const CACHE_NAME = 'vocepodetudo-pwa-v5.67.0';
 
 const PRECACHE_ASSETS = [
   '/',
@@ -33,6 +33,9 @@ const PRECACHE_ASSETS = [
   '/cursos-gratis-informatica',
   '/cursos-gratis-excel',
   '/cursos-gratis-programacao',
+  '/cursos-gratis-primeiro-emprego',
+  '/cursos-gratis-administrativo',
+  '/cursos-gratis-saude-sus',
   '/cursos-gratis-ia',
   '/cursos-gratis-administracao',
   '/cursos-gratis-ingles',

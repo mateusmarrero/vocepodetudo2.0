@@ -70,6 +70,17 @@
     return `${d}/${m}/${y}`;
   }
 
+  function isNewThisWeek(raw) {
+    const iso = extractIsoDate(raw);
+    if (!iso) return false;
+    const [y, m, d] = iso.split('-').map(Number);
+    const createdUtc = Date.UTC(y, m - 1, d);
+    const now = new Date();
+    const todayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    const diffDays = Math.floor((todayUtc - createdUtc) / 86400000);
+    return diffDays >= 0 && diffDays <= 7;
+  }
+
   function getJobValidityInfo(job) {
     const validIso = extractIsoDate(job && job.valid_until);
     const now = new Date();
@@ -339,6 +350,7 @@
       const isPcd = isPcdJob(job);
       const isRemote = job.modality === 'remoto';
       const createdBr = formatJobDateBR(job.created_at || job.date);
+      const isFreshJob = isNewThisWeek(job.created_at || job.date);
       const validity = getJobValidityInfo(job);
       const jobImg = resolveJobImage(job);
       const modalityClass = isRemote 
@@ -369,6 +381,7 @@
                 <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border ${typeClass}">
                   ${escapeHTML(typeLabel)}
                 </span>
+                ${isFreshJob ? '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-[#00702a] border border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800">Nova esta semana</span>' : ''}
                 ${isPcd ? '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-50 text-sky-800 border border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800">Inclusiva PcD</span>' : ''}
               </div>
               <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${modalityClass}">
@@ -811,12 +824,12 @@
               ${hours > 0 ? `<span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 tabular-nums">${hours}h</span>` : ''}
             </div>
             <h3 class="text-sm font-extrabold text-slate-900 dark:text-white leading-snug mb-1 line-clamp-2">
-              <a href="${courseUrl}" class="hover:text-[#00702a] dark:hover:text-emerald-400 hover:underline">${escapeHTML(course.title)}</a>
+              <a href="${courseUrl}" data-track-event="related_course_click" data-track-label="${escapeHTML(String(course.id))}" class="hover:text-[#00702a] dark:hover:text-emerald-400 hover:underline">${escapeHTML(course.title)}</a>
             </h3>
             <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2">${escapeHTML(provider)}</p>
             ${course.description ? `<p class="text-xs text-slate-600 dark:text-slate-300 line-clamp-2 leading-relaxed">${escapeHTML(course.description)}</p>` : ''}
           </div>
-          <a href="${courseUrl}" class="pt-2.5 border-t border-slate-100 dark:border-slate-700 text-xs font-bold text-[#00702a] dark:text-emerald-400 hover:underline inline-flex items-center justify-between">
+          <a href="${courseUrl}" data-track-event="related_course_click" data-track-label="${escapeHTML(String(course.id))}" class="pt-2.5 border-t border-slate-100 dark:border-slate-700 text-xs font-bold text-[#00702a] dark:text-emerald-400 hover:underline inline-flex items-center justify-between">
             <span>Ver curso grátis</span>
             <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
           </a>
@@ -963,7 +976,7 @@
           const cIsFree = c.certificateStatus === 'free' || Boolean(c.hasFreeCertificate);
           const cHours = Number(c.workloadHours) || 0;
           return `
-            <a href="${cUrl}" class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-emerald-400 transition-colors flex flex-col justify-between gap-1.5">
+            <a href="${cUrl}" data-track-event="related_course_click" data-track-label="${escapeHTML(String(c.id))}" class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-emerald-400 transition-colors flex flex-col justify-between gap-1.5">
               <div>
                 <div class="flex items-center justify-between gap-2 mb-1">
                   <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${cIsFree ? 'bg-emerald-100 text-[#00702a] dark:bg-emerald-950/60 dark:text-emerald-300' : 'bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200'}">${cIsFree ? 'Certificado Grátis' : 'Aulas Grátis'}</span>
@@ -990,6 +1003,9 @@
 
   async function trackJobClick(jobId) {
     if (!jobId) return;
+    if (typeof window.vptTrackEvent === 'function') {
+      window.vptTrackEvent('job_apply_click', { job_id: String(jobId) });
+    }
     try {
       fetch('/api/jobs.php?action=click&id=' + encodeURIComponent(String(jobId)), {
         method: 'GET',
@@ -1240,6 +1256,9 @@
         if (feedback) {
           feedback.classList.remove('hidden');
           if (res.ok && data.success) {
+            if (typeof window.vptTrackEvent === 'function') {
+              window.vptTrackEvent('newsletter_signup', { source: 'vagas' });
+            }
             feedback.className = 'mt-3 text-xs font-bold p-2.5 rounded-xl bg-emerald-500/20 text-emerald-200 border border-emerald-400/40 animate-fade-in';
             feedback.textContent = data.message || 'Inscrição realizada com sucesso! Fique atento às novas vagas.';
             form.reset();

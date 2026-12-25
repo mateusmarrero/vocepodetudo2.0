@@ -228,6 +228,7 @@ $createdAtRaw = (string)($job['created_at'] ?? $job['date'] ?? date('Y-m-d'));
 $createdTs    = strtotime($createdAtRaw) ?: time();
 $datePostedIso = date('Y-m-d', $createdTs);
 $dateFormatted = date('d/m/Y', $createdTs);
+$isNewThisWeek = ($createdTs > 0 && (time() - $createdTs) >= 0 && (time() - $createdTs) <= (7 * 86400));
 
 $validUntilIso = '';
 $validUntilFormatted = '';
@@ -736,7 +737,7 @@ header('Cache-Control: public, max-age=300, stale-while-revalidate=600');
   <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
   <!-- Consent Mode v2 & Banner LGPD antes do AdSense -->
-  <script src="/src/cookie-banner.js?v=5.23.0"></script>
+  <script src="/src/cookie-banner.js?v=5.67.0"></script>
 
   <!-- Google AdSense Oficial -->
     <script>
@@ -813,6 +814,11 @@ header('Cache-Control: public, max-age=300, stale-while-revalidate=600');
             <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">
               <?= jobEscape($validUntilIso !== '' ? ('Válida até ' . $validUntilFormatted) : $deadlineRaw) ?>
             </span>
+            <?php if ($isNewThisWeek): ?>
+            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-[#00702a] border border-emerald-200">
+              Nova esta semana
+            </span>
+            <?php endif; ?>
             <?php if ($isPcdJob): ?>
             <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-sky-50 text-sky-800 border border-sky-200">
               <i data-lucide="accessibility" class="w-3.5 h-3.5"></i>
@@ -1018,14 +1024,14 @@ header('Cache-Control: public, max-age=300, stale-while-revalidate=600');
               <?php endif; ?>
             </div>
             <h3 class="text-sm font-extrabold text-slate-900 leading-snug mb-1 line-clamp-2">
-              <a href="<?= htmlspecialchars($rcUrl, ENT_QUOTES, 'UTF-8') ?>" class="hover:text-[#00702a] hover:underline"><?= jobEscape($rc['title'] ?? 'Curso') ?></a>
+              <a href="<?= htmlspecialchars($rcUrl, ENT_QUOTES, 'UTF-8') ?>" data-track-event="related_course_click" data-track-label="<?= htmlspecialchars($rcId, ENT_QUOTES, 'UTF-8') ?>" class="hover:text-[#00702a] hover:underline"><?= jobEscape($rc['title'] ?? 'Curso') ?></a>
             </h3>
             <p class="text-xs font-semibold text-slate-500 mb-2"><?= jobEscape($rcProvider) ?></p>
             <?php if (!empty($rc['description'])): ?>
             <p class="text-xs text-slate-600 line-clamp-2 leading-relaxed"><?= jobEscape(jobPlainText($rc['description'])) ?></p>
             <?php endif; ?>
           </div>
-          <a href="<?= htmlspecialchars($rcUrl, ENT_QUOTES, 'UTF-8') ?>" class="pt-2.5 border-t border-slate-100 text-xs font-bold text-[#00702a] hover:underline inline-flex items-center justify-between">
+          <a href="<?= htmlspecialchars($rcUrl, ENT_QUOTES, 'UTF-8') ?>" data-track-event="related_course_click" data-track-label="<?= htmlspecialchars($rcId, ENT_QUOTES, 'UTF-8') ?>" class="pt-2.5 border-t border-slate-100 text-xs font-bold text-[#00702a] hover:underline inline-flex items-center justify-between">
             <span>Ver curso grátis</span>
             <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
           </a>
@@ -1111,6 +1117,9 @@ header('Cache-Control: public, max-age=300, stale-while-revalidate=600');
       var applyBtn = document.getElementById('btn-official-job-apply');
       if (applyBtn) {
         applyBtn.addEventListener('click', function() {
+          if (typeof window.vptTrackEvent === 'function') {
+            window.vptTrackEvent('job_apply_click', { job_id: <?= json_encode($idStr) ?> });
+          }
           var clickUrl = '/api/jobs.php?action=click&id=' + encodeURIComponent(<?= json_encode($idStr) ?>);
           if (navigator.sendBeacon) {
             navigator.sendBeacon(clickUrl);

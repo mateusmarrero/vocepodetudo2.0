@@ -441,6 +441,46 @@ function generateArticleTableOfContents(string &$contentHtml): string {
 
 $tocHtml = generateArticleTableOfContents($contentHtml);
 
+function extractGeoKeyPoints(string $html, int $limit = 4): array {
+    $points = [];
+    if (preg_match_all('/<h2[^>]*>(.*?)<\/h2>/is', $html, $matches)) {
+        foreach ($matches[1] as $raw) {
+            $clean = trim((string)preg_replace('/\s+/', ' ', html_entity_decode(strip_tags($raw), ENT_QUOTES | ENT_HTML5, 'UTF-8')));
+            if ($clean === '' || mb_strlen($clean, 'UTF-8') < 6) continue;
+            $points[] = $clean;
+            if (count($points) >= $limit) break;
+        }
+    }
+    return $points;
+}
+
+function extractGeoFaqPairs(string $html, int $limit = 4): array {
+    $pairs = [];
+    if (!preg_match_all('/<(h2|h3)[^>]*>(.*?)<\/\1>\s*(?:<[^>]+>\s*)*<p[^>]*>(.*?)<\/p>/is', $html, $matches, PREG_SET_ORDER)) {
+        return [];
+    }
+    $seen = [];
+    foreach ($matches as $m) {
+        $q = trim((string)preg_replace('/\s+/', ' ', html_entity_decode(strip_tags($m[2]), ENT_QUOTES | ENT_HTML5, 'UTF-8')));
+        $a = trim((string)preg_replace('/\s+/', ' ', html_entity_decode(strip_tags($m[3]), ENT_QUOTES | ENT_HTML5, 'UTF-8')));
+        if ($q === '' || mb_strlen($a, 'UTF-8') < 40) continue;
+        $isQuestion = (substr($q, -1) === '?') || (bool)preg_match('/^(como|o que|qual|quais|quando|por que|onde|vale a pena)\b/iu', $q);
+        if (!$isQuestion) continue;
+        $key = mb_strtolower($q, 'UTF-8');
+        if (isset($seen[$key])) continue;
+        $seen[$key] = true;
+        if (mb_strlen($a, 'UTF-8') > 350) {
+            $a = mb_substr($a, 0, 347, 'UTF-8') . '...';
+        }
+        $pairs[] = ['question' => $q, 'answer' => $a];
+        if (count($pairs) >= $limit) break;
+    }
+    return count($pairs) >= 2 ? $pairs : [];
+}
+
+$geoKeyPoints = extractGeoKeyPoints($contentHtml, 4);
+$geoFaqPairs = extractGeoFaqPairs($contentHtml, 4);
+
 // Dicionário de Categorias Amigáveis e Cores (alinhado com 100% das categorias do banco)
 $categoryMap = [
     'carreira'              => ['label' => 'Desenvolvimento Profissional', 'badgeBg' => 'bg-emerald-500', 'badgeText' => 'text-white',     'border' => 'border-emerald-500'],
@@ -961,7 +1001,22 @@ if ($isPreview) {
             "item": <?= json_encode($canonicalUrl) ?>
           }
         ]
+      }<?php if (!empty($geoFaqPairs)): ?>,
+      {
+        "@type": "FAQPage",
+        "@id": <?= json_encode($canonicalUrl . '#faq') ?>,
+        "mainEntity": <?= json_encode(array_map(static function (array $item): array {
+            return [
+                '@type' => 'Question',
+                'name' => $item['question'],
+                'acceptedAnswer' => [
+                    '@type' => 'Answer',
+                    'text' => $item['answer'],
+                ],
+            ];
+        }, $geoFaqPairs), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>
       }
+      <?php endif; ?>
     ]
   }
   </script>
@@ -990,7 +1045,7 @@ if ($isPreview) {
   <?php endif; ?>
 
   <!-- Consent Mode v2 & Banner LGPD -->
-  <script src="/src/cookie-banner.js?v=5.21.0"></script>
+  <script src="/src/cookie-banner.js?v=5.67.0"></script>
 
   <!-- Google AdSense Oficial -->
     <script>
@@ -1197,6 +1252,42 @@ if ($isPreview) {
         </figcaption>
       </figure>
       <?php endif; ?>
+
+      <?php
+        $geoToolHref = '/';
+        $geoToolLabel = 'Explorar cursos gratuitos com certificado';
+        if (in_array($categoryKey, ['curriculo', 'curriculo_linkedin'], true)) {
+          $geoToolHref = '/curriculo';
+          $geoToolLabel = 'Montar currículo grátis em PDF (modelo ATS)';
+        } elseif (in_array($categoryKey, ['entrevistas', 'entrevista'], true)) {
+          $geoToolHref = '/simulador-entrevista';
+          $geoToolLabel = 'Praticar no Simulador de Entrevista STAR';
+        } elseif (in_array($categoryKey, ['direitos', 'clt'], true)) {
+          $geoToolHref = '/calculadora-trabalhista';
+          $geoToolLabel = 'Calcular rescisão, férias e 13º na Calculadora Trabalhista';
+        } elseif ($categoryKey === 'primeiro_emprego') {
+          $geoToolHref = '/vagas';
+          $geoToolLabel = 'Ver vagas abertas para primeiro emprego e estágio';
+        }
+      ?>
+      <!-- Resumo Direto para Leitura Rápida e Buscadores (GEO) -->
+      <section aria-label="Resumo direto do artigo" class="mb-8 p-5 rounded-2xl bg-emerald-50/70 border border-emerald-200/90 space-y-3">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <span class="text-xs font-black uppercase tracking-wider text-[#00702a]">Resumo direto (30 segundos)</span>
+          <a href="<?= htmlspecialchars($geoToolHref, ENT_QUOTES, 'UTF-8') ?>" class="text-xs font-bold text-[#002776] hover:underline"><?= htmlspecialchars($geoToolLabel, ENT_QUOTES, 'UTF-8') ?> →</a>
+        </div>
+        <p class="text-sm text-slate-700 leading-relaxed font-medium"><?= htmlspecialchars($excerpt, ENT_QUOTES, 'UTF-8') ?></p>
+        <?php if (!empty($geoKeyPoints)): ?>
+        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-1 text-xs text-slate-700 font-semibold">
+          <?php foreach ($geoKeyPoints as $gp): ?>
+          <li class="flex items-start gap-1.5">
+            <span class="text-[#009639] font-black">•</span>
+            <span><?= htmlspecialchars($gp, ENT_QUOTES, 'UTF-8') ?></span>
+          </li>
+          <?php endforeach; ?>
+        </ul>
+        <?php endif; ?>
+      </section>
 
       <!-- Corpo do Artigo Renderizado com Tipografia Rica -->
       <div id="article-content-body" class="article-body mb-10">

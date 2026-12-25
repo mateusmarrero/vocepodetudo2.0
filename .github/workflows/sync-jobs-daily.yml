@@ -1,0 +1,21 @@
+name: Daily Jobs Sync
+
+on:
+  schedule:
+    - cron: '0 9 * * *'
+  workflow_dispatch:
+
+jobs:
+  sync-jobs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger jobs_sync.php if CRON_SECRET_JOBS is configured
+        env:
+          CRON_SECRET_JOBS: ${{ secrets.CRON_SECRET_JOBS }}
+        run: |
+          if [ -z "$CRON_SECRET_JOBS" ]; then
+            echo "CRON_SECRET_JOBS secret is not configured; skipping remote sync."
+            exit 0
+          fi
+          curl -fsS -H "X-Cron-Key: $CRON_SECRET_JOBS" "https://vocepodetudo.com/api/jobs_sync.php"
+          echo ""

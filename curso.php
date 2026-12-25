@@ -1302,6 +1302,8 @@ foreach ($faqs as $faqItem) {
             href="<?= $courseUrl ?>" 
             target="_blank" 
             rel="noopener noreferrer" 
+            data-track-event="course_outbound_click"
+            data-track-label="<?= htmlspecialchars((string)$course['id'], ENT_QUOTES, 'UTF-8') ?>"
             class="touch-target w-full py-3.5 px-5 rounded-lg font-semibold text-sm text-center bg-[#008031] hover:bg-[#006827] text-white transition-colors flex items-center justify-center gap-2 mb-3 cursor-pointer"
           >
             <span><?= $isGenericInstitutionHome ? ('Página da instituição (' . $providerTag . ')') : 'Acessar no site da instituição' ?></span>
@@ -1441,6 +1443,8 @@ foreach ($faqs as $faqItem) {
       href="<?= $courseUrl ?>" 
       target="_blank" 
       rel="noopener noreferrer" 
+      data-track-event="course_outbound_click"
+      data-track-label="<?= htmlspecialchars((string)$course['id'], ENT_QUOTES, 'UTF-8') ?>"
       class="touch-target px-4 py-3 rounded-lg font-semibold text-xs bg-[#008031] hover:bg-[#006827] text-white flex items-center justify-center gap-1.5 flex-shrink-0 transition-colors"
     >
       <span><?= $isGenericInstitutionHome ? 'Página da instituição' : 'Acessar Curso' ?></span>

@@ -1771,13 +1771,13 @@
               ${hours > 0 ? `<span class="text-[11px] font-semibold text-slate-500 tabular-nums">${hours}h</span>` : ''}
             </div>
             <h3 class="text-sm font-extrabold text-slate-900 dark:text-white leading-snug mb-1 line-clamp-2">
-              <a href="${courseUrl}" target="_blank" rel="noopener noreferrer" class="hover:text-[#00702a] hover:underline">${escapeHtml(sc.title)}</a>
+              <a href="${courseUrl}" target="_blank" rel="noopener noreferrer" data-track-event="related_course_click" data-track-label="${escapeHtml(String(sc.id))}" class="hover:text-[#00702a] hover:underline">${escapeHtml(sc.title)}</a>
             </h3>
             <p class="text-xs font-semibold text-slate-500 mb-2">${escapeHtml(provider)}</p>
             ${sc.description ? `<p class="text-xs text-slate-600 dark:text-slate-300 line-clamp-2 leading-relaxed">${escapeHtml(sc.description)}</p>` : ''}
           </div>
           <div class="pt-2.5 border-t border-slate-100 dark:border-slate-700 flex items-center justify-between gap-2">
-            <a href="${courseUrl}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-[#002776] dark:text-blue-400 hover:underline inline-flex items-center gap-1">
+            <a href="${courseUrl}" target="_blank" rel="noopener noreferrer" data-track-event="related_course_click" data-track-label="${escapeHtml(String(sc.id))}" class="text-xs font-bold text-[#002776] dark:text-blue-400 hover:underline inline-flex items-center gap-1">
               <span>Ver curso</span>
               <i data-lucide="external-link" class="w-3 h-3"></i>
             </a>
@@ -1964,6 +1964,12 @@
   }
 
   function exportCurriculoToPdf() {
+    if (typeof window.vptTrackEvent === 'function') {
+      window.vptTrackEvent('cv_pdf_download', {
+        area: (state.curriculo && state.curriculo.areaProfissional) || '',
+        template: state.activeTemplate
+      });
+    }
     syncGeneratedResumeToBackend();
     const element = document.getElementById('cv-paper-preview');
     if (!element) return;
@@ -3239,7 +3245,7 @@
                     <div class="text-[11px] text-slate-500">${escapeHtml(scProvider)}</div>
                   </div>
                   <div class="pt-2 border-t border-slate-200/70 flex items-center justify-between gap-2">
-                    <a href="${scUrl}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-[#002776] hover:underline inline-flex items-center gap-1">
+                    <a href="${scUrl}" target="_blank" rel="noopener noreferrer" data-track-event="related_course_click" data-track-label="${escapeHtml(String(sc.id))}" class="text-[11px] font-bold text-[#002776] hover:underline inline-flex items-center gap-1">
                       <span>Ver curso</span>
                       <i data-lucide="external-link" class="w-3 h-3"></i>
                     </a>

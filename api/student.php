@@ -48,7 +48,7 @@ function loadStudentFileData($file) {
 
 // Helper para salvar arquivo de contingência
 function saveStudentFileData($file, $data) {
-    return @file_put_contents($file, json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+    return @file_put_contents($file, json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE), LOCK_EX);
 }
 
 // Tentar obter conexão ativa com o banco MySQL

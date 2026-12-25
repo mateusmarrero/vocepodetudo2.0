@@ -525,6 +525,103 @@ if ($action === 'get') {
     jsonResponse(['error' => true, 'message' => 'Artigo não encontrado.'], 404);
 }
 
+function vptSanitizeBlogHtml(string $html): string {
+    $html = trim($html);
+    if ($html === '') {
+        return '';
+    }
+    if (!class_exists('DOMDocument')) {
+        return strip_tags($html, '<p><br><h2><h3><h4><h5><h6><strong><b><em><i><u><s><ul><ol><li><blockquote><a><img><hr><table><thead><tbody><tfoot><tr><th><td><figure><figcaption><code><pre>');
+    }
+
+    $prevUseErrors = libxml_use_internal_errors(true);
+    $dom = new DOMDocument('1.0', 'UTF-8');
+    $wrapped = '<!DOCTYPE html><html><head><meta charset="UTF-8"></head><body><div id="vpt-root">' . $html . '</div></body></html>';
+    $dom->loadHTML('<?xml encoding="utf-8" ?>' . $wrapped, LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD);
+    libxml_clear_errors();
+    libxml_use_internal_errors($prevUseErrors);
+
+    $blockedTags = ['script', 'iframe', 'object', 'embed', 'applet', 'form', 'input', 'button', 'textarea', 'select', 'style', 'link', 'meta', 'base', 'svg', 'math'];
+    $allowedTags = [
+        'p', 'br', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6',
+        'strong', 'b', 'em', 'i', 'u', 's', 'del', 'mark', 'small', 'sub', 'sup',
+        'ul', 'ol', 'li', 'blockquote', 'a', 'img', 'hr',
+        'table', 'thead', 'tbody', 'tfoot', 'tr', 'th', 'td',
+        'figure', 'figcaption', 'code', 'pre', 'span', 'div', 'section', 'article', 'aside', 'details', 'summary', 'dl', 'dt', 'dd'
+    ];
+    $allowedAttrs = ['href', 'src', 'alt', 'title', 'class', 'id', 'target', 'rel', 'width', 'height', 'loading', 'decoding', 'colspan', 'rowspan', 'open', 'scope', 'aria-label'];
+
+    $root = $dom->getElementById('vpt-root');
+    if (!$root) {
+        return strip_tags($html);
+    }
+
+    $sanitizeNode = null;
+    $sanitizeNode = function (DOMNode $node) use (&$sanitizeNode, $blockedTags, $allowedTags, $allowedAttrs): void {
+        $children = [];
+        foreach ($node->childNodes as $child) {
+            $children[] = $child;
+        }
+        foreach ($children as $child) {
+            if (!($child instanceof DOMElement)) {
+                continue;
+            }
+            $tag = strtolower($child->tagName);
+            if (in_array($tag, $blockedTags, true)) {
+                $node->removeChild($child);
+                continue;
+            }
+            $sanitizeNode($child);
+            if (!in_array($tag, $allowedTags, true)) {
+                while ($child->firstChild) {
+                    $node->insertBefore($child->firstChild, $child);
+                }
+                $node->removeChild($child);
+                continue;
+            }
+            if ($child->hasAttributes()) {
+                $attrsToRemove = [];
+                foreach ($child->attributes as $attr) {
+                    $attrName = strtolower($attr->nodeName);
+                    $attrVal = trim($attr->nodeValue);
+                    if (strpos($attrName, 'on') === 0 || !in_array($attrName, $allowedAttrs, true)) {
+                        $attrsToRemove[] = $attr->nodeName;
+                        continue;
+                    }
+                    if ($attrName === 'href' || $attrName === 'src') {
+                        $cleanUrl = preg_replace('/[\x00-\x20]+/', '', $attrVal);
+                        $isAllowedScheme = preg_match('~^(https?://|/|#)~i', $cleanUrl)
+                            || ($attrName === 'href' && preg_match('~^mailto:~i', $cleanUrl));
+                        if (!$isAllowedScheme || preg_match('/^(?:javascript|vbscript|data):/i', $cleanUrl)) {
+                            $attrsToRemove[] = $attr->nodeName;
+                        }
+                    }
+                }
+                foreach ($attrsToRemove as $rmAttr) {
+                    $child->removeAttribute($rmAttr);
+                }
+            }
+            if ($tag === 'a' && strtolower((string)$child->getAttribute('target')) === '_blank') {
+                $existingRel = preg_split('/\s+/', trim((string)$child->getAttribute('rel')), -1, PREG_SPLIT_NO_EMPTY) ?: [];
+                foreach (['noopener', 'noreferrer'] as $reqRel) {
+                    if (!in_array($reqRel, $existingRel, true)) {
+                        $existingRel[] = $reqRel;
+                    }
+                }
+                $child->setAttribute('rel', implode(' ', $existingRel));
+            }
+        }
+    };
+
+    $sanitizeNode($root);
+
+    $out = '';
+    foreach ($root->childNodes as $child) {
+        $out .= $dom->saveHTML($child);
+    }
+    return trim($out);
+}
+
 // =============================================================
 // 3. SALVAR / EDITAR ARTIGO (Admin Apenas)
 // =============================================================
@@ -543,7 +640,7 @@ if ($action === 'save') {
     $title = trim($data['title'] ?? '');
     $category = trim($data['category'] ?? 'carreira');
     $excerpt = trim($data['excerpt'] ?? '');
-    $content = trim($data['content'] ?? '');
+    $content = vptSanitizeBlogHtml(trim($data['content'] ?? ''));
     $author = trim($data['author'] ?? 'Equipe Você Pode Tudo');
     $readTime = max(1, (int)($data['read_time_minutes'] ?? 5));
     $coverImage = trim($data['cover_image'] ?? '');

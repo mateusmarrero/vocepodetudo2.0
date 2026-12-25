@@ -142,7 +142,12 @@ function vptVerifyCronKey(string $expectedSecret): bool {
     if ($expectedSecret === '') {
         return false;
     }
-    $provided = (string)($_SERVER['HTTP_X_CRON_KEY'] ?? $_GET['cron_key'] ?? $_POST['cron_key'] ?? '');
+    $headerOrPost = (string)($_SERVER['HTTP_X_CRON_KEY'] ?? $_POST['cron_key'] ?? '');
+    $provided = $headerOrPost;
+    if ($provided === '' && isset($_GET['cron_key']) && $_GET['cron_key'] !== '') {
+        $provided = (string)$_GET['cron_key'];
+        error_log('[Security] cron_key via GET está obsoleto; migre para header X-Cron-Key.');
+    }
     if ($provided === '') {
         return false;
     }
@@ -575,6 +580,10 @@ function checkAdminSession(): ?array {
  * Gera Token de Acesso do Aluno com Chave Isolada (HMAC-SHA256)
  */
 function generateStudentToken($studentId, $name, $email) {
+    if (!is_string(JWT_STUDENT_SECRET) || strlen(JWT_STUDENT_SECRET) < 16) {
+        error_log('[Auth] JWT_STUDENT_SECRET ausente ou curto demais.');
+        jsonResponse(['error' => true, 'message' => 'Configuração de segurança do servidor indisponível.'], 500);
+    }
     $header = base64_encode(json_encode(['typ' => 'JWT', 'alg' => 'HS256']));
     $payload = base64_encode(json_encode([
         'sub' => (int) $studentId,
@@ -622,6 +631,30 @@ function requireStudentAuth() {
             'error' => true,
             'message' => 'Sessão do aluno expirada ou inválida. Por favor, faça login.'
         ], 401);
+    }
+
+    // 3. Verificação em tempo real no MySQL (conta ativa / não excluída)
+    $pdo = function_exists('tryGetDBConnection') ? tryGetDBConnection() : null;
+    if ($pdo instanceof PDO) {
+        try {
+            $stmt = $pdo->prepare("SELECT id, is_active FROM students WHERE id = ? LIMIT 1");
+            $stmt->execute([(int)$tokenData['sub']]);
+            $dbStudent = $stmt->fetch();
+            if (!$dbStudent) {
+                jsonResponse([
+                    'error' => true,
+                    'message' => 'Conta de aluno não encontrada ou removida. Faça login novamente.'
+                ], 401);
+            }
+            if (isset($dbStudent['is_active']) && (int)$dbStudent['is_active'] === 0) {
+                jsonResponse([
+                    'error' => true,
+                    'message' => 'Sua conta de aluno foi suspensa. Contate o suporte.'
+                ], 403);
+            }
+        } catch (Throwable $e) {
+            error_log('[requireStudentAuth] Falha na validação de aluno no banco: ' . $e->getMessage());
+        }
     }
 
     return $tokenData;
@@ -769,24 +802,28 @@ function vptRecordAuditLog(string $username, string $action, $details = ''): boo
 function vptGetEncryptionKey(): string {
     $fallback = defined('JWT_SECRET') ? (string)JWT_SECRET : '';
     $raw = vptSecret('DATA_ENCRYPTION_KEY', $fallback);
-    return hash('sha256', $raw !== '' ? $raw : (__DIR__ . '|vpt'), true);
+    if (!is_string($raw) || strlen($raw) < 16) {
+        throw new \RuntimeException('Chave de criptografia não configurada.');
+    }
+    return hash('sha256', $raw, true);
 }
 
 function vptEncryptSecret(string $plain): string {
-    if ($plain === '' || strpos($plain, 'enc:v1:') === 0 || !function_exists('openssl_encrypt')) {
+    if ($plain === '' || strpos($plain, 'enc:v1:') === 0) {
         return $plain;
     }
-    try {
-        $iv = random_bytes(12);
-        $tag = '';
-        $cipher = openssl_encrypt($plain, 'aes-256-gcm', vptGetEncryptionKey(), OPENSSL_RAW_DATA, $iv, $tag, '', 16);
-        if ($cipher === false || strlen($tag) !== 16) {
-            return $plain;
-        }
-        return 'enc:v1:' . base64_encode($iv . $tag . $cipher);
-    } catch (\Throwable $t) {
-        return $plain;
+    if (!function_exists('openssl_encrypt')) {
+        error_log('[Security] OpenSSL indisponível para criptografia de segredo.');
+        throw new \RuntimeException('Criptografia indisponível no servidor.');
     }
+    $iv = random_bytes(12);
+    $tag = '';
+    $cipher = openssl_encrypt($plain, 'aes-256-gcm', vptGetEncryptionKey(), OPENSSL_RAW_DATA, $iv, $tag, '', 16);
+    if ($cipher === false || strlen($tag) !== 16) {
+        error_log('[Security] Falha ao criptografar segredo com AES-256-GCM.');
+        throw new \RuntimeException('Falha na criptografia do segredo.');
+    }
+    return 'enc:v1:' . base64_encode($iv . $tag . $cipher);
 }
 
 function vptDecryptSecret(string $value): string {

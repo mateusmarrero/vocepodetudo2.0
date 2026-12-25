@@ -1887,6 +1887,28 @@
               ></textarea>
             </div>
 
+            <!-- Verificação Anti-Spam -->
+            <div class="p-3 rounded-xl bg-white/10 border border-white/20 space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <label for="comm-captcha-answer" id="comm-captcha-question" class="text-xs font-bold text-slate-200">
+                  Verificação Anti-Spam: carregando...
+                </label>
+                <button type="button" id="btn-refresh-comm-captcha" class="text-[11px] font-bold text-[#ffdf00] hover:underline cursor-pointer">
+                  Trocar
+                </button>
+              </div>
+              <input type="hidden" id="comm-captcha-token" value="">
+              <input
+                type="text"
+                id="comm-captcha-answer"
+                required
+                inputmode="numeric"
+                autocomplete="off"
+                placeholder="Digite o resultado"
+                class="w-full px-4 py-2.5 rounded-xl bg-white/10 border border-white/20 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-[#ffdf00] transition-colors"
+              >
+            </div>
+
             <!-- Botões de Envio -->
             <div class="flex flex-col sm:flex-row items-center gap-3 pt-2">
               <button 
@@ -2349,6 +2371,30 @@
       // 6. Envio do Formulário Comercial
       const form = document.getElementById('commercial-contact-form');
       const feedback = document.getElementById('comm-feedback');
+      const commCaptchaQ = document.getElementById('comm-captcha-question');
+      const commCaptchaToken = document.getElementById('comm-captcha-token');
+      const commCaptchaAns = document.getElementById('comm-captcha-answer');
+      const refreshCommCaptchaBtn = document.getElementById('btn-refresh-comm-captcha');
+
+      async function loadCommCaptcha() {
+        if (!commCaptchaQ || !commCaptchaToken) return;
+        try {
+          const res = await fetch('api/contact.php?action=challenge', { cache: 'no-store' });
+          const data = await res.json();
+          if (data && data.success && data.challenge_token) {
+            commCaptchaQ.textContent = `Verificação Anti-Spam: ${data.question}`;
+            commCaptchaToken.value = data.challenge_token;
+            if (commCaptchaAns) commCaptchaAns.value = '';
+          }
+        } catch (_) {
+          commCaptchaQ.textContent = 'Verificação indisponível — clique em Trocar';
+        }
+      }
+
+      if (form && commCaptchaQ) {
+        loadCommCaptcha();
+        if (refreshCommCaptchaBtn) refreshCommCaptchaBtn.addEventListener('click', loadCommCaptcha);
+      }
 
       if (form) {
         form.addEventListener('submit', async (e) => {
@@ -2359,6 +2405,8 @@
           const whatsapp = document.getElementById('comm-whatsapp').value.trim();
           const formato = document.getElementById('comm-formato').value;
           const msg = document.getElementById('comm-mensagem').value.trim();
+          const captcha_token = commCaptchaToken?.value.trim() || '';
+          const captcha_answer = commCaptchaAns?.value.trim() || '';
           const submitBtn = form.querySelector('button[type="submit"]');
 
           const assunto = `Mídia Kit — ${formato} (${empresa})`;
@@ -2383,7 +2431,7 @@
             const res = await fetch('api/contact.php', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ nome, email, assunto, mensagem: mensagemCompleta })
+              body: JSON.stringify({ nome, email, assunto, mensagem: mensagemCompleta, captcha_token, captcha_answer })
             });
             const data = await res.json().catch(() => ({}));
             if (res.ok && data && data.success) {
@@ -2398,8 +2446,10 @@
                 feedback.innerHTML = `<div>Solicitação registrada com sucesso! Nossa equipe responderá pelo e-mail informado.</div><a href="${mailtoUrl}" class="inline-block underline text-amber-300">Se preferir, abrir também no seu aplicativo de e-mail</a>`;
               }
               form.reset();
+              loadCommCaptcha();
             } else {
-              throw new Error(data.error || 'Falha ao enviar');
+              if (data && data.refresh_captcha) loadCommCaptcha();
+              throw new Error(data.message || data.error || 'Falha ao enviar');
             }
           } catch (err) {
             if (feedback) {

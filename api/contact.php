@@ -26,7 +26,7 @@ function loadContactsCache(string $path): array {
 
 // Helper para salvar mensagens no cache
 function saveContactsCache(string $path, array $data): bool {
-    return (bool) @file_put_contents($path, json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+    return (bool) @file_put_contents($path, json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE), LOCK_EX);
 }
 
 // -------------------------------------------------------------
@@ -223,29 +223,26 @@ if (!empty($input['website_hp'])) {
     exit;
 }
 
-// Desafio anti-bot (obrigatório para o formulário /contato ou quando enviado)
-$formOrigin = (string)($input['form_origin'] ?? '');
+// Desafio anti-bot obrigatório para todo envio público
 $captchaToken = trim((string)($input['captcha_token'] ?? ''));
 $captchaAnswer = trim((string)($input['captcha_answer'] ?? ''));
-if ($formOrigin === 'contato' || $captchaToken !== '') {
-    $capOk = false;
-    $parts = explode('.', $captchaToken, 2);
-    if (count($parts) === 2) {
-        [$b64, $sig] = $parts;
-        $expectedSig = hash_hmac('sha256', 'vpt_contact_cap|' . $b64, JWT_SECRET);
-        if (hash_equals($expectedSig, $sig)) {
-            $rawCap = base64_decode(strtr($b64, '-_', '+/'), true);
-            $capData = $rawCap ? json_decode($rawCap, true) : null;
-            if (is_array($capData) && !empty($capData['exp']) && (int)$capData['exp'] >= time()) {
-                $capOk = hash_equals((string)($capData['ans'] ?? ''), $captchaAnswer);
-            }
+$capOk = false;
+$parts = explode('.', $captchaToken, 2);
+if (count($parts) === 2) {
+    [$b64, $sig] = $parts;
+    $expectedSig = hash_hmac('sha256', 'vpt_contact_cap|' . $b64, JWT_SECRET);
+    if (hash_equals($expectedSig, $sig)) {
+        $rawCap = base64_decode(strtr($b64, '-_', '+/'), true);
+        $capData = $rawCap ? json_decode($rawCap, true) : null;
+        if (is_array($capData) && !empty($capData['exp']) && (int)$capData['exp'] >= time()) {
+            $capOk = hash_equals((string)($capData['ans'] ?? ''), $captchaAnswer);
         }
     }
-    if (!$capOk) {
-        http_response_code(400);
-        echo json_encode(['success' => false, 'message' => 'Verificação anti-spam incorreta ou expirada. Responda o cálculo novamente.', 'refresh_captcha' => true]);
-        exit;
-    }
+}
+if (!$capOk) {
+    http_response_code(400);
+    echo json_encode(['success' => false, 'message' => 'Verificação anti-spam incorreta ou expirada. Responda o cálculo novamente.', 'refresh_captcha' => true]);
+    exit;
 }
 
 $nome = mb_substr(trim(str_replace(["\r", "\n", "\0"], ' ', (string) ($input['nome'] ?? ''))), 0, 120);

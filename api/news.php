@@ -99,6 +99,6 @@ $response = [
 ];
 
 $jsonOutput = json_encode($response, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
-@file_put_contents($cacheFile, $jsonOutput);
+@file_put_contents($cacheFile, $jsonOutput, LOCK_EX);
 
 echo $jsonOutput;

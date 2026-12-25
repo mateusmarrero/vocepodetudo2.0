@@ -361,6 +361,26 @@
               <option value="outro">Outro motivo</option>
             </select>
           </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <label for="delete-captcha-answer" id="delete-captcha-question" class="text-xs font-bold text-slate-700">
+                Verificação Anti-Spam: carregando...
+              </label>
+              <button type="button" id="btn-refresh-delete-captcha" class="text-[11px] font-bold text-[#002776] hover:underline cursor-pointer">
+                Trocar
+              </button>
+            </div>
+            <input type="hidden" id="delete-captcha-token" value="">
+            <input
+              type="text"
+              id="delete-captcha-answer"
+              required
+              inputmode="numeric"
+              autocomplete="off"
+              placeholder="Digite o resultado"
+              class="w-full px-4 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white"
+            >
+          </div>
           <button 
             type="submit" 
             id="delete-submit-btn" 
@@ -540,8 +560,29 @@
   </footer>
 
   <script>
+    async function loadDeleteCaptcha() {
+      const qEl = document.getElementById('delete-captcha-question');
+      const tokEl = document.getElementById('delete-captcha-token');
+      const ansEl = document.getElementById('delete-captcha-answer');
+      if (!qEl || !tokEl) return;
+      try {
+        const res = await fetch('api/contact.php?action=challenge', { cache: 'no-store' });
+        const data = await res.json();
+        if (data && data.success && data.challenge_token) {
+          qEl.textContent = `Verificação Anti-Spam: ${data.question}`;
+          tokEl.value = data.challenge_token;
+          if (ansEl) ansEl.value = '';
+        }
+      } catch (_) {
+        qEl.textContent = 'Verificação indisponível — clique em Trocar';
+      }
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
       if (window.lucide) window.lucide.createIcons();
+      loadDeleteCaptcha();
+      const refreshBtn = document.getElementById('btn-refresh-delete-captcha');
+      if (refreshBtn) refreshBtn.addEventListener('click', loadDeleteCaptcha);
     });
 
     function clearLocalStorageData() {
@@ -569,6 +610,8 @@
         errorBox.textContent = '';
       }
 
+      const captchaToken = document.getElementById('delete-captcha-token')?.value.trim() || '';
+      const captchaAnswer = document.getElementById('delete-captcha-answer')?.value.trim() || '';
       const requestProtocol = 'VPT-' + new Date().getFullYear() + '-' + Math.floor(100000 + Math.random() * 900000);
       const originalBtnHtml = submitBtn ? submitBtn.innerHTML : '';
       if (submitBtn) {
@@ -584,7 +627,9 @@
             nome: 'Solicitante Exclusão LGPD',
             email: email,
             assunto: 'Solicitação de Exclusão de Dados LGPD',
-            mensagem: `Protocolo ${requestProtocol}. Solicitação de exclusão definitiva de conta, currículos no banco de vagas e demais dados vinculados ao e-mail ${email}. Motivo: ${reasonText}.`
+            mensagem: `Protocolo ${requestProtocol}. Solicitação de exclusão definitiva de conta, currículos no banco de vagas e demais dados vinculados ao e-mail ${email}. Motivo: ${reasonText}.`,
+            captcha_token: captchaToken,
+            captcha_answer: captchaAnswer
           })
         });
 
@@ -594,6 +639,7 @@
         } catch (_) {}
 
         if (!res.ok || data.success !== true) {
+          if (data && data.refresh_captcha) loadDeleteCaptcha();
           throw new Error(data.message || 'Não foi possível registrar sua solicitação no servidor. Tente novamente ou envie e-mail para contato@vocepodetudo.com.');
         }
 

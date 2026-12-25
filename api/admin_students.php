@@ -199,7 +199,7 @@ if ($pdo) {
         $students = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
     } catch (Exception $e) {
-        $errorMsg = $e->getMessage();
+        error_log('[admin_students] ' . $e->getMessage());
     }
 }
 

@@ -211,6 +211,7 @@ async function deploy() {
       { local: 'api/courses_sync.php', remote: 'api/courses_sync.php' },
       { local: 'api/cache_jobs.json', remote: 'api/cache_jobs.json' },
       { local: 'api/seed_jobs.json', remote: 'api/seed_jobs.json' },
+      { local: 'api/job_images_map.json', remote: 'api/job_images_map.json' },
       { local: 'api/blog.php', remote: 'api/blog.php' },
       { local: 'api/cache_blog.json', remote: 'api/cache_blog.json' },
       { local: 'api/seed_blog.json', remote: 'api/seed_blog.json' },
@@ -231,7 +232,21 @@ async function deploy() {
       { local: 'curadoria_pendente/cursos_pendentes.json', remote: 'curadoria_pendente/cursos_pendentes.json' }
     ];
 
+    const vagasAssetsDir = path.join(__dirname, '..', 'assets', 'vagas');
+    if (fs.existsSync(vagasAssetsDir)) {
+      for (const fileName of fs.readdirSync(vagasAssetsDir)) {
+        const fullFile = path.join(vagasAssetsDir, fileName);
+        if (fs.statSync(fullFile).isFile()) {
+          filesToUpload.push({
+            local: `assets/vagas/${fileName}`,
+            remote: `assets/vagas/${fileName}`
+          });
+        }
+      }
+    }
+
     try { await client.send('MKD assets'); } catch (e) {}
+    try { await client.send('MKD assets/vagas'); } catch (e) {}
     try { await client.send('MKD assets/pcd'); } catch (e) {}
     try { await client.send('MKD assets/pcd/originais'); } catch (e) {}
     try { await client.send('MKD curadoria_pendente'); } catch (e) {}

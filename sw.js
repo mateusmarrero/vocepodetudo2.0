@@ -3,7 +3,14 @@
  * Resiliente, seguro e com expurgo ativo de cache.
  */
 
-const CACHE_NAME = 'vocepodetudo-pwa-v5.72.0';
+const CACHE_NAME = 'vocepodetudo-pwa-v5.73.0';
+
+function canCacheResponse(res) {
+  if (!res || res.status !== 200) return false;
+  const cc = (res.headers.get('Cache-Control') || '').toLowerCase();
+  if (cc.includes('no-store') || cc.includes('private')) return false;
+  return true;
+}
 
 const PRECACHE_ASSETS = [
   '/',
@@ -109,7 +116,7 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(request)
         .then((res) => {
-          if (res && res.status === 200) {
+          if (canCacheResponse(res)) {
             const copy = res.clone();
             caches.open(CACHE_NAME).then((c) => c.put(request, copy));
           }
@@ -133,7 +140,7 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(request)
         .then((networkRes) => {
-          if (networkRes && networkRes.status === 200) {
+          if (canCacheResponse(networkRes)) {
             const copy = networkRes.clone();
             caches.open(CACHE_NAME).then((c) => c.put(request, copy));
           }
@@ -149,7 +156,7 @@ self.addEventListener('fetch', (event) => {
     caches.match(request).then((cached) => {
       const fetchPromise = fetch(request)
         .then((networkRes) => {
-          if (networkRes && networkRes.status === 200) {
+          if (canCacheResponse(networkRes)) {
             const copy = networkRes.clone();
             caches.open(CACHE_NAME).then((c) => c.put(request, copy));
           }

@@ -246,7 +246,7 @@ if (!$post) {
         </div>
       </main>
 
-      <footer class="bg-slate-900 text-slate-400 py-6 text-center text-xs">
+      <footer class="bg-slate-900 text-slate-400 pt-6 pb-24 sm:pb-6 text-center text-xs">
         <p>© 2026 Você Pode Tudo. Todos os direitos reservados.</p>
       </footer>
       <script>
@@ -491,15 +491,15 @@ $categoryMap = [
     'entrevista'            => ['label' => 'Dicas de Entrevista',      'badgeBg' => 'bg-blue-700',    'badgeText' => 'text-white',     'border' => 'border-blue-700'],
     'estudos'               => ['label' => 'Estudos & Certificações',  'badgeBg' => 'bg-[#002776]',  'badgeText' => 'text-white',     'border' => 'border-[#002776]'],
     'estudos_e_ferramentas' => ['label' => 'Estudos & Ferramentas',    'badgeBg' => 'bg-[#002776]',  'badgeText' => 'text-white',     'border' => 'border-[#002776]'],
-    'tecnologia'            => ['label' => 'Carreira em TI',           'badgeBg' => 'bg-cyan-600',    'badgeText' => 'text-white',     'border' => 'border-cyan-600'],
-    'direitos'              => ['label' => 'Direitos Trabalhistas',    'badgeBg' => 'bg-rose-600',    'badgeText' => 'text-white',     'border' => 'border-rose-600'],
-    'clt'                   => ['label' => 'Direitos Trabalhistas',    'badgeBg' => 'bg-rose-600',    'badgeText' => 'text-white',     'border' => 'border-rose-600'],
+    'tecnologia'            => ['label' => 'Carreira em TI',           'badgeBg' => 'bg-blue-600',    'badgeText' => 'text-white',     'border' => 'border-blue-600'],
+    'direitos'              => ['label' => 'Direitos Trabalhistas',    'badgeBg' => 'bg-amber-600',    'badgeText' => 'text-white',     'border' => 'border-amber-600'],
+    'clt'                   => ['label' => 'Direitos Trabalhistas',    'badgeBg' => 'bg-amber-600',    'badgeText' => 'text-white',     'border' => 'border-amber-600'],
     'financas'              => ['label' => 'Educação Financeira',      'badgeBg' => 'bg-amber-500',   'badgeText' => 'text-slate-950', 'border' => 'border-amber-500'],
     'cidadania_digital'     => ['label' => 'Cidadania Digital',        'badgeBg' => 'bg-sky-600',     'badgeText' => 'text-white',     'border' => 'border-sky-600'],
-    'produtividade'         => ['label' => 'Produtividade',            'badgeBg' => 'bg-violet-600',  'badgeText' => 'text-white',     'border' => 'border-violet-600'],
-    'acessibilidade'        => ['label' => 'Acessibilidade & Inclusão','badgeBg' => 'bg-teal-600',    'badgeText' => 'text-white',     'border' => 'border-teal-600'],
+    'produtividade'         => ['label' => 'Produtividade',            'badgeBg' => 'bg-blue-600',  'badgeText' => 'text-white',     'border' => 'border-blue-600'],
+    'acessibilidade'        => ['label' => 'Acessibilidade & Inclusão','badgeBg' => 'bg-emerald-600',    'badgeText' => 'text-white',     'border' => 'border-emerald-600'],
     'empreendedorismo'      => ['label' => 'Empreendedorismo',         'badgeBg' => 'bg-amber-600',   'badgeText' => 'text-white',     'border' => 'border-amber-600'],
-    'academico'             => ['label' => 'Vida Acadêmica & Lattes',  'badgeBg' => 'bg-teal-600',    'badgeText' => 'text-white',     'border' => 'border-teal-600'],
+    'academico'             => ['label' => 'Vida Acadêmica & Lattes',  'badgeBg' => 'bg-emerald-600',    'badgeText' => 'text-white',     'border' => 'border-emerald-600'],
     'dicas'                 => ['label' => 'Dicas Práticas',           'badgeBg' => 'bg-emerald-600', 'badgeText' => 'text-white',     'border' => 'border-emerald-600']
 ];
 $currentCat = $categoryMap[$categoryKey] ?? ['label' => ucwords(str_replace('_', ' ', $categoryKey)), 'badgeBg' => 'bg-emerald-600', 'badgeText' => 'text-white', 'border' => 'border-emerald-600'];
@@ -581,7 +581,7 @@ $ctaConfig = [
     'btn'   => 'Ver Cursos Gratuitos',
     'url'   => '/',
     'icon'  => 'graduation-cap',
-    'bg'    => 'from-emerald-700 to-teal-800'
+    'bg'    => 'from-emerald-700 to-emerald-800'
 ];
 
 $titleLower = mb_strtolower($title, 'UTF-8');
@@ -593,7 +593,7 @@ if ($categoryKey === 'academico' || str_contains($titleLower, 'lattes') || str_c
         'btn'   => 'Acessar Ferramentas Acadêmicas',
         'url'   => '/central-academica',
         'icon'  => 'book-open',
-        'bg'    => 'from-teal-700 to-emerald-900'
+        'bg'    => 'from-emerald-700 to-emerald-900'
     ];
 } elseif (in_array($categoryKey, ['curriculo', 'curriculo_linkedin'], true) || str_contains($titleLower, 'currículo') || str_contains($titleLower, 'curriculo') || str_contains($titleLower, 'ats')) {
     $ctaConfig = [
@@ -623,7 +623,7 @@ if ($categoryKey === 'academico' || str_contains($titleLower, 'lattes') || str_c
         'btn'   => 'Calcular Rescisão Grátis',
         'url'   => '/calculadora-trabalhista',
         'icon'  => 'calculator',
-        'bg'    => 'from-rose-700 to-red-800'
+        'bg'    => 'from-amber-700 to-red-800'
     ];
 }
 
@@ -1080,7 +1080,7 @@ if ($isPreview) {
   <?php endif; ?>
 
   <!-- Barra de Progresso de Leitura Fixa no Topo -->
-  <div id="reading-progress-bar" class="fixed top-0 left-0 h-1 bg-gradient-to-r from-emerald-500 via-teal-400 to-[#FFDF00] z-50 transition-colors duration-150 w-0"></div>
+  <div id="reading-progress-bar" class="fixed top-0 left-0 h-1 bg-gradient-to-r from-emerald-500 via-emerald-400 to-[#FFDF00] z-50 transition-colors duration-150 w-0"></div>
 
   <!-- Barra de Utilidades do Topo -->
   <aside class="bg-gradient-to-r from-[#005e24] via-[#008031] to-[#005e24] text-white border-b-2 border-[#ffcc29] text-xs py-2 px-3 select-none relative z-40 max-w-full">
@@ -1105,7 +1105,7 @@ if ($isPreview) {
           <span>Criar Currículo ATS</span>
         </a>
         <span class="text-white/40 hidden sm:inline">|</span>
-        <a href="/simulador-entrevista" class="hidden sm:inline-flex text-xs font-bold text-teal-200 hover:text-white underline cursor-pointer items-center gap-1 whitespace-nowrap">
+        <a href="/simulador-entrevista" class="hidden sm:inline-flex text-xs font-bold text-emerald-200 hover:text-white underline cursor-pointer items-center gap-1 whitespace-nowrap">
           <i data-lucide="message-square" class="w-3 h-3"></i>
           <span>Simulador de Entrevistas</span>
         </a>
@@ -1209,7 +1209,7 @@ if ($isPreview) {
             <button 
               type="button" 
               id="article-tts-stop-btn" 
-              class="hidden px-2 py-1.5 rounded-xl bg-slate-200 hover:bg-rose-100 hover:text-rose-600 text-slate-700 font-bold text-xs transition-colors cursor-pointer"
+              class="hidden px-2 py-1.5 rounded-xl bg-slate-200 hover:bg-amber-100 hover:text-amber-600 text-slate-700 font-bold text-xs transition-colors cursor-pointer"
               title="Interromper leitura"
             >
               <i data-lucide="square" class="w-3.5 h-3.5"></i>
@@ -1351,7 +1351,7 @@ if ($isPreview) {
 
       <?php if ($expert !== null && (!empty($expert['bio']) || !empty($expert['role']) || !empty($expert['avatar']))): ?>
       <!-- Box do Autor Especialista & Compromisso Editorial (E-E-A-T) -->
-      <div class="my-10 p-6 sm:p-8 bg-gradient-to-br from-slate-50 via-emerald-50/20 to-slate-50 rounded-3xl border border-slate-200/90 shadow-sm">
+      <div class="my-10 p-6 sm:p-8 bg-gradient-to-br from-slate-50 via-emerald-50/20 to-slate-50 dark:from-slate-900 dark:via-emerald-950/20 dark:to-slate-900 rounded-3xl border border-slate-200/90 shadow-sm">
         <div class="flex flex-col sm:flex-row items-center sm:items-start gap-5">
           <?php if (!empty($expert['avatar'])): ?>
           <img src="<?= htmlspecialchars($expert['avatar'], ENT_QUOTES, 'UTF-8') ?>" 

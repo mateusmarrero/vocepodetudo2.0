@@ -481,7 +481,7 @@ foreach ($faqs as $faqItem) {
             "@type": "ListItem",
             "position": 2,
             "name": "Cursos Gratuitos",
-            "item": "https://vocepodetudo.com/#catalog-view"
+            "item": "https://vocepodetudo.com/"
           },
           {
             "@type": "ListItem",
@@ -638,13 +638,13 @@ foreach ($faqs as $faqItem) {
 
           <!-- 6 Cards de Destaques Rápidos -->
           <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 my-6">
-            <div class="p-3 bg-emerald-50/60 rounded-2xl border border-emerald-200">
+            <div class="p-3 bg-emerald-50/60 dark:bg-emerald-950/40 rounded-2xl border border-emerald-200">
               <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-800 block"><?= htmlspecialchars($certMeta['accessInvestmentLabel'], ENT_QUOTES, 'UTF-8') ?></span>
               <strong class="text-[#00702a] text-sm font-black flex items-center gap-1 mt-0.5">
                 <i data-lucide="check" class="w-4 h-4"></i> <?= htmlspecialchars($certMeta['accessInvestmentValue'], ENT_QUOTES, 'UTF-8') ?>
               </strong>
             </div>
-            <div class="p-3 bg-blue-50/60 rounded-2xl border border-blue-200">
+            <div class="p-3 bg-blue-50/60 dark:bg-blue-950/40 rounded-2xl border border-blue-200">
               <span class="text-[10px] font-bold uppercase tracking-wider text-blue-800 block">Formato</span>
               <strong class="text-blue-900 text-sm font-black flex items-center gap-1 mt-0.5">
                 <i data-lucide="monitor" class="w-4 h-4"></i> Online (EAD)
@@ -656,7 +656,7 @@ foreach ($faqs as $faqItem) {
                 <i data-lucide="clock" class="w-4 h-4 text-[#009639]"></i> <?= $workload ?>h <?= $hasCert ? 'de curso' : 'de conteúdo' ?>
               </strong>
             </div>
-            <div class="p-3 bg-amber-50/60 rounded-2xl border border-amber-200">
+            <div class="p-3 bg-amber-50/60 dark:bg-amber-950/40 rounded-2xl border border-amber-200">
               <span class="text-[10px] font-bold uppercase tracking-wider text-amber-800 block">Avaliação</span>
               <strong class="text-amber-950 text-sm font-black flex items-center gap-1 mt-0.5">
                 <i data-lucide="check-circle" class="w-4 h-4"></i> <?= $certStatus === 'none' ? 'Estudo Livre' : ($certStatus === 'paid_optional' ? 'Opcional' : 'Mínimo ' . $passingScore) ?>
@@ -855,7 +855,7 @@ foreach ($faqs as $faqItem) {
             <div class="space-y-2.5">
               <?php foreach ($resolvedRelated as $rr): ?>
               <?php $rc = $rr['course']; ?>
-              <a href="/curso/<?= htmlspecialchars((string)$rc['id'], ENT_QUOTES, 'UTF-8') ?>" class="block p-3.5 rounded-2xl bg-slate-50 hover:bg-emerald-50/60 border border-slate-200 hover:border-emerald-300 transition-colors">
+              <a href="/curso/<?= htmlspecialchars((string)$rc['id'], ENT_QUOTES, 'UTF-8') ?>" class="block p-3.5 rounded-2xl bg-slate-50 hover:bg-emerald-50/60 dark:bg-emerald-950/40 border border-slate-200 hover:border-emerald-300 transition-colors">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
                   <strong class="text-xs sm:text-sm font-black text-[#002776]"><?= htmlspecialchars((string)$rc['title'], ENT_QUOTES, 'UTF-8') ?></strong>
                   <span class="text-[11px] font-bold text-slate-500"><?= htmlspecialchars((string)$rc['provider'], ENT_QUOTES, 'UTF-8') ?> • <?= (int)($rc['workloadHours'] ?? 20) ?>h</span>
@@ -1197,7 +1197,7 @@ foreach ($faqs as $faqItem) {
             'linkedin' => 'https://www.linkedin.com/in/mateus-marrero-68466820/'
           ];
         ?>
-        <div class="bg-gradient-to-br from-slate-50 via-emerald-50/20 to-slate-50 rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-xs">
+        <div class="bg-gradient-to-br from-slate-50 via-emerald-50/20 to-slate-50 dark:from-slate-900 dark:via-emerald-950/20 dark:to-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-xs">
           <div class="flex items-center gap-2 text-xs font-bold text-emerald-700 uppercase tracking-wider mb-3">
             <i data-lucide="check-circle" class="w-4 h-4 text-[#009639]"></i>
             <span>Curadoria Independente do Portal</span>

@@ -229,5 +229,5 @@ echo json_encode([
     'already_known_or_duplicate' => $skippedCount,
     'total_in_pending_queue' => count($pendingCourses),
     'human_in_the_loop_required' => true,
-    'admin_approval_url' => 'https://vocepodetudo.com/admin.html'
+    'admin_approval_url' => 'https://vocepodetudo.com/admin'
 ], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);

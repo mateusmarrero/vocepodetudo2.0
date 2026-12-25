@@ -93,13 +93,6 @@
     }
     return '#';
   }
-  async function hashPassword(plainText) {
-    const encoder = new TextEncoder();
-    const data = encoder.encode(plainText);
-    const hashBuffer = await crypto.subtle.digest('SHA-256', data);
-    const hashArray = Array.from(new Uint8Array(hashBuffer));
-    return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
-  }
 
   function getLockoutRemainingSeconds() {
     const lockoutUntil = parseInt(localStorage.getItem('vpt_admin_lockout_until') || '0', 10);

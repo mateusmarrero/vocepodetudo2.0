@@ -1107,3 +1107,31 @@ function vptFormatCourseVerifiedDate(?string $rawDate): string {
     $dt = DateTime::createFromFormat('Y-m-d', $iso);
     return $dt ? $dt->format('d/m/Y') : '';
 }
+
+function vptHashPassword(string $password): string {
+    $algo = defined('PASSWORD_ARGON2ID') ? PASSWORD_ARGON2ID : PASSWORD_BCRYPT;
+    $hash = password_hash($password, $algo);
+    if ($hash === false) {
+        $hash = password_hash($password, PASSWORD_BCRYPT);
+    }
+    return (string)$hash;
+}
+
+function vptPasswordNeedsRehash(string $hash): bool {
+    $algo = defined('PASSWORD_ARGON2ID') ? PASSWORD_ARGON2ID : PASSWORD_BCRYPT;
+    return password_needs_rehash($hash, $algo);
+}
+
+function vptIsValidHttpsUrl(string $url): bool {
+    $trimmed = trim($url);
+    if ($trimmed === '' || !filter_var($trimmed, FILTER_VALIDATE_URL)) {
+        return false;
+    }
+    $parts = @parse_url($trimmed);
+    if (!is_array($parts)) {
+        return false;
+    }
+    $scheme = strtolower((string)($parts['scheme'] ?? ''));
+    $host = trim((string)($parts['host'] ?? ''));
+    return $scheme === 'https' && $host !== '';
+}

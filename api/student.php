@@ -159,7 +159,7 @@ try {
 
             $colors = ['#002776', '#009639', '#6b21a8', '#0369a1', '#b45309', '#be123c'];
             $avatarColor = $colors[array_rand($colors)];
-            $hash = password_hash($password, PASSWORD_BCRYPT);
+            $hash = function_exists('vptHashPassword') ? vptHashPassword($password) : password_hash($password, PASSWORD_BCRYPT);
             $goal = trim($input['goal'] ?? 'primeiro_emprego');
 
             if ($pdo) {
@@ -321,8 +321,18 @@ try {
             }
 
             $passOk = false;
+            $studentNeedsRehash = false;
             if ($student && !empty($student['password_hash'])) {
-                $passOk = password_verify($password, $student['password_hash']);
+                $storedStudentHash = (string)$student['password_hash'];
+                if (password_verify($password, $storedStudentHash)) {
+                    $passOk = true;
+                    $studentNeedsRehash = function_exists('vptPasswordNeedsRehash') && vptPasswordNeedsRehash($storedStudentHash);
+                } elseif (strlen($storedStudentHash) === 64 && ctype_xdigit($storedStudentHash)) {
+                    if (hash_equals(strtolower($storedStudentHash), hash('sha256', $password))) {
+                        $passOk = true;
+                        $studentNeedsRehash = true;
+                    }
+                }
             } else {
                 password_verify($password, '$2y$10$usesomesillystringfore7hnbRJHxXVLeakoG8K30oukPsA.ztMG');
             }
@@ -330,6 +340,24 @@ try {
             if (!$student || !$passOk) {
                 usleep(200000); // 200ms anti-bruteforce
                 jsonResponse(['error' => true, 'message' => 'E-mail ou senha incorretos.'], 401);
+            }
+
+            if ($studentNeedsRehash && function_exists('vptHashPassword')) {
+                $newStudentHash = vptHashPassword($password);
+                if ($pdo) {
+                    try {
+                        $pdo->prepare("UPDATE students SET password_hash = ? WHERE id = ?")->execute([$newStudentHash, $student['id']]);
+                    } catch (Throwable $e) {}
+                } else {
+                    $fData = loadStudentFileData($cacheFile);
+                    foreach ($fData['students'] as &$stRehash) {
+                        if ((int)$stRehash['id'] === (int)$student['id']) {
+                            $stRehash['password_hash'] = $newStudentHash;
+                            break;
+                        }
+                    }
+                    saveStudentFileData($cacheFile, $fData);
+                }
             }
 
             if (isset($student['is_active']) && (int)$student['is_active'] === 0) {
@@ -419,7 +447,7 @@ try {
                     $pdo->prepare("UPDATE students SET last_login_at = NOW() WHERE id = ?")->execute([$student['id']]);
                 } else {
                     $isNew = true;
-                    $randomHash = password_hash(bin2hex(random_bytes(16)), PASSWORD_BCRYPT);
+                    $randomHash = function_exists('vptHashPassword') ? vptHashPassword(bin2hex(random_bytes(16))) : password_hash(bin2hex(random_bytes(16)), PASSWORD_BCRYPT);
                     $insertStmt = $pdo->prepare("
                         INSERT INTO students (name, email, phone, password_hash, avatar_color, goal, last_login_at)
                         VALUES (?, ?, ?, ?, ?, 'primeiro_emprego', NOW())
@@ -470,7 +498,7 @@ try {
                         'name' => $name,
                         'email' => $email,
                         'phone' => '(Google Auth)',
-                        'password_hash' => password_hash(bin2hex(random_bytes(16)), PASSWORD_BCRYPT),
+                        'password_hash' => function_exists('vptHashPassword') ? vptHashPassword(bin2hex(random_bytes(16))) : password_hash(bin2hex(random_bytes(16)), PASSWORD_BCRYPT),
                         'avatar_color' => $avatarColor,
                         'goal' => 'primeiro_emprego',
                         'created_at' => date('c'),

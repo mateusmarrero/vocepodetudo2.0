@@ -135,7 +135,7 @@ $schemaGraph = [
     </nav>
 
     <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-xs mb-8">
-      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold bg-emerald-50 text-[#00702a] border border-emerald-200 mb-3">
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold bg-emerald-50 dark:bg-emerald-950/50 text-[#00702a] dark:text-emerald-300 border border-emerald-200 mb-3">
         <i data-lucide="compass" class="w-3.5 h-3.5"></i>
         <span>Comece por um objetivo</span>
       </div>
@@ -183,7 +183,7 @@ $schemaGraph = [
               <i data-lucide="clock" class="w-3.5 h-3.5 text-slate-500"></i>
               <span><?= $t['totalHours'] ?>h reais</span>
             </span>
-            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-50 text-[#00702a] border border-emerald-200">
+            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/50 text-[#00702a] dark:text-emerald-300 border border-emerald-200">
               <i data-lucide="award" class="w-3.5 h-3.5"></i>
               <span><?= htmlspecialchars($certBadge, ENT_QUOTES, 'UTF-8') ?></span>
             </span>
@@ -198,7 +198,7 @@ $schemaGraph = [
       <?php endforeach; ?>
     </section>
 
-    <section class="bg-slate-100/80 border border-slate-200 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+    <section class="bg-slate-100/80 dark:bg-slate-800/80 border border-slate-200 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
       <div>
         <h2 class="text-base font-black text-slate-900 mb-1">Prefere explorar o catálogo completo?</h2>
         <p class="text-xs sm:text-sm text-slate-600">Navegue por todos os 538 cursos gratuitos de 55 instituições com filtros por área, nível e certificado.</p>

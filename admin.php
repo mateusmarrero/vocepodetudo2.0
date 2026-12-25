@@ -276,15 +276,15 @@ $vptIsAuthenticated = ($vptAdminSession !== null);
 
     <!-- Topbar Oficial da Administração -->
     <header class="no-print bg-white border-b-2 border-slate-200 sticky top-0 z-40 shadow-sm">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-18 flex items-center justify-between gap-4">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 sm:py-0 sm:min-h-[4.5rem] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-4">
         
         <!-- Logo e Título do Painel -->
         <div class="flex items-center gap-3">
-          <img src="/assets/logo-icon.png" alt="Você Pode Tudo" width="40" height="40" decoding="async" class="h-10 w-auto object-contain">
+          <img src="/assets/logo-icon.png" alt="Você Pode Tudo" width="40" height="40" decoding="async" class="h-9 sm:h-10 w-auto object-contain flex-shrink-0">
           <div>
             <div class="flex items-center gap-2">
-              <span class="text-lg font-black text-[#002776] tracking-tight">Você Pode Tudo</span>
-              <span class="px-2 py-0.5 rounded-md text-[10px] font-black uppercase bg-[#009639] text-white">
+              <span class="text-base sm:text-lg font-black text-[#002776] tracking-tight whitespace-nowrap">Você Pode Tudo</span>
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-black uppercase bg-[#009639] text-white whitespace-nowrap flex-shrink-0">
                 Admin Oficial
               </span>
             </div>
@@ -295,9 +295,9 @@ $vptIsAuthenticated = ($vptAdminSession !== null);
         </div>
 
         <!-- Ações do Topo: Ver Portal, Mudar Senha, Sair -->
-        <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+        <div class="flex items-center justify-between sm:justify-end gap-1.5 sm:gap-2.5 flex-wrap w-full sm:w-auto pt-1.5 sm:pt-0 border-t border-slate-100 sm:border-t-0">
           <!-- Badge Dinâmico de Perfil de Acesso (Admin Pleno vs Visualizador) -->
-          <div id="admin-role-badge-container"></div>
+          <div id="admin-role-badge-container" class="flex-shrink-0"></div>
 
           <button
             id="admin-cmd-open-btn"

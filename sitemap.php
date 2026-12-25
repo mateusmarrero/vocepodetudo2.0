@@ -56,6 +56,11 @@ $staticPages = [
     ['loc' => 'https://vocepodetudo.com/cursos-gratis-ia',             'priority' => '0.85', 'changefreq' => 'weekly', 'lastmod' => '2026-11-14'],
     ['loc' => 'https://vocepodetudo.com/cursos-gratis-administracao',  'priority' => '0.85', 'changefreq' => 'weekly', 'lastmod' => '2026-11-14'],
     ['loc' => 'https://vocepodetudo.com/cursos-gratis-ingles',         'priority' => '0.85', 'changefreq' => 'weekly', 'lastmod' => '2026-11-14'],
+    ['loc' => 'https://vocepodetudo.com/cursos-gratis-primeiro-emprego', 'priority' => '0.85', 'changefreq' => 'weekly', 'lastmod' => '2026-12-25'],
+    ['loc' => 'https://vocepodetudo.com/cursos-gratis-administrativo', 'priority' => '0.85', 'changefreq' => 'weekly', 'lastmod' => '2026-12-25'],
+    ['loc' => 'https://vocepodetudo.com/cursos-gratis-saude-sus',      'priority' => '0.85', 'changefreq' => 'weekly', 'lastmod' => '2026-12-25'],
+    ['loc' => 'https://vocepodetudo.com/concursos',                    'priority' => '0.9',  'changefreq' => 'daily',  'lastmod' => '2026-12-25'],
+    ['loc' => 'https://vocepodetudo.com/como-estudar-para-concursos',  'priority' => '0.85', 'changefreq' => 'monthly','lastmod' => '2026-12-25'],
     ['loc' => 'https://vocepodetudo.com/vagas-jovem-aprendiz-2026',    'priority' => '0.9',  'changefreq' => 'weekly', 'lastmod' => '2026-11-14'],
 ];
 

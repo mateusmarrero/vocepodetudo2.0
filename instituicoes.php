@@ -129,7 +129,7 @@ $schemaGraph = [
     </nav>
 
     <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-xs mb-8">
-      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold bg-emerald-50 text-[#00702a] border border-emerald-200 mb-3">
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold bg-emerald-50 dark:bg-emerald-950/50 text-[#00702a] dark:text-emerald-300 border border-emerald-200 mb-3">
         <i data-lucide="building-2" class="w-3.5 h-3.5"></i>
         <span>Curadoria por Instituição</span>
       </div>
@@ -156,7 +156,7 @@ $schemaGraph = [
                   <?= htmlspecialchars($inst['name'], ENT_QUOTES, 'UTF-8') ?>
                 </a>
               </h3>
-              <span class="px-2.5 py-1 rounded-lg text-xs font-black bg-emerald-50 text-[#00702a] border border-emerald-200 flex-shrink-0 tabular-nums">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-black bg-emerald-50 dark:bg-emerald-950/50 text-[#00702a] dark:text-emerald-300 border border-emerald-200 flex-shrink-0 tabular-nums">
                 <?= $inst['total'] ?> cursos
               </span>
             </div>

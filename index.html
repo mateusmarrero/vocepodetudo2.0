@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   
   <!-- SEO Básico & Otimização para Mecanismos de Busca (Google, Bing) -->
-  <title>Você Pode Tudo — 538 Cursos Gratuitos no Brasil (527 com Certificado Grátis)</title>
+  <title>Você Pode Tudo — 538 Cursos Gratuitos com Certificado</title>
   <meta name="description" content="538 cursos online gratuitos e 527 com certificado grátis (Bradesco, Gov.br, Microsoft, Oracle, Cisco). Trilhas de TI, IA e carreira.">
   <meta name="keywords" content="cursos gratuitos, cursos online gratis com certificado, cursos MEC, fundação bradesco cursos, hackers do bem, microsoft learn brasil, oracle ONE, cisco networking academy, primeiro emprego, concurso público cursos grátis, você pode tudo, VCPDTD, cursos livres brasil, qualificação profissional gratuita">
   <meta name="author" content="Você Pode Tudo">
@@ -883,7 +883,26 @@
   <main id="main-content" tabindex="-1" class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-8 flex-1 w-full focus:outline-none">
 
     <!-- Carrossel Editorial de Artigos do Blog ("Aprenda algo novo hoje") -->
-    <section
+          <!-- Busca no Mobile -->
+      <div class="md:hidden mb-5">
+        <div class="relative">
+          <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+            <i data-lucide="search" class="w-4 h-4 text-[#009639]"></i>
+          </div>
+          <input 
+            type="text" 
+            id="mobile-search-input"
+            aria-label="Buscar cursos gratuitos por nome ou instituição"
+            placeholder="Buscar curso, área ou instituição" 
+            class="w-full pl-10 pr-10 py-3 rounded-xl text-sm bg-white border-2 border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#009639] shadow-sm font-medium"
+          >
+          <button id="mobile-clear-search-btn" class="hidden absolute inset-y-0 right-0 px-2.5 min-w-[36px] min-h-[36px] items-center justify-center text-slate-400 hover:text-slate-600" aria-label="Limpar busca">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+<section
       id="home-blog-carousel-section"
       aria-labelledby="home-blog-carousel-heading"
       aria-roledescription="carrossel"
@@ -1173,25 +1192,6 @@
         </div>
       </section>
 
-      <!-- Busca no Mobile -->
-      <div class="md:hidden mb-5">
-        <div class="relative">
-          <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-            <i data-lucide="search" class="w-4 h-4 text-[#009639]"></i>
-          </div>
-          <input 
-            type="text" 
-            id="mobile-search-input"
-            aria-label="Buscar cursos gratuitos por nome ou instituição"
-            placeholder="Buscar curso, área ou instituição" 
-            class="w-full pl-10 pr-10 py-3 rounded-xl text-sm bg-white border-2 border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#009639] shadow-sm font-medium"
-          >
-          <button id="mobile-clear-search-btn" class="hidden absolute inset-y-0 right-0 px-2.5 min-w-[36px] min-h-[36px] items-center justify-center text-slate-400 hover:text-slate-600" aria-label="Limpar busca">
-            <i data-lucide="x" class="w-4 h-4"></i>
-          </button>
-        </div>
-      </div>
-
       <!-- Barra de Categorias com Rolagem Horizontal -->
       <div class="mb-6">
         <div class="flex items-center justify-between mb-3">
@@ -1295,17 +1295,14 @@
         <div id="results-count-text" class="text-sm font-semibold text-slate-600" aria-live="polite" aria-atomic="true">
           Mostrando 36 de 538 cursos gratuitos disponíveis
         </div>
-        <div id="catalog-overall-counter-badge" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-xs font-extrabold text-[#00702a] dark:text-emerald-300 self-start sm:self-auto" aria-live="polite">
-          <i data-lucide="layers" class="w-3.5 h-3.5 flex-shrink-0" aria-hidden="true"></i>
-          <span>Contagem Geral: <strong id="overall-courses-count">538</strong> cursos ativos • <strong id="overall-certs-count">527</strong> com certificado grátis</span>
-        </div>
+      </div>
       </div>
 
       <!-- Grade de Cursos (Cards com Carregamento Suave em Lotes) -->
       <div 
         id="courses-grid" 
         tabindex="-1"
-        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 focus:outline-none items-start"
+        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 focus:outline-none items-stretch"
         role="region"
         aria-label="Catálogo de cursos gratuitos disponíveis"
       >
@@ -5671,11 +5668,7 @@
             <i data-lucide="building-2" class="w-3.5 h-3.5 text-slate-500"></i>
             <span>Remoção de Curso</span>
           </button>
-          <span>•</span>
-          <a id="footer-admin-btn" href="/admin" class="hover:underline flex items-center gap-1 text-slate-600 hover:text-[#002776] cursor-pointer">
-            <i data-lucide="lock" class="w-3 h-3 text-slate-400"></i>
-            <span>Acesso Administrativo</span>
-          </a>
+
         </div>
       </div>
     </div>

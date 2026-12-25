@@ -205,8 +205,8 @@ switch ($action) {
             jsonResponse(['error' => true, 'message' => 'Título, instituição e URL são obrigatórios para publicação.'], 400);
         }
 
-        if (!filter_var($url, FILTER_VALIDATE_URL) || !preg_match('#^https?://#i', $url)) {
-            jsonResponse(['error' => true, 'message' => 'A URL informada deve iniciar com http:// ou https://.'], 400);
+        if (!vptIsValidHttpsUrl($url)) {
+            jsonResponse(['error' => true, 'message' => 'A URL informada deve ser válida e iniciar com https://.'], 400);
         }
 
         $providerTag = mb_substr($provider, 0, 15);
@@ -425,8 +425,8 @@ switch ($action) {
                 if (isset($inputData['category'])) $c['category'] = trim($inputData['category']);
                 if (isset($inputData['url'])) {
                     $draftUrl = trim((string)$inputData['url']);
-                    if ($draftUrl !== '' && (!filter_var($draftUrl, FILTER_VALIDATE_URL) || !preg_match('#^https?://#i', $draftUrl))) {
-                        jsonResponse(['error' => true, 'message' => 'A URL informada deve iniciar com http:// ou https://.'], 400);
+                    if ($draftUrl !== '' && !vptIsValidHttpsUrl($draftUrl)) {
+                        jsonResponse(['error' => true, 'message' => 'A URL informada deve ser válida e iniciar com https://.'], 400);
                     }
                     $c['url'] = $draftUrl;
                 }

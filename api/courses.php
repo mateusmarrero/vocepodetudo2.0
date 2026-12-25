@@ -530,8 +530,8 @@ switch ($action) {
             jsonResponse(['error' => true, 'message' => 'Título, instituição e link oficial são obrigatórios.'], 400);
         }
 
-        if (!filter_var($url, FILTER_VALIDATE_URL) || !preg_match('#^https?://#i', $url)) {
-            jsonResponse(['error' => true, 'message' => 'O link informado não é uma URL HTTP/HTTPS válida.'], 400);
+        if (!vptIsValidHttpsUrl($url)) {
+            jsonResponse(['error' => true, 'message' => 'O link informado deve ser uma URL válida iniciando com https://.'], 400);
         }
 
         $id = 'curso-' . time() . '-' . mt_rand(100, 999);
@@ -617,8 +617,8 @@ switch ($action) {
         if (empty($id)) {
             jsonResponse(['error' => true, 'message' => 'ID do curso obrigatório.'], 400);
         }
-        if ($url !== '' && (!filter_var($url, FILTER_VALIDATE_URL) || !preg_match('#^https?://#i', $url))) {
-            jsonResponse(['error' => true, 'message' => 'O link informado não é uma URL HTTP/HTTPS válida.'], 400);
+        if ($url !== '' && !vptIsValidHttpsUrl($url)) {
+            jsonResponse(['error' => true, 'message' => 'O link informado deve ser uma URL válida iniciando com https://.'], 400);
         }
 
         if ($pdo) {
@@ -742,8 +742,8 @@ switch ($action) {
         requireAdminPermission('courses', 'view');
 
         $targetUrl = trim($inputData['url'] ?? '');
-        if (empty($targetUrl) || !filter_var($targetUrl, FILTER_VALIDATE_URL)) {
-            jsonResponse(['error' => true, 'message' => 'URL inválida ou não fornecida.'], 400);
+        if (empty($targetUrl) || !vptIsValidHttpsUrl($targetUrl)) {
+            jsonResponse(['error' => true, 'message' => 'URL inválida ou não fornecida (exige https://).'], 400);
         }
 
         $resolvedIp = null;

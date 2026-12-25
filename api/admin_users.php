@@ -322,7 +322,7 @@ switch ($action) {
             }
         }
 
-        $passwordHash = password_hash($password, PASSWORD_BCRYPT);
+        $passwordHash = function_exists('vptHashPassword') ? vptHashPassword($password) : password_hash($password, PASSWORD_BCRYPT);
         $permsJson = json_encode($permissionsMatrix, JSON_UNESCAPED_UNICODE);
 
         $ins = $pdo->prepare("INSERT INTO admin_users (username, full_name, first_name, last_name, email, job_title, department, phone, bio, linkedin_url, avatar_url, password_hash, role, permissions, is_active, expires_at, must_change_password, token_version, notes, created_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?)");
@@ -485,7 +485,7 @@ switch ($action) {
                 jsonResponse(['error' => true, 'message' => 'A nova senha deve ter no mínimo 8 caracteres.'], 400);
             }
             $passwordSql = ', password_hash = ?';
-            $params[] = password_hash($password, PASSWORD_BCRYPT);
+            $params[] = function_exists('vptHashPassword') ? vptHashPassword($password) : password_hash($password, PASSWORD_BCRYPT);
             $forceSessionInvalidation = true;
         }
 

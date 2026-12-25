@@ -213,8 +213,19 @@ switch ($action) {
         }
 
         $isValid = false;
+        $needsPasswordRehash = false;
         if ($user && !empty($user['password_hash'])) {
-            $isValid = password_verify($password, $user['password_hash']);
+            $storedHash = (string)$user['password_hash'];
+            if (password_verify($password, $storedHash)) {
+                $isValid = true;
+                $needsPasswordRehash = function_exists('vptPasswordNeedsRehash') && vptPasswordNeedsRehash($storedHash);
+            } elseif (strlen($storedHash) === 64 && ctype_xdigit($storedHash)) {
+                $legacySha = hash('sha256', $password);
+                if (hash_equals(strtolower($storedHash), $legacySha)) {
+                    $isValid = true;
+                    $needsPasswordRehash = true;
+                }
+            }
         } else {
             // Verificação simulada em tempo constante para mitigar enumeração de usuários por timing
             password_verify($password, '$2y$10$usesomesillystringfore7hnbRJHxXVLeakoG8K30oukPsA.ztMG');
@@ -280,8 +291,14 @@ switch ($action) {
         $permissions = resolveUserPermissions($user);
 
         try {
-            $updLogin = $pdo->prepare("UPDATE admin_users SET last_login_at = NOW(), last_login_ip = ? WHERE id = ?");
-            $updLogin->execute([$clientIp, $userId]);
+            if ($needsPasswordRehash && function_exists('vptHashPassword')) {
+                $rehashed = vptHashPassword($password);
+                $updLogin = $pdo->prepare("UPDATE admin_users SET password_hash = ?, last_login_at = NOW(), last_login_ip = ? WHERE id = ?");
+                $updLogin->execute([$rehashed, $clientIp, $userId]);
+            } else {
+                $updLogin = $pdo->prepare("UPDATE admin_users SET last_login_at = NOW(), last_login_ip = ? WHERE id = ?");
+                $updLogin->execute([$clientIp, $userId]);
+            }
         } catch (Throwable $e) {}
         if (function_exists('vptRecordAuditLog')) {
             vptRecordAuditLog($finalUsername, 'admin_login_success', ['role' => $userRole]);
@@ -443,8 +460,8 @@ switch ($action) {
         }
         clearAuthRateLimit($clientIp . '|chg_pwd|' . ($userData['uid'] ?? 0));
 
-        // Criptografar nova senha com BCRYPT, limpar flag de troca obrigatória e revogar sessões antigas via token_version
-        $newHash = password_hash($newPassword, PASSWORD_BCRYPT);
+        // Criptografar nova senha com Argon2id/Bcrypt, limpar flag de troca obrigatória e revogar sessões antigas via token_version
+        $newHash = function_exists('vptHashPassword') ? vptHashPassword($newPassword) : password_hash($newPassword, PASSWORD_BCRYPT);
         $updateStmt = $pdo->prepare("UPDATE admin_users SET password_hash = ?, must_change_password = 0, token_version = COALESCE(token_version, 1) + 1 WHERE id = ?");
         $updateStmt->execute([$newHash, $userData['uid']]);
         $tvStmt = $pdo->prepare("SELECT token_version, role, username FROM admin_users WHERE id = ? LIMIT 1");

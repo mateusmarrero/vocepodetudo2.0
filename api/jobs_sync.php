@@ -178,9 +178,31 @@ if ($httpCode === 200 && $remotiveResponse) {
     }
 }
 
-// Inserir no MySQL se disponível
+// Atualizar arquivos de cache local antes do MySQL para garantir sincronização imediata
+$todayStr = date('Y-m-d');
+$expiredLocalCount = 0;
+foreach ($existingJobs as &$ej) {
+    if (!empty($ej['valid_until']) && preg_match('/^\d{4}-\d{2}-\d{2}$/', (string)$ej['valid_until']) && $ej['valid_until'] < $todayStr && (int)($ej['is_active'] ?? 1) === 1) {
+        $ej['is_active'] = 0;
+        $expiredLocalCount++;
+    }
+}
+unset($ej);
+
+if (!empty($newImported) || $expiredLocalCount > 0) {
+    // Colocar as novas vagas no início da lista
+    $mergedJobs = !empty($newImported) ? array_merge($newImported, $existingJobs) : $existingJobs;
+    persistLocalJobs($cacheFile, $seedFile, $mergedJobs);
+    $totalCount = count($mergedJobs);
+} else {
+    $totalCount = count($existingJobs);
+}
+
+// Inserir no MySQL e desativar vagas expiradas se disponível
 if ($pdo) {
     try {
+        $pdo->exec("UPDATE `job_vacancies` SET `is_active` = 0 WHERE `is_active` = 1 AND `valid_until` IS NOT NULL AND `valid_until` < CURDATE()");
+
         $dbUrls = [];
         $dbStmt = $pdo->query("SELECT apply_url, title, company FROM `job_vacancies`");
         while ($row = $dbStmt->fetch(PDO::FETCH_ASSOC)) {
@@ -195,8 +217,8 @@ if ($pdo) {
         $allLocal = getLocalJobs($cacheFile, $seedFile);
         $insertStmt = $pdo->prepare("
             INSERT INTO `job_vacancies` 
-            (title, company, company_logo, type, modality, area, state, city, salary, description, requirements, benefits, apply_url, source_name, deadline, is_active, views_count, clicks_count)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            (title, company, company_logo, type, modality, area, state, city, salary, description, requirements, benefits, apply_url, source_name, deadline, valid_until, is_active, views_count, clicks_count)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         ");
 
         $syncedToDb = 0;
@@ -206,6 +228,7 @@ if ($pdo) {
             if ((!empty($uKey) && isset($dbUrls[$uKey])) || isset($dbUrls[$tKey])) {
                 continue;
             }
+            $validUntilVal = (!empty($lj['valid_until']) && preg_match('/^\d{4}-\d{2}-\d{2}$/', (string)$lj['valid_until'])) ? (string)$lj['valid_until'] : null;
             $insertStmt->execute([
                 $lj['title'] ?? 'Vaga',
                 $lj['company'] ?? 'Empresa',
@@ -222,6 +245,7 @@ if ($pdo) {
                 $lj['apply_url'] ?? '',
                 $lj['source_name'] ?? 'Oficial',
                 $lj['deadline'] ?? 'Inscrições Abertas',
+                $validUntilVal,
                 isset($lj['is_active']) ? (int) $lj['is_active'] : 1,
                 (int) ($lj['views_count'] ?? 0),
                 (int) ($lj['clicks_count'] ?? 0)
@@ -233,16 +257,6 @@ if ($pdo) {
     } catch (Exception $e) {
         // Erro silencioso em contingência
     }
-}
-
-// Atualizar arquivos de cache local
-if (!empty($newImported)) {
-    // Colocar as novas vagas no início da lista
-    $mergedJobs = array_merge($newImported, $existingJobs);
-    persistLocalJobs($cacheFile, $seedFile, $mergedJobs);
-    $totalCount = count($mergedJobs);
-} else {
-    $totalCount = count($existingJobs);
 }
 
 if (ob_get_length()) ob_clean();

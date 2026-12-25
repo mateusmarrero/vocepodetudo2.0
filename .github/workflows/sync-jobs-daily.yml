@@ -9,15 +9,29 @@ jobs:
   sync-jobs:
     runs-on: ubuntu-latest
     steps:
-      - name: Trigger jobs_sync.php if CRON_SECRET_JOBS is configured
+      - name: Trigger scheduled syncs (jobs, concursos, courses, links)
         env:
           CRON_SECRET_JOBS: ${{ secrets.CRON_SECRET_JOBS }}
+          CRON_SECRET_COURSES: ${{ secrets.CRON_SECRET_COURSES }}
+          CRON_SECRET_LINKS: ${{ secrets.CRON_SECRET_LINKS }}
         run: |
-          if [ -z "$CRON_SECRET_JOBS" ]; then
-            echo "CRON_SECRET_JOBS secret is not configured; skipping remote sync."
-            exit 0
+          if [ -n "$CRON_SECRET_JOBS" ]; then
+            curl -fsS -H "X-Cron-Key: $CRON_SECRET_JOBS" "https://vocepodetudo.com/api/jobs_sync.php"
+            echo ""
+            curl -fsS -H "X-Cron-Key: $CRON_SECRET_JOBS" "https://vocepodetudo.com/api/concursos_sync.php"
+            echo ""
+          else
+            echo "CRON_SECRET_JOBS secret is not configured; skipping jobs and concursos sync."
           fi
-          curl -fsS -H "X-Cron-Key: $CRON_SECRET_JOBS" "https://vocepodetudo.com/api/jobs_sync.php"
-          echo ""
-          curl -fsS -H "X-Cron-Key: $CRON_SECRET_JOBS" "https://vocepodetudo.com/api/concursos_sync.php"
-          echo ""
+          if [ -n "$CRON_SECRET_COURSES" ]; then
+            curl -fsS -H "X-Cron-Key: $CRON_SECRET_COURSES" "https://vocepodetudo.com/api/courses_sync.php"
+            echo ""
+          else
+            echo "CRON_SECRET_COURSES secret is not configured; skipping courses sync."
+          fi
+          if [ -n "$CRON_SECRET_LINKS" ]; then
+            curl -fsS -H "X-Cron-Key: $CRON_SECRET_LINKS" "https://vocepodetudo.com/api/check_course_links.php?action=run"
+            echo ""
+          else
+            echo "CRON_SECRET_LINKS secret is not configured; skipping course link check."
+          fi

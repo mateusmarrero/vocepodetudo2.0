@@ -9,6 +9,9 @@ Options -Indexes
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
+  # Bloquear acesso direto a arquivos e diretórios ocultos (preservando /.well-known/)
+  RewriteRule "(^|/)\.(?!well-known/)" - [F,L]
+
   # Repassar Authorization Header de forma segura para o PHP (FastCGI / FPM / StackCP)
   RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
   
@@ -137,7 +140,7 @@ Options -Indexes
   Require all denied
 </FilesMatch>
 
-<FilesMatch "^(package(-lock)?\.json|tailwind\.config\.js|deploy_history\.json|secrets(\.example)?\.php)$">
+<FilesMatch "^((package(-lock)?|composer)\.(json|lock)|tailwind\.config\.js|deploy_history\.json|secrets(\.example)?\.php)$">
   Require all denied
 </FilesMatch>
 
@@ -145,7 +148,7 @@ Options -Indexes
   Require all denied
 </FilesMatch>
 
-<FilesMatch "^(config_social|cache_social_history|cache_students|cache_contacts|cache_ratelimit|cache_auth_ratelimit|cache_generated_resumes|cache_newsletter|cache_push_subscriptions|cache_audit_logs|cache_reviews_list|cache_lgpd_audit)\.json$">
+<FilesMatch "^((cache|seed)_.*|config_social)\.json$">
   Require all denied
 </FilesMatch>
 

@@ -3,7 +3,7 @@
  * Resiliente, seguro e com expurgo ativo de cache.
  */
 
-const CACHE_NAME = 'vocepodetudo-pwa-v5.67.0';
+const CACHE_NAME = 'vocepodetudo-pwa-v5.68.0';
 
 const PRECACHE_ASSETS = [
   '/',
@@ -21,7 +21,6 @@ const PRECACHE_ASSETS = [
   '/offline.html',
   '/sobre',
   '/contato',
-  '/aluno',
   '/src/aluno.js',
   '/src/aluno.min.js',
   '/src/cookie-banner.js',
@@ -100,8 +99,8 @@ self.addEventListener('fetch', (event) => {
   // Qualquer CDN externa (Tailwind, Lucide, Google Fonts, VLibras, etc.) é tratada diretamente pelo browser!
   if (url.origin !== self.location.origin) return;
 
-  // Ignora endpoints de API dinâmicos e área administrativa
-  if (url.pathname.startsWith('/api/') || url.pathname.includes('admin')) return;
+  // Ignora endpoints de API dinâmicos, Área do Aluno e área administrativa
+  if (url.pathname.startsWith('/api/') || url.pathname.includes('admin') || url.pathname.startsWith('/aluno')) return;
 
   // Para navegação HTML: Network-first com fallback para cache
   if (request.mode === 'navigate') {

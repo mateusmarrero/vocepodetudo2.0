@@ -207,7 +207,14 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 
 vptEnforceRateLimit('contact_submit', vptGetClientIp(), 5, 600);
 
-$input = json_decode(file_get_contents('php://input'), true);
+$rawBody = file_get_contents('php://input');
+if (strlen((string)$rawBody) > 16384) {
+    http_response_code(413);
+    echo json_encode(['success' => false, 'message' => 'Conteúdo muito grande. Reduza o tamanho da mensagem.']);
+    exit;
+}
+
+$input = json_decode((string)$rawBody, true);
 
 // Honeypot anti-spam
 if (!empty($input['website_hp'])) {
@@ -245,6 +252,12 @@ $nome = mb_substr(trim(str_replace(["\r", "\n", "\0"], ' ', (string) ($input['no
 $email = trim(str_replace(["\r", "\n", "\0"], '', (string) ($input['email'] ?? '')));
 $assunto = mb_substr(trim(str_replace(["\r", "\n", "\0"], ' ', (string) ($input['assunto'] ?? 'Contato Geral'))), 0, 150);
 $mensagem = mb_substr(trim(str_replace("\0", '', (string) ($input['mensagem'] ?? ''))), 0, 4000);
+
+if (preg_match('/\b(?:javascript|vbscript):|data:(?:text\/html|image\/svg\+xml)/i', $assunto . ' ' . $mensagem)) {
+    http_response_code(400);
+    echo json_encode(['success' => false, 'message' => 'Conteúdo não permitido detectado na mensagem.']);
+    exit;
+}
 
 if (empty($nome) || empty($email) || empty($mensagem)) {
     http_response_code(400);

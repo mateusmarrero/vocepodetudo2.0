@@ -40,6 +40,3 @@ Disallow: /*?*admin=true
 
 # Localização do Mapa do Site Oficial
 Sitemap: https://vocepodetudo.com/sitemap.xml
-Disallow: /admin
-Disallow: /painel-gestao
-Disallow: /gestao-interna

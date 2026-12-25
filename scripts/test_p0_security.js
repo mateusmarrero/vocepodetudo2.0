@@ -2,7 +2,7 @@ const { execSync } = require('child_process');
 const fs = require('fs');
 const path = require('path');
 
-const ROOT = 'C:/Users/usuario/Downloads/VCPDTD ANTIGRAVITY';
+const ROOT = path.resolve(__dirname, '..');
 
 console.log('====================================================');
 console.log('SUÍTE DE TESTES DE SEGURANÇA E INTEGRIDADE — FASE P0');

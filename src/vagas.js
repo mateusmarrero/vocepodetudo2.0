@@ -631,7 +631,7 @@
 
   async function loadJobImagesMap() {
     try {
-      const res = await fetch('/api/job_images_map.json');
+      const res = await fetch('/src/data/job_images_map.json');
       if (!res.ok) return;
       const rawText = (await res.text()).replace(/^\uFEFF/, '');
       const parsed = JSON.parse(rawText);

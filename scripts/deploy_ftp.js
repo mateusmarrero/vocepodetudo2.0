@@ -184,6 +184,7 @@ async function deploy() {
       { local: 'src/data/course_details.js', remote: 'src/data/course_details.js' },
       { local: 'src/data/course_details.min.js', remote: 'src/data/course_details.min.js' },
       { local: 'src/data/verified_syllabi.json', remote: 'src/data/verified_syllabi.json' },
+      { local: 'src/data/job_images_map.json', remote: 'src/data/job_images_map.json' },
       { local: 'src/data/career_quiz.js', remote: 'src/data/career_quiz.js' },
       { local: 'api/auth.php', remote: 'api/auth.php' },
       { local: 'api/secrets.php', remote: 'api/secrets.php' },

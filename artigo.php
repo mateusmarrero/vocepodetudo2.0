@@ -1414,22 +1414,42 @@ if ($isPreview) {
       <!-- Próximos Passos no Portal (Links Internos Editoriais) -->
       <section class="my-8 p-5 sm:p-6 rounded-2xl bg-slate-50 border border-slate-200" aria-label="Próximos passos no portal">
         <h2 class="text-sm sm:text-base font-black text-slate-900 mb-3">Continue sua preparação no Você Pode Tudo</h2>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-          <a href="/trilhas" class="p-3.5 rounded-xl bg-white hover:bg-emerald-50/70 border border-slate-200 hover:border-emerald-300 transition-colors">
-            <strong class="text-[#00702a] font-black block mb-0.5">Trilhas Guiadas por Objetivo</strong>
-            <span class="text-slate-600">Roteiros em sequência do zero à prática com cursos verificados.</span>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs">
+          <a href="/trilhas" class="group rounded-xl overflow-hidden bg-white hover:bg-emerald-50/70 border border-slate-200 hover:border-emerald-300 transition-all flex flex-col">
+            <div class="h-24 bg-slate-100 overflow-hidden">
+              <img src="/assets/concursos/tool-estudar.jpg" alt="Trilhas Guiadas por Objetivo" width="400" height="225" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+            </div>
+            <div class="p-3.5">
+              <strong class="text-[#00702a] font-black block mb-0.5">Trilhas Guiadas por Objetivo</strong>
+              <span class="text-slate-600">Roteiros em sequência do zero à prática com cursos verificados.</span>
+            </div>
           </a>
-          <a href="/comparativos" class="p-3.5 rounded-xl bg-white hover:bg-emerald-50/70 border border-slate-200 hover:border-emerald-300 transition-colors">
-            <strong class="text-[#002776] font-black block mb-0.5">Comparativos de Cursos Gratuitos</strong>
-            <span class="text-slate-600">Veja qual curso de Python, Excel, IA ou Inglês combina com seu momento.</span>
+          <a href="/comparativos" class="group rounded-xl overflow-hidden bg-white hover:bg-emerald-50/70 border border-slate-200 hover:border-emerald-300 transition-all flex flex-col">
+            <div class="h-24 bg-slate-100 overflow-hidden">
+              <img src="/assets/concursos/tool-aluno.jpg" alt="Comparativos de Cursos Gratuitos" width="400" height="225" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+            </div>
+            <div class="p-3.5">
+              <strong class="text-[#002776] font-black block mb-0.5">Comparativos de Cursos Gratuitos</strong>
+              <span class="text-slate-600">Veja qual curso de Python, Excel, IA ou Inglês combina com seu momento.</span>
+            </div>
           </a>
-          <a href="/instituicoes" class="p-3.5 rounded-xl bg-white hover:bg-emerald-50/70 border border-slate-200 hover:border-emerald-300 transition-colors">
-            <strong class="text-[#002776] font-black block mb-0.5">Análise por Instituição</strong>
-            <span class="text-slate-600">Perfil, áreas fortes e regras de certificado das 55 instituições.</span>
+          <a href="/instituicoes" class="group rounded-xl overflow-hidden bg-white hover:bg-emerald-50/70 border border-slate-200 hover:border-emerald-300 transition-all flex flex-col">
+            <div class="h-24 bg-slate-100 overflow-hidden">
+              <img src="/assets/vagas/area-educacao.jpg" alt="Análise por Instituição" width="400" height="225" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+            </div>
+            <div class="p-3.5">
+              <strong class="text-[#002776] font-black block mb-0.5">Análise por Instituição</strong>
+              <span class="text-slate-600">Perfil, áreas fortes e regras de certificado das 55 instituições.</span>
+            </div>
           </a>
-          <a href="/curriculo" class="p-3.5 rounded-xl bg-white hover:bg-emerald-50/70 border border-slate-200 hover:border-emerald-300 transition-colors">
-            <strong class="text-[#00702a] font-black block mb-0.5">Criador de Currículo ATS</strong>
-            <span class="text-slate-600">Monte seu currículo em PDF compatível com triagem de RH.</span>
+          <a href="/curriculo" class="group rounded-xl overflow-hidden bg-white hover:bg-emerald-50/70 border border-slate-200 hover:border-emerald-300 transition-all flex flex-col">
+            <div class="h-24 bg-slate-100 overflow-hidden">
+              <img src="/assets/concursos/tool-curriculo.jpg" alt="Criador de Currículo ATS" width="400" height="225" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+            </div>
+            <div class="p-3.5">
+              <strong class="text-[#00702a] font-black block mb-0.5">Criador de Currículo ATS</strong>
+              <span class="text-slate-600">Monte seu currículo em PDF compatível com triagem de RH.</span>
+            </div>
           </a>
         </div>
       </section>

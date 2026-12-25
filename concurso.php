@@ -626,26 +626,33 @@ header('Cache-Control: public, max-age=300, stale-while-revalidate=600');
           $rcFree = (($rc['certificateStatus'] ?? '') === 'free') || !empty($rc['hasFreeCertificate']);
           $rcHours = (int)($rc['workloadHours'] ?? 0);
           $rcProv = concPlain($rc['providerTag'] ?? $rc['provider'] ?? 'Instituição');
+          $rcImgRaw = trim((string)($rc['imageUrl'] ?? ''));
+          $rcImg = (preg_match('#^https?://#i', $rcImgRaw) || strpos($rcImgRaw, '/assets/') === 0) ? $rcImgRaw : '/assets/og-banner.jpg';
         ?>
-        <article class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col justify-between gap-3">
+        <article class="group bg-white rounded-2xl overflow-hidden border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between gap-2 mb-2 flex-wrap">
-              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border <?= $rcFree ? 'bg-emerald-50 text-[#00702a] border-emerald-200' : 'bg-slate-100 text-slate-700 border-slate-200' ?>">
-                <?= $rcFree ? 'Certificado Grátis' : 'Aulas Grátis' ?>
-              </span>
-              <?php if ($rcHours > 0): ?>
-              <span class="text-[11px] font-semibold text-slate-500 tabular-nums"><?= $rcHours ?>h</span>
+            <a href="<?= htmlspecialchars($rcUrl, ENT_QUOTES, 'UTF-8') ?>" data-track-event="related_course_click" data-track-label="<?= concEscape($rcId) ?>" class="block relative h-36 bg-slate-100 overflow-hidden">
+              <img src="<?= htmlspecialchars($rcImg, ENT_QUOTES, 'UTF-8') ?>" alt="<?= concEscape($rc['title']) ?>" width="600" height="338" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+            </a>
+            <div class="p-5">
+              <div class="flex items-center justify-between gap-2 mb-2 flex-wrap">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border <?= $rcFree ? 'bg-emerald-50 text-[#00702a] border-emerald-200' : 'bg-slate-100 text-slate-700 border-slate-200' ?>">
+                  <?= $rcFree ? 'Certificado Grátis' : 'Aulas Grátis' ?>
+                </span>
+                <?php if ($rcHours > 0): ?>
+                <span class="text-[11px] font-semibold text-slate-500 tabular-nums"><?= $rcHours ?>h</span>
+                <?php endif; ?>
+              </div>
+              <h3 class="text-sm font-extrabold text-slate-900 leading-snug mb-1 line-clamp-2">
+                <a href="<?= htmlspecialchars($rcUrl, ENT_QUOTES, 'UTF-8') ?>" data-track-event="related_course_click" data-track-label="<?= concEscape($rcId) ?>" class="hover:text-[#00702a] hover:underline"><?= concEscape($rc['title']) ?></a>
+              </h3>
+              <p class="text-xs font-semibold text-slate-500 mb-2"><?= concEscape($rcProv) ?></p>
+              <?php if (!empty($rc['description'])): ?>
+              <p class="text-xs text-slate-600 line-clamp-2 leading-relaxed"><?= concEscape(concPlain($rc['description'])) ?></p>
               <?php endif; ?>
             </div>
-            <h3 class="text-sm font-extrabold text-slate-900 leading-snug mb-1 line-clamp-2">
-              <a href="<?= htmlspecialchars($rcUrl, ENT_QUOTES, 'UTF-8') ?>" data-track-event="related_course_click" data-track-label="<?= concEscape($rcId) ?>" class="hover:text-[#00702a] hover:underline"><?= concEscape($rc['title']) ?></a>
-            </h3>
-            <p class="text-xs font-semibold text-slate-500 mb-2"><?= concEscape($rcProv) ?></p>
-            <?php if (!empty($rc['description'])): ?>
-            <p class="text-xs text-slate-600 line-clamp-2 leading-relaxed"><?= concEscape(concPlain($rc['description'])) ?></p>
-            <?php endif; ?>
           </div>
-          <a href="<?= htmlspecialchars($rcUrl, ENT_QUOTES, 'UTF-8') ?>" data-track-event="related_course_click" data-track-label="<?= concEscape($rcId) ?>" class="pt-2.5 border-t border-slate-100 text-xs font-bold text-[#00702a] hover:underline inline-flex items-center justify-between">
+          <a href="<?= htmlspecialchars($rcUrl, ENT_QUOTES, 'UTF-8') ?>" data-track-event="related_course_click" data-track-label="<?= concEscape($rcId) ?>" class="mx-5 mb-5 pt-2.5 border-t border-slate-100 text-xs font-bold text-[#00702a] hover:underline inline-flex items-center justify-between">
             <span>Ver curso grátis</span>
             <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
           </a>

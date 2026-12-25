@@ -1760,23 +1760,30 @@
       const provider = sc.providerTag || sc.provider || 'Instituição';
       const safeTitleArg = escapeHtml(sc.title).replace(/'/g, "\\'");
       const safeProviderArg = escapeHtml(sc.provider || provider).replace(/'/g, "\\'");
+      const rawImg = String(sc.imageUrl || '').trim();
+      const imgUrl = (rawImg.startsWith('https://') || rawImg.startsWith('/assets/')) ? rawImg : '/assets/og-banner.jpg';
 
       return `
-        <article class="bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 shadow-xs hover:shadow-md transition-all flex flex-col justify-between gap-3">
+        <article class="group bg-white dark:bg-slate-800 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 shadow-xs hover:shadow-md transition-all flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between gap-2 mb-2 flex-wrap">
-              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${isFreeCert ? 'bg-emerald-50 text-[#00702a] border-emerald-200' : 'bg-slate-100 text-slate-700 border-slate-200'}">
-                ${isFreeCert ? 'Certificado Grátis' : 'Aulas Grátis'}
-              </span>
-              ${hours > 0 ? `<span class="text-[11px] font-semibold text-slate-500 tabular-nums">${hours}h</span>` : ''}
+            <a href="${courseUrl}" target="_blank" rel="noopener noreferrer" data-track-event="related_course_click" data-track-label="${escapeHtml(String(sc.id))}" class="block relative h-36 bg-slate-100 dark:bg-slate-900 overflow-hidden">
+              <img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(sc.title)}" width="600" height="338" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+            </a>
+            <div class="p-5">
+              <div class="flex items-center justify-between gap-2 mb-2 flex-wrap">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${isFreeCert ? 'bg-emerald-50 text-[#00702a] border-emerald-200' : 'bg-slate-100 text-slate-700 border-slate-200'}">
+                  ${isFreeCert ? 'Certificado Grátis' : 'Aulas Grátis'}
+                </span>
+                ${hours > 0 ? `<span class="text-[11px] font-semibold text-slate-500 tabular-nums">${hours}h</span>` : ''}
+              </div>
+              <h3 class="text-sm font-extrabold text-slate-900 dark:text-white leading-snug mb-1 line-clamp-2">
+                <a href="${courseUrl}" target="_blank" rel="noopener noreferrer" data-track-event="related_course_click" data-track-label="${escapeHtml(String(sc.id))}" class="hover:text-[#00702a] hover:underline">${escapeHtml(sc.title)}</a>
+              </h3>
+              <p class="text-xs font-semibold text-slate-500 mb-2">${escapeHtml(provider)}</p>
+              ${sc.description ? `<p class="text-xs text-slate-600 dark:text-slate-300 line-clamp-2 leading-relaxed">${escapeHtml(sc.description)}</p>` : ''}
             </div>
-            <h3 class="text-sm font-extrabold text-slate-900 dark:text-white leading-snug mb-1 line-clamp-2">
-              <a href="${courseUrl}" target="_blank" rel="noopener noreferrer" data-track-event="related_course_click" data-track-label="${escapeHtml(String(sc.id))}" class="hover:text-[#00702a] hover:underline">${escapeHtml(sc.title)}</a>
-            </h3>
-            <p class="text-xs font-semibold text-slate-500 mb-2">${escapeHtml(provider)}</p>
-            ${sc.description ? `<p class="text-xs text-slate-600 dark:text-slate-300 line-clamp-2 leading-relaxed">${escapeHtml(sc.description)}</p>` : ''}
           </div>
-          <div class="pt-2.5 border-t border-slate-100 dark:border-slate-700 flex items-center justify-between gap-2">
+          <div class="mx-5 mb-5 pt-2.5 border-t border-slate-100 dark:border-slate-700 flex items-center justify-between gap-2">
             <a href="${courseUrl}" target="_blank" rel="noopener noreferrer" data-track-event="related_course_click" data-track-label="${escapeHtml(String(sc.id))}" class="text-xs font-bold text-[#002776] dark:text-blue-400 hover:underline inline-flex items-center gap-1">
               <span>Ver curso</span>
               <i data-lucide="external-link" class="w-3 h-3"></i>

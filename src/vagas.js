@@ -813,23 +813,30 @@
       const isFreeCert = course.certificateStatus === 'free' || Boolean(course.hasFreeCertificate);
       const hours = Number(course.workloadHours) || 0;
       const provider = course.providerTag || course.provider || 'Instituição';
+      const rawImg = String(course.imageUrl || '').trim();
+      const imgUrl = (rawImg.startsWith('https://') || rawImg.startsWith('/assets/')) ? rawImg : '/assets/og-banner.jpg';
 
       return `
-        <article class="bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-700 shadow-xs hover:shadow-md transition-all flex flex-col justify-between gap-3">
+        <article class="group bg-white dark:bg-slate-800 rounded-2xl overflow-hidden border border-slate-200/80 dark:border-slate-700 shadow-xs hover:shadow-md transition-all flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between gap-2 mb-2 flex-wrap">
-              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${isFreeCert ? 'bg-emerald-50 text-[#00702a] border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800' : 'bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-700 dark:text-slate-200 dark:border-slate-600'}">
-                ${isFreeCert ? 'Certificado Grátis' : 'Aulas Grátis'}
-              </span>
-              ${hours > 0 ? `<span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 tabular-nums">${hours}h</span>` : ''}
+            <a href="${courseUrl}" data-track-event="related_course_click" data-track-label="${escapeHTML(String(course.id))}" class="block relative h-36 bg-slate-100 dark:bg-slate-900 overflow-hidden">
+              <img src="${escapeHTML(imgUrl)}" alt="${escapeHTML(course.title)}" width="600" height="338" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+            </a>
+            <div class="p-5">
+              <div class="flex items-center justify-between gap-2 mb-2 flex-wrap">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${isFreeCert ? 'bg-emerald-50 text-[#00702a] border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800' : 'bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-700 dark:text-slate-200 dark:border-slate-600'}">
+                  ${isFreeCert ? 'Certificado Grátis' : 'Aulas Grátis'}
+                </span>
+                ${hours > 0 ? `<span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 tabular-nums">${hours}h</span>` : ''}
+              </div>
+              <h3 class="text-sm font-extrabold text-slate-900 dark:text-white leading-snug mb-1 line-clamp-2">
+                <a href="${courseUrl}" data-track-event="related_course_click" data-track-label="${escapeHTML(String(course.id))}" class="hover:text-[#00702a] dark:hover:text-emerald-400 hover:underline">${escapeHTML(course.title)}</a>
+              </h3>
+              <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2">${escapeHTML(provider)}</p>
+              ${course.description ? `<p class="text-xs text-slate-600 dark:text-slate-300 line-clamp-2 leading-relaxed">${escapeHTML(course.description)}</p>` : ''}
             </div>
-            <h3 class="text-sm font-extrabold text-slate-900 dark:text-white leading-snug mb-1 line-clamp-2">
-              <a href="${courseUrl}" data-track-event="related_course_click" data-track-label="${escapeHTML(String(course.id))}" class="hover:text-[#00702a] dark:hover:text-emerald-400 hover:underline">${escapeHTML(course.title)}</a>
-            </h3>
-            <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2">${escapeHTML(provider)}</p>
-            ${course.description ? `<p class="text-xs text-slate-600 dark:text-slate-300 line-clamp-2 leading-relaxed">${escapeHTML(course.description)}</p>` : ''}
           </div>
-          <a href="${courseUrl}" data-track-event="related_course_click" data-track-label="${escapeHTML(String(course.id))}" class="pt-2.5 border-t border-slate-100 dark:border-slate-700 text-xs font-bold text-[#00702a] dark:text-emerald-400 hover:underline inline-flex items-center justify-between">
+          <a href="${courseUrl}" data-track-event="related_course_click" data-track-label="${escapeHTML(String(course.id))}" class="mx-5 mb-5 pt-2.5 border-t border-slate-100 dark:border-slate-700 text-xs font-bold text-[#00702a] dark:text-emerald-400 hover:underline inline-flex items-center justify-between">
             <span>Ver curso grátis</span>
             <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
           </a>

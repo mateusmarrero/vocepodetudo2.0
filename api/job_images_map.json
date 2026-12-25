@@ -1,0 +1,362 @@
+{
+  "generatedAt": "2026-12-25T00:10:50.818Z",
+  "default": {
+    "src": "/assets/vagas/area-geral.jpg",
+    "kind": "cover"
+  },
+  "areas": {
+    "tecnologia": "/assets/vagas/area-tecnologia.jpg",
+    "administracao": "/assets/vagas/area-administracao.jpg",
+    "atendimento": "/assets/vagas/area-atendimento.jpg",
+    "comercial": "/assets/vagas/area-comercial.jpg",
+    "marketing": "/assets/vagas/area-marketing.jpg",
+    "design": "/assets/vagas/area-design.jpg",
+    "saude": "/assets/vagas/area-saude.jpg",
+    "educacao": "/assets/vagas/area-educacao.jpg",
+    "jovem-aprendiz": "/assets/vagas/area-jovem-aprendiz.jpg",
+    "pcd": "/assets/vagas/area-pcd.jpg",
+    "geral": "/assets/vagas/area-geral.jpg"
+  },
+  "jobs": {
+    "1": {
+      "src": "/assets/vagas/area-jovem-aprendiz.jpg",
+      "kind": "cover",
+      "source": "theme:jovem-aprendiz"
+    },
+    "2": {
+      "src": "/assets/vagas/area-marketing.jpg",
+      "kind": "cover",
+      "source": "theme:marketing"
+    },
+    "3": {
+      "src": "/assets/vagas/area-design.jpg",
+      "kind": "cover",
+      "source": "theme:design"
+    },
+    "4": {
+      "src": "/assets/vagas/job-4.jpg",
+      "kind": "cover",
+      "source": "og:image"
+    },
+    "5": {
+      "src": "/assets/vagas/area-jovem-aprendiz.jpg",
+      "kind": "cover",
+      "source": "theme:jovem-aprendiz"
+    },
+    "6": {
+      "src": "/assets/vagas/job-6.jpg",
+      "kind": "cover",
+      "source": "og:image"
+    },
+    "7": {
+      "src": "/assets/vagas/job-7.png",
+      "kind": "logo",
+      "source": "og:image"
+    },
+    "8": {
+      "src": "/assets/vagas/area-jovem-aprendiz.jpg",
+      "kind": "cover",
+      "source": "theme:jovem-aprendiz"
+    },
+    "9": {
+      "src": "/assets/vagas/area-marketing.jpg",
+      "kind": "cover",
+      "source": "theme:marketing"
+    },
+    "10": {
+      "src": "/assets/vagas/area-administracao.jpg",
+      "kind": "cover",
+      "source": "theme:administracao"
+    },
+    "11": {
+      "src": "/assets/vagas/job-11.png",
+      "kind": "logo",
+      "source": "company_logo"
+    },
+    "12": {
+      "src": "/assets/vagas/job-12.svg",
+      "kind": "logo",
+      "source": "company_logo"
+    },
+    "13": {
+      "src": "/assets/vagas/job-13.png",
+      "kind": "logo",
+      "source": "company_logo"
+    },
+    "14": {
+      "src": "/assets/vagas/job-14.png",
+      "kind": "logo",
+      "source": "company_logo"
+    },
+    "15": {
+      "src": "/assets/vagas/job-15.png",
+      "kind": "logo",
+      "source": "company_logo"
+    },
+    "16": {
+      "src": "/assets/vagas/job-16.png",
+      "kind": "logo",
+      "source": "company_logo"
+    },
+    "17": {
+      "src": "/assets/vagas/job-17.png",
+      "kind": "logo",
+      "source": "company_logo"
+    },
+    "18": {
+      "src": "/assets/vagas/job-18.png",
+      "kind": "logo",
+      "source": "company_logo"
+    },
+    "19": {
+      "src": "/assets/vagas/job-19.png",
+      "kind": "logo",
+      "source": "company_logo"
+    },
+    "20": {
+      "src": "/assets/vagas/job-20.png",
+      "kind": "logo",
+      "source": "company_logo"
+    },
+    "21": {
+      "src": "/assets/vagas/area-jovem-aprendiz.jpg",
+      "kind": "cover",
+      "source": "theme:jovem-aprendiz"
+    },
+    "22": {
+      "src": "/assets/vagas/area-jovem-aprendiz.jpg",
+      "kind": "cover",
+      "source": "theme:jovem-aprendiz"
+    },
+    "23": {
+      "src": "/assets/vagas/area-jovem-aprendiz.jpg",
+      "kind": "cover",
+      "source": "theme:jovem-aprendiz"
+    },
+    "24": {
+      "src": "/assets/vagas/area-jovem-aprendiz.jpg",
+      "kind": "cover",
+      "source": "theme:jovem-aprendiz"
+    },
+    "25": {
+      "src": "/assets/vagas/area-jovem-aprendiz.jpg",
+      "kind": "cover",
+      "source": "theme:jovem-aprendiz"
+    },
+    "26": {
+      "src": "/assets/vagas/area-jovem-aprendiz.jpg",
+      "kind": "cover",
+      "source": "theme:jovem-aprendiz"
+    },
+    "27": {
+      "src": "/assets/vagas/area-jovem-aprendiz.jpg",
+      "kind": "cover",
+      "source": "theme:jovem-aprendiz"
+    },
+    "28": {
+      "src": "/assets/vagas/area-jovem-aprendiz.jpg",
+      "kind": "cover",
+      "source": "theme:jovem-aprendiz"
+    },
+    "29": {
+      "src": "/assets/vagas/area-jovem-aprendiz.jpg",
+      "kind": "cover",
+      "source": "theme:jovem-aprendiz"
+    },
+    "30": {
+      "src": "/assets/vagas/area-jovem-aprendiz.jpg",
+      "kind": "cover",
+      "source": "theme:jovem-aprendiz"
+    },
+    "31": {
+      "src": "/assets/vagas/area-jovem-aprendiz.jpg",
+      "kind": "cover",
+      "source": "theme:jovem-aprendiz"
+    },
+    "32": {
+      "src": "/assets/vagas/area-marketing.jpg",
+      "kind": "cover",
+      "source": "theme:marketing"
+    },
+    "33": {
+      "src": "/assets/vagas/area-tecnologia.jpg",
+      "kind": "cover",
+      "source": "theme:tecnologia"
+    },
+    "34": {
+      "src": "/assets/vagas/area-educacao.jpg",
+      "kind": "cover",
+      "source": "theme:educacao"
+    },
+    "35": {
+      "src": "/assets/vagas/job-35.png",
+      "kind": "cover",
+      "source": "og:image"
+    },
+    "36": {
+      "src": "/assets/vagas/job-36.png",
+      "kind": "cover",
+      "source": "og:image"
+    },
+    "37": {
+      "src": "/assets/vagas/area-saude.jpg",
+      "kind": "cover",
+      "source": "theme:saude"
+    },
+    "38": {
+      "src": "/assets/vagas/job-38.jpg",
+      "kind": "cover",
+      "source": "og:image"
+    },
+    "39": {
+      "src": "/assets/vagas/area-design.jpg",
+      "kind": "cover",
+      "source": "theme:design"
+    },
+    "40": {
+      "src": "/assets/vagas/area-tecnologia.jpg",
+      "kind": "cover",
+      "source": "theme:tecnologia"
+    },
+    "41": {
+      "src": "/assets/vagas/job-41.jpg",
+      "kind": "cover",
+      "source": "og:image"
+    },
+    "42": {
+      "src": "/assets/vagas/area-educacao.jpg",
+      "kind": "cover",
+      "source": "theme:educacao"
+    },
+    "43": {
+      "src": "/assets/vagas/area-atendimento.jpg",
+      "kind": "cover",
+      "source": "theme:atendimento"
+    },
+    "44": {
+      "src": "/assets/vagas/area-educacao.jpg",
+      "kind": "cover",
+      "source": "theme:educacao"
+    },
+    "45": {
+      "src": "/assets/vagas/area-marketing.jpg",
+      "kind": "cover",
+      "source": "theme:marketing"
+    },
+    "46": {
+      "src": "/assets/vagas/area-design.jpg",
+      "kind": "cover",
+      "source": "theme:design"
+    },
+    "47": {
+      "src": "/assets/vagas/area-tecnologia.jpg",
+      "kind": "cover",
+      "source": "theme:tecnologia"
+    },
+    "48": {
+      "src": "/assets/vagas/area-administracao.jpg",
+      "kind": "cover",
+      "source": "theme:administracao"
+    },
+    "49": {
+      "src": "/assets/vagas/area-comercial.jpg",
+      "kind": "cover",
+      "source": "theme:comercial"
+    },
+    "50": {
+      "src": "/assets/vagas/area-educacao.jpg",
+      "kind": "cover",
+      "source": "theme:educacao"
+    },
+    "51": {
+      "src": "/assets/vagas/area-educacao.jpg",
+      "kind": "cover",
+      "source": "theme:educacao"
+    },
+    "52": {
+      "src": "/assets/vagas/area-educacao.jpg",
+      "kind": "cover",
+      "source": "theme:educacao"
+    },
+    "53": {
+      "src": "/assets/vagas/area-saude.jpg",
+      "kind": "cover",
+      "source": "theme:saude"
+    },
+    "54": {
+      "src": "/assets/vagas/job-54.png",
+      "kind": "logo",
+      "source": "company_logo"
+    },
+    "55": {
+      "src": "/assets/vagas/job-55.png",
+      "kind": "logo",
+      "source": "company_logo"
+    },
+    "56": {
+      "src": "/assets/vagas/job-56.jpg",
+      "kind": "logo",
+      "source": "company_logo"
+    },
+    "57": {
+      "src": "/assets/vagas/job-57.png",
+      "kind": "logo",
+      "source": "company_logo"
+    },
+    "58": {
+      "src": "/assets/vagas/job-58.png",
+      "kind": "logo",
+      "source": "company_logo"
+    },
+    "59": {
+      "src": "/assets/vagas/job-59.png",
+      "kind": "logo",
+      "source": "company_logo"
+    },
+    "60": {
+      "src": "/assets/vagas/job-60.png",
+      "kind": "logo",
+      "source": "company_logo"
+    },
+    "61": {
+      "src": "/assets/vagas/job-61.png",
+      "kind": "logo",
+      "source": "company_logo"
+    },
+    "62": {
+      "src": "/assets/vagas/job-62.svg",
+      "kind": "logo",
+      "source": "company_logo"
+    },
+    "63": {
+      "src": "/assets/vagas/job-63.webp",
+      "kind": "cover",
+      "source": "og:image"
+    },
+    "64": {
+      "src": "/assets/vagas/job-64.png",
+      "kind": "cover",
+      "source": "og:image"
+    },
+    "65": {
+      "src": "/assets/vagas/job-65.png",
+      "kind": "logo",
+      "source": "og:image"
+    },
+    "66": {
+      "src": "/assets/vagas/job-66.jpg",
+      "kind": "cover",
+      "source": "og:image"
+    },
+    "67": {
+      "src": "/assets/vagas/job-67.png",
+      "kind": "logo",
+      "source": "og:image"
+    },
+    "68": {
+      "src": "/assets/vagas/area-pcd.jpg",
+      "kind": "cover",
+      "source": "theme:pcd"
+    }
+  }
+}

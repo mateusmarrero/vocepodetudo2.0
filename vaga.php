@@ -277,6 +277,283 @@ if (count($relatedJobs) < 3) {
     }
 }
 
+function vagaNormalizeSearchText(string $text): string {
+    $lower = mb_strtolower($text, 'UTF-8');
+    $map = [
+        'á' => 'a', 'à' => 'a', 'â' => 'a', 'ã' => 'a', 'ä' => 'a',
+        'é' => 'e', 'è' => 'e', 'ê' => 'e', 'ë' => 'e',
+        'í' => 'i', 'ì' => 'i', 'î' => 'i', 'ï' => 'i',
+        'ó' => 'o', 'ò' => 'o', 'ô' => 'o', 'õ' => 'o', 'ö' => 'o',
+        'ú' => 'u', 'ù' => 'u', 'û' => 'u', 'ü' => 'u',
+        'ç' => 'c', 'ñ' => 'n'
+    ];
+    return trim((string)preg_replace('/\s+/', ' ', strtr($lower, $map)));
+}
+
+function getRelatedCoursesForJob(array $job, array $courses, int $limit = 4): array {
+    $activeCourses = [];
+    foreach ($courses as $c) {
+        if (!is_array($c) || empty($c['isActive']) || empty($c['id']) || empty($c['title'])) {
+            continue;
+        }
+        $activeCourses[] = $c;
+    }
+    if (empty($activeCourses)) return [];
+
+    $haystack = vagaNormalizeSearchText(implode(' ', [
+        (string)($job['title'] ?? ''),
+        (string)($job['area'] ?? ''),
+        (string)($job['type'] ?? ''),
+        (string)($job['description'] ?? ''),
+        (string)($job['requirements'] ?? '')
+    ]));
+
+    $domainRules = [
+        [
+            'terms' => ['tecnologia', 'ti', 'dados', 'dev', 'desenvolvedor', 'programacao', 'python', 'java', 'javascript', 'software', 'suporte', 'redes', 'analista de sistemas', 'ia', 'inteligencia artificial', 'nuvem', 'cloud', 'seguranca da informacao', 'cyber'],
+            'categories' => ['tecnologia', 'ia', 'nuvem'],
+            'boostTerms' => ['programacao', 'python', 'dados', 'ia', 'nuvem', 'informatica', 'logica', 'web']
+        ],
+        [
+            'terms' => ['jovem aprendiz', 'aprendiz', 'estagio', 'estagiario', 'primeiro emprego', 'trainee', 'junior', 'auxiliar'],
+            'categories' => ['profissionalizacao', 'produtividade', 'gestao'],
+            'boostTerms' => ['informatica', 'excel', 'office', 'comunicacao', 'carreira', 'profissional', 'atendimento']
+        ],
+        [
+            'terms' => ['administracao', 'administrativo', 'financeiro', 'financas', 'contabil', 'contabilidade', 'rh', 'recursos humanos', 'departamento pessoal', 'escritorio', 'assistente', 'logistica'],
+            'categories' => ['gestao', 'financas', 'produtividade'],
+            'boostTerms' => ['excel', 'administracao', 'gestao', 'financas', 'planilhas', 'office', 'lideranca']
+        ],
+        [
+            'terms' => ['comercial', 'vendas', 'vendedor', 'atendimento', 'cliente', 'recepcao', 'marketing', 'social media', 'design', 'midias', 'ecommerce', 'telemarketing'],
+            'categories' => ['negocios', 'empreendedorismo', 'artes'],
+            'boostTerms' => ['vendas', 'atendimento', 'marketing', 'comunicacao', 'negociacao', 'design']
+        ],
+        [
+            'terms' => ['saude', 'enfermagem', 'farmacia', 'hospital', 'clinica', 'cuidador', 'sus', 'primeiros socorros', 'nutricao', 'fisioterapia'],
+            'categories' => ['saude'],
+            'boostTerms' => ['saude', 'sus', 'enfermagem', 'primeiros socorros', 'cuidador']
+        ],
+        [
+            'terms' => ['educacao', 'pedagogia', 'professor', 'docente', 'ensino', 'escola', 'libras', 'interprete'],
+            'categories' => ['educacao', 'acessibilidade'],
+            'boostTerms' => ['educacao', 'pedagogia', 'libras', 'ensino']
+        ],
+        [
+            'terms' => ['pcd', 'deficiencia', 'inclusao', 'acessibilidade', 'lei de cotas'],
+            'categories' => ['acessibilidade', 'profissionalizacao'],
+            'boostTerms' => ['libras', 'acessibilidade', 'inclusao', 'informatica']
+        ],
+        [
+            'terms' => ['direito', 'juridico', 'advocacia', 'setor publico', 'concurso', 'compliance', 'lgpd'],
+            'categories' => ['concursos'],
+            'boostTerms' => ['direito', 'lgpd', 'legislacao', 'publico']
+        ],
+        [
+            'terms' => ['agro', 'agronegocio', 'agricultura', 'ambiental', 'sustentabilidade', 'meio ambiente'],
+            'categories' => ['agro'],
+            'boostTerms' => ['agro', 'sustentabilidade', 'ambiental']
+        ],
+        [
+            'terms' => ['ingles', 'espanhol', 'idioma', 'bilingue'],
+            'categories' => ['idiomas'],
+            'boostTerms' => ['ingles', 'espanhol', 'idiomas']
+        ]
+    ];
+
+    $matchedCategories = [];
+    $boostCourseTerms = [];
+    foreach ($domainRules as $rule) {
+        $hit = false;
+        foreach ($rule['terms'] as $term) {
+            if ($term !== '' && strpos($haystack, $term) !== false) {
+                $hit = true;
+                break;
+            }
+        }
+        if ($hit) {
+            foreach ($rule['categories'] as $cat) {
+                $matchedCategories[$cat] = true;
+            }
+            foreach ($rule['boostTerms'] as $bt) {
+                $boostCourseTerms[$bt] = true;
+            }
+        }
+    }
+
+    $rawTokens = preg_split('/[^a-z0-9]+/', $haystack) ?: [];
+    $stopWords = ['para' => true, 'como' => true, 'vaga' => true, 'vagas' => true, 'area' => true, 'com' => true, 'sem' => true, 'uma' => true, 'dos' => true, 'das' => true, 'que' => true, 'por' => true, 'brasil' => true, 'remoto' => true, 'presencial' => true, 'hibrido' => true];
+    $jobTokens = [];
+    foreach ($rawTokens as $tok) {
+        if (strlen($tok) >= 4 && !isset($stopWords[$tok])) {
+            $jobTokens[$tok] = true;
+        }
+    }
+
+    $scored = [];
+    foreach ($activeCourses as $course) {
+        $cat = strtolower(trim((string)($course['category'] ?? '')));
+        $tagsText = is_array($course['tags'] ?? null) ? implode(' ', $course['tags']) : '';
+        $courseText = vagaNormalizeSearchText(implode(' ', [
+            (string)($course['title'] ?? ''),
+            (string)($course['description'] ?? ''),
+            (string)($course['categoryName'] ?? ''),
+            $tagsText
+        ]));
+
+        $relevance = 0.0;
+        if ($cat !== '' && isset($matchedCategories[$cat])) {
+            $relevance += 6.0;
+        }
+        foreach ($boostCourseTerms as $bt => $_) {
+            if (strpos($courseText, $bt) !== false) {
+                $relevance += 2.0;
+            }
+        }
+        $tokenHits = 0;
+        foreach ($jobTokens as $jt => $_) {
+            if (strpos($courseText, $jt) !== false) {
+                $relevance += 1.5;
+                $tokenHits++;
+                if ($tokenHits >= 5) break;
+            }
+        }
+
+        $isFreeCert = (($course['certificateStatus'] ?? '') === 'free') || !empty($course['hasFreeCertificate']);
+        $quality = ($isFreeCert ? 3.0 : 0.0)
+            + (!empty($course['featured']) ? 1.5 : 0.0)
+            + (min(5.0, max(0.0, (float)($course['rating'] ?? 0))) * 0.1);
+
+        $scored[] = [
+            'course' => $course,
+            'relevance' => $relevance,
+            'score' => $relevance + $quality,
+            'isFreeCert' => $isFreeCert ? 1 : 0,
+            'rating' => (float)($course['rating'] ?? 0),
+            'reviews' => (int)($course['reviewsCount'] ?? 0)
+        ];
+    }
+
+    $hasRelevant = false;
+    foreach ($scored as $item) {
+        if ($item['relevance'] > 0) {
+            $hasRelevant = true;
+            break;
+        }
+    }
+
+    if (!$hasRelevant) {
+        foreach ($scored as &$item) {
+            $cat = strtolower(trim((string)($item['course']['category'] ?? '')));
+            if ($cat === 'profissionalizacao' || $cat === 'produtividade') {
+                $item['score'] += 4.0;
+            }
+        }
+        unset($item);
+    }
+
+    usort($scored, static function (array $a, array $b): int {
+        if ($a['score'] !== $b['score']) return $b['score'] <=> $a['score'];
+        if ($a['isFreeCert'] !== $b['isFreeCert']) return $b['isFreeCert'] <=> $a['isFreeCert'];
+        if ($a['rating'] !== $b['rating']) return $b['rating'] <=> $a['rating'];
+        if ($a['reviews'] !== $b['reviews']) return $b['reviews'] <=> $a['reviews'];
+        return strcmp((string)$a['course']['title'], (string)$b['course']['title']);
+    });
+
+    $result = [];
+    foreach (array_slice($scored, 0, $limit) as $item) {
+        $result[] = $item['course'];
+    }
+    return $result;
+}
+
+$coursesCatalog = [];
+foreach ([__DIR__ . '/api/cache_courses.json', __DIR__ . '/api/seed_courses.json'] as $courseJsonPath) {
+    if (!file_exists($courseJsonPath)) continue;
+    $rawCourses = @file_get_contents($courseJsonPath);
+    if (!$rawCourses) continue;
+    $rawCourses = preg_replace('/^\xEF\xBB\xBF/', '', $rawCourses);
+    $decodedCourses = json_decode((string)$rawCourses, true);
+    if (is_array($decodedCourses) && !empty($decodedCourses)) {
+        $coursesCatalog = $decodedCourses;
+        break;
+    }
+}
+$relatedCourses = getRelatedCoursesForJob($job, $coursesCatalog, 4);
+
+$jobImagesMap = [
+    'default' => ['src' => '/assets/vagas/area-geral.jpg', 'kind' => 'cover'],
+    'areas' => [],
+    'jobs' => []
+];
+$jobImagesMapPath = __DIR__ . '/api/job_images_map.json';
+if (file_exists($jobImagesMapPath)) {
+    $rawMap = @file_get_contents($jobImagesMapPath);
+    if ($rawMap) {
+        $decodedMap = json_decode((string)preg_replace('/^\xEF\xBB\xBF/', '', $rawMap), true);
+        if (is_array($decodedMap)) {
+            $jobImagesMap = array_merge($jobImagesMap, $decodedMap);
+        }
+    }
+}
+
+function resolveJobImage(array $job, array $imageMap): array {
+    $idKey = (string)($job['id'] ?? '');
+    if ($idKey !== '' && !empty($imageMap['jobs'][$idKey]['src'])) {
+        return [
+            'src' => (string)$imageMap['jobs'][$idKey]['src'],
+            'kind' => (string)($imageMap['jobs'][$idKey]['kind'] ?? 'cover')
+        ];
+    }
+
+    $logoRaw = trim((string)($job['company_logo'] ?? ''));
+    if ($logoRaw !== '' && strpos($logoRaw, '/assets/vagas/') === 0) {
+        return ['src' => $logoRaw, 'kind' => 'logo'];
+    }
+
+    $hay = vagaNormalizeSearchText(implode(' ', [
+        (string)($job['title'] ?? ''),
+        (string)($job['area'] ?? ''),
+        (string)($job['type'] ?? ''),
+        (string)($job['description'] ?? ''),
+        (string)($job['requirements'] ?? '')
+    ]));
+
+    $slug = 'geral';
+    if (strpos($hay, 'pcd') !== false || strpos($hay, 'deficien') !== false || strpos($hay, 'lei de cotas') !== false || strpos($hay, 'inclusiv') !== false) {
+        $slug = 'pcd';
+    } elseif (($job['type'] ?? '') === 'jovem_aprendiz' || strpos($hay, 'jovem aprendiz') !== false || strpos($hay, 'aprendiz') !== false) {
+        $slug = 'jovem-aprendiz';
+    } elseif (strpos($hay, 'saude') !== false || strpos($hay, 'enferm') !== false || strpos($hay, 'farmac') !== false || strpos($hay, 'drogaria') !== false || strpos($hay, 'hospital') !== false) {
+        $slug = 'saude';
+    } elseif (strpos($hay, 'educac') !== false || strpos($hay, 'pedagog') !== false || strpos($hay, 'professor') !== false || strpos($hay, 'ensino') !== false) {
+        $slug = 'educacao';
+    } elseif (strpos($hay, 'design') !== false || strpos($hay, 'ux') !== false || strpos($hay, 'ui') !== false || strpos($hay, 'graphic') !== false) {
+        $slug = 'design';
+    } elseif (strpos($hay, 'marketing') !== false || strpos($hay, 'seo') !== false || strpos($hay, 'social media') !== false || strpos($hay, 'midia') !== false) {
+        $slug = 'marketing';
+    } elseif (strpos($hay, 'comercial') !== false || strpos($hay, 'vendas') !== false || strpos($hay, 'sdr') !== false || strpos($hay, 'b2b') !== false || strpos($hay, 'negocio') !== false) {
+        $slug = 'comercial';
+    } elseif (strpos($hay, 'atendimento') !== false || strpos($hay, 'customer') !== false || strpos($hay, 'suporte ao cliente') !== false || strpos($hay, 'recep') !== false) {
+        $slug = 'atendimento';
+    } elseif (strpos($hay, 'administr') !== false || strpos($hay, 'financ') !== false || strpos($hay, 'rh') !== false || strpos($hay, 'recursos humanos') !== false || strpos($hay, 'logistic') !== false || strpos($hay, 'operac') !== false) {
+        $slug = 'administracao';
+    } elseif (strpos($hay, 'tecnolog') !== false || strpos($hay, 'software') !== false || strpos($hay, 'developer') !== false || strpos($hay, 'program') !== false || strpos($hay, 'dados') !== false || strpos($hay, 'data') !== false || strpos($hay, 'web') !== false || strpos($hay, 'cloud') !== false || strpos($hay, 'devops') !== false || strpos($hay, 'engineer') !== false) {
+        $slug = 'tecnologia';
+    }
+
+    if (!empty($imageMap['areas'][$slug])) {
+        return ['src' => (string)$imageMap['areas'][$slug], 'kind' => 'cover'];
+    }
+    return [
+        'src' => (string)($imageMap['default']['src'] ?? '/assets/vagas/area-geral.jpg'),
+        'kind' => (string)($imageMap['default']['kind'] ?? 'cover')
+    ];
+}
+
+$jobImg = resolveJobImage($job, $jobImagesMap);
+$jobOgImageUrl = 'https://vocepodetudo.com' . $jobImg['src'];
+
 function resolveBrazilPostalCode(string $state, string $explicitZip = ''): string {
     $zip = trim($explicitZip);
     if ($zip !== '') return $zip;
@@ -430,8 +707,8 @@ header('Cache-Control: public, max-age=300, stale-while-revalidate=600');
   <meta property="og:url" content="<?= htmlspecialchars($canonicalUrl, ENT_QUOTES, 'UTF-8') ?>">
   <meta property="og:title" content="<?= jobEscape($rawTitle . ' — ' . $rawCompany) ?>">
   <meta property="og:description" content="<?= jobEscape($metaDesc) ?>">
-  <meta property="og:image" content="https://vocepodetudo.com/assets/og-banner.jpg">
-  <meta property="og:image:secure_url" content="https://vocepodetudo.com/assets/og-banner.jpg">
+  <meta property="og:image" content="<?= htmlspecialchars($jobOgImageUrl, ENT_QUOTES, 'UTF-8') ?>">
+  <meta property="og:image:secure_url" content="<?= htmlspecialchars($jobOgImageUrl, ENT_QUOTES, 'UTF-8') ?>">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
 
@@ -439,7 +716,7 @@ header('Cache-Control: public, max-age=300, stale-while-revalidate=600');
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="<?= jobEscape($rawTitle . ' — ' . $rawCompany) ?>">
   <meta name="twitter:description" content="<?= jobEscape($metaDesc) ?>">
-  <meta name="twitter:image" content="https://vocepodetudo.com/assets/og-banner.jpg">
+  <meta name="twitter:image" content="<?= htmlspecialchars($jobOgImageUrl, ENT_QUOTES, 'UTF-8') ?>">
 
   <!-- Favicon & PWA -->
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-icon.png">
@@ -516,6 +793,12 @@ header('Cache-Control: public, max-age=300, stale-while-revalidate=600');
 
         <!-- Cabeçalho da Vaga -->
         <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/90 shadow-xs">
+          <?php if ($jobImg['kind'] === 'cover'): ?>
+          <div class="h-40 sm:h-52 w-full rounded-xl overflow-hidden mb-5 bg-slate-100 border border-slate-200/70">
+            <img src="<?= htmlspecialchars($jobImg['src'], ENT_QUOTES, 'UTF-8') ?>" alt="<?= jobEscape($rawTitle . ' — ' . $rawCompany) ?>" class="w-full h-full object-cover" loading="eager" decoding="async">
+          </div>
+          <?php endif; ?>
+
           <div class="flex flex-wrap items-center gap-2 mb-4">
             <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-[#002776] border border-blue-200">
               <?= jobEscape($typeLabel) ?>
@@ -538,14 +821,23 @@ header('Cache-Control: public, max-age=300, stale-while-revalidate=600');
             <?php endif; ?>
           </div>
 
-          <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-tight mb-3">
-            <?= jobEscape($rawTitle) ?>
-          </h1>
+          <div class="flex items-start gap-4 mb-5">
+            <?php if ($jobImg['kind'] === 'logo'): ?>
+            <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white border border-slate-200 p-2 flex items-center justify-center shrink-0 shadow-2xs">
+              <img src="<?= htmlspecialchars($jobImg['src'], ENT_QUOTES, 'UTF-8') ?>" alt="Logo <?= jobEscape($rawCompany) ?>" class="max-w-full max-h-full object-contain" loading="eager" decoding="async">
+            </div>
+            <?php endif; ?>
+            <div class="min-w-0 flex-1">
+              <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-tight mb-2">
+                <?= jobEscape($rawTitle) ?>
+              </h1>
 
-          <p class="text-base font-bold text-[#002776] flex items-center gap-2 mb-5">
-            <i data-lucide="building-2" class="w-4 h-4 text-slate-400"></i>
-            <span><?= jobEscape($rawCompany) ?></span>
-          </p>
+              <p class="text-base font-bold text-[#002776] flex items-center gap-2">
+                <i data-lucide="building-2" class="w-4 h-4 text-slate-400"></i>
+                <span><?= jobEscape($rawCompany) ?></span>
+              </p>
+            </div>
+          </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-5 border-t border-slate-100 text-xs">
             <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
@@ -694,6 +986,55 @@ header('Cache-Control: public, max-age=300, stale-while-revalidate=600');
 
     </div>
 
+    <!-- Cursos Gratuitos Relacionados a Esta Vaga -->
+    <?php if (!empty($relatedCourses)): ?>
+    <section class="mt-12 pt-8 border-t border-slate-200/80 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-900">Cursos Gratuitos Relacionados a Esta Vaga</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Qualifique-se gratuitamente com cursos compatíveis com o perfil desta oportunidade.</p>
+        </div>
+        <a href="/" class="text-xs font-bold text-[#00702a] hover:underline flex items-center gap-1 shrink-0">
+          <span>Ver catálogo completo</span>
+          <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+        </a>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <?php foreach ($relatedCourses as $rc):
+          $rcId = (string)$rc['id'];
+          $rcUrl = '/curso/' . rawurlencode($rcId);
+          $rcIsFreeCert = (($rc['certificateStatus'] ?? '') === 'free') || !empty($rc['hasFreeCertificate']);
+          $rcHours = (int)($rc['workloadHours'] ?? 0);
+          $rcProvider = jobPlainText($rc['providerTag'] ?? $rc['provider'] ?? 'Instituição');
+        ?>
+        <article class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border <?= $rcIsFreeCert ? 'bg-emerald-50 text-[#00702a] border-emerald-200' : 'bg-slate-100 text-slate-700 border-slate-200' ?>">
+                <?= $rcIsFreeCert ? 'Certificado Grátis' : 'Aulas Grátis' ?>
+              </span>
+              <?php if ($rcHours > 0): ?>
+              <span class="text-[11px] font-semibold text-slate-500 tabular-nums"><?= $rcHours ?>h</span>
+              <?php endif; ?>
+            </div>
+            <h3 class="text-sm font-extrabold text-slate-900 leading-snug mb-1 line-clamp-2">
+              <a href="<?= htmlspecialchars($rcUrl, ENT_QUOTES, 'UTF-8') ?>" class="hover:text-[#00702a] hover:underline"><?= jobEscape($rc['title'] ?? 'Curso') ?></a>
+            </h3>
+            <p class="text-xs font-semibold text-slate-500 mb-2"><?= jobEscape($rcProvider) ?></p>
+            <?php if (!empty($rc['description'])): ?>
+            <p class="text-xs text-slate-600 line-clamp-2 leading-relaxed"><?= jobEscape(jobPlainText($rc['description'])) ?></p>
+            <?php endif; ?>
+          </div>
+          <a href="<?= htmlspecialchars($rcUrl, ENT_QUOTES, 'UTF-8') ?>" class="pt-2.5 border-t border-slate-100 text-xs font-bold text-[#00702a] hover:underline inline-flex items-center justify-between">
+            <span>Ver curso grátis</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </a>
+        </article>
+        <?php endforeach; ?>
+      </div>
+    </section>
+    <?php endif; ?>
+
     <!-- Outras Vagas Abertas -->
     <?php if (!empty($relatedJobs)): ?>
     <section class="mt-12 pt-8 border-t border-slate-200/80 space-y-5">
@@ -710,22 +1051,34 @@ header('Cache-Control: public, max-age=300, stale-while-revalidate=600');
           $rjUrl = '/vaga/' . rawurlencode($rjId);
           $rjType = $typeLabels[$rj['type'] ?? 'outro'] ?? 'Oportunidade';
           $rjMod = $modalityLabels[$rj['modality'] ?? 'remoto'] ?? 'Remoto';
+          $rjImg = resolveJobImage($rj, $jobImagesMap);
         ?>
-        <article class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col justify-between gap-3">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-2">
-              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-50 text-[#002776] border border-blue-200"><?= jobEscape($rjType) ?></span>
-              <span class="text-[11px] font-semibold text-slate-500"><?= jobEscape($rjMod) ?></span>
-            </div>
-            <h3 class="text-sm font-extrabold text-slate-900 leading-snug mb-1">
-              <a href="<?= htmlspecialchars($rjUrl, ENT_QUOTES, 'UTF-8') ?>" class="hover:text-[#002776] hover:underline"><?= jobEscape($rj['title'] ?? 'Vaga') ?></a>
-            </h3>
-            <p class="text-xs font-semibold text-slate-500"><?= jobEscape($rj['company'] ?? 'Empresa') ?></p>
+        <article class="bg-white rounded-2xl border border-slate-200/90 shadow-xs hover:shadow-md transition-all overflow-hidden flex flex-col justify-between">
+          <?php if ($rjImg['kind'] === 'logo'): ?>
+          <div class="h-28 w-full bg-slate-50 border-b border-slate-100 flex items-center justify-center p-4">
+            <img src="<?= htmlspecialchars($rjImg['src'], ENT_QUOTES, 'UTF-8') ?>" alt="Logo <?= jobEscape($rj['company'] ?? 'Empresa') ?>" class="max-h-16 max-w-[75%] object-contain" loading="lazy" decoding="async">
           </div>
-          <a href="<?= htmlspecialchars($rjUrl, ENT_QUOTES, 'UTF-8') ?>" class="pt-2.5 border-t border-slate-100 text-xs font-bold text-[#002776] hover:underline inline-flex items-center justify-between">
-            <span>Ver detalhes da vaga</span>
-            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-          </a>
+          <?php else: ?>
+          <div class="h-28 w-full bg-slate-100 border-b border-slate-100 overflow-hidden">
+            <img src="<?= htmlspecialchars($rjImg['src'], ENT_QUOTES, 'UTF-8') ?>" alt="<?= jobEscape($rj['title'] ?? 'Vaga') ?>" class="w-full h-full object-cover" loading="lazy" decoding="async">
+          </div>
+          <?php endif; ?>
+          <div class="p-5 flex-1 flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-50 text-[#002776] border border-blue-200"><?= jobEscape($rjType) ?></span>
+                <span class="text-[11px] font-semibold text-slate-500"><?= jobEscape($rjMod) ?></span>
+              </div>
+              <h3 class="text-sm font-extrabold text-slate-900 leading-snug mb-1">
+                <a href="<?= htmlspecialchars($rjUrl, ENT_QUOTES, 'UTF-8') ?>" class="hover:text-[#002776] hover:underline"><?= jobEscape($rj['title'] ?? 'Vaga') ?></a>
+              </h3>
+              <p class="text-xs font-semibold text-slate-500"><?= jobEscape($rj['company'] ?? 'Empresa') ?></p>
+            </div>
+            <a href="<?= htmlspecialchars($rjUrl, ENT_QUOTES, 'UTF-8') ?>" class="pt-2.5 border-t border-slate-100 text-xs font-bold text-[#002776] hover:underline inline-flex items-center justify-between">
+              <span>Ver detalhes da vaga</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
         </article>
         <?php endforeach; ?>
       </div>

@@ -1036,6 +1036,24 @@
       </button>
     </div>
 
+    <!-- Cursos Gratuitos Relacionados às Vagas -->
+    <section id="vagas-related-courses-section" class="mt-10 pt-8 border-t border-slate-200/80 dark:border-slate-800 space-y-5 hidden">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-[#00702a] border border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800 mb-1.5">
+            Qualificação Gratuita
+          </span>
+          <h2 class="text-xl font-black text-slate-900 dark:text-white">Cursos Gratuitos Relacionados às Vagas</h2>
+          <p id="vagas-related-courses-subtitle" class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-0.5">Cursos gratuitos do catálogo para fortalecer sua candidatura.</p>
+        </div>
+        <a href="/" class="text-xs font-bold text-[#00702a] dark:text-emerald-400 hover:underline inline-flex items-center gap-1 shrink-0">
+          <span>Ver catálogo completo</span>
+          <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+        </a>
+      </div>
+      <div id="vagas-related-courses-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+    </section>
+
     <!-- Banner de Integração com o Criador de Currículos -->
     <section class="mt-12 bg-gradient-to-r from-[#009639] via-[#00702a] to-[#002776] rounded-3xl p-6 sm:p-10 text-white relative overflow-hidden shadow-xl border-4 border-[#ffcc29]">
       <div class="flex flex-col md:flex-row items-center justify-between gap-6 relative z-10">
@@ -1137,6 +1155,14 @@
         <div id="job-modal-benefits-box">
           <h4 class="font-black text-slate-900 dark:text-white uppercase tracking-wider text-[11px] mb-1.5">Benefícios</h4>
           <div id="job-modal-benefits" class="p-3.5 rounded-xl bg-emerald-50/60 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-950 dark:text-emerald-200 font-medium"></div>
+        </div>
+
+        <div id="job-modal-related-courses-box" class="hidden space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="font-black text-slate-900 dark:text-white uppercase tracking-wider text-[11px]">Cursos Gratuitos Relacionados</h4>
+            <a href="/" class="text-[11px] font-bold text-[#00702a] dark:text-emerald-400 hover:underline">Ver catálogo</a>
+          </div>
+          <div id="job-modal-related-courses-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
         </div>
 
         <!-- Dica Especial: Criação de Currículo Direcionado -->
@@ -1480,7 +1506,7 @@
   </footer>
 
   <!-- Script da Página de Vagas -->
-  <script src="/src/vagas.js?v=5.49.0"></script>
+  <script src="/src/vagas.js?v=5.66.0"></script>
 
   <script>
     (function initCalculator() {

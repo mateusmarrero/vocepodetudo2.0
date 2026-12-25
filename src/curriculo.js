@@ -1626,39 +1626,177 @@
   // ==============================================================================
   // INTEGRAÇÃO COM CURSOS DO PORTAL POR ÁREA PROFISSIONAL
   // ==============================================================================
-  function getSuggestedCoursesForProfile(area) {
+  function normalizeSearchText(str) {
+    return String(str || '')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .trim();
+  }
+
+  function getSuggestedCoursesForProfile(area, options = {}) {
     if (!state.catalogCourses || state.catalogCourses.length === 0) return [];
 
-    const normArea = (area || 'administrativo').toLowerCase();
-    
+    const curriculoData = options.curriculoData || state.curriculo || {};
+    const limit = Number(options.limit) > 0 ? Number(options.limit) : 6;
+    const excludeAdded = Boolean(options.excludeAdded);
+    const normArea = normalizeSearchText(area || curriculoData.areaProfissional || 'administrativo');
+
     // Mapeamento de termos de busca por área
     const areaKeywords = {
-      saude: ['saúde', 'cuidador', 'idoso', 'primeiros socorros', 'enfermagem', 'hospital', 'biossegurança', 'nutrição', 'psicologia', 'farmácia', 'vigilância', 'sanitária', 'medicamentos', 'upa', 'sus', 'acolhimento', 'sinais vitais'],
-      educacao: ['educação', 'pedagogia', 'ensino', 'professor', 'didática', 'aprendizagem', 'escola', 'libras', 'inclusão', 'bncc', 'comunicação'],
-      rh: ['recursos humanos', 'rh', 'departamento pessoal', 'liderança', 'gestão de pessoas', 'recrutamento', 'seleção', 'feedback', 'comunicação'],
-      tecnologia: ['programação', 'python', 'java', 'web', 'dados', 'ia', 'segurança', 'ti', 'nuvem', 'lógica'],
-      administrativo: ['excel', 'administração', 'gestão', 'finanças', 'office', 'comunicação', 'documentos'],
-      comercial: ['vendas', 'atendimento', 'comunicação', 'negociação', 'marketing', 'cliente', 'relacionamento'],
-      marketing: ['marketing', 'mídias', 'social media', 'conteúdo', 'publicidade', 'design', 'vendas', 'comunicação', 'canva'],
-      operacional: ['segurança', 'logística', 'operação', 'informática', 'qualidade', 'senai', 'nr'],
-      atendimento: ['atendimento', 'recepção', 'comunicação', 'cliente', 'telemarketing', 'orónia'],
-      hotelaria_gastronomia: ['gastronomia', 'alimentos', 'cozinha', 'hotelaria', 'garçom', 'boas práticas', 'higiene', 'senac'],
-      seguranca: ['segurança', 'vigilância', 'portaria', 'patrimonial', 'primeiros socorros', 'combate a incêndio', 'nr'],
-      estetica_beleza: ['estética', 'beleza', 'maquiagem', 'cabelo', 'atendimento', 'cuidados', 'pele'],
-      construcao_manutencao: ['elétrica', 'manutenção', 'predial', 'construção', 'senai', 'nr-10', 'nr-35', 'segurança do trabalho'],
-      juridico: ['direito', 'jurídico', 'legislação', 'lgpd', 'contratos', 'público', 'compliance', 'processos'],
-      primeiro_emprego: ['informática', 'currículo', 'entrevista', 'comunicação', 'office', 'básico']
+      saude: ['saude', 'cuidador', 'idoso', 'primeiros socorros', 'enfermagem', 'hospital', 'biosseguranca', 'nutricao', 'psicologia', 'farmacia', 'vigilancia', 'sanitaria', 'medicamentos', 'upa', 'sus', 'acolhimento', 'sinais vitais'],
+      educacao: ['educacao', 'pedagogia', 'ensino', 'professor', 'didatica', 'aprendizagem', 'escola', 'libras', 'inclusao', 'bncc', 'comunicacao'],
+      rh: ['recursos humanos', 'rh', 'departamento pessoal', 'lideranca', 'gestao de pessoas', 'recrutamento', 'selecao', 'feedback', 'comunicacao'],
+      tecnologia: ['programacao', 'python', 'java', 'web', 'dados', 'ia', 'seguranca', 'ti', 'nuvem', 'logica'],
+      administrativo: ['excel', 'administracao', 'gestao', 'financas', 'office', 'comunicacao', 'documentos'],
+      comercial: ['vendas', 'atendimento', 'comunicacao', 'negociacao', 'marketing', 'cliente', 'relacionamento'],
+      marketing: ['marketing', 'midias', 'social media', 'conteudo', 'publicidade', 'design', 'vendas', 'comunicacao', 'canva'],
+      operacional: ['seguranca', 'logistica', 'operacao', 'informatica', 'qualidade', 'senai', 'nr'],
+      atendimento: ['atendimento', 'recepcao', 'comunicacao', 'cliente', 'telemarketing', 'oratoria'],
+      hotelaria_gastronomia: ['gastronomia', 'alimentos', 'cozinha', 'hotelaria', 'garcom', 'boas praticas', 'higiene', 'senac'],
+      seguranca: ['seguranca', 'vigilancia', 'portaria', 'patrimonial', 'primeiros socorros', 'combate a incendio', 'nr'],
+      estetica_beleza: ['estetica', 'beleza', 'maquiagem', 'cabelo', 'atendimento', 'cuidados', 'pele'],
+      construcao_manutencao: ['eletrica', 'manutencao', 'predial', 'construcao', 'senai', 'nr-10', 'nr-35', 'seguranca do trabalho'],
+      juridico: ['direito', 'juridico', 'legislacao', 'lgpd', 'contratos', 'publico', 'compliance', 'processos'],
+      primeiro_emprego: ['informatica', 'curriculo', 'entrevista', 'comunicacao', 'office', 'basico']
     };
 
-    const keywords = areaKeywords[normArea] || areaKeywords.saude || areaKeywords.administrativo;
+    const keywords = areaKeywords[normArea] || areaKeywords.administrativo;
+    const stopWords = new Set(['para', 'como', 'com', 'sem', 'uma', 'dos', 'das', 'que', 'por', 'area', 'atuar', 'vaga', 'trabalho', 'profissional']);
+    const profileTerms = Array.from(new Set(
+      normalizeSearchText([
+        curriculoData.cargoDesejado || '',
+        curriculoData.objetivoProfissional || '',
+        ...(Array.isArray(curriculoData.habilidades) ? curriculoData.habilidades.map(h => (h && h.nome) || '') : [])
+      ].join(' '))
+        .split(/[^a-z0-9]+/)
+        .filter(tok => tok.length >= 4 && !stopWords.has(tok))
+    )).slice(0, 15);
 
-    return state.catalogCourses
+    const addedTitles = new Set(
+      (Array.isArray(curriculoData.cursos) ? curriculoData.cursos : [])
+        .map(c => normalizeSearchText(c && c.nome))
+        .filter(Boolean)
+    );
+
+    const scored = state.catalogCourses
       .filter(c => {
-        if (!c.isActive) return false;
-        const text = `${c.title} ${c.description} ${(c.tags || []).join(' ')} ${c.category || ''}`.toLowerCase();
-        return keywords.some(k => text.includes(k));
+        if (!c || !c.isActive || !c.id || !c.title) return false;
+        if (excludeAdded && addedTitles.has(normalizeSearchText(c.title))) return false;
+        return true;
       })
-      .slice(0, 6);
+      .map(c => {
+        const text = normalizeSearchText(`${c.title} ${c.description || ''} ${(c.tags || []).join(' ')} ${c.category || ''} ${c.categoryName || ''}`);
+        let relevance = 0;
+        keywords.forEach(k => {
+          if (text.includes(k)) relevance += 3;
+        });
+        profileTerms.forEach(t => {
+          if (text.includes(t)) relevance += 4;
+        });
+
+        const isFreeCert = c.certificateStatus === 'free' || Boolean(c.hasFreeCertificate);
+        const quality = (isFreeCert ? 3 : 0) + (c.featured ? 1.5 : 0) + (Math.min(5, Math.max(0, Number(c.rating) || 0)) * 0.1);
+        return { course: c, relevance, score: relevance + quality, isFreeCert: isFreeCert ? 1 : 0 };
+      });
+
+    const matched = scored.filter(item => item.relevance > 0);
+    const pool = matched.length >= limit ? matched : scored;
+
+    pool.sort((a, b) => {
+      if (b.score !== a.score) return b.score - a.score;
+      if (b.isFreeCert !== a.isFreeCert) return b.isFreeCert - a.isFreeCert;
+      return String(a.course.title || '').localeCompare(String(b.course.title || ''), 'pt-BR');
+    });
+
+    return pool.slice(0, limit).map(item => item.course);
+  }
+
+  let lastRelatedCoursesKey = '';
+
+  function renderCurriculoRelatedCoursesSection() {
+    const section = document.getElementById('curriculo-related-courses-section');
+    const grid = document.getElementById('curriculo-related-courses-grid');
+    const subtitle = document.getElementById('curriculo-related-courses-subtitle');
+    if (!section || !grid) return;
+
+    if (!state.catalogCourses || state.catalogCourses.length === 0) {
+      section.classList.add('hidden');
+      return;
+    }
+
+    const d = state.curriculo || {};
+    const skillsKey = Array.isArray(d.habilidades) ? d.habilidades.map(h => (h && h.nome) || '').join('|') : '';
+    const coursesKey = Array.isArray(d.cursos) ? d.cursos.map(c => (c && c.nome) || '').join('|') : '';
+    const cacheKey = `${d.areaProfissional || ''}|${d.cargoDesejado || ''}|${skillsKey}|${coursesKey}|${state.catalogCourses.length}`;
+
+    if (cacheKey === lastRelatedCoursesKey && grid.children.length > 0) {
+      return;
+    }
+    lastRelatedCoursesKey = cacheKey;
+
+    const suggested = getSuggestedCoursesForProfile(d.areaProfissional, {
+      curriculoData: d,
+      limit: 4,
+      excludeAdded: true
+    });
+
+    if (suggested.length === 0) {
+      section.classList.add('hidden');
+      return;
+    }
+
+    if (subtitle) {
+      const areaLabel = d.cargoDesejado && d.cargoDesejado.trim()
+        ? d.cargoDesejado.trim()
+        : (d.areaProfissional || 'sua área profissional').replace(/_/g, ' ');
+      subtitle.textContent = `Sugestões gratuitas do catálogo compatíveis com ${areaLabel}.`;
+    }
+
+    grid.innerHTML = suggested.map(sc => {
+      const courseUrl = `/curso/${encodeURIComponent(String(sc.id))}`;
+      const isFreeCert = sc.certificateStatus === 'free' || Boolean(sc.hasFreeCertificate);
+      const hours = Number(sc.workloadHours) || 0;
+      const provider = sc.providerTag || sc.provider || 'Instituição';
+      const safeTitleArg = escapeHtml(sc.title).replace(/'/g, "\\'");
+      const safeProviderArg = escapeHtml(sc.provider || provider).replace(/'/g, "\\'");
+
+      return `
+        <article class="bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 shadow-xs hover:shadow-md transition-all flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${isFreeCert ? 'bg-emerald-50 text-[#00702a] border-emerald-200' : 'bg-slate-100 text-slate-700 border-slate-200'}">
+                ${isFreeCert ? 'Certificado Grátis' : 'Aulas Grátis'}
+              </span>
+              ${hours > 0 ? `<span class="text-[11px] font-semibold text-slate-500 tabular-nums">${hours}h</span>` : ''}
+            </div>
+            <h3 class="text-sm font-extrabold text-slate-900 dark:text-white leading-snug mb-1 line-clamp-2">
+              <a href="${courseUrl}" target="_blank" rel="noopener noreferrer" class="hover:text-[#00702a] hover:underline">${escapeHtml(sc.title)}</a>
+            </h3>
+            <p class="text-xs font-semibold text-slate-500 mb-2">${escapeHtml(provider)}</p>
+            ${sc.description ? `<p class="text-xs text-slate-600 dark:text-slate-300 line-clamp-2 leading-relaxed">${escapeHtml(sc.description)}</p>` : ''}
+          </div>
+          <div class="pt-2.5 border-t border-slate-100 dark:border-slate-700 flex items-center justify-between gap-2">
+            <a href="${courseUrl}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-[#002776] dark:text-blue-400 hover:underline inline-flex items-center gap-1">
+              <span>Ver curso</span>
+              <i data-lucide="external-link" class="w-3 h-3"></i>
+            </a>
+            <button
+              type="button"
+              class="text-[11px] font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 px-2.5 py-1 rounded-lg transition-colors cursor-pointer"
+              onclick="window.cvApp.addCatalogCourseToCurriculo('${safeTitleArg}', '${safeProviderArg}', ${hours})"
+            >
+              + Incluir no CV
+            </button>
+          </div>
+        </article>
+      `;
+    }).join('');
+
+    section.classList.remove('hidden');
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      window.lucide.createIcons({ root: section });
+    }
   }
 
   // ==============================================================================
@@ -1895,6 +2033,8 @@
       const tpl = TEMPLATES_CATALOG.find(t => t.id === state.activeTemplate);
       currentTplBadge.textContent = tpl ? tpl.name : 'Modelo 1';
     }
+
+    renderCurriculoRelatedCoursesSection();
   }
 
   // ==============================================================================
@@ -2601,7 +2741,7 @@
             <div class="flex items-center gap-2">
               <span class="w-6 h-6 rounded-lg bg-[#009B3A] text-white flex items-center justify-center text-xs font-black">✓</span>
               <div>
-                <h4 class="text-xs font-black text-slate-900">Melhore seu currículo com cursos gratuitos oficiais</h4>
+                <h4 class="text-xs font-black text-slate-900">Melhore seu currículo com cursos gratuitos</h4>
                 <p class="text-[11px] text-slate-600">Recomendados especificamente para a área de <strong class="text-emerald-800">${escapeHtml(d.areaProfissional)}</strong>:</p>
               </div>
             </div>
@@ -2624,7 +2764,7 @@
                   ` : ''}
                 </div>
                 <div class="mt-2 pt-2 border-t border-slate-100 flex items-center justify-between">
-                  <a href="${escapeHtml(sc.url)}" target="_blank" rel="noopener noreferrer" class="text-[11px] text-blue-600 hover:underline flex items-center gap-1">
+                  <a href="/curso/${encodeURIComponent(String(sc.id))}" target="_blank" rel="noopener noreferrer" class="text-[11px] text-blue-600 hover:underline flex items-center gap-1">
                     <span>Ver curso</span>
                     <i data-lucide="external-link" class="w-3 h-3"></i>
                   </a>
@@ -2965,6 +3105,11 @@
   // ------------------------------------------------------------------------------
   function renderStep9(d) {
     const audit = auditCurriculo(d);
+    const relatedStep9Courses = getSuggestedCoursesForProfile(d.areaProfissional, {
+      curriculoData: d,
+      limit: 4,
+      excludeAdded: true
+    });
 
     return `
       <div class="space-y-5">
@@ -3064,6 +3209,60 @@
             </button>
           </div>
         </div>
+
+        ${relatedStep9Courses.length > 0 ? `
+        <!-- Cursos Gratuitos Relacionados no Final do Currículo -->
+        <div class="p-4 bg-white border border-slate-200 rounded-2xl shadow-sm space-y-3 print:hidden">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h4 class="text-xs font-black text-slate-900 uppercase tracking-wider">Cursos Gratuitos Relacionados ao Seu Currículo</h4>
+              <p class="text-[11px] text-slate-500">Adicione certificações gratuitas antes de exportar ou complemente sua candidatura.</p>
+            </div>
+            <a href="/" class="text-[11px] font-bold text-[#002776] hover:underline shrink-0">Explorar catálogo</a>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${relatedStep9Courses.map(sc => {
+              const scUrl = `/curso/${encodeURIComponent(String(sc.id))}`;
+              const scFree = sc.certificateStatus === 'free' || Boolean(sc.hasFreeCertificate);
+              const scHours = Number(sc.workloadHours) || 0;
+              const scProvider = sc.providerTag || sc.provider || 'Instituição';
+              return `
+                <div class="p-3 bg-slate-50 border border-slate-200/80 rounded-xl flex flex-col justify-between gap-2">
+                  <div>
+                    <div class="flex items-center justify-between gap-1.5 mb-1">
+                      <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${scFree ? 'bg-emerald-100 text-[#00702a]' : 'bg-slate-200 text-slate-700'}">
+                        ${scFree ? 'Certificado Grátis' : 'Aulas Grátis'}
+                      </span>
+                      ${scHours > 0 ? `<span class="text-[10px] font-semibold text-slate-500 tabular-nums">${scHours}h</span>` : ''}
+                    </div>
+                    <div class="text-xs font-bold text-slate-900 line-clamp-1">${escapeHtml(sc.title)}</div>
+                    <div class="text-[11px] text-slate-500">${escapeHtml(scProvider)}</div>
+                  </div>
+                  <div class="pt-2 border-t border-slate-200/70 flex items-center justify-between gap-2">
+                    <a href="${scUrl}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-[#002776] hover:underline inline-flex items-center gap-1">
+                      <span>Ver curso</span>
+                      <i data-lucide="external-link" class="w-3 h-3"></i>
+                    </a>
+                    <button
+                      type="button"
+                      class="text-[11px] font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 px-2 py-1 rounded-md transition-colors cursor-pointer"
+                      onclick="window.cvApp.addCatalogCourseToCurriculo('${escapeHtml(sc.title).replace(/'/g, "\\'")}', '${escapeHtml(sc.provider || scProvider).replace(/'/g, "\\'")}', ${scHours})"
+                    >
+                      + Incluir no CV
+                    </button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+          <div class="pt-1 text-right">
+            <a href="/" class="text-[11px] font-bold text-[#00702a] hover:underline inline-flex items-center gap-1">
+              <span>Explorar todos os cursos gratuitos</span>
+              <i data-lucide="arrow-right" class="w-3 h-3"></i>
+            </a>
+          </div>
+        </div>
+        ` : ''}
       </div>
     `;
   }
@@ -3390,6 +3589,7 @@
     saveToLocalStorage();
     renderCurrentStep();
     updateLivePreview();
+    renderCurriculoRelatedCoursesSection();
     updateAuditView();
     showNotice('Exemplo profissional (' + (area === 'saude' ? 'Área da Saúde' : 'Administração') + ') carregado com sucesso! Você pode editar qualquer informação nas etapas.', 'success');
   }

@@ -8,6 +8,12 @@
 
   let jobsData = [];
   let filteredJobs = [];
+  let catalogCourses = [];
+  let jobImagesMap = {
+    default: { src: '/assets/vagas/area-geral.jpg', kind: 'cover' },
+    areas: {},
+    jobs: {}
+  };
   let currentJobTypeFilter = 'all';
   let currentJobModalityFilter = 'all';
   let currentJobSearchFilter = '';
@@ -334,6 +340,7 @@
       const isRemote = job.modality === 'remoto';
       const createdBr = formatJobDateBR(job.created_at || job.date);
       const validity = getJobValidityInfo(job);
+      const jobImg = resolveJobImage(job);
       const modalityClass = isRemote 
         ? 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800' 
         : 'bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-950/40 dark:text-blue-300 dark:border-blue-800';
@@ -342,8 +349,20 @@
         ? 'bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800'
         : 'bg-blue-50 text-[#002776] border-blue-200 dark:bg-blue-950/40 dark:text-blue-300 dark:border-blue-800';
 
+      const mediaHtml = jobImg.kind === 'logo'
+        ? `<div class="h-36 w-full bg-gradient-to-br from-slate-50 to-blue-50/60 dark:from-slate-900 dark:to-slate-800 overflow-hidden border-b border-slate-100 dark:border-slate-700 flex items-center justify-center p-5">
+             <img src="${escapeHTML(jobImg.src)}" alt="Logo ${escapeHTML(job.company)}" loading="lazy" decoding="async" class="job-card-img max-h-20 max-w-[75%] object-contain rounded-lg bg-white p-2 shadow-xs">
+           </div>`
+        : `<div class="h-36 w-full bg-slate-100 dark:bg-slate-900 overflow-hidden border-b border-slate-100 dark:border-slate-700">
+             <img src="${escapeHTML(jobImg.src)}" alt="${escapeHTML(job.title)} — ${escapeHTML(job.company)}" loading="lazy" decoding="async" class="job-card-img w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300">
+           </div>`;
+
       jobCardsHtml.push(`
-        <article class="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200/80 dark:border-slate-700 shadow-sm hover:shadow-xl hover:border-[#002776]/30 dark:hover:border-blue-500/30 transition-all flex flex-col justify-between group">
+        <article class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200/80 dark:border-slate-700 shadow-sm hover:shadow-xl hover:border-[#002776]/30 dark:hover:border-blue-500/30 transition-all overflow-hidden flex flex-col justify-between group">
+          <a href="${jobPageUrl}" class="block focus:outline-none">
+            ${mediaHtml}
+          </a>
+          <div class="p-6 flex-1 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-2 mb-3 flex-wrap">
               <div class="flex items-center gap-1.5 flex-wrap">
@@ -430,12 +449,25 @@
               <svg class="w-4 h-4 fill-white shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
             </a>
           </div>
+          </div>
         </article>
       `);
 
     });
 
     grid.innerHTML = jobCardsHtml.join('');
+
+    // Fallback seguro de imagem sem onerror inline (CSP)
+    grid.querySelectorAll('img.job-card-img').forEach(imgEl => {
+      imgEl.addEventListener('error', function onJobImgError() {
+        imgEl.removeEventListener('error', onJobImgError);
+        const fallbackSrc = (jobImagesMap && jobImagesMap.default && jobImagesMap.default.src) || '/assets/vagas/area-geral.jpg';
+        if (imgEl.getAttribute('src') !== fallbackSrc) {
+          imgEl.src = fallbackSrc;
+          imgEl.className = 'job-card-img w-full h-full object-cover';
+        }
+      });
+    });
 
     // Renderizar ícones do Lucide no grid
     if (window.lucide && typeof window.lucide.createIcons === 'function') {
@@ -444,6 +476,7 @@
 
     // Injetar dados estruturados Schema.org JobPosting para Google for Jobs
     updateGoogleJobsSchema(filteredJobs);
+    renderVagasRelatedCourses();
     return;
     const _ignoredOldLoop = filteredJobs.map(job => {
       const typeLabel = JOB_TYPE_LABELS[job.type] || 'Oportunidade';
@@ -560,6 +593,262 @@
     if (window.lucide) window.lucide.createIcons();
   }
 
+  function resolveJobImage(job) {
+    const idKey = String((job && job.id) || '');
+    if (idKey && jobImagesMap && jobImagesMap.jobs && jobImagesMap.jobs[idKey] && jobImagesMap.jobs[idKey].src) {
+      return {
+        src: jobImagesMap.jobs[idKey].src,
+        kind: jobImagesMap.jobs[idKey].kind || 'cover'
+      };
+    }
+
+    const logoRaw = String((job && job.company_logo) || '').trim();
+    if (logoRaw.startsWith('/assets/vagas/')) {
+      return { src: logoRaw, kind: 'logo' };
+    }
+
+    const hay = normalizeText(`${(job && job.title) || ''} ${(job && job.area) || ''} ${(job && job.type) || ''} ${(job && job.description) || ''} ${(job && job.requirements) || ''}`);
+    let slug = 'geral';
+    if (hay.includes('pcd') || hay.includes('deficien') || hay.includes('lei de cotas') || hay.includes('inclusiv')) slug = 'pcd';
+    else if ((job && job.type) === 'jovem_aprendiz' || hay.includes('jovem aprendiz') || hay.includes('aprendiz')) slug = 'jovem-aprendiz';
+    else if (hay.includes('saude') || hay.includes('enferm') || hay.includes('farmac') || hay.includes('drogaria') || hay.includes('hospital')) slug = 'saude';
+    else if (hay.includes('educac') || hay.includes('pedagog') || hay.includes('professor') || hay.includes('ensino')) slug = 'educacao';
+    else if (hay.includes('design') || hay.includes('ux') || hay.includes('ui') || hay.includes('graphic')) slug = 'design';
+    else if (hay.includes('marketing') || hay.includes('seo') || hay.includes('social media') || hay.includes('midia')) slug = 'marketing';
+    else if (hay.includes('comercial') || hay.includes('vendas') || hay.includes('sdr') || hay.includes('b2b') || hay.includes('negocio')) slug = 'comercial';
+    else if (hay.includes('atendimento') || hay.includes('customer') || hay.includes('suporte ao cliente') || hay.includes('recep')) slug = 'atendimento';
+    else if (hay.includes('administr') || hay.includes('financ') || hay.includes('rh') || hay.includes('recursos humanos') || hay.includes('logistic') || hay.includes('operac')) slug = 'administracao';
+    else if (hay.includes('tecnolog') || hay.includes('software') || hay.includes('developer') || hay.includes('program') || hay.includes('dados') || hay.includes('data') || hay.includes('web') || hay.includes('cloud') || hay.includes('devops') || hay.includes('engineer')) slug = 'tecnologia';
+
+    if (jobImagesMap && jobImagesMap.areas && jobImagesMap.areas[slug]) {
+      return { src: jobImagesMap.areas[slug], kind: 'cover' };
+    }
+    return {
+      src: (jobImagesMap && jobImagesMap.default && jobImagesMap.default.src) || '/assets/vagas/area-geral.jpg',
+      kind: (jobImagesMap && jobImagesMap.default && jobImagesMap.default.kind) || 'cover'
+    };
+  }
+
+  async function loadJobImagesMap() {
+    try {
+      const res = await fetch('/api/job_images_map.json');
+      if (!res.ok) return;
+      const rawText = (await res.text()).replace(/^\uFEFF/, '');
+      const parsed = JSON.parse(rawText);
+      if (parsed && typeof parsed === 'object') {
+        jobImagesMap = Object.assign({}, jobImagesMap, parsed);
+        if (filteredJobs.length > 0) {
+          renderJobsGrid();
+        }
+      }
+    } catch (e) {}
+  }
+
+  const VAGA_COURSE_DOMAIN_RULES = [
+    {
+      terms: ['tecnologia', 'ti', 'dados', 'dev', 'desenvolvedor', 'programacao', 'python', 'java', 'javascript', 'software', 'suporte', 'redes', 'analista de sistemas', 'ia', 'inteligencia artificial', 'nuvem', 'cloud', 'seguranca da informacao', 'cyber'],
+      categories: ['tecnologia', 'ia', 'nuvem'],
+      boostTerms: ['programacao', 'python', 'dados', 'ia', 'nuvem', 'informatica', 'logica', 'web']
+    },
+    {
+      terms: ['jovem aprendiz', 'aprendiz', 'estagio', 'estagiario', 'primeiro emprego', 'trainee', 'junior', 'auxiliar'],
+      categories: ['profissionalizacao', 'produtividade', 'gestao'],
+      boostTerms: ['informatica', 'excel', 'office', 'comunicacao', 'carreira', 'profissional', 'atendimento']
+    },
+    {
+      terms: ['administracao', 'administrativo', 'financeiro', 'financas', 'contabil', 'contabilidade', 'rh', 'recursos humanos', 'departamento pessoal', 'escritorio', 'assistente', 'logistica'],
+      categories: ['gestao', 'financas', 'produtividade'],
+      boostTerms: ['excel', 'administracao', 'gestao', 'financas', 'planilhas', 'office', 'lideranca']
+    },
+    {
+      terms: ['comercial', 'vendas', 'vendedor', 'atendimento', 'cliente', 'recepcao', 'marketing', 'social media', 'design', 'midias', 'ecommerce', 'telemarketing'],
+      categories: ['negocios', 'empreendedorismo', 'artes'],
+      boostTerms: ['vendas', 'atendimento', 'marketing', 'comunicacao', 'negociacao', 'design']
+    },
+    {
+      terms: ['saude', 'enfermagem', 'farmacia', 'hospital', 'clinica', 'cuidador', 'sus', 'primeiros socorros', 'nutricao', 'fisioterapia'],
+      categories: ['saude'],
+      boostTerms: ['saude', 'sus', 'enfermagem', 'primeiros socorros', 'cuidador']
+    },
+    {
+      terms: ['educacao', 'pedagogia', 'professor', 'docente', 'ensino', 'escola', 'libras', 'interprete'],
+      categories: ['educacao', 'acessibilidade'],
+      boostTerms: ['educacao', 'pedagogia', 'libras', 'ensino']
+    },
+    {
+      terms: ['pcd', 'deficiencia', 'inclusao', 'acessibilidade', 'lei de cotas'],
+      categories: ['acessibilidade', 'profissionalizacao'],
+      boostTerms: ['libras', 'acessibilidade', 'inclusao', 'informatica']
+    },
+    {
+      terms: ['direito', 'juridico', 'advocacia', 'setor publico', 'concurso', 'compliance', 'lgpd'],
+      categories: ['concursos'],
+      boostTerms: ['direito', 'lgpd', 'legislacao', 'publico']
+    },
+    {
+      terms: ['agro', 'agronegocio', 'agricultura', 'ambiental', 'sustentabilidade', 'meio ambiente'],
+      categories: ['agro'],
+      boostTerms: ['agro', 'sustentabilidade', 'ambiental']
+    },
+    {
+      terms: ['ingles', 'espanhol', 'idioma', 'bilingue'],
+      categories: ['idiomas'],
+      boostTerms: ['ingles', 'espanhol', 'idiomas']
+    }
+  ];
+
+  function getRelatedCoursesForJobs(jobsInput, searchQuery = '', typeFilter = 'all', limit = 4) {
+    if (!Array.isArray(catalogCourses) || catalogCourses.length === 0) return [];
+
+    const jobsSlice = Array.isArray(jobsInput) ? jobsInput.slice(0, 12) : [];
+    const jobParts = jobsSlice.map(j => `${j.title || ''} ${j.area || ''} ${j.type || ''} ${j.description || ''} ${j.requirements || ''}`);
+    if (searchQuery) jobParts.push(searchQuery);
+    if (typeFilter && typeFilter !== 'all') {
+      jobParts.push(JOB_TYPE_LABELS[typeFilter] || typeFilter);
+    }
+
+    const haystack = normalizeText(jobParts.join(' '));
+    const matchedCategories = new Set();
+    const boostCourseTerms = new Set();
+
+    VAGA_COURSE_DOMAIN_RULES.forEach(rule => {
+      if (rule.terms.some(term => haystack.includes(term))) {
+        rule.categories.forEach(cat => matchedCategories.add(cat));
+        rule.boostTerms.forEach(bt => boostCourseTerms.add(bt));
+      }
+    });
+
+    const stopWords = new Set(['para', 'como', 'vaga', 'vagas', 'area', 'com', 'sem', 'uma', 'dos', 'das', 'que', 'por', 'brasil', 'remoto', 'presencial', 'hibrido']);
+    const jobTokens = Array.from(new Set(
+      haystack.split(/[^a-z0-9]+/).filter(tok => tok.length >= 4 && !stopWords.has(tok))
+    )).slice(0, 20);
+
+    const scored = catalogCourses.map(course => {
+      const cat = String(course.category || '').toLowerCase().trim();
+      const tagsText = Array.isArray(course.tags) ? course.tags.join(' ') : '';
+      const courseText = normalizeText(`${course.title || ''} ${course.description || ''} ${course.categoryName || ''} ${tagsText}`);
+
+      let relevance = 0;
+      if (cat && matchedCategories.has(cat)) relevance += 6;
+      boostCourseTerms.forEach(bt => {
+        if (courseText.includes(bt)) relevance += 2;
+      });
+      let tokenHits = 0;
+      for (const tok of jobTokens) {
+        if (courseText.includes(tok)) {
+          relevance += 1.5;
+          tokenHits++;
+          if (tokenHits >= 5) break;
+        }
+      }
+
+      const isFreeCert = course.certificateStatus === 'free' || Boolean(course.hasFreeCertificate);
+      const quality = (isFreeCert ? 3 : 0) + (course.featured ? 1.5 : 0) + (Math.min(5, Math.max(0, Number(course.rating) || 0)) * 0.1);
+      return { course, relevance, score: relevance + quality, isFreeCert: isFreeCert ? 1 : 0 };
+    });
+
+    const hasRelevant = scored.some(item => item.relevance > 0);
+    if (!hasRelevant) {
+      scored.forEach(item => {
+        const cat = String(item.course.category || '').toLowerCase().trim();
+        if (cat === 'profissionalizacao' || cat === 'produtividade') {
+          item.score += 4;
+        }
+      });
+    }
+
+    scored.sort((a, b) => {
+      if (b.score !== a.score) return b.score - a.score;
+      if (b.isFreeCert !== a.isFreeCert) return b.isFreeCert - a.isFreeCert;
+      return String(a.course.title || '').localeCompare(String(b.course.title || ''), 'pt-BR');
+    });
+
+    return scored.slice(0, limit).map(item => item.course);
+  }
+
+  function renderVagasRelatedCourses() {
+    const section = document.getElementById('vagas-related-courses-section');
+    const grid = document.getElementById('vagas-related-courses-grid');
+    const subtitle = document.getElementById('vagas-related-courses-subtitle');
+    if (!section || !grid) return;
+
+    if (!Array.isArray(catalogCourses) || catalogCourses.length === 0) {
+      section.classList.add('hidden');
+      return;
+    }
+
+    const sourceJobs = filteredJobs.length > 0 ? filteredJobs : jobsData;
+    const related = getRelatedCoursesForJobs(sourceJobs, currentJobSearchFilter, currentJobTypeFilter, 4);
+    if (related.length === 0) {
+      section.classList.add('hidden');
+      return;
+    }
+
+    if (subtitle) {
+      if (currentJobSearchFilter) {
+        subtitle.textContent = `Sugestões gratuitas para fortalecer sua busca por "${currentJobSearchFilter}".`;
+      } else if (currentJobTypeFilter !== 'all') {
+        const label = currentJobTypeFilter === 'pcd' ? 'Inclusiva PcD' : (JOB_TYPE_LABELS[currentJobTypeFilter] || currentJobTypeFilter);
+        subtitle.textContent = `Cursos gratuitos alinhados às oportunidades de ${label}.`;
+      } else {
+        subtitle.textContent = 'Cursos gratuitos do catálogo para fortalecer sua candidatura nas vagas abertas.';
+      }
+    }
+
+    grid.innerHTML = related.map(course => {
+      const courseUrl = `/curso/${encodeURIComponent(String(course.id))}`;
+      const isFreeCert = course.certificateStatus === 'free' || Boolean(course.hasFreeCertificate);
+      const hours = Number(course.workloadHours) || 0;
+      const provider = course.providerTag || course.provider || 'Instituição';
+
+      return `
+        <article class="bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-700 shadow-xs hover:shadow-md transition-all flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${isFreeCert ? 'bg-emerald-50 text-[#00702a] border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800' : 'bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-700 dark:text-slate-200 dark:border-slate-600'}">
+                ${isFreeCert ? 'Certificado Grátis' : 'Aulas Grátis'}
+              </span>
+              ${hours > 0 ? `<span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 tabular-nums">${hours}h</span>` : ''}
+            </div>
+            <h3 class="text-sm font-extrabold text-slate-900 dark:text-white leading-snug mb-1 line-clamp-2">
+              <a href="${courseUrl}" class="hover:text-[#00702a] dark:hover:text-emerald-400 hover:underline">${escapeHTML(course.title)}</a>
+            </h3>
+            <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2">${escapeHTML(provider)}</p>
+            ${course.description ? `<p class="text-xs text-slate-600 dark:text-slate-300 line-clamp-2 leading-relaxed">${escapeHTML(course.description)}</p>` : ''}
+          </div>
+          <a href="${courseUrl}" class="pt-2.5 border-t border-slate-100 dark:border-slate-700 text-xs font-bold text-[#00702a] dark:text-emerald-400 hover:underline inline-flex items-center justify-between">
+            <span>Ver curso grátis</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </a>
+        </article>
+      `;
+    }).join('');
+
+    section.classList.remove('hidden');
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      window.lucide.createIcons({ root: section });
+    }
+  }
+
+  async function loadVagasCoursesCatalog() {
+    const endpoints = ['/api/cache_courses.json', '/api/courses.php?action=list'];
+    for (const url of endpoints) {
+      try {
+        const res = await fetch(url);
+        if (!res.ok) continue;
+        const rawText = (await res.text()).replace(/^\uFEFF/, '');
+        const parsed = JSON.parse(rawText);
+        const list = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.courses) ? parsed.courses : []);
+        const active = list.filter(c => c && c.isActive && c.id && c.title);
+        if (active.length > 0) {
+          catalogCourses = active;
+          renderVagasRelatedCourses();
+          return;
+        }
+      } catch (e) {}
+    }
+  }
+
   function isPcdJob(job) {
     const text = normalizeText(`${job.title || ''} ${job.area || ''} ${job.description || ''} ${job.requirements || ''}`);
     return text.includes('pcd') || text.includes('deficiencia') || text.includes('deficiente') || text.includes('lei de cotas');
@@ -664,6 +953,37 @@
       modalShareWaBtn.href = `https://api.whatsapp.com/send?text=${encodeURIComponent(modalShareMsg)}`;
     }
 
+    const modalRelatedBox = document.getElementById('job-modal-related-courses-box');
+    const modalRelatedList = document.getElementById('job-modal-related-courses-list');
+    if (modalRelatedBox && modalRelatedList) {
+      const modalCourses = getRelatedCoursesForJobs([job], '', job.type || 'all', 2);
+      if (modalCourses.length > 0) {
+        modalRelatedList.innerHTML = modalCourses.map(c => {
+          const cUrl = `/curso/${encodeURIComponent(String(c.id))}`;
+          const cIsFree = c.certificateStatus === 'free' || Boolean(c.hasFreeCertificate);
+          const cHours = Number(c.workloadHours) || 0;
+          return `
+            <a href="${cUrl}" class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-emerald-400 transition-colors flex flex-col justify-between gap-1.5">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${cIsFree ? 'bg-emerald-100 text-[#00702a] dark:bg-emerald-950/60 dark:text-emerald-300' : 'bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200'}">${cIsFree ? 'Certificado Grátis' : 'Aulas Grátis'}</span>
+                  ${cHours > 0 ? `<span class="text-[10px] font-semibold text-slate-500 dark:text-slate-400 tabular-nums">${cHours}h</span>` : ''}
+                </div>
+                <strong class="text-xs font-extrabold text-slate-900 dark:text-white line-clamp-1 block">${escapeHTML(c.title)}</strong>
+              </div>
+              <span class="text-[11px] font-bold text-[#00702a] dark:text-emerald-400 inline-flex items-center gap-1">
+                <span>Ver curso grátis</span>
+                <i data-lucide="arrow-right" class="w-3 h-3"></i>
+              </span>
+            </a>
+          `;
+        }).join('');
+        modalRelatedBox.classList.remove('hidden');
+      } else {
+        modalRelatedBox.classList.add('hidden');
+      }
+    }
+
     modal.classList.remove('hidden');
     if (window.lucide) window.lucide.createIcons();
   }
@@ -685,6 +1005,9 @@
 
     const grid = document.getElementById('jobs-grid');
     if (!grid) return;
+
+    loadJobImagesMap();
+    loadVagasCoursesCatalog();
 
     // Fechar modal
     const modal = document.getElementById('job-details-modal');
@@ -726,7 +1049,7 @@
       updateSearchClearBtn();
       applyJobsFilters();
       if (scroll) {
-        const grid = document.getElementById('jobs-cards-grid');
+        const grid = document.getElementById('jobs-grid');
         if (grid) {
           const top = grid.getBoundingClientRect().top + window.pageYOffset - 100;
           window.scrollTo({ top, behavior: 'smooth' });

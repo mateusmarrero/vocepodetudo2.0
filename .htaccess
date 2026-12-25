@@ -126,9 +126,6 @@ Options -Indexes
 
   # Isolamento de Contexto (Cross-Origin-Opener-Policy)
   Header always set Cross-Origin-Opener-Policy "same-origin-allow-popups"
-
-  # Ocultar assinatura de versão do PHP
-  Header always unset X-Powered-By
 </IfModule>
 
 # 3. Bloqueio a Arquivos Sensíveis, Backups, Segredos e Scripts Desativados

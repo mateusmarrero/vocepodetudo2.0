@@ -11,6 +11,9 @@ date_default_timezone_set('America/Sao_Paulo');
 ini_set('display_errors', 0);
 ini_set('log_errors', 1);
 error_reporting(E_ALL);
+if (!headers_sent()) {
+    @header_remove('X-Powered-By');
+}
 
 /**
  * Carrega segredos a partir de variáveis de ambiente ou api/secrets.php (não versionado)

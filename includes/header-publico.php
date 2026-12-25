@@ -86,6 +86,14 @@ $vptNavIdleClass   = 'inline-flex items-center px-3 py-1.5 rounded-lg text-xs fo
                 <i data-lucide="compass" class="w-3.5 h-3.5 text-[#008031]"></i>
                 <span>Trilhas Guiadas</span>
               </a>
+              <a href="/concursos" class="w-full text-left px-3 py-2 rounded-lg font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-[#002776] flex items-center gap-2">
+                <i data-lucide="landmark" class="w-3.5 h-3.5 text-[#002776] dark:text-blue-400"></i>
+                <span>Concursos Públicos</span>
+              </a>
+              <a href="/como-estudar-para-concursos" class="w-full text-left px-3 py-2 rounded-lg font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-[#002776] flex items-center gap-2">
+                <i data-lucide="book-open" class="w-3.5 h-3.5 text-[#009639]"></i>
+                <span>Como Estudar (Concursos)</span>
+              </a>
               <a href="/teste-vocacional" class="w-full text-left px-3 py-2 rounded-lg font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-[#002776] flex items-center gap-2">
                 <i data-lucide="target" class="w-3.5 h-3.5 text-[#009639]"></i>
                 <span>Teste Vocacional</span>

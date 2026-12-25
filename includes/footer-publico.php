@@ -46,6 +46,8 @@
           <h3 class="text-xs font-black uppercase tracking-wider text-slate-900 dark:text-white mb-3.5">Ferramentas &amp; Conteúdo</h3>
           <ul class="space-y-2.5 text-xs font-semibold text-slate-600 dark:text-slate-300">
             <li><a href="/curriculo" class="hover:text-[#002776] dark:hover:text-white transition-colors">Criador de Currículo ATS</a></li>
+            <li><a href="/concursos" class="hover:text-[#002776] dark:hover:text-white transition-colors">Concursos Públicos</a></li>
+            <li><a href="/como-estudar-para-concursos" class="hover:text-[#002776] dark:hover:text-white transition-colors">Como Estudar para Concursos</a></li>
             <li><a href="/simulador-entrevista" class="hover:text-[#002776] dark:hover:text-white transition-colors">Simulador de Entrevista STAR</a></li>
             <li><a href="/calculadora-trabalhista" class="hover:text-[#002776] dark:hover:text-white transition-colors">Calculadora Trabalhista CLT</a></li>
             <li><a href="/central-academica" class="hover:text-[#002776] font-bold text-[#002776] dark:text-blue-400 transition-colors">Central Acadêmica (ABNT &amp; Lattes)</a></li>

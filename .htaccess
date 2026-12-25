@@ -86,6 +86,7 @@ Options -Indexes
 
   # Rotas Amigáveis para Páginas Individuais de Vagas
   RewriteRule ^vaga/([a-zA-Z0-9_-]+)/?$ vaga.php?id=$1 [L,QSA]
+  RewriteRule ^concurso/([a-zA-Z0-9_-]+)/?$ concurso.php?slug=$1 [L,QSA]
 
   # Rotas Amigáveis para o Painel Administrativo (SSR protegido: só renderiza painel após autenticação)
   RewriteRule ^admin/?$ admin.php [L,QSA]

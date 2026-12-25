@@ -19,3 +19,5 @@ jobs:
           fi
           curl -fsS -H "X-Cron-Key: $CRON_SECRET_JOBS" "https://vocepodetudo.com/api/jobs_sync.php"
           echo ""
+          curl -fsS -H "X-Cron-Key: $CRON_SECRET_JOBS" "https://vocepodetudo.com/api/concursos_sync.php"
+          echo ""

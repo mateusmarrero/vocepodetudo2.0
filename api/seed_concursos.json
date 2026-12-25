@@ -27,7 +27,8 @@
       "Informática / Dados"
     ],
     "verified_at": "2026-12-25",
-    "clicks_count": 0
+    "clicks_count": 0,
+    "image_url": "/assets/concursos/receita-federal-2026-2027.jpg"
   },
   {
     "slug": "banco-central-bacen",
@@ -55,7 +56,8 @@
       "Tecnologia da Informação"
     ],
     "verified_at": "2026-12-25",
-    "clicks_count": 0
+    "clicks_count": 0,
+    "image_url": "/assets/concursos/banco-central-bacen.jpg"
   },
   {
     "slug": "inss-analista-perito",
@@ -83,7 +85,8 @@
       "Atendimento ao Cidadão"
     ],
     "verified_at": "2026-12-25",
-    "clicks_count": 0
+    "clicks_count": 0,
+    "image_url": "/assets/concursos/inss-analista-perito.jpg"
   },
   {
     "slug": "prf-policial-rodoviario",
@@ -111,7 +114,8 @@
       "Informática"
     ],
     "verified_at": "2026-12-25",
-    "clicks_count": 0
+    "clicks_count": 0,
+    "image_url": "/assets/concursos/prf-policial-rodoviario.jpg"
   },
   {
     "slug": "policia-federal-carreiras",
@@ -139,7 +143,8 @@
       "Língua Portuguesa"
     ],
     "verified_at": "2026-12-25",
-    "clicks_count": 0
+    "clicks_count": 0,
+    "image_url": "/assets/concursos/policia-federal-carreiras.jpg"
   },
   {
     "slug": "banco-do-brasil-escriturario",
@@ -167,7 +172,8 @@
       "Atendimento ao Cliente"
     ],
     "verified_at": "2026-12-25",
-    "clicks_count": 0
+    "clicks_count": 0,
+    "image_url": "/assets/concursos/banco-do-brasil-escriturario.jpg"
   },
   {
     "slug": "correios-operacao-suporte",
@@ -194,7 +200,8 @@
       "Noções de Administração"
     ],
     "verified_at": "2026-12-25",
-    "clicks_count": 0
+    "clicks_count": 0,
+    "image_url": "/assets/concursos/correios-operacao-suporte.jpg"
   },
   {
     "slug": "pm-sp-soldado",
@@ -221,7 +228,8 @@
       "Administração Pública"
     ],
     "verified_at": "2026-12-25",
-    "clicks_count": 0
+    "clicks_count": 0,
+    "image_url": "/assets/concursos/pm-sp-soldado.jpg"
   },
   {
     "slug": "cetesb-sp-carreiras",
@@ -248,7 +256,8 @@
       "Informática"
     ],
     "verified_at": "2026-12-25",
-    "clicks_count": 0
+    "clicks_count": 0,
+    "image_url": "/assets/concursos/cetesb-sp-carreiras.jpg"
   },
   {
     "slug": "tribunais-controle-cebraspe",
@@ -276,6 +285,7 @@
       "Gestão e Governança"
     ],
     "verified_at": "2026-12-25",
-    "clicks_count": 0
+    "clicks_count": 0,
+    "image_url": "/assets/concursos/tribunais-controle-cebraspe.jpg"
   }
 ]

@@ -48,6 +48,18 @@ function concFormatDateBR(?string $iso): string {
     return '';
 }
 
+function concResolveImage(array $item): string {
+    $raw = trim((string)($item['image_url'] ?? ''));
+    if ($raw !== '' && (strpos($raw, '/assets/') === 0 || preg_match('#^https?://#i', $raw))) {
+        return $raw;
+    }
+    $itemSlug = preg_replace('/[^a-z0-9-]/', '', strtolower(trim((string)($item['slug'] ?? ''))));
+    if ($itemSlug !== '' && file_exists(__DIR__ . '/assets/concursos/' . $itemSlug . '.jpg')) {
+        return '/assets/concursos/' . $itemSlug . '.jpg';
+    }
+    return '/assets/concursos/default.jpg';
+}
+
 function concResolveItem(array $item): array {
     $today = date('Y-m-d');
     $reg = trim((string)($item['registration_end'] ?? ''));
@@ -68,6 +80,7 @@ function concResolveItem(array $item): array {
     $item['registration_end'] = $regIso;
     $item['effective_status'] = $eff;
     $item['days_left'] = $daysLeft;
+    $item['image_url'] = concResolveImage($item);
     if (is_string($item['skills'] ?? null)) {
         $dec = json_decode($item['skills'], true);
         $item['skills'] = is_array($dec) ? $dec : [];
@@ -181,6 +194,10 @@ $verifiedBR = concFormatDateBR($concurso['verified_at'] ?? null);
 $officialUrl = trim((string)($concurso['official_url'] ?? ''));
 $hasOfficialUrl = (bool)preg_match('#^https?://#i', $officialUrl);
 $urlLabel = concPlain($concurso['url_label'] ?? 'Página da banca / órgão');
+$concursoImageUrl = concResolveImage($concurso);
+$concursoOgImageUrl = preg_match('#^https?://#i', $concursoImageUrl)
+    ? $concursoImageUrl
+    : ('https://vocepodetudo.com' . $concursoImageUrl);
 $canonicalUrl = 'https://vocepodetudo.com/concurso/' . rawurlencode($slug);
 
 $statusBadgeText = $isOpen ? 'Inscrições Abertas' : ($isClosed ? 'Inscrições Encerradas' : 'Previsto / Em Acompanhamento');
@@ -315,7 +332,7 @@ header('Cache-Control: public, max-age=300, stale-while-revalidate=600');
   <meta property="og:url" content="<?= htmlspecialchars($canonicalUrl, ENT_QUOTES, 'UTF-8') ?>">
   <meta property="og:title" content="<?= concEscape($title) ?>">
   <meta property="og:description" content="<?= concEscape($metaDesc) ?>">
-  <meta property="og:image" content="https://vocepodetudo.com/assets/og-banner.jpg">
+  <meta property="og:image" content="<?= htmlspecialchars($concursoOgImageUrl, ENT_QUOTES, 'UTF-8') ?>">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-icon.png">
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#009639">
@@ -365,24 +382,38 @@ header('Cache-Control: public, max-age=300, stale-while-revalidate=600');
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
       <div class="lg:col-span-8 space-y-6">
-        <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/90 shadow-xs">
-          <div class="flex flex-wrap items-center gap-2 mb-4">
-            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold border <?= $statusBadgeClass ?>">
-              <?= concEscape($statusBadgeText) ?>
-            </span>
-            <?php if ($isOpen && $concurso['days_left'] !== null): ?>
-            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-[#002776] border border-blue-200 tabular-nums">
-              <?= (int)$concurso['days_left'] === 0 ? 'Último dia de inscrição' : ((int)$concurso['days_left'] . ' dias restantes') ?>
-            </span>
-            <?php endif; ?>
-            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200">
-              <?= concEscape($sphereLabel) ?> • <?= concEscape($uf) ?>
-            </span>
-            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200">
-              <?= concEscape($eduLabel) ?>
-            </span>
+        <section class="bg-white rounded-2xl overflow-hidden border border-slate-200/90 shadow-xs">
+          <div class="relative h-48 sm:h-60 bg-slate-100 overflow-hidden">
+            <img
+              src="<?= htmlspecialchars($concursoImageUrl, ENT_QUOTES, 'UTF-8') ?>"
+              alt="<?= concEscape($title) ?>"
+              width="800"
+              height="450"
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+              class="w-full h-full object-cover"
+            >
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/20 to-transparent"></div>
+            <div class="absolute bottom-4 left-6 right-6 flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold border shadow-xs <?= $statusBadgeClass ?>">
+                <?= concEscape($statusBadgeText) ?>
+              </span>
+              <?php if ($isOpen && $concurso['days_left'] !== null): ?>
+              <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-[#002776] border border-blue-200 tabular-nums shadow-xs">
+                <?= (int)$concurso['days_left'] === 0 ? 'Último dia de inscrição' : ((int)$concurso['days_left'] . ' dias restantes') ?>
+              </span>
+              <?php endif; ?>
+              <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-slate-900/75 text-white border border-white/20 backdrop-blur-xs">
+                <?= concEscape($sphereLabel) ?> • <?= concEscape($uf) ?>
+              </span>
+              <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-slate-900/75 text-white border border-white/20 backdrop-blur-xs">
+                <?= concEscape($eduLabel) ?>
+              </span>
+            </div>
           </div>
 
+          <div class="p-6 sm:p-8">
           <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-tight mb-2">
             <?= concEscape($title) ?>
           </h1>
@@ -412,6 +443,7 @@ header('Cache-Control: public, max-age=300, stale-while-revalidate=600');
           <?php if ($verifiedBR !== ''): ?>
           <p class="text-[11px] text-slate-500 mt-4">Informações conferidas em <?= concEscape($verifiedBR) ?>. Consulte sempre o edital publicado pela banca.</p>
           <?php endif; ?>
+          </div>
         </section>
 
         <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/90 shadow-xs space-y-3">
@@ -448,22 +480,78 @@ header('Cache-Control: public, max-age=300, stale-while-revalidate=600');
         <!-- Ganchos para Ferramentas do Portal -->
         <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/90 shadow-xs space-y-4">
           <h2 class="text-lg font-extrabold text-slate-900">Ferramentas Gratuitas para Acelerar sua Aprovação</h2>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            <a href="/como-estudar-para-concursos" class="p-4 rounded-xl bg-emerald-50/70 hover:bg-emerald-50 border border-emerald-200 transition-colors space-y-1">
-              <strong class="text-xs font-black text-[#00702a] block">Guia Como Estudar</strong>
-              <span class="text-[11px] text-slate-600 block">Gere seu ciclo semanal de teoria, questões e revisão.</span>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+            <a href="/como-estudar-para-concursos" class="group rounded-xl overflow-hidden bg-emerald-50/50 hover:bg-emerald-50 border border-emerald-200 transition-all flex flex-col justify-between">
+              <div>
+                <div class="relative h-28 bg-slate-100 overflow-hidden">
+                  <img src="/assets/concursos/tool-estudar.jpg" alt="Guia Como Estudar para Concursos" width="400" height="225" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                  <span class="absolute bottom-2 left-2 w-7 h-7 rounded-lg bg-[#00702a] text-white flex items-center justify-center shadow-xs">
+                    <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+                  </span>
+                </div>
+                <div class="p-3.5 space-y-1">
+                  <strong class="text-xs font-black text-[#00702a] block">Guia Como Estudar</strong>
+                  <span class="text-[11px] text-slate-600 block leading-relaxed">Gere seu ciclo semanal de teoria, questões e revisão.</span>
+                </div>
+              </div>
+              <div class="px-3.5 pb-3 text-[11px] font-bold text-[#00702a] inline-flex items-center justify-between">
+                <span>Acessar</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </div>
             </a>
-            <a href="/aluno" class="p-4 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200 transition-colors space-y-1">
-              <strong class="text-xs font-black text-[#002776] block">Área do Aluno</strong>
-              <span class="text-[11px] text-slate-600 block">Salve cursos favoritos e acompanhe sua trilha de base.</span>
+            <a href="/aluno" class="group rounded-xl overflow-hidden bg-slate-50 hover:bg-blue-50/60 border border-slate-200 transition-all flex flex-col justify-between">
+              <div>
+                <div class="relative h-28 bg-slate-100 overflow-hidden">
+                  <img src="/assets/concursos/tool-aluno.jpg" alt="Área do Aluno Você Pode Tudo" width="400" height="225" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                  <span class="absolute bottom-2 left-2 w-7 h-7 rounded-lg bg-[#002776] text-white flex items-center justify-center shadow-xs">
+                    <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i>
+                  </span>
+                </div>
+                <div class="p-3.5 space-y-1">
+                  <strong class="text-xs font-black text-[#002776] block">Área do Aluno</strong>
+                  <span class="text-[11px] text-slate-600 block leading-relaxed">Salve cursos favoritos e acompanhe sua trilha de base.</span>
+                </div>
+              </div>
+              <div class="px-3.5 pb-3 text-[11px] font-bold text-[#002776] inline-flex items-center justify-between">
+                <span>Acessar</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </div>
             </a>
-            <a href="/vagas" class="p-4 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200 transition-colors space-y-1">
-              <strong class="text-xs font-black text-[#002776] block">Mural de Vagas</strong>
-              <span class="text-[11px] text-slate-600 block">Busque estágio ou emprego enquanto se prepara.</span>
+            <a href="/vagas" class="group rounded-xl overflow-hidden bg-slate-50 hover:bg-blue-50/60 border border-slate-200 transition-all flex flex-col justify-between">
+              <div>
+                <div class="relative h-28 bg-slate-100 overflow-hidden">
+                  <img src="/assets/concursos/tool-vagas.jpg" alt="Mural de Vagas e Estágios" width="400" height="225" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                  <span class="absolute bottom-2 left-2 w-7 h-7 rounded-lg bg-[#002776] text-white flex items-center justify-center shadow-xs">
+                    <i data-lucide="briefcase" class="w-3.5 h-3.5"></i>
+                  </span>
+                </div>
+                <div class="p-3.5 space-y-1">
+                  <strong class="text-xs font-black text-[#002776] block">Mural de Vagas</strong>
+                  <span class="text-[11px] text-slate-600 block leading-relaxed">Busque estágio ou emprego enquanto se prepara.</span>
+                </div>
+              </div>
+              <div class="px-3.5 pb-3 text-[11px] font-bold text-[#002776] inline-flex items-center justify-between">
+                <span>Acessar</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </div>
             </a>
-            <a href="/curriculo" class="p-4 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 transition-colors space-y-1">
-              <strong class="text-xs font-black text-[#00702a] block">Currículo ATS Grátis</strong>
-              <span class="text-[11px] text-slate-600 block">Monte seu PDF para seleções temporárias ou CLT.</span>
+            <a href="/curriculo" class="group rounded-xl overflow-hidden bg-slate-50 hover:bg-emerald-50/60 border border-slate-200 transition-all flex flex-col justify-between">
+              <div>
+                <div class="relative h-28 bg-slate-100 overflow-hidden">
+                  <img src="/assets/concursos/tool-curriculo.jpg" alt="Criador de Currículo ATS Grátis" width="400" height="225" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                  <span class="absolute bottom-2 left-2 w-7 h-7 rounded-lg bg-[#00702a] text-white flex items-center justify-center shadow-xs">
+                    <i data-lucide="file-check-2" class="w-3.5 h-3.5"></i>
+                  </span>
+                </div>
+                <div class="p-3.5 space-y-1">
+                  <strong class="text-xs font-black text-[#00702a] block">Currículo ATS Grátis</strong>
+                  <span class="text-[11px] text-slate-600 block leading-relaxed">Monte seu PDF para seleções temporárias ou CLT.</span>
+                </div>
+              </div>
+              <div class="px-3.5 pb-3 text-[11px] font-bold text-[#00702a] inline-flex items-center justify-between">
+                <span>Acessar</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </div>
             </a>
           </div>
         </section>
@@ -579,17 +667,32 @@ header('Cache-Control: public, max-age=300, stale-while-revalidate=600');
       <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
         <?php foreach ($relatedArticles as $ra):
           $raUrl = '/artigo/' . rawurlencode((string)$ra['slug']);
+          $raCover = trim((string)($ra['cover_image'] ?? ''));
+          if ($raCover === '' || (!preg_match('#^https?://#i', $raCover) && strpos($raCover, '/') !== 0)) {
+              $raCover = '/assets/og-banner.jpg';
+          }
+          $raCat = ucwords(str_replace('_', ' ', (string)($ra['category'] ?? 'Carreira')));
+          $raRead = (int)($ra['read_time_minutes'] ?? 0);
         ?>
-        <article class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col justify-between gap-3">
+        <article class="group bg-white rounded-2xl overflow-hidden border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col justify-between">
           <div>
-            <h3 class="text-sm font-extrabold text-slate-900 leading-snug mb-1.5 line-clamp-2">
-              <a href="<?= htmlspecialchars($raUrl, ENT_QUOTES, 'UTF-8') ?>" class="hover:text-[#002776] hover:underline"><?= concEscape($ra['title']) ?></a>
-            </h3>
-            <?php if (!empty($ra['excerpt'])): ?>
-            <p class="text-xs text-slate-600 line-clamp-2 leading-relaxed"><?= concEscape(concPlain($ra['excerpt'])) ?></p>
-            <?php endif; ?>
+            <a href="<?= htmlspecialchars($raUrl, ENT_QUOTES, 'UTF-8') ?>" class="block relative h-40 bg-slate-100 overflow-hidden">
+              <img src="<?= htmlspecialchars($raCover, ENT_QUOTES, 'UTF-8') ?>" alt="<?= concEscape($ra['title']) ?>" width="640" height="360" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+            </a>
+            <div class="p-5">
+              <div class="flex items-center justify-between gap-2 text-[11px] font-bold text-slate-500 mb-2">
+                <span class="px-2 py-0.5 rounded-md bg-blue-50 text-[#002776] border border-blue-200"><?= concEscape($raCat) ?></span>
+                <?php if ($raRead > 0): ?><span class="tabular-nums"><?= $raRead ?> min</span><?php endif; ?>
+              </div>
+              <h3 class="text-sm font-extrabold text-slate-900 leading-snug mb-1.5 line-clamp-2">
+                <a href="<?= htmlspecialchars($raUrl, ENT_QUOTES, 'UTF-8') ?>" class="hover:text-[#002776] hover:underline"><?= concEscape($ra['title']) ?></a>
+              </h3>
+              <?php if (!empty($ra['excerpt'])): ?>
+              <p class="text-xs text-slate-600 line-clamp-2 leading-relaxed"><?= concEscape(concPlain($ra['excerpt'])) ?></p>
+              <?php endif; ?>
+            </div>
           </div>
-          <a href="<?= htmlspecialchars($raUrl, ENT_QUOTES, 'UTF-8') ?>" class="pt-2.5 border-t border-slate-100 text-xs font-bold text-[#002776] hover:underline inline-flex items-center justify-between">
+          <a href="<?= htmlspecialchars($raUrl, ENT_QUOTES, 'UTF-8') ?>" class="mx-5 mb-5 pt-2.5 border-t border-slate-100 text-xs font-bold text-[#002776] hover:underline inline-flex items-center justify-between">
             <span>Ler artigo completo</span>
             <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
           </a>
@@ -612,18 +715,25 @@ header('Cache-Control: public, max-age=300, stale-while-revalidate=600');
         <?php foreach ($otherConcursos as $oc):
           $ocUrl = '/concurso/' . rawurlencode((string)$oc['slug']);
           $ocOpen = ($oc['effective_status'] ?? '') === 'aberto';
+          $ocImg = concResolveImage($oc);
         ?>
-        <article class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col justify-between gap-3">
+        <article class="group bg-white rounded-2xl overflow-hidden border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col justify-between">
           <div>
-            <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold border mb-2 <?= $ocOpen ? 'bg-emerald-50 text-[#00702a] border-emerald-200' : 'bg-amber-50 text-amber-800 border-amber-200' ?>">
-              <?= $ocOpen ? 'Inscrições Abertas' : 'Previsto' ?>
-            </span>
-            <h3 class="text-sm font-extrabold text-slate-900 leading-snug mb-1">
-              <a href="<?= htmlspecialchars($ocUrl, ENT_QUOTES, 'UTF-8') ?>" class="hover:text-[#002776] hover:underline"><?= concEscape($oc['title']) ?></a>
-            </h3>
-            <p class="text-xs font-semibold text-slate-500"><?= concEscape($oc['organ'] ?? '') ?></p>
+            <a href="<?= htmlspecialchars($ocUrl, ENT_QUOTES, 'UTF-8') ?>" class="block relative h-36 bg-slate-100 overflow-hidden">
+              <img src="<?= htmlspecialchars($ocImg, ENT_QUOTES, 'UTF-8') ?>" alt="<?= concEscape($oc['title']) ?>" width="640" height="360" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/65 via-transparent to-transparent"></div>
+              <span class="absolute top-3 left-3 inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold border shadow-xs <?= $ocOpen ? 'bg-emerald-50 text-[#00702a] border-emerald-200' : 'bg-amber-50 text-amber-800 border-amber-200' ?>">
+                <?= $ocOpen ? 'Inscrições Abertas' : 'Previsto' ?>
+              </span>
+            </a>
+            <div class="p-5">
+              <h3 class="text-sm font-extrabold text-slate-900 leading-snug mb-1">
+                <a href="<?= htmlspecialchars($ocUrl, ENT_QUOTES, 'UTF-8') ?>" class="hover:text-[#002776] hover:underline"><?= concEscape($oc['title']) ?></a>
+              </h3>
+              <p class="text-xs font-semibold text-slate-500"><?= concEscape($oc['organ'] ?? '') ?></p>
+            </div>
           </div>
-          <a href="<?= htmlspecialchars($ocUrl, ENT_QUOTES, 'UTF-8') ?>" class="pt-2.5 border-t border-slate-100 text-xs font-bold text-[#002776] hover:underline inline-flex items-center justify-between">
+          <a href="<?= htmlspecialchars($ocUrl, ENT_QUOTES, 'UTF-8') ?>" class="mx-5 mb-5 pt-2.5 border-t border-slate-100 text-xs font-bold text-[#002776] hover:underline inline-flex items-center justify-between">
             <span>Ver detalhes do concurso</span>
             <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
           </a>

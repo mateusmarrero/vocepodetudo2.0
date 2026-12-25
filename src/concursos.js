@@ -41,6 +41,15 @@
     return m ? `${m[3]}/${m[2]}/${m[1]}` : '';
   }
 
+  function resolveConcursoImage(item) {
+    const raw = String((item && item.image_url) || '').trim();
+    if (raw.startsWith('/assets/') || /^https?:\/\//i.test(raw)) {
+      return raw;
+    }
+    const slug = String((item && item.slug) || '').toLowerCase().replace(/[^a-z0-9-]/g, '');
+    return slug ? `/assets/concursos/${encodeURIComponent(slug)}.jpg` : '/assets/concursos/default.jpg';
+  }
+
   function resolveEffective(item) {
     const copy = Object.assign({}, item);
     const today = new Date().toISOString().slice(0, 10);
@@ -117,30 +126,37 @@
         ? 'bg-slate-100 text-slate-600 border-slate-300 dark:bg-slate-700 dark:text-slate-300'
         : 'bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800';
       const badgeLabel = isOpen ? 'Inscrições Abertas' : isClosed ? 'Encerrado' : 'Previsto';
+      const imgUrl = resolveConcursoImage(c);
       const skillsHtml = (c.skills || []).slice(0, 3).map(s => `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">${escapeHTML(s)}</span>`).join('');
 
       return `
-        <article class="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200/80 dark:border-slate-700 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between gap-4">
-          <div class="space-y-3">
-            <div class="flex items-center justify-between gap-2 flex-wrap">
-              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${badgeCls}">${badgeLabel}</span>
-              <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">${escapeHTML(SPHERE_LABELS[c.sphere] || 'Nacional')} • ${escapeHTML(c.uf || 'Nacional')}</span>
+        <article class="group bg-white dark:bg-slate-800 rounded-2xl overflow-hidden border border-slate-200/80 dark:border-slate-700 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between">
+          <div>
+            <a href="${detailUrl}" class="block relative h-40 overflow-hidden bg-slate-100 dark:bg-slate-900">
+              <img src="${escapeHTML(imgUrl)}" alt="${escapeHTML(c.title)}" width="640" height="360" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/20 to-transparent"></div>
+              <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border shadow-xs ${badgeCls}">${badgeLabel}</span>
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-900/75 text-white backdrop-blur-xs">${escapeHTML(SPHERE_LABELS[c.sphere] || 'Nacional')} • ${escapeHTML(c.uf || 'Nacional')}</span>
+              </div>
+            </a>
+            <div class="p-5 space-y-3">
+              <div>
+                <h3 class="text-base font-black text-slate-900 dark:text-white leading-snug mb-1">
+                  <a href="${detailUrl}" class="hover:text-[#002776] dark:hover:text-blue-400 hover:underline">${escapeHTML(c.title)}</a>
+                </h3>
+                <p class="text-xs font-bold text-[#002776] dark:text-blue-300">${escapeHTML(c.organ)}</p>
+              </div>
+              <div class="text-xs text-slate-600 dark:text-slate-300 space-y-1">
+                <div><strong>Banca:</strong> ${escapeHTML(c.board || 'A definir')} • <strong>Escolaridade:</strong> ${escapeHTML(EDU_LABELS[c.education] || 'Médio/Superior')}</div>
+                <div><strong>Vagas:</strong> ${escapeHTML(c.vacancies || 'A definir')}</div>
+                ${regBR ? `<div class="tabular-nums"><strong>Inscrições até:</strong> ${regBR}${isOpen && c.days_left !== null ? ` (${c.days_left}d)` : ''}</div>` : ''}
+              </div>
+              <p class="text-xs text-slate-600 dark:text-slate-300 line-clamp-2 leading-relaxed">${escapeHTML(c.summary)}</p>
+              ${skillsHtml ? `<div class="flex flex-wrap gap-1.5">${skillsHtml}</div>` : ''}
             </div>
-            <div>
-              <h3 class="text-base font-black text-slate-900 dark:text-white leading-snug mb-1">
-                <a href="${detailUrl}" class="hover:text-[#002776] dark:hover:text-blue-400 hover:underline">${escapeHTML(c.title)}</a>
-              </h3>
-              <p class="text-xs font-bold text-[#002776] dark:text-blue-300">${escapeHTML(c.organ)}</p>
-            </div>
-            <div class="text-xs text-slate-600 dark:text-slate-300 space-y-1">
-              <div><strong>Banca:</strong> ${escapeHTML(c.board || 'A definir')} • <strong>Escolaridade:</strong> ${escapeHTML(EDU_LABELS[c.education] || 'Médio/Superior')}</div>
-              <div><strong>Vagas:</strong> ${escapeHTML(c.vacancies || 'A definir')}</div>
-              ${regBR ? `<div class="tabular-nums"><strong>Inscrições até:</strong> ${regBR}${isOpen && c.days_left !== null ? ` (${c.days_left}d)` : ''}</div>` : ''}
-            </div>
-            <p class="text-xs text-slate-600 dark:text-slate-300 line-clamp-2 leading-relaxed">${escapeHTML(c.summary)}</p>
-            ${skillsHtml ? `<div class="flex flex-wrap gap-1.5">${skillsHtml}</div>` : ''}
           </div>
-          <div class="pt-3 border-t border-slate-100 dark:border-slate-700 flex items-center gap-2">
+          <div class="px-5 pb-5 pt-3 border-t border-slate-100 dark:border-slate-700 flex items-center gap-2">
             <a href="${detailUrl}" class="flex-1 py-2.5 px-4 rounded-xl bg-[#002776] hover:bg-[#001a4e] text-white text-xs font-black text-center inline-flex items-center justify-center gap-1.5">
               <span>Ver Detalhes e Cursos</span>
               <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>

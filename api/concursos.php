@@ -27,6 +27,18 @@ function vptNormalizeConcursoDate(?string $raw): ?string {
     return null;
 }
 
+function vptResolveConcursoImage(array $item): string {
+    $raw = trim((string)($item['image_url'] ?? ''));
+    if ($raw !== '' && (strpos($raw, '/assets/') === 0 || preg_match('#^https?://#i', $raw))) {
+        return $raw;
+    }
+    $slug = preg_replace('/[^a-z0-9-]/', '', strtolower(trim((string)($item['slug'] ?? ''))));
+    if ($slug !== '' && file_exists(__DIR__ . '/../assets/concursos/' . $slug . '.jpg')) {
+        return '/assets/concursos/' . $slug . '.jpg';
+    }
+    return '/assets/concursos/default.jpg';
+}
+
 function vptResolveConcursoStatus(array $item): array {
     $today = date('Y-m-d');
     $regEnd = vptNormalizeConcursoDate(isset($item['registration_end']) ? (string)$item['registration_end'] : null);
@@ -51,6 +63,7 @@ function vptResolveConcursoStatus(array $item): array {
     $item['effective_status'] = $effectiveStatus;
     $item['is_open'] = ($effectiveStatus === 'aberto');
     $item['days_left'] = $daysLeft;
+    $item['image_url'] = vptResolveConcursoImage($item);
     if (is_string($item['skills'] ?? null)) {
         $decodedSkills = json_decode($item['skills'], true);
         $item['skills'] = is_array($decodedSkills) ? $decodedSkills : [];
@@ -176,6 +189,11 @@ if ($method === 'POST') {
     $examDate = vptNormalizeConcursoDate($input['exam_date'] ?? null);
     $skills = is_array($input['skills'] ?? null) ? array_values(array_filter(array_map('trim', $input['skills']))) : [];
 
+    $rawImage = trim((string)($input['image_url'] ?? ''));
+    $imageUrl = ($rawImage !== '' && (strpos($rawImage, '/assets/') === 0 || preg_match('#^https?://#i', $rawImage)))
+        ? $rawImage
+        : vptResolveConcursoImage(['slug' => $slug]);
+
     $record = [
         'slug' => $slug,
         'title' => $title,
@@ -194,6 +212,7 @@ if ($method === 'POST') {
         'summary' => trim((string)($input['summary'] ?? '')),
         'requirements' => trim((string)($input['requirements'] ?? '')),
         'skills' => $skills,
+        'image_url' => $imageUrl,
         'verified_at' => vptNormalizeConcursoDate($input['verified_at'] ?? date('Y-m-d')),
         'clicks_count' => (int)($input['clicks_count'] ?? 0)
     ];

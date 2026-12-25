@@ -258,8 +258,22 @@ async function deploy() {
       }
     }
 
+    const concursosAssetsDir = path.join(__dirname, '..', 'assets', 'concursos');
+    if (fs.existsSync(concursosAssetsDir)) {
+      for (const fileName of fs.readdirSync(concursosAssetsDir)) {
+        const fullFile = path.join(concursosAssetsDir, fileName);
+        if (fs.statSync(fullFile).isFile()) {
+          filesToUpload.push({
+            local: `assets/concursos/${fileName}`,
+            remote: `assets/concursos/${fileName}`
+          });
+        }
+      }
+    }
+
     try { await client.send('MKD assets'); } catch (e) {}
     try { await client.send('MKD assets/vagas'); } catch (e) {}
+    try { await client.send('MKD assets/concursos'); } catch (e) {}
     try { await client.send('MKD assets/pcd'); } catch (e) {}
     try { await client.send('MKD assets/pcd/originais'); } catch (e) {}
     try { await client.send('MKD curadoria_pendente'); } catch (e) {}

@@ -1453,7 +1453,7 @@ body.admin-dark #admin-android-fab-menu button {
   mask-image: none;
 }
 
-/* === Tema Híbrido NerdWallet + Wired (v5.73.0) === */
+/* === Tema Híbrido NerdWallet + Wired (v5.74.0) === */
 html:not(.dark) .course-card,
 html:not(.dark) .job-card,
 html:not(.dark) #concursos-home-banner,
@@ -1572,6 +1572,43 @@ html:not(.dark) #article-content a:not([class*="btn"]):not([class*="rounded"]):n
   color: #057dbc;
   text-decoration: underline;
   text-underline-offset: 2px;
+}
+
+/* Unificação global do verde NerdWallet (v5.74.0) */
+html:not(.dark) .bg-\[\#009639\],
+html:not(.dark) .bg-\[\#008031\] {
+  background-color: #008254;
+}
+
+html:not(.dark) .hover\:bg-\[\#00702a\]:hover,
+html:not(.dark) .hover\:bg-\[\#006827\]:hover,
+html:not(.dark) .bg-\[\#00702a\] {
+  background-color: #006642;
+}
+
+html:not(.dark) .text-\[\#009639\],
+html:not(.dark) .text-\[\#008031\] {
+  color: #008254;
+}
+
+html:not(.dark) .text-\[\#00702a\] {
+  color: #006642;
+}
+
+html:not(.dark) .border-\[\#009639\],
+html:not(.dark) .hover\:border-\[\#008031\]:hover {
+  border-color: #008254;
+}
+
+/* Blocos de dica editorial e resumo (expert-tip-panel NerdWallet) */
+html:not(.dark) .callout-dica,
+html:not(.dark) section[aria-label="Resumo direto do artigo"],
+html:not(.dark) .article-body blockquote {
+  background-color: #effcf8 !important;
+  border: 1px solid #b7ecda !important;
+  border-left: 3px solid #008254 !important;
+  border-radius: 0.5rem !important;
+  color: #1a1a1a !important;
 }
 
 

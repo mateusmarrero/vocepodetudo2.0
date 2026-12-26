@@ -49,7 +49,7 @@ $vptIsAuthenticated = ($vptAdminSession !== null);
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
   <!-- Estilos Globais do Portal Você Pode Tudo -->
-  <link rel="stylesheet" href="/src/style.min.css?v=5.73.0">
+  <link rel="stylesheet" href="/src/style.min.css?v=5.74.0">
 
   <style nonce="<?= $vptCspNonce ?>">
     body {

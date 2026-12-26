@@ -3,7 +3,7 @@
  * Resiliente, seguro e com expurgo ativo de cache.
  */
 
-const CACHE_NAME = 'vocepodetudo-pwa-v5.73.0';
+const CACHE_NAME = 'vocepodetudo-pwa-v5.74.0';
 
 function canCacheResponse(res) {
   if (!res || res.status !== 200) return false;

@@ -11,7 +11,7 @@
     "run_worker_first": true
   },
   "vars": {
-    "SITE_URL": "",
+    "SITE_URL": "https://vocepodetudo.com",
     "APP_TIMEZONE": "America/Sao_Paulo"
   },
   "d1_databases": [

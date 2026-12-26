@@ -6,6 +6,8 @@
 - [Página Inicial & Catálogo de Cursos](https://vocepodetudo.com/): Busca e filtros de 538 cursos gratuitos (527 com certificado gratuito) em 55 instituições.
 - [Blog de Carreira & Empregabilidade](https://vocepodetudo.com/blog): 107 artigos publicados sobre primeiro emprego, currículo ATS, entrevistas, direitos CLT e tecnologia.
 - [Mural de Vagas](https://vocepodetudo.com/vagas): Guia de vagas de emprego, estágio e Jovem Aprendiz.
+- [Radar de Concursos Públicos](https://vocepodetudo.com/concursos): Editais abertos, previstos e concursos públicos no Brasil.
+- [Como Estudar para Concursos](https://vocepodetudo.com/como-estudar-para-concursos): Guia prático de planejamento e preparação gratuita para concursos públicos.
 - [Vagas Jovem Aprendiz 2026](https://vocepodetudo.com/vagas-jovem-aprendiz-2026): Orientações, direitos e links oficiais para Jovem Aprendiz.
 
 ## Trilhas Temáticas de Cursos Gratuitos
@@ -15,6 +17,9 @@
 - [Cursos Grátis de Informática](https://vocepodetudo.com/cursos-gratis-informatica)
 - [Cursos Grátis de Administração](https://vocepodetudo.com/cursos-gratis-administracao)
 - [Cursos Grátis de Inglês](https://vocepodetudo.com/cursos-gratis-ingles)
+- [Cursos Grátis para Primeiro Emprego](https://vocepodetudo.com/cursos-gratis-primeiro-emprego)
+- [Cursos Grátis Administrativo](https://vocepodetudo.com/cursos-gratis-administrativo)
+- [Cursos Grátis Saúde e SUS](https://vocepodetudo.com/cursos-gratis-saude-sus)
 
 ## Ferramentas Gratuitas de Carreira & Acadêmicas
 - [Criador de Currículo ATS](https://vocepodetudo.com/curriculo): Gerador gratuito de currículo em PDF otimizado para sistemas de RH.
@@ -30,5 +35,6 @@
 - [Política Editorial & Autores](https://vocepodetudo.com/politica-editorial)
 - [Sobre o Você Pode Tudo](https://vocepodetudo.com/sobre)
 - [Projeto Parceiro Já Te Contaram PcD?](https://vocepodetudo.com/ja-te-contaram-pcd)
+- [Já Te Contaram PcD? para Empresas](https://vocepodetudo.com/ja-te-contaram-pcd-empresas): Consultoria e inclusão corporativa de pessoas com deficiência.
 - [Sitemap XML Oficial](https://vocepodetudo.com/sitemap.xml)
 - [Feed RSS](https://vocepodetudo.com/rss.xml)

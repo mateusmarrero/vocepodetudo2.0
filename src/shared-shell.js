@@ -6,6 +6,35 @@
 (function () {
   'use strict';
 
+  function swapLucideIcon(el, iconName) {
+    if (!el) return;
+    const tag = el.tagName ? el.tagName.toLowerCase() : '';
+    if (tag === 'i' || tag === 'svg') {
+      const fresh = document.createElement('i');
+      if (el.id) fresh.id = el.id;
+      const cls = (el.getAttribute('class') || '')
+        .split(/\s+/)
+        .filter((c) => c && !c.startsWith('lucide'))
+        .join(' ');
+      if (cls) fresh.className = cls;
+      fresh.setAttribute('data-lucide', iconName);
+      if (el.parentNode) el.parentNode.replaceChild(fresh, el);
+    } else {
+      const existing = el.querySelector('i, svg');
+      const cls = existing
+        ? (existing.getAttribute('class') || '')
+            .split(/\s+/)
+            .filter((c) => c && !c.startsWith('lucide'))
+            .join(' ')
+        : 'w-4 h-4';
+      el.innerHTML = '';
+      const fresh = document.createElement('i');
+      if (cls) fresh.className = cls;
+      fresh.setAttribute('data-lucide', iconName);
+      el.appendChild(fresh);
+    }
+  }
+
   function applyTheme(isDark) {
     const freezeStyle = document.createElement('style');
     freezeStyle.setAttribute('data-vpt-theme-freeze', '1');
@@ -28,14 +57,17 @@
     }
     colorMeta.content = isDark ? 'dark' : 'light';
 
+    const iconName = isDark ? 'sun' : 'moon';
+    const iconWrap = document.getElementById('dark-mode-icon-wrap');
     const icon = document.getElementById('dark-mode-icon');
-    if (icon) icon.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
+    swapLucideIcon(iconWrap || icon, iconName);
 
     const label = document.getElementById('dark-mode-label');
     if (label) label.textContent = isDark ? 'Claro' : 'Escuro';
 
+    const mobileIconWrap = document.getElementById('mobile-dark-mode-icon-wrap');
     const mobileIcon = document.getElementById('mobile-dark-mode-icon');
-    if (mobileIcon) mobileIcon.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
+    swapLucideIcon(mobileIconWrap || mobileIcon, iconName);
 
     const mobileText = document.getElementById('mobile-dark-mode-text');
     if (mobileText) mobileText.textContent = isDark ? 'Mudar para Modo Claro' : 'Mudar para Modo Escuro';
@@ -107,9 +139,16 @@
     accordionTriggers.forEach(function (trigger) {
       if (trigger.dataset.vptShellBound) return;
       trigger.dataset.vptShellBound = '1';
+      if (!trigger.hasAttribute('aria-expanded')) {
+        const initParent = trigger.closest('.nav-mobile-accordion');
+        trigger.setAttribute('aria-expanded', initParent && initParent.classList.contains('is-expanded') ? 'true' : 'false');
+      }
       trigger.addEventListener('click', function () {
         const parent = trigger.closest('.nav-mobile-accordion');
-        if (parent) parent.classList.toggle('is-expanded');
+        if (parent) {
+          const expanded = parent.classList.toggle('is-expanded');
+          trigger.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+        }
       });
     });
 

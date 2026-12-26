@@ -159,14 +159,7 @@ public class CommunityFragment extends Fragment {
                 LinearLayout row = new LinearLayout(ctx);
                 row.setPadding(0, UiHelpers.dp(ctx, 8), 0, 0);
                 MaterialButton btnDel = UiHelpers.createActionButton(ctx, "Excluir Currículo", 0xFFDC2626, 0xFFFFFFFF);
-                btnDel.setOnClickListener(v -> {
-                    swipeRefresh.setRefreshing(true);
-                    ApiClient.get("resumes.php?action=delete&id=" + id, sessionStore.getToken(), r -> {
-                        swipeRefresh.setRefreshing(false);
-                        UiHelpers.toast(ctx, r.ok ? "Currículo removido!" : r.errorMessage);
-                        loadTab();
-                    });
-                });
+                btnDel.setOnClickListener(v -> confirmPostDelete("resumes.php?action=delete", id, name));
                 row.addView(btnDel);
                 body.addView(row);
             } else if (currentTab == 3) {

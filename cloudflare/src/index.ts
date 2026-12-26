@@ -1,4 +1,4 @@
-import { Hono } from 'hono';
+import { Hono, type Context } from 'hono';
 import type { Env } from './types';
 import { nowBrasiliaSql } from './lib/helpers';
 import { registerSeoRoutes } from './routes/seo';
@@ -55,7 +55,7 @@ registerStudentRoutes(app);
 registerAdminRoutes(app);
 
 // Healthcheck da infraestrutura Cloudflare + D1
-app.get('/api/health', async (c) => {
+const healthHandler = async (c: Context<{ Bindings: Env }>) => {
   try {
     const [courses, posts, jobs, students] = await Promise.all([
       c.env.DB.prepare('SELECT COUNT(*) as total FROM courses').first<{ total: number }>(),
@@ -84,7 +84,10 @@ app.get('/api/health', async (c) => {
       500
     );
   }
-});
+};
+
+app.get('/api/health', healthHandler);
+app.get('/api/health.php', healthHandler);
 
 // Fallback para Static Assets (com suporte a URLs amigáveis sem .html e /painel-gestao)
 app.all('*', async (c) => {

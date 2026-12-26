@@ -866,7 +866,7 @@
         mobileDrawer.classList.add('hidden');
         if (mobileMenuBtn) mobileMenuBtn.setAttribute('aria-expanded', 'false');
         if (mobileChevron) mobileChevron.style.transform = 'rotate(0deg)';
-        if (mobileMenuIcon) mobileMenuIcon.setAttribute('data-lucide', 'menu');
+        replaceAdminLucideIcon(mobileMenuIcon, 'menu');
       }
 
       // Sincronizar Badges Mobile
@@ -942,6 +942,19 @@
       });
     });
 
+    function replaceAdminLucideIcon(el, iconName) {
+      if (!el || !el.parentNode) return;
+      const fresh = document.createElement('i');
+      if (el.id) fresh.id = el.id;
+      const cls = (el.getAttribute('class') || '')
+        .split(/\s+/)
+        .filter((c) => c && !c.startsWith('lucide'))
+        .join(' ');
+      if (cls) fresh.className = cls;
+      fresh.setAttribute('data-lucide', iconName);
+      el.parentNode.replaceChild(fresh, el);
+    }
+
     // Função Global Única para Abrir/Fechar Menu Hambúrguer Mobile
     window.toggleAdminMobileMenu = function(e, forceClose) {
       if (e && typeof e.stopPropagation === 'function') {
@@ -959,12 +972,12 @@
         drawer.classList.add('hidden');
         if (btn) btn.setAttribute('aria-expanded', 'false');
         if (chevron) chevron.style.transform = 'rotate(0deg)';
-        if (menuIcon) menuIcon.setAttribute('data-lucide', 'menu');
+        replaceAdminLucideIcon(menuIcon, 'menu');
       } else {
         drawer.classList.remove('hidden');
         if (btn) btn.setAttribute('aria-expanded', 'true');
         if (chevron) chevron.style.transform = 'rotate(180deg)';
-        if (menuIcon) menuIcon.setAttribute('data-lucide', 'x');
+        replaceAdminLucideIcon(menuIcon, 'x');
       }
 
       if (typeof window.syncAdminMobileBadges === 'function') {

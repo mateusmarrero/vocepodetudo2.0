@@ -5,6 +5,7 @@ import { checkRateLimit, getClientIp } from '../lib/rate-limit';
 import {
   generateBase32Secret,
   getAuthenticatedAdmin,
+  hasAdminPermission,
   hashPassword,
   recordAuditLog,
   signJwt,
@@ -12,6 +13,13 @@ import {
   verifyTotp,
   type AdminUserRow,
 } from '../lib/auth';
+
+function forbidden(c: Parameters<typeof getAuthenticatedAdmin>[0], module: string, action: string) {
+  return c.json(
+    { success: false, error: `Permissão insuficiente (${module}:${action}).` },
+    403
+  );
+}
 
 function sanitizeAdmin(a: AdminUserRow) {
   let perms: unknown = null;
@@ -195,6 +203,7 @@ export function registerAdminRoutes(app: Hono<{ Bindings: Env }>) {
   app.get('/api/audit_logs.php', async (c) => {
     const admin = await getAuthenticatedAdmin(c);
     if (!admin) return c.json({ success: false, error: 'Não autorizado.' }, 401);
+    if (!hasAdminPermission(admin, 'audit', 'view')) return forbidden(c, 'audit', 'view');
     const limit = Math.min(200, Math.max(10, Number(c.req.query('limit') || 50)));
     const rows = await c.env.DB.prepare(
       `SELECT * FROM admin_audit_logs ORDER BY id DESC LIMIT ?`
@@ -209,6 +218,7 @@ export function registerAdminRoutes(app: Hono<{ Bindings: Env }>) {
     if (!admin) return c.json({ success: false, error: 'Não autorizado.' }, 401);
 
     if (c.req.method === 'GET') {
+      if (!hasAdminPermission(admin, 'users', 'view')) return forbidden(c, 'users', 'view');
       const rows = await c.env.DB.prepare(
         `SELECT id, username, full_name, email, role, permissions, is_active, expires_at,
                 must_change_password, totp_enabled, last_login_at, last_login_ip, created_at
@@ -219,6 +229,23 @@ export function registerAdminRoutes(app: Hono<{ Bindings: Env }>) {
 
     const body = await c.req.json<Record<string, unknown>>().catch(() => ({} as Record<string, unknown>));
     const action = String(c.req.query('action') || body.action || 'create');
+
+    if (action === 'delete' && body.id) {
+      if (!hasAdminPermission(admin, 'users', 'delete')) return forbidden(c, 'users', 'delete');
+      const targetId = Number(body.id);
+      if (targetId === admin.id) {
+        return c.json({ success: false, error: 'Você não pode excluir sua própria conta.' }, 400);
+      }
+      await c.env.DB.prepare(`DELETE FROM admin_users WHERE id = ? AND username != 'admin'`)
+        .bind(targetId)
+        .run();
+      await recordAuditLog(c, admin.username, 'admin_user_deleted', { target_id: targetId });
+      return c.json({ success: true });
+    }
+
+    if (!hasAdminPermission(admin, 'users', 'create_edit')) {
+      return forbidden(c, 'users', 'create_edit');
+    }
 
     if (action === 'create') {
       const username = String(body.username || '').trim();
@@ -266,6 +293,7 @@ export function registerAdminRoutes(app: Hono<{ Bindings: Env }>) {
     if (!admin) return c.json({ success: false, error: 'Não autorizado.' }, 401);
 
     if (c.req.method === 'GET') {
+      if (!hasAdminPermission(admin, 'students', 'view')) return forbidden(c, 'students', 'view');
       const rows = await c.env.DB.prepare(
         `SELECT id, name, email, phone, is_active, goal, created_at, last_login_at FROM students ORDER BY id DESC LIMIT 500`
       ).all<Record<string, unknown>>();
@@ -278,9 +306,14 @@ export function registerAdminRoutes(app: Hono<{ Bindings: Env }>) {
     if (id <= 0) return c.json({ success: false, error: 'ID inválido.' }, 400);
 
     if (action === 'delete') {
+      if (!hasAdminPermission(admin, 'students', 'delete')) return forbidden(c, 'students', 'delete');
       await c.env.DB.prepare(`DELETE FROM students WHERE id = ?`).bind(id).run();
       await recordAuditLog(c, admin.username, 'student_deleted', { id });
       return c.json({ success: true });
+    }
+
+    if (!hasAdminPermission(admin, 'students', 'create_edit')) {
+      return forbidden(c, 'students', 'create_edit');
     }
 
     await c.env.DB.prepare(
@@ -304,10 +337,15 @@ export function registerAdminRoutes(app: Hono<{ Bindings: Env }>) {
     const id = String(body.id || c.req.query('id') || '').trim();
 
     if (action === 'delete') {
+      if (!hasAdminPermission(admin, 'courses', 'delete')) return forbidden(c, 'courses', 'delete');
       if (!id) return c.json({ success: false, error: 'ID obrigatório.' }, 400);
       await c.env.DB.prepare(`DELETE FROM courses WHERE id = ?`).bind(id).run();
       await recordAuditLog(c, admin.username, 'course_deleted', { id });
       return c.json({ success: true });
+    }
+
+    if (!hasAdminPermission(admin, 'courses', 'create_edit')) {
+      return forbidden(c, 'courses', 'create_edit');
     }
 
     const title = String(body.title || '').trim();
@@ -363,9 +401,14 @@ export function registerAdminRoutes(app: Hono<{ Bindings: Env }>) {
     const id = Number(body.id || c.req.query('id') || 0);
 
     if (action === 'delete' && id > 0) {
+      if (!hasAdminPermission(admin, 'jobs', 'delete')) return forbidden(c, 'jobs', 'delete');
       await c.env.DB.prepare(`DELETE FROM job_vacancies WHERE id = ?`).bind(id).run();
       await recordAuditLog(c, admin.username, 'job_deleted', { id });
       return c.json({ success: true });
+    }
+
+    if (!hasAdminPermission(admin, 'jobs', 'create_edit')) {
+      return forbidden(c, 'jobs', 'create_edit');
     }
 
     const now = nowBrasiliaSql();
@@ -427,6 +470,7 @@ export function registerAdminRoutes(app: Hono<{ Bindings: Env }>) {
   app.get('/api/newsletter.php', async (c) => {
     const admin = await getAuthenticatedAdmin(c);
     if (!admin) return c.json({ success: false, error: 'Não autorizado.' }, 401);
+    if (!hasAdminPermission(admin, 'newsletter', 'view')) return forbidden(c, 'newsletter', 'view');
     const rows = await c.env.DB.prepare(
       `SELECT id, email, name, source_page, is_active, consent_version, consent_timestamp, created_at
        FROM newsletter_subscribers ORDER BY id DESC LIMIT 1000`
@@ -437,6 +481,9 @@ export function registerAdminRoutes(app: Hono<{ Bindings: Env }>) {
   app.post('/api/announcement.php', async (c) => {
     const admin = await getAuthenticatedAdmin(c);
     if (!admin) return c.json({ success: false, error: 'Não autorizado.' }, 401);
+    if (!hasAdminPermission(admin, 'announcement', 'create_edit')) {
+      return forbidden(c, 'announcement', 'create_edit');
+    }
     const body = await c.req.json<Record<string, unknown>>().catch(() => ({} as Record<string, unknown>));
     if (c.env.CACHE_KV) {
       await c.env.CACHE_KV.put('site:announcement', JSON.stringify(body));
@@ -448,6 +495,7 @@ export function registerAdminRoutes(app: Hono<{ Bindings: Env }>) {
   app.post('/api/news.php', async (c) => {
     const admin = await getAuthenticatedAdmin(c);
     if (!admin) return c.json({ success: false, error: 'Não autorizado.' }, 401);
+    if (!hasAdminPermission(admin, 'blog', 'create_edit')) return forbidden(c, 'blog', 'create_edit');
     const body = await c.req.json<unknown>().catch(() => []);
     if (c.env.CACHE_KV) {
       await c.env.CACHE_KV.put('site:news', JSON.stringify(body));
@@ -503,6 +551,7 @@ export function registerAdminRoutes(app: Hono<{ Bindings: Env }>) {
 
     const admin = await getAuthenticatedAdmin(c);
     if (!admin) return c.json({ success: false, error: 'Não autorizado.' }, 401);
+    if (!hasAdminPermission(admin, 'push', 'view')) return forbidden(c, 'push', 'view');
     const [subs, history] = await Promise.all([
       c.env.DB.prepare(`SELECT COUNT(*) as total FROM push_subscriptions WHERE is_active = 1`).first<{
         total: number;
@@ -522,6 +571,7 @@ export function registerAdminRoutes(app: Hono<{ Bindings: Env }>) {
   app.get('/api/backup.php', async (c) => {
     const admin = await getAuthenticatedAdmin(c);
     if (!admin) return c.json({ success: false, error: 'Não autorizado.' }, 401);
+    if (!hasAdminPermission(admin, 'system', 'backup')) return forbidden(c, 'system', 'backup');
 
     const [courses, blogPosts, jobs, banners, newsletter] = await Promise.all([
       c.env.DB.prepare(`SELECT * FROM courses`).all(),

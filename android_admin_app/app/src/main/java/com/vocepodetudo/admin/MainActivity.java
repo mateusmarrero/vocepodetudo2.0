@@ -10,6 +10,7 @@ import androidx.fragment.app.Fragment;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.vocepodetudo.admin.data.ApiClient;
 import com.vocepodetudo.admin.data.SecureSessionStore;
 import com.vocepodetudo.admin.ui.CatalogFragment;
 import com.vocepodetudo.admin.ui.CommunityFragment;
@@ -31,6 +32,16 @@ public class MainActivity extends AppCompatActivity {
             finish();
             return;
         }
+
+        ApiClient.setOnUnauthorizedListener(() -> {
+            if (isFinishing() || isDestroyed()) return;
+            ApiClient.setOnUnauthorizedListener(null);
+            sessionStore.clearSessionToken();
+            Intent i = new Intent(this, LoginActivity.class);
+            i.putExtra("logged_out", true);
+            startActivity(i);
+            finish();
+        });
 
         setContentView(R.layout.activity_main);
 
@@ -85,5 +96,11 @@ public class MainActivity extends AppCompatActivity {
         if (savedInstanceState == null) {
             bottomNav.setSelectedItemId(R.id.nav_dashboard);
         }
+    }
+
+    @Override
+    protected void onDestroy() {
+        ApiClient.setOnUnauthorizedListener(null);
+        super.onDestroy();
     }
 }

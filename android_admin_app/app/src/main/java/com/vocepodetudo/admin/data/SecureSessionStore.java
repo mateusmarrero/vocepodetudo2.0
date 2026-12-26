@@ -19,9 +19,11 @@ public class SecureSessionStore {
     private static final String KEY_DARK_MODE = "dark_mode";
 
     private final SharedPreferences prefs;
+    private final boolean encrypted;
 
     public SecureSessionStore(Context context) {
         SharedPreferences p;
+        boolean isEnc = false;
         try {
             MasterKey masterKey = new MasterKey.Builder(context.getApplicationContext())
                     .setKeyScheme(MasterKey.KeyScheme.AES256_GCM)
@@ -33,10 +35,21 @@ public class SecureSessionStore {
                     EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
                     EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM
             );
+            isEnc = true;
+            // Clear any legacy plaintext password fallback if it existed
+            context.getApplicationContext()
+                    .getSharedPreferences(PREF_NAME + "_fb", Context.MODE_PRIVATE)
+                    .edit()
+                    .remove(KEY_SAVED_PASS)
+                    .remove(KEY_TOKEN)
+                    .apply();
         } catch (Exception e) {
             p = context.getApplicationContext().getSharedPreferences(PREF_NAME + "_fb", Context.MODE_PRIVATE);
+            // Fail closed: never keep plaintext passwords in unencrypted fallback storage
+            p.edit().remove(KEY_SAVED_PASS).apply();
         }
         this.prefs = p;
+        this.encrypted = isEnc;
     }
 
     public void saveSession(String token, String username, String fullName, String role, String permissionsJson) {
@@ -53,7 +66,12 @@ public class SecureSessionStore {
         SharedPreferences.Editor ed = prefs.edit().putBoolean(KEY_REMEMBER, remember);
         if (remember) {
             ed.putString(KEY_SAVED_USER, username);
-            ed.putString(KEY_SAVED_PASS, password);
+            // Only persist password when hardware/Keystore encryption is active
+            if (encrypted) {
+                ed.putString(KEY_SAVED_PASS, password);
+            } else {
+                ed.remove(KEY_SAVED_PASS);
+            }
         } else {
             ed.remove(KEY_SAVED_USER);
             ed.remove(KEY_SAVED_PASS);
@@ -79,7 +97,8 @@ public class SecureSessionStore {
 
     public boolean isRememberEnabled() { return prefs.getBoolean(KEY_REMEMBER, false); }
     public String getSavedUsername() { return prefs.getString(KEY_SAVED_USER, ""); }
-    public String getSavedPassword() { return prefs.getString(KEY_SAVED_PASS, ""); }
+    public String getSavedPassword() { return encrypted ? prefs.getString(KEY_SAVED_PASS, "") : ""; }
+    public boolean isEncryptedStorage() { return encrypted; }
 
     public boolean isDarkMode() { return prefs.getBoolean(KEY_DARK_MODE, false); }
     public void setDarkMode(boolean dark) { prefs.edit().putBoolean(KEY_DARK_MODE, dark).apply(); }

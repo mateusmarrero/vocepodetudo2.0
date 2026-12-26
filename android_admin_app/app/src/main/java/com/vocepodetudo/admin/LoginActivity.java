@@ -25,6 +25,10 @@ public class LoginActivity extends AppCompatActivity {
     private TextInputEditText etPassword;
     private TextInputEditText etTotp;
     private TextInputLayout tilTotp;
+    private TextInputEditText etCaptcha;
+    private TextInputLayout tilCaptcha;
+    private MaterialButton btnRefreshCaptcha;
+    private String captchaToken = "";
     private MaterialCheckBox cbRemember;
     private MaterialButton btnLogin;
     private LinearProgressIndicator progress;
@@ -43,6 +47,9 @@ public class LoginActivity extends AppCompatActivity {
         etPassword = findViewById(R.id.etPassword);
         etTotp = findViewById(R.id.etTotp);
         tilTotp = findViewById(R.id.tilTotp);
+        etCaptcha = findViewById(R.id.etCaptcha);
+        tilCaptcha = findViewById(R.id.tilCaptcha);
+        btnRefreshCaptcha = findViewById(R.id.btnRefreshCaptcha);
         cbRemember = findViewById(R.id.cbRemember);
         btnLogin = findViewById(R.id.btnLogin);
         progress = findViewById(R.id.loginProgress);
@@ -56,6 +63,10 @@ public class LoginActivity extends AppCompatActivity {
         }
 
         btnLogin.setOnClickListener(v -> performLogin());
+        if (btnRefreshCaptcha != null) {
+            btnRefreshCaptcha.setOnClickListener(v -> loadChallenge());
+        }
+        loadChallenge();
 
         // Se já existe token JWT válido salvo, valida em segundo plano e entra direto
         String existingToken = sessionStore.getToken();
@@ -81,11 +92,29 @@ public class LoginActivity extends AppCompatActivity {
         }
     }
 
+    private void loadChallenge() {
+        captchaToken = "";
+        if (etCaptcha != null) etCaptcha.setText("");
+        if (tilCaptcha != null) tilCaptcha.setHint("Carregando verificação...");
+        ApiClient.get("auth.php?action=challenge", null, res -> {
+            if (res.ok && res.json != null && res.json.optBoolean("success", false)) {
+                captchaToken = res.json.optString("challenge_token", "");
+                String question = res.json.optString("question", "Responda a verificação");
+                if (tilCaptcha != null) tilCaptcha.setHint(question);
+            } else {
+                if (tilCaptcha != null) tilCaptcha.setHint("Toque em ↻ para carregar verificação");
+            }
+        });
+    }
+
     private void performLogin() {
         tvError.setVisibility(View.GONE);
         String user = etUsername.getText() != null ? etUsername.getText().toString().trim() : "";
         String pass = etPassword.getText() != null ? etPassword.getText().toString() : "";
         String totp = etTotp.getText() != null ? etTotp.getText().toString().trim() : "";
+        String captchaAns = etCaptcha != null && etCaptcha.getText() != null
+                ? etCaptcha.getText().toString().trim()
+                : "";
 
         if (user.isEmpty()) {
             user = "admin";
@@ -95,12 +124,24 @@ public class LoginActivity extends AppCompatActivity {
             showError("Informe a senha de acesso.");
             return;
         }
+        if (captchaToken.isEmpty()) {
+            loadChallenge();
+            showError("Aguarde o carregamento da verificação de segurança e tente novamente.");
+            return;
+        }
+        if (captchaAns.isEmpty()) {
+            showError("Responda a verificação de segurança antes de entrar.");
+            if (etCaptcha != null) etCaptcha.requestFocus();
+            return;
+        }
 
         setLoading(true);
         try {
             JSONObject body = new JSONObject();
             body.put("username", user);
             body.put("password", pass);
+            body.put("captcha_token", captchaToken);
+            body.put("captcha_answer", captchaAns);
             if (!totp.isEmpty()) {
                 body.put("totp_code", totp);
             }
@@ -131,6 +172,9 @@ public class LoginActivity extends AppCompatActivity {
                             ? res.errorMessage
                             : "Usuário ou senha incorretos.";
                     showError(msg);
+                    if (res.json != null && res.json.optBoolean("refresh_captcha", false)) {
+                        loadChallenge();
+                    }
                 }
             });
         } catch (Exception e) {

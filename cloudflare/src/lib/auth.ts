@@ -73,7 +73,11 @@ function base64UrlDecode(str: string): Uint8Array {
 }
 
 function getJwtSecret(env: Env): string {
-  return env.VPT_JWT_SECRET || 'vpt-dev-fallback-secret-change-in-prod';
+  const secret = (env.VPT_JWT_SECRET || '').trim();
+  if (secret.length < 16) {
+    throw new Error('VPT_JWT_SECRET is missing or too short (minimum 16 characters).');
+  }
+  return secret;
 }
 
 export async function signJwt(
@@ -226,6 +230,110 @@ export async function getAuthenticatedAdmin(
   if (admin.expires_at && admin.expires_at < nowBrasiliaSql()) return null;
 
   return admin;
+}
+
+// ============================================================================
+// RBAC Granular (Paridade com api/permissions.php)
+// ============================================================================
+export type PermissionMatrix = Record<string, Record<string, boolean>>;
+
+const ROLE_PRESETS: Record<string, PermissionMatrix> = {
+  admin: {
+    overview: { view: true },
+    mediakit: { view: true, create_edit: true },
+    seo: { view: true, create_edit: true },
+    banners: { view: true, create_edit: true, delete: true },
+    courses: { view: true, create_edit: true, delete: true },
+    curation: { view: true, create_edit: true, delete: true },
+    blog: { view: true, create_edit: true, delete: true, export: true },
+    quiz: { view: true, create_edit: true, delete: true },
+    students: { view: true, create_edit: true, delete: true, export: true },
+    jobs: { view: true, create_edit: true, delete: true },
+    resumes: { view: true, delete: true, export: true },
+    announcement: { view: true, create_edit: true, delete: true },
+    newsletter: { view: true, create_edit: true, delete: true, export: true },
+    push: { view: true, create_edit: true, delete: true },
+    social: { view: true, create_edit: true },
+    messages: { view: true, create_edit: true, delete: true },
+    ratings: { view: true, create_edit: true, delete: true },
+    audit: { view: true },
+    system: { view: true, create_edit: true, backup: true },
+    users: { view: false, create_edit: false, delete: false },
+  },
+  editor: {
+    overview: { view: true },
+    mediakit: { view: true, create_edit: true },
+    seo: { view: true, create_edit: true },
+    banners: { view: true, create_edit: true },
+    courses: { view: true, create_edit: true },
+    curation: { view: true, create_edit: true },
+    blog: { view: true, create_edit: true },
+    quiz: { view: true, create_edit: true },
+    jobs: { view: true, create_edit: true },
+    announcement: { view: true, create_edit: true },
+    social: { view: true, create_edit: true },
+  },
+  moderator: {
+    overview: { view: true },
+    students: { view: true, create_edit: true },
+    curation: { view: true, create_edit: true },
+    jobs: { view: true, create_edit: true },
+    resumes: { view: true },
+    messages: { view: true, create_edit: true },
+    ratings: { view: true, create_edit: true },
+    newsletter: { view: true, create_edit: true },
+  },
+  viewer: {
+    overview: { view: true },
+    mediakit: { view: true },
+    seo: { view: true },
+    banners: { view: true },
+    courses: { view: true },
+    curation: { view: true },
+    blog: { view: true },
+    quiz: { view: true },
+    students: { view: true },
+    jobs: { view: true },
+    resumes: { view: true },
+    announcement: { view: true },
+    newsletter: { view: true },
+    push: { view: true },
+    social: { view: true },
+    messages: { view: true },
+    ratings: { view: true },
+    audit: { view: true },
+    system: { view: true },
+  },
+};
+
+export function resolveAdminPermissions(admin: AdminUserRow): PermissionMatrix | null {
+  if (admin.username === 'admin' || admin.role === 'super_admin') {
+    return null; // Full wildcard access
+  }
+  if (admin.permissions) {
+    try {
+      const parsed = JSON.parse(admin.permissions) as unknown;
+      if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+        return parsed as PermissionMatrix;
+      }
+    } catch {
+      // Fallback to role preset if stored JSON is malformed
+    }
+  }
+  return ROLE_PRESETS[admin.role] || {};
+}
+
+export function hasAdminPermission(
+  admin: AdminUserRow,
+  module: string,
+  action = 'view'
+): boolean {
+  if (admin.username === 'admin' || admin.role === 'super_admin') {
+    return true;
+  }
+  const matrix = resolveAdminPermissions(admin);
+  if (!matrix) return true;
+  return Boolean(matrix[module]?.[action]);
 }
 
 export async function getAuthenticatedStudent(

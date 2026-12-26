@@ -124,11 +124,11 @@
   <meta name="theme-color" content="#009639">
 
   <!-- Tailwind CSS Pré-compilado (Performance Máxima) -->
-  <link rel="stylesheet" href="/src/tailwind.css?v=5.63.0">
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.74.2">
 
   <!-- Lucide Icons -->
   <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <link rel="stylesheet" href="/src/style.min.css?v=5.74.0">
+  <link rel="stylesheet" href="/src/style.min.css?v=5.74.2">
 
   <!-- Google AdSense Oficial -->
     <script>
@@ -235,7 +235,7 @@
                 <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-[#002776] dark:text-blue-400"></i>
                 <span>Central Acadêmica (ABNT &amp; Lattes)</span>
               </a>
-              <a href="/downloads" class="w-full text-left px-3 py-2 rounded-lg font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-[#002776] flex items-center gap-2">
+              <a href="/downloads" aria-current="page" class="w-full text-left px-3 py-2 rounded-lg font-bold text-[#002776] dark:text-emerald-400 bg-emerald-50/70 dark:bg-slate-800 flex items-center gap-2">
                 <i data-lucide="download" class="w-3.5 h-3.5 text-[#009639]"></i>
                 <span>Downloads Gratuitos</span>
               </a>
@@ -258,7 +258,7 @@
           title="Alternar Modo Claro / Escuro"
           aria-label="Alternar Modo Claro ou Escuro"
         >
-          <i data-lucide="moon" id="dark-mode-icon" class="w-3.5 h-3.5 text-slate-700 dark:text-amber-300 flex-shrink-0"></i>
+          <span id="dark-mode-icon-wrap" class="inline-flex items-center justify-center"><i data-lucide="moon" id="dark-mode-icon" class="w-3.5 h-3.5 text-slate-700 dark:text-amber-300 flex-shrink-0"></i></span>
           <span id="dark-mode-label" class="sr-only">Escuro</span>
         </button>
 
@@ -422,25 +422,64 @@
         Arquivos formatados pela nossa equipe editorial e programas essenciais de código aberto selecionados para estudantes, vestibulandos, concurseiros e profissionais.
       </p>
 
+      <!-- Busca Instantânea -->
+      <div class="max-w-xl mx-auto pt-2">
+        <div class="relative flex items-center">
+          <span class="absolute left-3.5 text-slate-400 pointer-events-none flex items-center">
+            <i data-lucide="search" class="w-4 h-4"></i>
+          </span>
+          <input
+            type="search"
+            id="downloads-search"
+            placeholder="Buscar software, modelo ou tema (ex: ABNT, currículo, Excel, Anki, Android)..."
+            aria-label="Buscar softwares, modelos e planilhas"
+            class="w-full pl-10 pr-10 py-3 rounded-2xl text-xs sm:text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 placeholder-slate-400 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 shadow-xs font-medium"
+          >
+          <button
+            type="button"
+            id="downloads-search-clear"
+            class="hidden absolute right-3 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 p-1 rounded-lg cursor-pointer"
+            aria-label="Limpar busca"
+          >
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <div class="flex items-center justify-center gap-1.5 flex-wrap pt-2.5">
+          <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400 mr-1">Atalhos:</span>
+          <button type="button" class="quick-tag-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-emerald-100 dark:hover:bg-emerald-950 hover:text-emerald-800 dark:hover:text-emerald-300 transition-colors cursor-pointer" data-query="ABNT">ABNT / TCC</button>
+          <button type="button" class="quick-tag-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-emerald-100 dark:hover:bg-emerald-950 hover:text-emerald-800 dark:hover:text-emerald-300 transition-colors cursor-pointer" data-query="currículo">Currículo</button>
+          <button type="button" class="quick-tag-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-emerald-100 dark:hover:bg-emerald-950 hover:text-emerald-800 dark:hover:text-emerald-300 transition-colors cursor-pointer" data-query="concurso">Concursos</button>
+          <button type="button" class="quick-tag-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-emerald-100 dark:hover:bg-emerald-950 hover:text-emerald-800 dark:hover:text-emerald-300 transition-colors cursor-pointer" data-query="MEI">MEI / Finanças</button>
+          <button type="button" class="quick-tag-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-emerald-100 dark:hover:bg-emerald-950 hover:text-emerald-800 dark:hover:text-emerald-300 transition-colors cursor-pointer" data-query="Android">Android</button>
+        </div>
+      </div>
+
       <!-- Abas de Filtro de Categoria -->
       <div class="flex items-center justify-center gap-2 pt-3 flex-wrap">
-        <button type="button" class="filter-tab-btn px-4 py-2 rounded-xl text-xs font-black transition-all bg-emerald-600 text-white shadow-xs cursor-pointer flex items-center gap-1.5" data-filter="all">
+        <button type="button" class="filter-tab-btn px-4 py-2 rounded-xl text-xs font-black transition-all bg-emerald-600 text-white shadow-xs cursor-pointer flex items-center gap-1.5" data-filter="all" aria-pressed="true">
           <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
           <span>Todos os Recursos</span>
+          <span class="filter-count px-1.5 py-0.5 rounded-md text-[10px] bg-white/20 text-white" data-count-for="all">22</span>
         </button>
-        <button type="button" class="filter-tab-btn px-4 py-2 rounded-xl text-xs font-bold transition-all bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-emerald-500 cursor-pointer flex items-center gap-1.5" data-filter="apps">
-          <i data-lucide="laptop" class="w-3.5 h-3.5 text-blue-500"></i>
-          <span>Softwares & Apps de Estudo</span>
+        <button type="button" class="filter-tab-btn px-4 py-2 rounded-xl text-xs font-bold transition-all bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-emerald-500 cursor-pointer flex items-center gap-1.5" data-filter="apps" aria-pressed="false">
+          <i data-lucide="laptop" class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400"></i>
+          <span>Softwares & Apps</span>
+          <span class="filter-count px-1.5 py-0.5 rounded-md text-[10px] bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300" data-count-for="apps">13</span>
         </button>
-        <button type="button" class="filter-tab-btn px-4 py-2 rounded-xl text-xs font-bold transition-all bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-emerald-500 cursor-pointer flex items-center gap-1.5" data-filter="docs">
-          <i data-lucide="file-text" class="w-3.5 h-3.5 text-emerald-500"></i>
-          <span>Modelos Word & Documentos</span>
+        <button type="button" class="filter-tab-btn px-4 py-2 rounded-xl text-xs font-bold transition-all bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-emerald-500 cursor-pointer flex items-center gap-1.5" data-filter="docs" aria-pressed="false">
+          <i data-lucide="file-text" class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400"></i>
+          <span>Modelos Word & Docs</span>
+          <span class="filter-count px-1.5 py-0.5 rounded-md text-[10px] bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300" data-count-for="docs">6</span>
         </button>
-        <button type="button" class="filter-tab-btn px-4 py-2 rounded-xl text-xs font-bold transition-all bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-emerald-500 cursor-pointer flex items-center gap-1.5" data-filter="sheets">
-          <i data-lucide="table" class="w-3.5 h-3.5 text-amber-500"></i>
-          <span>Planilhas Excel & Ciclos</span>
+        <button type="button" class="filter-tab-btn px-4 py-2 rounded-xl text-xs font-bold transition-all bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-emerald-500 cursor-pointer flex items-center gap-1.5" data-filter="sheets" aria-pressed="false">
+          <i data-lucide="table" class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400"></i>
+          <span>Planilhas Excel</span>
+          <span class="filter-count px-1.5 py-0.5 rounded-md text-[10px] bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300" data-count-for="sheets">3</span>
         </button>
       </div>
+      <p id="downloads-count-label" class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 pt-1" aria-live="polite">
+        Exibindo todos os recursos gratuitos disponíveis
+      </p>
     </div>
     </section>
 
@@ -469,6 +508,14 @@
             <span class="flex items-center gap-1.5"><i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i> Assinado e Verificado</span>
             <span class="flex items-center gap-1.5"><i data-lucide="zap" class="w-4 h-4 text-emerald-400"></i> Leve & Sem Anúncios Invasivos</span>
           </div>
+          <details class="pt-1 text-xs text-slate-200">
+            <summary class="cursor-pointer font-bold text-emerald-300 hover:text-emerald-200 select-none">Como instalar o APK no Android com segurança?</summary>
+            <ol class="list-decimal pl-5 pt-2 space-y-1 text-[11px] text-slate-200/90 leading-relaxed">
+              <li>Toque em <strong>Baixar Aplicativo (.apk)</strong> e aguarde o download concluir.</li>
+              <li>Abra o arquivo na barra de notificações ou na pasta <em>Downloads</em> do celular.</li>
+              <li>Se o Android solicitar, toque em <strong>Configurações → Permitir desta fonte</strong> e conclua a instalação.</li>
+            </ol>
+          </details>
         </div>
         <div class="flex-shrink-0 flex flex-col items-center sm:items-end gap-3 w-full sm:w-auto">
           <a href="vocepodetudo.apk" download="vocepodetudo.apk" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm transition-all shadow-lg hover:shadow-emerald-500/30 flex items-center justify-center gap-2 cursor-pointer group">
@@ -798,12 +845,14 @@
           </ul>
         </div>
         <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
-          <a href="https://www.zotero.org/download/" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-black text-xs transition-all shadow-sm flex items-center gap-1.5 cursor-pointer">
+          <a href="https://www.zotero.org/download/" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs transition-all shadow-sm flex items-center gap-1.5 cursor-pointer">
             <i data-lucide="download" class="w-3.5 h-3.5"></i>
             <span>Baixar Zotero Oficial</span>
-            <i data-lucide="external-link" class="w-3 h-3 text-red-200"></i>
+            <i data-lucide="external-link" class="w-3 h-3 text-emerald-200"></i>
           </a>
-          <span class="text-[10px] text-slate-400 font-bold">Site Oficial Seguro</span>
+          <a href="/gerador-referencias-abnt" class="text-xs text-emerald-600 dark:text-emerald-400 hover:underline font-bold">
+            Ou gere referências ABNT online →
+          </a>
         </div>
       </div>
 
@@ -996,11 +1045,17 @@
             <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500"></i> 100% editável no Microsoft Word ou Google Docs</li>
           </ul>
         </div>
-        <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
-          <button type="button" id="btn-download-curriculo" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs transition-all shadow-sm flex items-center gap-1.5 cursor-pointer">
-            <i data-lucide="download" class="w-3.5 h-3.5"></i>
-            <span>Baixar Modelo (.doc)</span>
-          </button>
+        <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2 flex-wrap">
+          <div class="flex items-center gap-2 flex-wrap">
+            <button type="button" id="btn-download-curriculo" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs transition-all shadow-sm flex items-center gap-1.5 cursor-pointer">
+              <span class="inline-flex"><i data-lucide="download" class="w-3.5 h-3.5"></i></span>
+              <span>Baixar Modelo (.doc)</span>
+            </button>
+            <button type="button" data-preview="curriculo" class="btn-preview-material px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs transition-all flex items-center gap-1.5 cursor-pointer">
+              <span class="inline-flex"><i data-lucide="eye" class="w-3.5 h-3.5"></i></span>
+              <span>Visualizar</span>
+            </button>
+          </div>
           <a href="curriculo" class="text-xs text-emerald-600 dark:text-emerald-400 hover:underline font-bold">
             Ou use o gerador online →
           </a>
@@ -1032,12 +1087,18 @@
             <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500"></i> Funciona no Excel e no Google Planilhas</li>
           </ul>
         </div>
-        <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
-          <button type="button" id="btn-download-planilha" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-xs transition-all shadow-sm flex items-center gap-1.5 cursor-pointer">
-            <i data-lucide="download" class="w-3.5 h-3.5"></i>
-            <span>Baixar Planilha (.csv)</span>
-          </button>
-          <a href="/artigo/cursos-gratuitos-area-financeira-investimentos-guia-completo" class="text-xs text-amber-600 dark:text-amber-400 hover:underline font-bold">
+        <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2 flex-wrap">
+          <div class="flex items-center gap-2 flex-wrap">
+            <button type="button" id="btn-download-planilha" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs transition-all shadow-sm flex items-center gap-1.5 cursor-pointer">
+              <span class="inline-flex"><i data-lucide="download" class="w-3.5 h-3.5"></i></span>
+              <span>Baixar Planilha (.csv)</span>
+            </button>
+            <button type="button" data-preview="planilha" class="btn-preview-material px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs transition-all flex items-center gap-1.5 cursor-pointer">
+              <span class="inline-flex"><i data-lucide="eye" class="w-3.5 h-3.5"></i></span>
+              <span>Visualizar</span>
+            </button>
+          </div>
+          <a href="/artigo/cursos-gratuitos-area-financeira-investimentos-guia-completo" class="text-xs text-emerald-600 dark:text-emerald-400 hover:underline font-bold">
             Ver cursos gratuitos de finanças →
           </a>
         </div>
@@ -1068,12 +1129,18 @@
             <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500"></i> Check-up de iluminação e áudio para Google Meet/Zoom</li>
           </ul>
         </div>
-        <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
-          <button type="button" id="btn-download-checklist" class="px-4 py-2.5 rounded-xl bg-[#002776] hover:bg-[#001a4e] text-white font-black text-xs transition-all shadow-sm flex items-center gap-1.5 cursor-pointer">
-            <i data-lucide="download" class="w-3.5 h-3.5"></i>
-            <span>Baixar Checklist (.txt)</span>
-          </button>
-          <a href="simulador-entrevista" class="text-xs text-blue-700 dark:text-blue-300 hover:underline font-bold">
+        <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2 flex-wrap">
+          <div class="flex items-center gap-2 flex-wrap">
+            <button type="button" id="btn-download-checklist" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs transition-all shadow-sm flex items-center gap-1.5 cursor-pointer">
+              <span class="inline-flex"><i data-lucide="download" class="w-3.5 h-3.5"></i></span>
+              <span>Baixar Checklist (.txt)</span>
+            </button>
+            <button type="button" data-preview="checklist" class="btn-preview-material px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs transition-all flex items-center gap-1.5 cursor-pointer">
+              <span class="inline-flex"><i data-lucide="eye" class="w-3.5 h-3.5"></i></span>
+              <span>Ver / PDF</span>
+            </button>
+          </div>
+          <a href="simulador-entrevista" class="text-xs text-emerald-600 dark:text-emerald-400 hover:underline font-bold">
             Treinar no Simulador Virtual →
           </a>
         </div>
@@ -1104,12 +1171,18 @@
             <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500"></i> Linguagem clara e compatível com o Código Civil</li>
           </ul>
         </div>
-        <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
-          <button type="button" id="btn-download-contrato" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-black text-xs transition-all shadow-sm flex items-center gap-1.5 cursor-pointer">
-            <i data-lucide="download" class="w-3.5 h-3.5"></i>
-            <span>Baixar Contrato (.doc)</span>
-          </button>
-          <a href="/artigo/trabalho-remoto-como-conseguir-sua-primeira-vaga-home-office" class="text-xs text-blue-600 dark:text-blue-400 hover:underline font-bold">
+        <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2 flex-wrap">
+          <div class="flex items-center gap-2 flex-wrap">
+            <button type="button" id="btn-download-contrato" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs transition-all shadow-sm flex items-center gap-1.5 cursor-pointer">
+              <span class="inline-flex"><i data-lucide="download" class="w-3.5 h-3.5"></i></span>
+              <span>Baixar Contrato (.doc)</span>
+            </button>
+            <button type="button" data-preview="contrato" class="btn-preview-material px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs transition-all flex items-center gap-1.5 cursor-pointer">
+              <span class="inline-flex"><i data-lucide="eye" class="w-3.5 h-3.5"></i></span>
+              <span>Visualizar</span>
+            </button>
+          </div>
+          <a href="/artigo/trabalho-remoto-como-conseguir-sua-primeira-vaga-home-office" class="text-xs text-emerald-600 dark:text-emerald-400 hover:underline font-bold">
             Ver guia de trabalho remoto →
           </a>
         </div>
@@ -1140,12 +1213,20 @@
             <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-blue-500"></i> Modelo aprovado por especialistas de RH</li>
           </ul>
         </div>
-        <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
-          <button type="button" id="btn-download-carta" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-black text-xs transition-all shadow-sm flex items-center gap-1.5 cursor-pointer">
-            <i data-lucide="download" class="w-3.5 h-3.5"></i>
-            <span>Baixar Carta (.doc)</span>
-          </button>
-          <span class="text-[11px] text-slate-400 font-bold">100% Gratuito</span>
+        <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2 flex-wrap">
+          <div class="flex items-center gap-2 flex-wrap">
+            <button type="button" id="btn-download-carta" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs transition-all shadow-sm flex items-center gap-1.5 cursor-pointer">
+              <span class="inline-flex"><i data-lucide="download" class="w-3.5 h-3.5"></i></span>
+              <span>Baixar Carta (.doc)</span>
+            </button>
+            <button type="button" data-preview="carta" class="btn-preview-material px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs transition-all flex items-center gap-1.5 cursor-pointer">
+              <span class="inline-flex"><i data-lucide="eye" class="w-3.5 h-3.5"></i></span>
+              <span>Visualizar</span>
+            </button>
+          </div>
+          <a href="/curriculo" class="text-xs text-emerald-600 dark:text-emerald-400 hover:underline font-bold">
+            Criar currículo ATS online →
+          </a>
         </div>
       </div>
 
@@ -1174,15 +1255,163 @@
             <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500"></i> Compatível com Excel, Google Planilhas e Calc</li>
           </ul>
         </div>
-        <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
-          <button type="button" id="btn-download-cronograma" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs transition-all shadow-sm flex items-center gap-1.5 cursor-pointer">
-            <i data-lucide="download" class="w-3.5 h-3.5"></i>
-            <span>Baixar Planilha (.csv)</span>
-          </button>
-          <span class="text-[11px] text-slate-400 font-bold">100% Gratuito</span>
+        <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2 flex-wrap">
+          <div class="flex items-center gap-2 flex-wrap">
+            <button type="button" id="btn-download-cronograma" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs transition-all shadow-sm flex items-center gap-1.5 cursor-pointer">
+              <span class="inline-flex"><i data-lucide="download" class="w-3.5 h-3.5"></i></span>
+              <span>Baixar Planilha (.csv)</span>
+            </button>
+            <button type="button" data-preview="cronograma" class="btn-preview-material px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs transition-all flex items-center gap-1.5 cursor-pointer">
+              <span class="inline-flex"><i data-lucide="eye" class="w-3.5 h-3.5"></i></span>
+              <span>Visualizar</span>
+            </button>
+          </div>
+          <a href="/concursos" class="text-xs text-emerald-600 dark:text-emerald-400 hover:underline font-bold">
+            Ver concursos abertos →
+          </a>
         </div>
       </div>
 
+      <!-- Material 7: Modelo de Trabalho / TCC nas Normas ABNT -->
+      <div data-category="docs" class="download-card bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-7 shadow-lg border border-slate-200 dark:border-slate-800 flex flex-col justify-between hover:border-emerald-500 transition-all group">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="w-12 h-12 rounded-2xl bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 flex items-center justify-center font-black">
+              <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+            </span>
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">
+              Formato DOC / ABNT
+            </span>
+          </div>
+          <div>
+            <h3 class="text-base sm:text-lg font-black text-slate-900 dark:text-white group-hover:text-emerald-600 transition-colors">
+              Modelo de Trabalho Acadêmico &amp; TCC (Normas ABNT)
+            </h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
+              Estrutura pronta nas normas ABNT (NBR 14724) com capa, resumo, introdução, desenvolvimento, citação longa e referências.
+            </p>
+          </div>
+          <ul class="text-[11px] space-y-1 text-slate-500 dark:text-slate-400 font-medium">
+            <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500"></i> Margens oficiais (3 cm sup/esq, 2 cm inf/dir) e fonte 12pt</li>
+            <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500"></i> Espaçamento 1,5 e citações longas formatadas</li>
+            <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500"></i> Editável no Word, LibreOffice Writer e Google Docs</li>
+          </ul>
+        </div>
+        <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2 flex-wrap">
+          <div class="flex items-center gap-2 flex-wrap">
+            <button type="button" id="btn-download-abnt" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs transition-all shadow-sm flex items-center gap-1.5 cursor-pointer">
+              <span class="inline-flex"><i data-lucide="download" class="w-3.5 h-3.5"></i></span>
+              <span>Baixar Modelo ABNT (.doc)</span>
+            </button>
+            <button type="button" data-preview="abnt" class="btn-preview-material px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs transition-all flex items-center gap-1.5 cursor-pointer">
+              <span class="inline-flex"><i data-lucide="eye" class="w-3.5 h-3.5"></i></span>
+              <span>Visualizar</span>
+            </button>
+          </div>
+          <a href="/central-academica" class="text-xs text-emerald-600 dark:text-emerald-400 hover:underline font-bold">
+            Ir para Central Acadêmica →
+          </a>
+        </div>
+      </div>
+
+      <!-- Material 8: Planilha de Controle de Candidaturas e Vagas -->
+      <div data-category="sheets" class="download-card bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-7 shadow-lg border border-slate-200 dark:border-slate-800 flex flex-col justify-between hover:border-emerald-500 transition-all group">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="w-12 h-12 rounded-2xl bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 flex items-center justify-center font-black">
+              <i data-lucide="briefcase" class="w-6 h-6"></i>
+            </span>
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">
+              Formato CSV / Excel
+            </span>
+          </div>
+          <div>
+            <h3 class="text-base sm:text-lg font-black text-slate-900 dark:text-white group-hover:text-emerald-600 transition-colors">
+              Planilha de Controle de Candidaturas &amp; Vagas
+            </h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
+              Organize todas as vagas em que você se inscreveu (Gupy, LinkedIn, InfoJobs), datas de retorno, salário ofertado e etapas de entrevista.
+            </p>
+          </div>
+          <ul class="text-[11px] space-y-1 text-slate-500 dark:text-slate-400 font-medium">
+            <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500"></i> Acompanhamento de status (Enviado, Entrevista, Proposta)</li>
+            <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500"></i> Campos para plataforma, modalidade e follow-up</li>
+            <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500"></i> Compatível com Excel, Google Planilhas e LibreOffice Calc</li>
+          </ul>
+        </div>
+        <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2 flex-wrap">
+          <div class="flex items-center gap-2 flex-wrap">
+            <button type="button" id="btn-download-vagas" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs transition-all shadow-sm flex items-center gap-1.5 cursor-pointer">
+              <span class="inline-flex"><i data-lucide="download" class="w-3.5 h-3.5"></i></span>
+              <span>Baixar Planilha (.csv)</span>
+            </button>
+            <button type="button" data-preview="vagas" class="btn-preview-material px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs transition-all flex items-center gap-1.5 cursor-pointer">
+              <span class="inline-flex"><i data-lucide="eye" class="w-3.5 h-3.5"></i></span>
+              <span>Visualizar</span>
+            </button>
+          </div>
+          <a href="/vagas" class="text-xs text-emerald-600 dark:text-emerald-400 hover:underline font-bold">
+            Ver mural de vagas →
+          </a>
+        </div>
+      </div>
+
+      <!-- Material 9: Modelo de Carta de Pedido de Demissão / Aviso Prévio -->
+      <div data-category="docs" class="download-card bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-7 shadow-lg border border-slate-200 dark:border-slate-800 flex flex-col justify-between hover:border-emerald-500 transition-all group">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="w-12 h-12 rounded-2xl bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 flex items-center justify-center font-black">
+              <i data-lucide="file-check" class="w-6 h-6"></i>
+            </span>
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">
+              Formato DOC / CLT
+            </span>
+          </div>
+          <div>
+            <h3 class="text-base sm:text-lg font-black text-slate-900 dark:text-white group-hover:text-emerald-600 transition-colors">
+              Carta de Pedido de Demissão (Com e Sem Aviso Prévio)
+            </h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
+              2 modelos formais e respeitosos para formalizar seu desligamento CLT (cumprindo aviso prévio ou solicitando dispensa imediata).
+            </p>
+          </div>
+          <ul class="text-[11px] space-y-1 text-slate-500 dark:text-slate-400 font-medium">
+            <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500"></i> Modelo para cumprimento de aviso prévio de 30 dias</li>
+            <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500"></i> Modelo solicitando dispensa do aviso prévio</li>
+            <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500"></i> Pronto para imprimir, assinar ou copiar à mão</li>
+          </ul>
+        </div>
+        <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2 flex-wrap">
+          <div class="flex items-center gap-2 flex-wrap">
+            <button type="button" id="btn-download-demissao" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs transition-all shadow-sm flex items-center gap-1.5 cursor-pointer">
+              <span class="inline-flex"><i data-lucide="download" class="w-3.5 h-3.5"></i></span>
+              <span>Baixar Carta (.doc)</span>
+            </button>
+            <button type="button" data-preview="demissao" class="btn-preview-material px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs transition-all flex items-center gap-1.5 cursor-pointer">
+              <span class="inline-flex"><i data-lucide="eye" class="w-3.5 h-3.5"></i></span>
+              <span>Visualizar</span>
+            </button>
+          </div>
+          <a href="/calculadora-trabalhista" class="text-xs text-emerald-600 dark:text-emerald-400 hover:underline font-bold">
+            Calcular rescisão CLT →
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Estado Vazio da Busca -->
+    <div id="downloads-empty-state" class="hidden rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-8 text-center space-y-3 shadow-xs">
+      <div class="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 flex items-center justify-center mx-auto">
+        <i data-lucide="search-x" class="w-6 h-6"></i>
+      </div>
+      <h3 class="text-base font-black text-slate-900 dark:text-white">Nenhum recurso encontrado para essa busca</h3>
+      <p class="text-xs text-slate-600 dark:text-slate-400 max-w-md mx-auto">
+        Tente buscar por termos mais amplos como <strong>Word</strong>, <strong>Excel</strong>, <strong>PDF</strong>, <strong>ABNT</strong> ou limpe os filtros ativos.
+      </p>
+      <button type="button" id="btn-reset-downloads-filter" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs transition-colors cursor-pointer">
+        Mostrar todos os recursos
+      </button>
     </div>
 
     <!-- Banner Oficial de Transparência, Conformidade e Segurança (Diretrizes Google) -->
@@ -1325,7 +1554,45 @@
     </div>
   </footer>
 
-  <script defer src="/src/downloads-generator.js?v=5.53.4"></script>
+  <!-- Modal de Pré-visualização de Materiais -->
+  <div id="download-preview-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="preview-modal-title">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-3xl shadow-2xl max-w-3xl w-full max-h-[88vh] flex flex-col overflow-hidden">
+      <div class="flex items-center justify-between gap-3 px-5 py-4 border-b border-slate-200 dark:border-slate-800">
+        <div>
+          <h3 id="preview-modal-title" class="text-sm sm:text-base font-black text-slate-900 dark:text-white">Pré-visualização do Material</h3>
+          <p id="preview-modal-subtitle" class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Revise, copie ou imprima em PDF antes de baixar</p>
+        </div>
+        <button type="button" id="btn-close-preview-modal" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center cursor-pointer" aria-label="Fechar pré-visualização">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="preview-modal-body" class="p-5 overflow-y-auto flex-1 text-xs sm:text-sm text-slate-800 dark:text-slate-200 bg-slate-50 dark:bg-slate-950/60"></div>
+      <div class="flex items-center justify-between gap-2 flex-wrap px-5 py-3.5 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+        <div class="flex items-center gap-2 flex-wrap">
+          <button type="button" id="btn-preview-copy" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs flex items-center gap-1.5 cursor-pointer">
+            <span class="inline-flex"><i data-lucide="copy" class="w-3.5 h-3.5"></i></span>
+            <span>Copiar Texto</span>
+          </button>
+          <button type="button" id="btn-preview-print" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs flex items-center gap-1.5 cursor-pointer">
+            <span class="inline-flex"><i data-lucide="printer" class="w-3.5 h-3.5"></i></span>
+            <span>Imprimir / PDF</span>
+          </button>
+        </div>
+        <button type="button" id="btn-preview-download" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs flex items-center gap-1.5 cursor-pointer shadow-xs">
+          <span class="inline-flex"><i data-lucide="download" class="w-3.5 h-3.5"></i></span>
+          <span>Baixar Arquivo</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast de Feedback de Download -->
+  <div id="download-toast" role="status" aria-live="polite" class="hidden fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 bg-slate-900 dark:bg-emerald-700 text-white px-4 py-3 rounded-2xl shadow-2xl border border-emerald-500/40 flex items-center gap-2.5 text-xs font-bold max-w-[92vw]">
+    <span class="inline-flex text-emerald-400 dark:text-white"><i data-lucide="check-circle-2" class="w-4 h-4"></i></span>
+    <span id="download-toast-text">Arquivo baixado com sucesso!</span>
+  </div>
+
+  <script defer src="/src/downloads-generator.js?v=5.74.2"></script>
 
   <!-- Barra de Navegação Inferior Mobile (Estilo Aplicativo Nativo) -->
   <nav
@@ -1361,7 +1628,7 @@
     </div>
   </nav>
 
-  <script src="./src/cookie-banner.js?v=4.83.0"></script>
+  <script defer src="/src/cookie-banner.js?v=5.74.2"></script>
 
   <!-- Botão Flutuante Oficial do WhatsApp (Apenas Ícone Circular na Lateral) -->
   <aside 
@@ -1389,7 +1656,7 @@
   </aside>
 
   <!-- VLibras Widget Oficial (Componente Único) -->
-  <script defer src="/src/vlibras.js?v=5.64.0"></script>
-  <script defer src="/src/shared-shell.js?v=5.63.0"></script>
+  <script defer src="/src/vlibras.js?v=5.74.2"></script>
+  <script defer src="/src/shared-shell.js?v=5.74.2"></script>
 </body>
 </html>

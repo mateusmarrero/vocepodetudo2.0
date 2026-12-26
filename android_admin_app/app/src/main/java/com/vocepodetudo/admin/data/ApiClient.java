@@ -21,6 +21,11 @@ public class ApiClient {
     public static final String BASE_URL = "https://vocepodetudo.com/api";
     private static final ExecutorService EXECUTOR = Executors.newFixedThreadPool(4);
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
+    private static volatile Runnable onUnauthorizedListener;
+
+    public static void setOnUnauthorizedListener(Runnable listener) {
+        onUnauthorizedListener = listener;
+    }
 
     public static class ApiResult {
         public final boolean ok;
@@ -106,7 +111,13 @@ public class ApiClient {
                     msg = "Erro HTTP " + code;
                 }
                 ApiResult res = new ApiResult(ok, code, obj, arr, raw, msg);
-                MAIN.post(() -> cb.onComplete(res));
+                MAIN.post(() -> {
+                    if (code == 401 && token != null && !token.isEmpty()) {
+                        Runnable listener = onUnauthorizedListener;
+                        if (listener != null) listener.run();
+                    }
+                    cb.onComplete(res);
+                });
             } catch (Exception e) {
                 ApiResult res = new ApiResult(false, 0, null, null, "", "Falha de conexão: " + e.getMessage());
                 MAIN.post(() -> cb.onComplete(res));

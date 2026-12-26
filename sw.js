@@ -1,9 +1,9 @@
 /**
- * Service Worker - Você Pode Tudo PWA (v5.41.0)
+ * Service Worker - Você Pode Tudo PWA (v5.74.2)
  * Resiliente, seguro e com expurgo ativo de cache.
  */
 
-const CACHE_NAME = 'vocepodetudo-pwa-v5.74.0';
+const CACHE_NAME = 'vocepodetudo-pwa-v5.74.2';
 
 function canCacheResponse(res) {
   if (!res || res.status !== 200) return false;
@@ -30,8 +30,10 @@ const PRECACHE_ASSETS = [
   '/offline.html',
   '/sobre',
   '/contato',
-  '/src/aluno.js',
   '/src/aluno.min.js',
+  '/src/shared-shell.js',
+  '/src/downloads-generator.js',
+  '/src/home-blog-carousel.js',
   '/src/cookie-banner.js',
   '/src/vlibras.js',
   '/politica-privacidade',
@@ -50,11 +52,9 @@ const PRECACHE_ASSETS = [
   '/vagas-jovem-aprendiz-2026',
   '/manifest.json',
   '/src/tailwind.css',
-  '/src/style.css',
   '/src/style.min.css',
   '/src/lucide-home.min.js',
   '/src/course-cert.js',
-  '/src/app.js',
   '/src/app.min.js',
   '/src/curriculo.js',
   '/src/curriculo.css',
@@ -62,14 +62,11 @@ const PRECACHE_ASSETS = [
   '/src/blog.js',
   '/src/simulador.js',
   '/src/teste-vocacional.js',
-  '/src/data/courses.js',
   '/src/data/courses.min.js',
   '/src/data/course_details.js',
-  '/src/data/verified_syllabi.json',
   '/src/data/career_quiz.js',
   '/assets/icon-192.png',
   '/assets/icon-512.png',
-  '/assets/logo.png',
   '/assets/logo.webp',
   '/assets/logo-light.webp',
   '/assets/logo-icon.png',

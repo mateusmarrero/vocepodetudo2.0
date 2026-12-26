@@ -126,7 +126,7 @@ $schemaGraph = [
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
   
   <link rel="stylesheet" href="/src/tailwind.css?v=5.63.0">
-  <link rel="stylesheet" href="/src/style.min.css?v=5.63.0">
+  <link rel="stylesheet" href="/src/style.min.css?v=5.73.0">
   <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
   <script src="/src/cookie-banner.js?v=5.21.0"></script>

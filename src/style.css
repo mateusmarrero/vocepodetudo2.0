@@ -3,31 +3,36 @@
 
 :root {
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --br-green: #009639;
-  --br-green-dark: #00702a;
-  --br-green-light: #e8f5e9;
+  --br-green: #008254;
+  --br-green-dark: #006642;
+  --br-green-light: #e3faf2;
+  --vpt-mint-50: #effcf8;
+  --vpt-mint-100: #e3faf2;
+  --vpt-mint-200: #b7ecda;
   --br-yellow: #ffcc29;
   --br-yellow-dark: #d97706;
   --br-blue: #002776;
   --br-blue-dark: #001a4e;
   --br-blue-light: #e0f2fe;
+  --vpt-link: #005fb9;
+  --vpt-link-wired: #057dbc;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
-  --vpt-surface-canvas: #faf9f5;
-  --vpt-surface-warm: #f5f0e6;
+  --vpt-surface-canvas: #ffffff;
+  --vpt-surface-warm: #effcf8;
   --vpt-surface-card: #ffffff;
-  --vpt-surface-subtle: #f4efe4;
-  --vpt-border-subtle: #e7e5e4;
-  --vpt-border-strong: #d6d3d1;
-  --vpt-text-primary: #0f172a;
-  --vpt-text-secondary: #475569;
-  --vpt-text-muted: #64748b;
-  --vpt-radius-card: 0.75rem;
-  --vpt-radius-control: 0.625rem;
-  --vpt-shadow-xs: 0px 2px 3px -1px rgba(0, 0, 0, 0.08), 0px 1px 0px 0px rgba(25, 28, 33, 0.02), 0px 0px 0px 1px rgba(25, 28, 33, 0.06);
-  --vpt-shadow-sm: 0px 0px 0px 1px rgba(0, 0, 0, 0.05), 0px 1px 2px -0.5px rgba(0, 0, 0, 0.06), 0px 4px 8px -2px rgba(0, 0, 0, 0.06);
-  --vpt-shadow-md: 0px 0px 0px 1px rgba(0, 0, 0, 0.06), 0px 1px 1px -0.5px rgba(0, 0, 0, 0.06), 0px 3px 3px -1.5px rgba(0, 0, 0, 0.06), 0px 6px 6px -3px rgba(0, 0, 0, 0.06), 0px 12px 12px -6px rgba(0, 0, 0, 0.06), 0px 24px 24px -12px rgba(0, 0, 0, 0.06);
+  --vpt-surface-subtle: #f7f7f7;
+  --vpt-border-subtle: #ebebec;
+  --vpt-border-strong: #d8d9da;
+  --vpt-text-primary: #000000;
+  --vpt-text-secondary: #3d4045;
+  --vpt-text-muted: #64666a;
+  --vpt-radius-card: 0.5rem;
+  --vpt-radius-control: 0.375rem;
+  --vpt-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --vpt-shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.05);
+  --vpt-shadow-md: 0 8px 18px -6px rgba(0, 0, 0, 0.08);
   --vpt-glass-fill: rgba(15, 23, 42, 0.62);
   --vpt-glass-border: rgba(148, 163, 184, 0.22);
 }
@@ -96,7 +101,7 @@ textarea:not(:focus) {
 
 body,
 body.bg-slate-50 {
-  background-color: #faf9f5;
+  background-color: #ffffff;
 }
 
 html.dark body,
@@ -104,19 +109,18 @@ html.dark body.bg-slate-50 {
   background-color: #0b1120;
 }
 
-/* Superfície Editorial Quente e Viva para Hero */
+/* Faixa Hero estilo NerdWallet (Menta Suave + Linha Fina) */
 .vpt-hero-surface {
-  background-color: #f5f0e6;
-  background-image:
-    radial-gradient(rgba(0, 39, 118, 0.055) 1px, transparent 1px),
-    linear-gradient(180deg, rgba(255, 204, 41, 0.07) 0%, rgba(250, 249, 245, 0) 100%);
-  background-size: 20px 20px, 100% 100%;
+  background-color: #effcf8;
+  background-image: linear-gradient(180deg, #e3faf2 0%, #effcf8 65%, #ffffff 100%);
+  border-bottom: 1px solid #b7ecda;
 }
 
 html.dark .vpt-hero-surface {
   background-color: #0f172a;
   background-image: radial-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px);
   background-size: 20px 20px;
+  border-bottom-color: #1e293b;
 }
 
 .tabular-nums {
@@ -1447,6 +1451,127 @@ body.admin-dark #admin-android-fab-menu button {
 .vpt-scroll-fade-x.is-scrolled-end {
   -webkit-mask-image: none;
   mask-image: none;
+}
+
+/* === Tema Híbrido NerdWallet + Wired (v5.73.0) === */
+html:not(.dark) .course-card,
+html:not(.dark) .job-card,
+html:not(.dark) #concursos-home-banner,
+html:not(.dark) main section > .grid > a {
+  border-color: var(--vpt-border-strong);
+  border-radius: var(--vpt-radius-card);
+  box-shadow: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+html:not(.dark) .course-card:hover,
+html:not(.dark) .job-card:hover,
+html:not(.dark) #concursos-home-banner:hover {
+  border-color: #008254;
+  box-shadow: 0 4px 12px rgba(0, 130, 84, 0.08);
+}
+
+html:not(.dark) .course-card.is-expanded {
+  border-color: #008254;
+  box-shadow: 0 4px 14px rgba(0, 130, 84, 0.09);
+}
+
+html:not(.dark) .course-card.is-expanded .course-expanded-inner {
+  background-color: #effcf8;
+  border-top: 1px solid #b7ecda;
+}
+
+/* Tabelas comparativas estilo NerdWallet */
+html:not(.dark) main table thead th {
+  background-color: #effcf8;
+  color: #00482f;
+  border-bottom: 1px solid #b7ecda;
+}
+
+html:not(.dark) main table tbody tr {
+  border-bottom: 1px solid #ebebec;
+}
+
+html:not(.dark) main table tbody tr:hover {
+  background-color: #f7f7f7;
+}
+
+/* Controles de filtro e foco nítido NerdWallet */
+html:not(.dark) :is(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid #008254;
+  outline-offset: 2px;
+}
+
+/* Faixa editorial do Blog na Home (Wired) */
+html:not(.dark) .vpt-blog-stage {
+  background-color: #ffffff !important;
+  background-image: none !important;
+  border: 1px solid #e0e0e0 !important;
+  border-top: 3px solid #000000 !important;
+  border-radius: 0.5rem !important;
+  box-shadow: none !important;
+}
+
+html:not(.dark) .vpt-blog-stage #home-blog-prev-btn,
+html:not(.dark) .vpt-blog-stage #home-blog-next-btn,
+html:not(.dark) .vpt-blog-stage #home-blog-pause-btn {
+  border-color: #d8d9da;
+  border-radius: 0.375rem;
+}
+
+html:not(.dark) .vpt-blog-slide {
+  border-color: #e0e0e0 !important;
+  border-bottom-width: 1px !important;
+  border-radius: 0.375rem !important;
+  box-shadow: none !important;
+}
+
+html:not(.dark) .vpt-blog-slide:hover {
+  border-color: #000000 !important;
+}
+
+html:not(.dark) .vpt-blog-slide h3 a {
+  color: #000000;
+}
+
+html:not(.dark) .vpt-blog-slide h3 a:hover,
+html:not(.dark) .vpt-blog-slide a[href^="/artigo/"] {
+  color: #057dbc;
+}
+
+/* Tipografia editorial de leitura longa em artigos (Wired) */
+.article-body p,
+.article-body li,
+.article-body blockquote,
+#article-content p,
+#article-content li,
+#article-content blockquote {
+  font-family: Georgia, 'Times New Roman', Times, serif;
+  line-height: 1.78;
+}
+
+html:not(.dark) .article-body,
+html:not(.dark) #article-content {
+  color: #1a1a1a;
+}
+
+html:not(.dark) .article-body h2,
+html:not(.dark) #article-content h2 {
+  color: #000000;
+  border-bottom: 1px solid #e0e0e0;
+  padding-bottom: 0.45rem;
+}
+
+html:not(.dark) .article-body h3,
+html:not(.dark) #article-content h3 {
+  color: #000000;
+}
+
+html:not(.dark) .article-body a:not([class*="btn"]):not([class*="rounded"]):not(.toc-jump-link),
+html:not(.dark) #article-content a:not([class*="btn"]):not([class*="rounded"]):not(.toc-jump-link) {
+  color: #057dbc;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 

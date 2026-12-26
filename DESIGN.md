@@ -2,18 +2,27 @@
 name: Você Pode Tudo
 description: Portal gratuito de curadoria independente de cursos, vagas e ferramentas de carreira no Brasil.
 colors:
-  civic-green: "#009639"
-  civic-green-deep: "#00702a"
-  civic-green-tint: "#e8f5e9"
+  civic-green: "#008254"
+  civic-green-deep: "#006642"
+  civic-green-forest: "#00482f"
+  civic-green-tint: "#e3faf2"
+  mint-50: "#effcf8"
+  mint-100: "#e3faf2"
+  mint-200: "#b7ecda"
   civic-yellow: "#ffcc29"
   civic-yellow-deep: "#d97706"
-  civic-blue: "#002776"
-  civic-blue-deep: "#001a4e"
-  warm-paper: "#f4efe4"
+  civic-blue: "#005fb9"
+  civic-blue-deep: "#002776"
+  wired-ink-link: "#057dbc"
+  warm-paper: "#effcf8"
   surface-white: "#ffffff"
-  ink-primary: "#0f172a"
-  ink-muted: "#475569"
-  border-subtle: "#e2e8f0"
+  surface-soft: "#f7f7f7"
+  ink-primary: "#000000"
+  ink-body: "#3d4045"
+  ink-muted: "#64666a"
+  border-subtle: "#ebebec"
+  border-strong: "#d8d9da"
+  wired-hairline: "#e0e0e0"
 typography:
   display:
     fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
@@ -37,9 +46,9 @@ typography:
     fontWeight: 700
     lineHeight: 1.2
 rounded:
-  sm: "0.5rem"
-  md: "0.75rem"
-  lg: "1rem"
+  sm: "0.375rem"
+  md: "0.5rem"
+  lg: "0.5rem"
   pill: "9999px"
 spacing:
   xs: "0.5rem"
@@ -71,13 +80,13 @@ components:
 
 ## Overview
 
-**Creative North Star: "Editorial Cívico Brasileiro"**
+**Creative North Star: "Comparador Cívico (NerdWallet) + Editorial Jornalístico (Wired)"**
 
-O sistema visual do Você Pode Tudo combina clareza editorial com identidade cívica brasileira: fundo claro e acolhedor, acentos em verde (`#009639`), amarelo (`#ffcc29`) e azul institucional (`#002776`), e superfícies quentes (`#f4efe4`) para trilhas e destaques. O foco é legibilidade rápida no celular e confiança imediata na curadoria.
+O sistema visual do Você Pode Tudo evoluiu para unir a clareza de utilidade pública e comparação objetiva inspirada no **NerdWallet** (verde institucional `#008254`, escada menta `#effcf8` / `#e3faf2` / `#b7ecda`, fundo branco nítido `#ffffff`, cantos de `8px` em cartões e `6px` em controles, elevação mínima guiada por bordas `1px`) com a seriedade editorial inspirada no **Wired** no Blog e artigos longos (contraste preto `#000000` sobre branco, divisórias finas `#e0e0e0`, links azul-tinta `#057dbc` e leitura em serifa editorial nos artigos).
 
 **Características principais:**
 - Clareza acima de ornamento: hierarquia direta entre título, instituição, carga horária e status real do certificado.
-- Superfícies leves em camadas com bordas sutis e sombras discretas.
+- Separação por linhas finas (`#ebebec` / `#d8d9da`) e faixas menta suaves em vez de sombras pesadas.
 - Números tabulares (`tabular-nums`) para contadores de cursos, certificados e instituições.
 
 ## Colors

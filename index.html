@@ -35,17 +35,17 @@
   <meta property="og:description" content="538 cursos online com aulas gratuitas — incluindo 527 com certificado gratuito das maiores instituições (Fundação Bradesco, Gov.br, AEB, Microsoft, Oracle, Hackers do Bem, Cisco). Aprenda no seu ritmo e turbine seu currículo!">
   <meta property="og:url" content="https://vocepodetudo.com/">
   <meta property="og:site_name" content="Você Pode Tudo">
-  <meta property="og:image" content="https://vocepodetudo.com/assets/og-banner.jpg">
-  <meta property="og:image:secure_url" content="https://vocepodetudo.com/assets/og-banner.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
+  <meta property="og:image" content="https://vocepodetudo.com/assets/og-thumb.jpg?v=1">
+  <meta property="og:image:secure_url" content="https://vocepodetudo.com/assets/og-thumb.jpg?v=1">
+  <meta property="og:image:width" content="300">
+  <meta property="og:image:height" content="300">
   <meta property="og:image:alt" content="Logotipo Você Pode Tudo — Curadoria Independente de Cursos Gratuitos">
 
   <!-- Twitter / X Cards -->
-  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Você Pode Tudo — 538 Cursos com Aulas Gratuitas (527 com Certificado Grátis)">
   <meta name="twitter:description" content="538 cursos online com aulas gratuitas e 527 opções com certificado grátis nas maiores instituições. Descubra trilhas de primeiro emprego, programação, ciências espaciais, cibersegurança e concursos.">
-  <meta name="twitter:image" content="https://vocepodetudo.com/assets/og-banner.jpg">
+  <meta name="twitter:image" content="https://vocepodetudo.com/assets/og-thumb.jpg?v=1">
   <meta name="twitter:image:alt" content="Portal Você Pode Tudo">
 
   <!-- Favicon & Ícones PWA para Celular e Desktop -->
@@ -219,16 +219,16 @@
   </script>
 
   <!-- Tailwind CSS Pré-compilado (Performance Máxima) -->
-  <link rel="stylesheet" href="/src/tailwind.css?v=5.74.3">
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.74.4">
 
   <!-- Lucide Icons (Bundle Local Leve) -->
-  <script defer src="/src/lucide-home.min.js?v=5.74.3"></script>
+  <script defer src="/src/lucide-home.min.js?v=5.74.4"></script>
 
   <!-- Google Consent Mode v2 (LGPD) + Google AdSense adiado (externo para CSP limpo) -->
-  <script defer src="/src/ads-consent-init.js?v=5.74.3"></script>
+  <script defer src="/src/ads-consent-init.js?v=5.74.4"></script>
 
   <!-- Estilos Personalizados e Acessibilidade -->
-  <link rel="stylesheet" href="/src/style.min.css?v=5.74.3">
+  <link rel="stylesheet" href="/src/style.min.css?v=5.74.4">
 
 </head>
 <body class="bg-[#faf9f5] text-slate-900 min-h-screen flex flex-col font-sans antialiased selection:bg-[#ffcc29] selection:text-slate-900 overflow-x-hidden w-full max-w-full">
@@ -366,6 +366,10 @@
               <a href="central-academica" class="w-full text-left px-3 py-2 rounded-lg font-bold text-slate-700 hover:bg-slate-50 hover:text-[#002776] flex items-center gap-2">
                 <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-[#002776]"></i>
                 <span>Central Acadêmica (ABNT & Lattes)</span>
+              </a>
+              <a href="/downloads" class="w-full text-left px-3 py-2 rounded-lg font-bold text-slate-700 hover:bg-slate-50 hover:text-[#002776] flex items-center gap-2">
+                <i data-lucide="download" class="w-3.5 h-3.5 text-[#009639]"></i>
+                <span>Downloads Gratuitos</span>
               </a>
               <a href="ja-te-contaram-pcd" class="w-full text-left px-3 py-2 rounded-lg font-bold text-slate-700 hover:bg-slate-50 hover:text-sky-700 flex items-center gap-2">
                 <i data-lucide="handshake" class="w-3.5 h-3.5 text-sky-600"></i>
@@ -665,6 +669,16 @@
                 <span>Blog & Dicas de Entrevista</span>
               </div>
               <span class="text-[9px] font-black bg-emerald-200 dark:bg-emerald-800 text-emerald-900 dark:text-emerald-100 px-1 py-0.5 rounded">Novo</span>
+            </a>
+            <a 
+              href="/downloads" 
+              class="w-full flex items-center justify-between p-2 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 text-xs font-bold text-[#00702a] dark:text-emerald-300"
+            >
+              <div class="flex items-center gap-1.5">
+                <i data-lucide="download" class="w-3.5 h-3.5 text-[#009639] dark:text-emerald-400"></i>
+                <span>Downloads Gratuitos</span>
+              </div>
+              <span class="text-[9px] font-black bg-emerald-200 dark:bg-emerald-800 text-emerald-900 dark:text-emerald-100 px-1 py-0.5 rounded">Grátis</span>
             </a>
           </div>
         </div>
@@ -6010,7 +6024,7 @@
   <div id="toast-container" class="fixed bottom-20 right-5 z-50 flex flex-col gap-2 max-w-sm pointer-events-none" aria-live="polite"></div>
 
   <!-- Integração Oficial com o VLibras (Componente Único /src/vlibras.js) -->
-  <script defer src="/src/vlibras.js?v=5.74.3"></script>
+  <script defer src="/src/vlibras.js?v=5.74.4"></script>
 
   <!-- Widget Flutuante de Acessibilidade Visual (Mobile e Desktop: canto inferior direito abaixo do VLibras) -->
   <aside 
@@ -6373,9 +6387,9 @@
     </div>
   </div>
   <!-- Carregamento dos Scripts da Aplicação (defer + Cache-Busting v=5.40.0) -->
-  <script defer src="/src/course-cert.js?v=5.74.3"></script>
-  <script defer src="/src/data/courses.min.js?v=5.74.3"></script>
-  <script defer src="/src/app.min.js?v=5.74.3"></script>
-  <script defer src="/src/home-blog-carousel.js?v=5.74.3"></script>
+  <script defer src="/src/course-cert.js?v=5.74.4"></script>
+  <script defer src="/src/data/courses.min.js?v=5.74.4"></script>
+  <script defer src="/src/app.min.js?v=5.74.4"></script>
+  <script defer src="/src/home-blog-carousel.js?v=5.74.4"></script>
 </body>
 </html>

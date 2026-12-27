@@ -23,10 +23,10 @@ $additionalTeam = vptGetPublicEditorialTeam($pdo);
   <meta property="og:url" content="https://vocepodetudo.com/politica-editorial">
   <meta property="og:title" content="Diretrizes Editoriais & Equipe de Especialistas — Você Pode Tudo">
   <meta property="og:description" content="Transparência, rigor metodológico e compromisso inegociável com a educação profissional gratuita no Brasil.">
-  <meta property="og:image" content="https://vocepodetudo.com/assets/og-banner.jpg">
-  <meta property="og:image:secure_url" content="https://vocepodetudo.com/assets/og-banner.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
+  <meta property="og:image" content="https://vocepodetudo.com/assets/og-thumb.jpg?v=1">
+  <meta property="og:image:secure_url" content="https://vocepodetudo.com/assets/og-thumb.jpg?v=1">
+  <meta property="og:image:width" content="300">
+  <meta property="og:image:height" content="300">
   <meta property="og:image:type" content="image/jpeg">
 
   <!-- Favicon & PWA -->
@@ -40,9 +40,9 @@ $additionalTeam = vptGetPublicEditorialTeam($pdo);
   <!-- Lucide Icons -->
   <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <link rel="stylesheet" href="/src/style.min.css?v=5.74.0">
-  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Diretrizes Editoriais & Equipe de Especialistas — Você Pode Tudo">
-  <meta name="twitter:image" content="https://vocepodetudo.com/assets/og-banner.jpg">
+  <meta name="twitter:image" content="https://vocepodetudo.com/assets/og-thumb.jpg?v=1">
   <!-- Dados Estruturados Schema.org -->
   <script type="application/ld+json">
 {

@@ -70,7 +70,11 @@ $schemaGraph = [
   <meta property="og:url" content="<?= htmlspecialchars($canonicalUrl, ENT_QUOTES, 'UTF-8') ?>">
   <meta property="og:title" content="<?= htmlspecialchars($seoTitle, ENT_QUOTES, 'UTF-8') ?>">
   <meta property="og:description" content="<?= htmlspecialchars($seoDesc, ENT_QUOTES, 'UTF-8') ?>">
-  <meta property="og:image" content="https://vocepodetudo.com/assets/icon-512.png">
+  <meta property="og:image" content="https://vocepodetudo.com/assets/og-thumb.jpg?v=1">
+  <meta property="og:image:secure_url" content="https://vocepodetudo.com/assets/og-thumb.jpg?v=1">
+  <meta property="og:image:width" content="300">
+  <meta property="og:image:height" content="300">
+  <meta property="og:image:type" content="image/jpeg">
 
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-icon.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">

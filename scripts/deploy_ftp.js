@@ -137,6 +137,7 @@ async function deploy() {
       { local: 'assets/logo-light.webp', remote: 'assets/logo-light.webp' },
       { local: 'assets/logo-icon.webp', remote: 'assets/logo-icon.webp' },
       { local: 'assets/og-banner.jpg', remote: 'assets/og-banner.jpg' },
+      { local: 'assets/og-thumb.jpg', remote: 'assets/og-thumb.jpg' },
       { local: 'assets/ja-te-contaram-pcd-parceria.jpg', remote: 'assets/ja-te-contaram-pcd-parceria.jpg' },
       { local: 'assets/moises-souza.jpg', remote: 'assets/moises-souza.jpg' },
       { local: 'assets/pcd/pcd-protagonismo-profissional.webp', remote: 'assets/pcd/pcd-protagonismo-profissional.webp' },

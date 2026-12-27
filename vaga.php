@@ -708,16 +708,17 @@ header('Cache-Control: public, max-age=300, stale-while-revalidate=600');
   <meta property="og:url" content="<?= htmlspecialchars($canonicalUrl, ENT_QUOTES, 'UTF-8') ?>">
   <meta property="og:title" content="<?= jobEscape($rawTitle . ' — ' . $rawCompany) ?>">
   <meta property="og:description" content="<?= jobEscape($metaDesc) ?>">
-  <meta property="og:image" content="<?= htmlspecialchars($jobOgImageUrl, ENT_QUOTES, 'UTF-8') ?>">
-  <meta property="og:image:secure_url" content="<?= htmlspecialchars($jobOgImageUrl, ENT_QUOTES, 'UTF-8') ?>">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
+  <meta property="og:image" content="https://vocepodetudo.com/assets/og-thumb.jpg?v=1">
+  <meta property="og:image:secure_url" content="https://vocepodetudo.com/assets/og-thumb.jpg?v=1">
+  <meta property="og:image:width" content="300">
+  <meta property="og:image:height" content="300">
+  <meta property="og:image:type" content="image/jpeg">
 
   <!-- Twitter Cards -->
-  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="<?= jobEscape($rawTitle . ' — ' . $rawCompany) ?>">
   <meta name="twitter:description" content="<?= jobEscape($metaDesc) ?>">
-  <meta name="twitter:image" content="<?= htmlspecialchars($jobOgImageUrl, ENT_QUOTES, 'UTF-8') ?>">
+  <meta name="twitter:image" content="https://vocepodetudo.com/assets/og-thumb.jpg?v=1">
 
   <!-- Favicon & PWA -->
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-icon.png">

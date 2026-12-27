@@ -396,17 +396,17 @@ $ssrStatePayload = [
   <meta property="og:url" content="<?= blogEscape($canonicalUrl) ?>">
   <meta property="og:title" content="<?= blogEscape($pageTitle) ?>">
   <meta property="og:description" content="Orientações diretas ao ponto escritas para quem busca o primeiro emprego, estágio ou crescimento profissional.">
-  <meta property="og:image" content="https://vocepodetudo.com/assets/og-banner.jpg">
-  <meta property="og:image:secure_url" content="https://vocepodetudo.com/assets/og-banner.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
+  <meta property="og:image" content="https://vocepodetudo.com/assets/og-thumb.jpg?v=1">
+  <meta property="og:image:secure_url" content="https://vocepodetudo.com/assets/og-thumb.jpg?v=1">
+  <meta property="og:image:width" content="300">
+  <meta property="og:image:height" content="300">
   <meta property="og:image:type" content="image/jpeg">
 
   <!-- Twitter Cards -->
-  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Blog de Carreira & Dicas — Você Pode Tudo">
   <meta name="twitter:description" content="Dicas práticas de currículo, entrevistas de emprego e capacitação profissional 100% gratuita.">
-  <meta name="twitter:image" content="https://vocepodetudo.com/assets/og-banner.jpg">
+  <meta name="twitter:image" content="https://vocepodetudo.com/assets/og-thumb.jpg?v=1">
 
   <!-- Feed RSS Oficial -->
   <link rel="alternate" type="application/rss+xml" title="Feed RSS Você Pode Tudo" href="https://vocepodetudo.com/rss.xml">

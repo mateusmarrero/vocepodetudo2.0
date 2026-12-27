@@ -30,7 +30,7 @@
   <meta property="og:image:alt" content="Identidade visual da parceria entre Já Te Contaram PcD? e Você Pode Tudo">
 
   <!-- Twitter / X Card -->
-  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Já Te Contaram PcD? | Direitos, Inclusão, Educação e Oportunidades">
   <meta name="twitter:description" content="Informações confiáveis sobre direitos, benefícios, acessibilidade, educação e oportunidades para pessoas com deficiência.">
   <meta name="twitter:image" content="https://vocepodetudo.com/assets/ja-te-contaram-pcd-parceria.jpg">
@@ -51,11 +51,11 @@
   <link rel="preconnect" href="https://unpkg.com" crossorigin>
 
   <!-- Tailwind CSS Pré-compilado (Performance Máxima) -->
-  <link rel="stylesheet" href="/src/tailwind.css?v=5.74.3">
+  <link rel="stylesheet" href="/src/tailwind.css?v=5.74.4">
 
   <!-- Lucide Icons -->
   <script defer src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <link rel="stylesheet" href="/src/style.min.css?v=5.74.3">
+  <link rel="stylesheet" href="/src/style.min.css?v=5.74.4">
 
   <!-- Estilos Específicos Já Te Contaram PcD? + Acessibilidade WCAG 2.2 AA -->
   <style>
@@ -253,7 +253,31 @@
             "name": "Quais direitos e temas são abordados no espaço?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "O espaço orienta sobre Lei de Cotas (Lei nº 8.213/1991), Lei Brasileira de Inclusão (Lei nº 13.146/2015), BPC/LOAS, CIPTEA, Passe Livre, isenções tributárias, aposentadoria da pessoa com deficiência, atendimento prioritário, cursos gratuitos com certificado em Libras e tecnologia assistiva."
+              "text": "O espaço orienta sobre Lei de Cotas (Lei nº 8.213/1991), Lei Brasileira de Inclusão (Lei nº 13.146/2015), BPC/LOAS, Auxílio-Inclusão, CIPTEA, Passe Livre, isenções tributárias, aposentadoria da pessoa com deficiência, atendimento prioritário, cursos gratuitos com certificado em Libras e tecnologia assistiva."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Quem recebe BPC/LOAS perde o benefício ao conseguir emprego com carteira assinada?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ao ingressar em emprego formal com remuneração de até dois salários mínimos, o BPC é suspenso (não extinto definitivamente) e o trabalhador pode solicitar o Auxílio-Inclusão (meio salário mínimo mensal). Caso o vínculo empregatício termine, é possível requerer a reativação simplificada do BPC junto ao INSS."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "O que deve constar no Laudo Médico Caracterizador para vagas PcD e concursos?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "O laudo caracterizador deve trazer identificação completa do paciente, código da CID, descrição detalhada das alterações físicas, sensoriais, intelectuais ou psicossociais e das limitações funcionais no desempenho de atividades, além de assinatura, carimbo e número de registro profissional (CRM) do médico."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Quais ferramentas gratuitas de acessibilidade existem para estudar no computador?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Entre os principais recursos gratuitos estão o leitor de tela NVDA (código aberto, disponível na aba Downloads do Você Pode Tudo), o tradutor oficial VLibras do Governo Federal, leitores de PDF acessíveis como Okular e Sumatra PDF, além de recursos nativos de alto contraste e ampliação do sistema operacional."
             }
           }
         ]
@@ -261,13 +285,8 @@
     ]
   }
   </script>
-  <!-- Google AdSense Oficial -->
-    <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    (function(){var c=null;try{c=localStorage.getItem('vpt_lgpd_consent');}catch(e){}var g=(c==='all')?'granted':'denied';gtag('consent','default',{'ad_storage':g,'ad_user_data':g,'ad_personalization':g,'analytics_storage':g,'wait_for_update':500});})();
-  </script>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9421145457118515" crossorigin="anonymous"></script>
+  <!-- Google Consent Mode v2 (LGPD) + Google AdSense adiado (externo para CSP limpo) -->
+  <script defer src="/src/ads-consent-init.js?v=5.74.4"></script>
   <!-- Fonte Oficial Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -583,10 +602,13 @@
 
             <div class="space-y-4 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
               <p>
-                O <strong>Já Te Contaram PcD?</strong> é uma iniciativa independente dedicada a democratizar o acesso à informação confiável sobre direitos, políticas públicas, tecnologias assistivas, educação acessível e mercado de trabalho para pessoas com deficiência.
+                O <strong>Já Te Contaram PcD?</strong> é uma iniciativa independente dedicada a democratizar o acesso à informação confiável sobre direitos, políticas públicas, tecnologias assistivas, educação acessível e mercado de trabalho para pessoas com deficiência — transformando normas complexas em orientação prática para o cotidiano.
               </p>
               <p>
-                Acreditamos que inclusão vai além do cumprimento de cotas: significa autonomia para tomar decisões, acesso pleno à qualificação, ambientes sem barreiras e reconhecimento das capacidades de cada pessoa.
+                Partimos do <strong>Modelo Social da Deficiência</strong>, consagrado na Lei Brasileira de Inclusão (LBI, Art. 2º): a deficiência não está apenas no corpo da pessoa, mas na interação entre um impedimento de longo prazo e as <strong>barreiras arquitetônicas, comunicacionais, digitais e atitudinais</strong> impostas pelo ambiente.
+              </p>
+              <p>
+                Por isso, inclusão vai muito além do cumprimento numérico de cotas: significa combater o <strong>capacitismo</strong>, garantir adaptações razoáveis, ampliar o acesso à qualificação gratuita e reconhecer o protagonismo profissional e cidadão de cada pessoa.
               </p>
             </div>
 
@@ -783,86 +805,180 @@
         <!-- Grade dos 8 Temas Prioritários -->
         <div id="beneficios-sociais" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
 
-          <article class="pcd-card p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2.5">
-            <h3 class="text-base font-black text-slate-900 dark:text-white flex items-center gap-2">
-              <i data-lucide="wallet" class="w-4 h-4 text-sky-700 dark:text-sky-400 flex-shrink-0" aria-hidden="true"></i>
-              <span>BPC / LOAS</span>
-            </h3>
-            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              Benefício assistencial de prestação continuada no valor de um salário mínimo mensal (Lei nº 8.742/1993) voltado a quem comprova deficiência de longo prazo e renda familiar dentro dos parâmetros legais vigentes, sem exigir contribuição anterior ao INSS.
+          <article class="pcd-card p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2.5 flex flex-col justify-between">
+            <div class="space-y-2.5">
+              <h3 class="text-base font-black text-slate-900 dark:text-white flex items-center gap-2">
+                <i data-lucide="wallet" class="w-4 h-4 text-sky-700 dark:text-sky-400 flex-shrink-0" aria-hidden="true"></i>
+                <span>BPC / LOAS &amp; Auxílio-Inclusão</span>
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Benefício assistencial de 1 salário mínimo mensal (Lei nº 8.742/1993) para quem comprova deficiência de longo prazo e renda familiar dentro dos critérios legais, sem exigir contribuição prévia ao INSS. Ao entrar em emprego formal, o beneficiário pode migrar para o <strong>Auxílio-Inclusão</strong> (meio salário mínimo).
+              </p>
+            </div>
+            <p class="text-[11px] font-bold text-sky-800 dark:text-sky-300 pt-2 border-t border-slate-100 dark:border-slate-800">
+              Onde solicitar: CadÚnico (CRAS) + aplicativo Meu INSS (135).
             </p>
           </article>
 
-          <article class="pcd-card p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2.5">
-            <h3 class="text-base font-black text-slate-900 dark:text-white flex items-center gap-2">
-              <i data-lucide="id-card" class="w-4 h-4 text-sky-700 dark:text-sky-400 flex-shrink-0" aria-hidden="true"></i>
-              <span>Carteira de Identificação (CIPTEA e PcD)</span>
-            </h3>
-            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              Instrumentos de identificação, como a CIPTEA para pessoas com Transtorno do Espectro Autista (Lei nº 13.977/2020) e carteiras estaduais/municipais, que facilitam a comprovação em atendimentos e serviços prioritários.
+          <article class="pcd-card p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2.5 flex flex-col justify-between">
+            <div class="space-y-2.5">
+              <h3 class="text-base font-black text-slate-900 dark:text-white flex items-center gap-2">
+                <i data-lucide="id-card" class="w-4 h-4 text-sky-700 dark:text-sky-400 flex-shrink-0" aria-hidden="true"></i>
+                <span>Carteira de Identificação (CIPTEA e PcD)</span>
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Instrumentos oficiais e gratuitos, como a <strong>CIPTEA</strong> para pessoas com Transtorno do Espectro Autista (Lei nº 13.977/2020) e carteiras estaduais/municipais PcD, que agilizam a comprovação em filas, saúde, educação e serviços prioritários — inclusive para deficiências ocultas.
+              </p>
+            </div>
+            <p class="text-[11px] font-bold text-sky-800 dark:text-sky-300 pt-2 border-t border-slate-100 dark:border-slate-800">
+              Onde emitir: Secretaria de Saúde/Assistência do seu estado ou município.
             </p>
           </article>
 
-          <article class="pcd-card p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2.5">
-            <h3 class="text-base font-black text-slate-900 dark:text-white flex items-center gap-2">
-              <i data-lucide="ticket" class="w-4 h-4 text-sky-700 dark:text-sky-400 flex-shrink-0" aria-hidden="true"></i>
-              <span>Passe Livre</span>
-            </h3>
-            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              Gratuidade no transporte coletivo interestadual (Lei nº 8.899/1994) para pessoas com deficiência que atendam aos requisitos de renda e documentação cadastral, além de regras próprias no transporte urbano municipal e intermunicipal.
+          <article class="pcd-card p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2.5 flex flex-col justify-between">
+            <div class="space-y-2.5">
+              <h3 class="text-base font-black text-slate-900 dark:text-white flex items-center gap-2">
+                <i data-lucide="ticket" class="w-4 h-4 text-sky-700 dark:text-sky-400 flex-shrink-0" aria-hidden="true"></i>
+                <span>Passe Livre &amp; Mobilidade</span>
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Gratuidade no transporte coletivo interestadual (Lei nº 8.899/1994) para pessoas com deficiência que atendam aos requisitos de renda e laudo, somada às regras de gratuidade no transporte urbano municipal/metropolitano e credencial de vaga especial de estacionamento.
+              </p>
+            </div>
+            <p class="text-[11px] font-bold text-sky-800 dark:text-sky-300 pt-2 border-t border-slate-100 dark:border-slate-800">
+              Onde solicitar: Portal Gov.br (Passe Livre Federal) e órgão de trânsito local.
             </p>
           </article>
 
-          <article class="pcd-card p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2.5">
-            <h3 class="text-base font-black text-slate-900 dark:text-white flex items-center gap-2">
-              <i data-lucide="receipt" class="w-4 h-4 text-sky-700 dark:text-sky-400 flex-shrink-0" aria-hidden="true"></i>
-              <span>Isenção de Impostos</span>
-            </h3>
-            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              Possibilidade de isenções como IPI, IOF, ICMS e IPVA na aquisição de veículos para condutores ou não condutores com deficiência, respeitados tetos de valor, laudos oficiais e regras tributárias federais e de cada estado.
+          <article class="pcd-card p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2.5 flex flex-col justify-between">
+            <div class="space-y-2.5">
+              <h3 class="text-base font-black text-slate-900 dark:text-white flex items-center gap-2">
+                <i data-lucide="receipt" class="w-4 h-4 text-sky-700 dark:text-sky-400 flex-shrink-0" aria-hidden="true"></i>
+                <span>Isenção de Impostos (Veículos)</span>
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Possibilidade de isenção de <strong>IPI, IOF, ICMS e IPVA</strong> na compra de veículo novo para condutores ou não condutores com deficiência (física, visual, auditiva, mental severa ou TEA), observados tetos legais, laudos oficiais e regras tributárias federais e estaduais.
+              </p>
+            </div>
+            <p class="text-[11px] font-bold text-sky-800 dark:text-sky-300 pt-2 border-t border-slate-100 dark:border-slate-800">
+              Onde solicitar: Sistema SISEN (Receita Federal) e SEFAZ do estado.
             </p>
           </article>
 
-          <article class="pcd-card p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2.5">
-            <h3 class="text-base font-black text-slate-900 dark:text-white flex items-center gap-2">
-              <i data-lucide="briefcase" class="w-4 h-4 text-[#00702a] dark:text-emerald-400 flex-shrink-0" aria-hidden="true"></i>
-              <span>Direitos no Trabalho</span>
-            </h3>
-            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              Reserva legal de vagas em empresas com 100 ou mais funcionários (Art. 93 da Lei nº 8.213/1991), proibição de discriminação salarial ou funcional e direito a adaptações razoáveis no posto de trabalho.
+          <article class="pcd-card p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2.5 flex flex-col justify-between">
+            <div class="space-y-2.5">
+              <h3 class="text-base font-black text-slate-900 dark:text-white flex items-center gap-2">
+                <i data-lucide="briefcase" class="w-4 h-4 text-[#00702a] dark:text-emerald-400 flex-shrink-0" aria-hidden="true"></i>
+                <span>Direitos no Trabalho (Lei de Cotas)</span>
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Reserva obrigatória de <strong>2% a 5%</strong> das vagas em empresas com 100 ou mais empregados (Art. 93 da Lei nº 8.213/1991), proibição de discriminação salarial, direito a adaptações razoáveis no posto (presencial ou remoto) e exigência de substituto equivalente na dispensa sem justa causa.
+              </p>
+            </div>
+            <p class="text-[11px] font-bold text-[#00702a] dark:text-emerald-300 pt-2 border-t border-slate-100 dark:border-slate-800">
+              Apoio e denúncias: Ministério do Trabalho (MTE) e MPT.
             </p>
           </article>
 
-          <article class="pcd-card p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2.5">
-            <h3 class="text-base font-black text-slate-900 dark:text-white flex items-center gap-2">
-              <i data-lucide="clock-check" class="w-4 h-4 text-[#00702a] dark:text-emerald-400 flex-shrink-0" aria-hidden="true"></i>
-              <span>Aposentadoria da PcD</span>
-            </h3>
-            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              A Lei Complementar nº 142/2013 prevê critérios diferenciados de tempo de contribuição e idade para segurados com deficiência no RGPS (INSS), definidos após avaliação médica e social do grau da deficiência.
+          <article class="pcd-card p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2.5 flex flex-col justify-between">
+            <div class="space-y-2.5">
+              <h3 class="text-base font-black text-slate-900 dark:text-white flex items-center gap-2">
+                <i data-lucide="clock-check" class="w-4 h-4 text-[#00702a] dark:text-emerald-400 flex-shrink-0" aria-hidden="true"></i>
+                <span>Aposentadoria da PcD (LC 142)</span>
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                A Lei Complementar nº 142/2013 reduz o tempo de contribuição (conforme grau leve, moderado ou grave) ou a idade mínima (60 anos homem / 55 mulher com 15 anos de contribuição na condição PcD) no INSS, mediante avaliação médica e social biopsicossocial.
+              </p>
+            </div>
+            <p class="text-[11px] font-bold text-[#00702a] dark:text-emerald-300 pt-2 border-t border-slate-100 dark:border-slate-800">
+              Onde simular e pedir: Portal/App Meu INSS com documentos médicos.
             </p>
           </article>
 
-          <article class="pcd-card p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2.5">
-            <h3 class="text-base font-black text-slate-900 dark:text-white flex items-center gap-2">
-              <i data-lucide="user-plus" class="w-4 h-4 text-sky-700 dark:text-sky-400 flex-shrink-0" aria-hidden="true"></i>
-              <span>Atendimento Prioritário</span>
-            </h3>
-            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              Garantido pela Lei nº 10.048/2000 e pela LBI em repartições públicas, bancos, saúde, transporte, comércio e atendimento ao consumidor, abrangendo também recursos de comunicação acessível.
+          <article class="pcd-card p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2.5 flex flex-col justify-between">
+            <div class="space-y-2.5">
+              <h3 class="text-base font-black text-slate-900 dark:text-white flex items-center gap-2">
+                <i data-lucide="user-plus" class="w-4 h-4 text-sky-700 dark:text-sky-400 flex-shrink-0" aria-hidden="true"></i>
+                <span>Atendimento Prioritário &amp; Educação</span>
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Prioridade garantida pela Lei nº 10.048/2000 e LBI em repartições, bancos, saúde, transporte e comércio, além do direito à <strong>educação inclusiva</strong> (LBI Arts. 27–30) sem cobrança de taxa extra, com atendimento educacional especializado e provas adaptadas.
+              </p>
+            </div>
+            <p class="text-[11px] font-bold text-sky-800 dark:text-sky-300 pt-2 border-t border-slate-100 dark:border-slate-800">
+              Em caso de recusa: Procon, Ministério Público ou Defensoria Pública.
             </p>
           </article>
 
-          <article class="pcd-card p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2.5">
-            <h3 class="text-base font-black text-slate-900 dark:text-white flex items-center gap-2">
-              <i data-lucide="book-open-check" class="w-4 h-4 text-sky-700 dark:text-sky-400 flex-shrink-0" aria-hidden="true"></i>
-              <span>Acessibilidade e Legislação</span>
-            </h3>
-            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              A Lei Brasileira de Inclusão (Lei nº 13.146/2015) estabelece que a acessibilidade arquitetônica, comunicacional, digital e atitudinal é direito fundamental para participação plena em igualdade de condições.
+          <article class="pcd-card p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2.5 flex flex-col justify-between">
+            <div class="space-y-2.5">
+              <h3 class="text-base font-black text-slate-900 dark:text-white flex items-center gap-2">
+                <i data-lucide="book-open-check" class="w-4 h-4 text-sky-700 dark:text-sky-400 flex-shrink-0" aria-hidden="true"></i>
+                <span>Acessibilidade &amp; LBI (Lei 13.146)</span>
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                A Lei Brasileira de Inclusão (Estatuto da Pessoa com Deficiência) assegura acessibilidade arquitetônica, comunicacional, digital e atitudinal em espaços públicos, sites, eventos e concursos (Decreto nº 9.508/2018), tipificando a discriminação por motivo de deficiência.
+              </p>
+            </div>
+            <p class="text-[11px] font-bold text-sky-800 dark:text-sky-300 pt-2 border-t border-slate-100 dark:border-slate-800">
+              Canal de proteção: Disque 100 (Direitos Humanos — ligação gratuita).
             </p>
           </article>
 
+        </div>
+
+        <!-- Checklist Prático: Documentação Essencial para Exercer Direitos PcD -->
+        <div class="pcd-card p-6 sm:p-7 rounded-3xl bg-white dark:bg-slate-900 border border-sky-200 dark:border-sky-800/80 shadow-xs space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1">
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-sky-800 dark:text-sky-300">
+                <i data-lucide="clipboard-check" class="w-4 h-4" aria-hidden="true"></i>
+                <span>Guia Prático de Documentação</span>
+              </span>
+              <h3 class="text-lg sm:text-xl font-black text-slate-900 dark:text-white">
+                Checklist Essencial para Vagas PcD, Concursos e Benefícios
+              </h3>
+            </div>
+            <span class="text-xs font-bold text-slate-600 dark:text-slate-400">Organize antes de solicitar</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-xs sm:text-sm">
+            <div class="p-4 rounded-2xl bg-sky-50/80 dark:bg-sky-950/30 border border-sky-200/80 dark:border-sky-800/60 space-y-1.5">
+              <h4 class="font-black text-slate-900 dark:text-white flex items-center gap-1.5">
+                <span class="w-5 h-5 rounded-full bg-sky-700 text-white text-[11px] font-black inline-flex items-center justify-center flex-shrink-0">1</span>
+                <span>Laudo Caracterizador</span>
+              </h4>
+              <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+                Deve conter nome completo, <strong>CID</strong>, descrição das alterações e das limitações funcionais no dia a dia, além de assinatura, carimbo e <strong>CRM</strong> do médico.
+              </p>
+            </div>
+            <div class="p-4 rounded-2xl bg-sky-50/80 dark:bg-sky-950/30 border border-sky-200/80 dark:border-sky-800/60 space-y-1.5">
+              <h4 class="font-black text-slate-900 dark:text-white flex items-center gap-1.5">
+                <span class="w-5 h-5 rounded-full bg-sky-700 text-white text-[11px] font-black inline-flex items-center justify-center flex-shrink-0">2</span>
+                <span>Exames Complementares</span>
+              </h4>
+              <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+                Guarde cópias digitais (PDF) de audiometria, acuidade visual, exames de imagem ou relatórios multidisciplinares exigidos em bancas e perícias.
+              </p>
+            </div>
+            <div class="p-4 rounded-2xl bg-emerald-50/80 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/60 space-y-1.5">
+              <h4 class="font-black text-slate-900 dark:text-white flex items-center gap-1.5">
+                <span class="w-5 h-5 rounded-full bg-[#00702a] text-white text-[11px] font-black inline-flex items-center justify-center flex-shrink-0">3</span>
+                <span>CadÚnico &amp; Gov.br</span>
+              </h4>
+              <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+                Mantenha o <strong>Cadastro Único</strong> atualizado (obrigatório para BPC/LOAS e Passe Livre) e conta <strong>Gov.br</strong> nível Prata ou Ouro para pedidos digitais.
+              </p>
+            </div>
+            <div class="p-4 rounded-2xl bg-emerald-50/80 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/60 space-y-1.5">
+              <h4 class="font-black text-slate-900 dark:text-white flex items-center gap-1.5">
+                <span class="w-5 h-5 rounded-full bg-[#00702a] text-white text-[11px] font-black inline-flex items-center justify-center flex-shrink-0">4</span>
+                <span>Identificação &amp; CTPS</span>
+              </h4>
+              <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+                Tenha em mãos RG/CIN (com indicação de deficiência opcional), CIPTEA quando aplicável e <strong>Carteira de Trabalho Digital</strong> atualizada.
+              </p>
+            </div>
+          </div>
         </div>
 
         <!-- Aviso Legal Responsável -->
@@ -1066,7 +1182,7 @@
               <i data-lucide="external-link" class="w-3.5 h-3.5" aria-hidden="true"></i>
             </a>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs font-bold">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs font-bold">
             <a href="/curriculo" class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-sky-600 flex items-center gap-2.5 text-slate-800 dark:text-slate-100 transition-colors">
               <i data-lucide="file-text" class="w-4 h-4 text-sky-700 dark:text-sky-400 flex-shrink-0" aria-hidden="true"></i>
               <span>Criador de Currículo ATS</span>
@@ -1082,6 +1198,10 @@
             <a href="/simulador-entrevista" class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-sky-600 flex items-center gap-2.5 text-slate-800 dark:text-slate-100 transition-colors">
               <i data-lucide="mic" class="w-4 h-4 text-[#00702a] dark:text-emerald-400 flex-shrink-0" aria-hidden="true"></i>
               <span>Simulador de Entrevista</span>
+            </a>
+            <a href="/downloads" class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-sky-600 flex items-center gap-2.5 text-slate-800 dark:text-slate-100 transition-colors">
+              <i data-lucide="download" class="w-4 h-4 text-sky-700 dark:text-sky-400 flex-shrink-0" aria-hidden="true"></i>
+              <span>Downloads &amp; NVDA Grátis</span>
             </a>
           </div>
         </div>
@@ -1164,7 +1284,7 @@
                 </p>
               </div>
               <div class="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-1.5 text-xs text-slate-700 dark:text-slate-300">
-                <p><strong>Desenho Universal:</strong> Projetar produtos e espaços desde a origem para diferentes corpos e sentidos beneficia idosos, gestantes, crianças e pessoas com deficiência.</p>
+                <p><strong>Desenho Universal:</strong> Projetar produtos e espaços desde a origem para diferentes corpos e sentidos beneficia idosos, gestantes, crianças e pessoas com deficiência. <a href="/downloads" class="font-bold text-sky-700 dark:text-sky-400 underline">Baixe softwares livres de acessibilidade (como o leitor de tela NVDA) na aba Downloads →</a></p>
               </div>
             </div>
           </article>
@@ -1904,6 +2024,88 @@
     </section>
 
     <!-- ================================================================= -->
+    <!-- SEÇÃO 8.5 — PERGUNTAS FREQUENTES (FAQ ACESSÍVEL PcD)              -->
+    <!-- ================================================================= -->
+    <section id="perguntas-frequentes" class="py-14 sm:py-18 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800" aria-labelledby="faq-pcd-title">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div class="text-center space-y-3">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-sky-100 dark:bg-sky-950/60 text-sky-900 dark:text-sky-200 border border-sky-200 dark:border-sky-800 pcd-badge">
+            <i data-lucide="help-circle" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            <span>Dúvidas Reais do Dia a Dia</span>
+          </div>
+          <h2 id="faq-pcd-title" class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight">
+            Perguntas Frequentes sobre Direitos, Trabalho e Inclusão PcD
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300">
+            Respostas objetivas e baseadas na legislação brasileira vigente para esclarecer as dúvidas mais comuns de pessoas com deficiência, familiares e recrutadores.
+          </p>
+        </div>
+
+        <div class="space-y-3">
+          <details class="pcd-card group rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-5" open>
+            <summary class="flex items-center justify-between gap-3 cursor-pointer font-black text-sm sm:text-base text-slate-900 dark:text-white list-none">
+              <span>Quem recebe BPC/LOAS perde o benefício ao conseguir emprego com carteira assinada?</span>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-sky-700 dark:text-sky-400 flex-shrink-0 transition-transform group-open:rotate-180" aria-hidden="true"></i>
+            </summary>
+            <p class="mt-3 pt-3 border-t border-slate-200/80 dark:border-slate-700 text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+              Não perde de forma definitiva. Ao assinar carteira com remuneração de até 2 salários mínimos, o pagamento do BPC fica suspenso e você pode solicitar o <strong>Auxílio-Inclusão</strong> (no valor de meio salário mínimo mensal) pelo Meu INSS. Se o contrato de trabalho terminar, é possível solicitar a reativação simplificada do BPC sem precisar passar por todo o processo inicial novamente. Além disso, quem entra como <strong>Jovem Aprendiz</strong> pode acumular o BPC com o salário da aprendizagem por até 2 anos.
+            </p>
+          </details>
+
+          <details class="pcd-card group rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-5">
+            <summary class="flex items-center justify-between gap-3 cursor-pointer font-black text-sm sm:text-base text-slate-900 dark:text-white list-none">
+              <span>O que precisa constar no Laudo Médico Caracterizador para vagas PcD?</span>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-sky-700 dark:text-sky-400 flex-shrink-0 transition-transform group-open:rotate-180" aria-hidden="true"></i>
+            </summary>
+            <p class="mt-3 pt-3 border-t border-slate-200/80 dark:border-slate-700 text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+              O laudo deve identificar o trabalhador, informar o enquadramento legal da deficiência, registrar o código <strong>CID</strong>, descrever as alterações físicas, sensoriais, intelectuais ou psicossociais e explicar as <strong>limitações funcionais</strong> nas atividades cotidianas, encerrando com data, assinatura, carimbo e <strong>CRM</strong> legível do médico. Para deficiência auditiva ou visual, recomenda-se anexar audiometria ou exame de acuidade visual.
+            </p>
+          </details>
+
+          <details class="pcd-card group rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-5">
+            <summary class="flex items-center justify-between gap-3 cursor-pointer font-black text-sm sm:text-base text-slate-900 dark:text-white list-none">
+              <span>A empresa pode demitir um funcionário PcD sem justa causa?</span>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-sky-700 dark:text-sky-400 flex-shrink-0 transition-transform group-open:rotate-180" aria-hidden="true"></i>
+            </summary>
+            <p class="mt-3 pt-3 border-t border-slate-200/80 dark:border-slate-700 text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+              Pelo Art. 93, §1º da Lei nº 8.213/1991, a dispensa imotivada de trabalhador com deficiência (ou reabilitado) em contrato por prazo indeterminado só pode ocorrer após a <strong>contratação prévia de outro profissional em condição semelhante</strong>, caso a empresa fique abaixo da cota legal. A dispensa discriminatória também é proibida e pode gerar reintegração ou indenização na Justiça do Trabalho.
+            </p>
+          </details>
+
+          <details class="pcd-card group rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-5">
+            <summary class="flex items-center justify-between gap-3 cursor-pointer font-black text-sm sm:text-base text-slate-900 dark:text-white list-none">
+              <span>Como funciona a reserva de vagas e o tempo adicional em concursos públicos?</span>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-sky-700 dark:text-sky-400 flex-shrink-0 transition-transform group-open:rotate-180" aria-hidden="true"></i>
+            </summary>
+            <p class="mt-3 pt-3 border-t border-slate-200/80 dark:border-slate-700 text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+              Em concursos federais (Decreto nº 9.508/2018), há reserva mínima de <strong>5% das vagas</strong> para pessoas com deficiência, e o candidato tem direito a solicitar provas ampliadas, leitor de tela, intérprete de Libras, sala acessível e <strong>tempo adicional de até 1 hora</strong> (mediante justificativa técnica no laudo). Confira todos os detalhes em nosso <a href="/artigo/concurso-publico-para-pcd-reserva-vagas-provas-adaptadas-direitos" class="font-bold text-sky-700 dark:text-sky-400 underline">Guia de Concursos PcD</a>.
+            </p>
+          </details>
+
+          <details class="pcd-card group rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-5">
+            <summary class="flex items-center justify-between gap-3 cursor-pointer font-black text-sm sm:text-base text-slate-900 dark:text-white list-none">
+              <span>Como solicitar adaptações razoáveis no trabalho presencial ou home office?</span>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-sky-700 dark:text-sky-400 flex-shrink-0 transition-transform group-open:rotate-180" aria-hidden="true"></i>
+            </summary>
+            <p class="mt-3 pt-3 border-t border-slate-200/80 dark:border-slate-700 text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+              A LBI garante o direito a adaptações razoáveis — como mobiliário ergonômico, softwares leitores de tela, intérprete de Libras em treinamentos, comunicação escrita acessível ou flexibilidade de horário para tratamentos contínuos. Formalize o pedido ao RH ou à medicina do trabalho descrevendo a barreira enfrentada e a solução prática que viabiliza sua produtividade.
+            </p>
+          </details>
+
+          <details class="pcd-card group rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-5">
+            <summary class="flex items-center justify-between gap-3 cursor-pointer font-black text-sm sm:text-base text-slate-900 dark:text-white list-none">
+              <span>Quais programas gratuitos de acessibilidade e estudo posso baixar hoje?</span>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-sky-700 dark:text-sky-400 flex-shrink-0 transition-transform group-open:rotate-180" aria-hidden="true"></i>
+            </summary>
+            <p class="mt-3 pt-3 border-t border-slate-200/80 dark:border-slate-700 text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+              Na nossa <a href="/downloads" class="font-bold text-sky-700 dark:text-sky-400 underline">Central de Downloads Gratuitos</a> você encontra o leitor de tela livre <strong>NVDA</strong> (substituto gratuito do JAWS), leitores de PDF leves como <strong>Sumatra PDF</strong> e <strong>Okular</strong>, <strong>LibreOffice</strong> e ferramentas de flashcards e resumos (<strong>Anki</strong>, <strong>Obsidian</strong>, <strong>Joplin</strong>) — todos com links oficiais e 100% gratuitos.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
     <!-- SEÇÃO 9 — CHAMADA PARA PARTICIPAÇÃO                               -->
     <!-- ================================================================= -->
     <section id="participar" class="py-14 sm:py-18 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800" aria-labelledby="participar-title">
@@ -2098,11 +2300,11 @@
   </footer>
 
   <!-- Integração Oficial VLibras (Componente Único) -->
-  <script defer src="/src/vlibras.js?v=5.74.3"></script>
+  <script defer src="/src/vlibras.js?v=5.74.4"></script>
   <script defer src="/src/cookie-banner.js"></script>
 
   <!-- Script de Acessibilidade, Navegação Mobile, Filtros e Compartilhamento -->
-  <script defer src="/src/ja-te-contaram-pcd.js?v=5.74.3"></script>
+  <script defer src="/src/ja-te-contaram-pcd.js?v=5.74.4"></script>
 
 </body>
 </html>

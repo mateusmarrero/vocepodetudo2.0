@@ -332,7 +332,13 @@ header('Cache-Control: public, max-age=300, stale-while-revalidate=600');
   <meta property="og:url" content="<?= htmlspecialchars($canonicalUrl, ENT_QUOTES, 'UTF-8') ?>">
   <meta property="og:title" content="<?= concEscape($title) ?>">
   <meta property="og:description" content="<?= concEscape($metaDesc) ?>">
-  <meta property="og:image" content="<?= htmlspecialchars($concursoOgImageUrl, ENT_QUOTES, 'UTF-8') ?>">
+  <meta property="og:image" content="https://vocepodetudo.com/assets/og-thumb.jpg?v=1">
+  <meta property="og:image:secure_url" content="https://vocepodetudo.com/assets/og-thumb.jpg?v=1">
+  <meta property="og:image:width" content="300">
+  <meta property="og:image:height" content="300">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:image" content="https://vocepodetudo.com/assets/og-thumb.jpg?v=1">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-icon.png">
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#009639">

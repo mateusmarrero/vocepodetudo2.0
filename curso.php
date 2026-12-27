@@ -152,12 +152,14 @@ if ($course) {
 // Imagem padrão defensiva
 $defaultImage = 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80';
 $rawCoverImage = !empty($course['imageUrl']) ? trim((string)$course['imageUrl']) : '';
+$ogShareImage = 'https://vocepodetudo.com/assets/og-thumb.jpg?v=1';
 if (!empty($rawCoverImage)) {
     if (preg_match('#^https?://#i', $rawCoverImage)) {
         $coverImage = $rawCoverImage;
         if (strpos($coverImage, 'images.unsplash.com') !== false) {
             $baseUnsplash = explode('?', $coverImage)[0];
             $coverImage = $baseUnsplash . '?w=1200&h=630&auto=format&fit=crop&q=85';
+            $ogShareImage = $baseUnsplash . '?w=300&h=300&auto=format&fit=crop&q=80';
         }
     } else {
         $cleanPath = ltrim($rawCoverImage, './');
@@ -166,8 +168,8 @@ if (!empty($rawCoverImage)) {
 } else {
     $coverImage = $defaultImage;
 }
-$imageExt = strtolower(pathinfo(parse_url($coverImage, PHP_URL_PATH) ?? '', PATHINFO_EXTENSION));
-$imageMimeType = ($imageExt === 'png') ? 'image/png' : (($imageExt === 'webp') ? 'image/webp' : 'image/jpeg');
+$ogImageExt = strtolower(pathinfo(parse_url($ogShareImage, PHP_URL_PATH) ?? '', PATHINFO_EXTENSION));
+$imageMimeType = ($ogImageExt === 'png') ? 'image/png' : (($ogImageExt === 'webp') ? 'image/webp' : 'image/jpeg');
 
 // Se o curso não existe, retornar 404 amigável
 if (!$course) {
@@ -379,18 +381,18 @@ foreach ($faqs as $faqItem) {
   <meta property="og:url" content="<?= $canonicalUrl ?>">
   <meta property="og:title" content="<?= $seoSocialTitle ?>">
   <meta property="og:description" content="<?= $description ?> Carga horária: <?= $workload ?>h. <?= htmlspecialchars($certMeta['metaDescCondition'], ENT_QUOTES, 'UTF-8') ?>.">
-  <meta property="og:image" content="<?= htmlspecialchars($coverImage, ENT_QUOTES, 'UTF-8') ?>">
-  <meta property="og:image:secure_url" content="<?= htmlspecialchars($coverImage, ENT_QUOTES, 'UTF-8') ?>">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
+  <meta property="og:image" content="<?= htmlspecialchars($ogShareImage, ENT_QUOTES, 'UTF-8') ?>">
+  <meta property="og:image:secure_url" content="<?= htmlspecialchars($ogShareImage, ENT_QUOTES, 'UTF-8') ?>">
+  <meta property="og:image:width" content="300">
+  <meta property="og:image:height" content="300">
   <meta property="og:image:type" content="<?= $imageMimeType ?>">
   <meta property="og:image:alt" content="Capa do curso <?= $title ?>">
 
   <!-- Twitter Cards -->
-  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="<?= $seoSocialTitle ?>">
   <meta name="twitter:description" content="<?= $seoMetaDescription ?>">
-  <meta name="twitter:image" content="<?= htmlspecialchars($coverImage, ENT_QUOTES, 'UTF-8') ?>">
+  <meta name="twitter:image" content="<?= htmlspecialchars($ogShareImage, ENT_QUOTES, 'UTF-8') ?>">
 
   <!-- Favicon & PWA -->
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-icon.png">

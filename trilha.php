@@ -172,9 +172,13 @@ $schemaGraph = [
   <meta property="og:url" content="<?= htmlspecialchars($canonicalUrl, ENT_QUOTES, 'UTF-8') ?>">
   <meta property="og:title" content="<?= $seoTitle ?>">
   <meta property="og:description" content="<?= $seoDesc ?>">
-  <meta property="og:image" content="https://vocepodetudo.com/assets/icon-512.png">
+  <meta property="og:image" content="https://vocepodetudo.com/assets/og-thumb.jpg?v=1">
+  <meta property="og:image:secure_url" content="https://vocepodetudo.com/assets/og-thumb.jpg?v=1">
+  <meta property="og:image:width" content="300">
+  <meta property="og:image:height" content="300">
+  <meta property="og:image:type" content="image/jpeg">
 
-  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="<?= $seoTitle ?>">
   <meta name="twitter:description" content="<?= $seoDesc ?>">
 

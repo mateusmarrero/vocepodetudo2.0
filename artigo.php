@@ -293,28 +293,30 @@ $readTime = (int)($post['read_time_minutes'] ?? 5);
 if ($readTime <= 0) $readTime = 5;
 $viewsCount = max(0, (int)($post['views_count'] ?? 0));
 
-// Normalização da Imagem de Capa para Redes Sociais (WhatsApp, Facebook, Twitter, LinkedIn, Telegram)
+// Normalização da Imagem de Capa (HD 1200x630 para página/Schema.org) e Miniatura Compacta (300x300 para WhatsApp/OG)
 $rawCoverImage = !empty($post['cover_image']) ? trim((string)$post['cover_image']) : '';
+$ogShareImage = 'https://vocepodetudo.com/assets/og-thumb.jpg?v=1';
 if (!empty($rawCoverImage)) {
     if (preg_match('#^https?://#i', $rawCoverImage)) {
         $coverImage = $rawCoverImage;
-        // Otimização de dimensões do Unsplash para Open Graph HD (1200x630 proporção 1.91:1)
         if (strpos($coverImage, 'images.unsplash.com') !== false) {
             $baseUnsplash = explode('?', $coverImage)[0];
             $coverImage = $baseUnsplash . '?w=1200&h=630&auto=format&fit=crop&q=85';
+            // Miniatura quadrada 300x300 para preview compacto no WhatsApp
+            $ogShareImage = $baseUnsplash . '?w=300&h=300&auto=format&fit=crop&q=80';
         }
     } else {
         $cleanPath = ltrim($rawCoverImage, './');
         $coverImage = 'https://vocepodetudo.com/' . $cleanPath;
     }
 } else {
-    // Imagem padrão chamativa de alta resolução
+    // Imagem padrão de alta resolução para a página
     $coverImage = 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1200&h=630&auto=format&fit=crop&q=85';
 }
 
 // Tipo MIME dinâmico para a tag og:image:type
-$imageExt = strtolower(pathinfo(parse_url($coverImage, PHP_URL_PATH) ?? '', PATHINFO_EXTENSION));
-$imageMimeType = ($imageExt === 'png') ? 'image/png' : (($imageExt === 'webp') ? 'image/webp' : 'image/jpeg');
+$ogImageExt = strtolower(pathinfo(parse_url($ogShareImage, PHP_URL_PATH) ?? '', PATHINFO_EXTENSION));
+$imageMimeType = ($ogImageExt === 'png') ? 'image/png' : (($ogImageExt === 'webp') ? 'image/webp' : 'image/jpeg');
 $slugStr = (string)($post['slug'] ?? $slug);
 $canonicalUrl = 'https://vocepodetudo.com/artigo/' . urlencode($slugStr);
 function vptSanitizeArticleHtml(string $html): string {
@@ -663,10 +665,10 @@ if ($isPreview) {
   <meta property="og:site_name" content="Você Pode Tudo">
   <meta property="og:title" content="<?= htmlspecialchars($title, ENT_QUOTES, 'UTF-8') ?>">
   <meta property="og:description" content="<?= htmlspecialchars($excerpt, ENT_QUOTES, 'UTF-8') ?>">
-  <meta property="og:image" content="<?= htmlspecialchars($coverImage, ENT_QUOTES, 'UTF-8') ?>">
-  <meta property="og:image:secure_url" content="<?= htmlspecialchars($coverImage, ENT_QUOTES, 'UTF-8') ?>">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
+  <meta property="og:image" content="<?= htmlspecialchars($ogShareImage, ENT_QUOTES, 'UTF-8') ?>">
+  <meta property="og:image:secure_url" content="<?= htmlspecialchars($ogShareImage, ENT_QUOTES, 'UTF-8') ?>">
+  <meta property="og:image:width" content="300">
+  <meta property="og:image:height" content="300">
   <meta property="og:image:type" content="<?= $imageMimeType ?>">
   <meta property="og:image:alt" content="<?= htmlspecialchars($title, ENT_QUOTES, 'UTF-8') ?>">
   <meta property="og:url" content="<?= $canonicalUrl ?>">
@@ -679,15 +681,15 @@ if ($isPreview) {
   <?php endforeach; ?>
 
   <!-- Fallback direto para WhatsApp, Telegram e navegadores móveis -->
-  <link rel="image_src" href="<?= htmlspecialchars($coverImage, ENT_QUOTES, 'UTF-8') ?>">
+  <link rel="image_src" href="<?= htmlspecialchars($ogShareImage, ENT_QUOTES, 'UTF-8') ?>">
 
-  <!-- Twitter / X Cards com Imagem Grande (Large Image Preview) -->
-  <meta name="twitter:card" content="summary_large_image">
+  <!-- Twitter / X Cards com Miniatura Compacta -->
+  <meta name="twitter:card" content="summary">
   <meta name="twitter:site" content="@vocepodetudo">
   <meta name="twitter:creator" content="@vocepodetudo">
   <meta name="twitter:title" content="<?= htmlspecialchars($title, ENT_QUOTES, 'UTF-8') ?>">
   <meta name="twitter:description" content="<?= htmlspecialchars($excerpt, ENT_QUOTES, 'UTF-8') ?>">
-  <meta name="twitter:image" content="<?= htmlspecialchars($coverImage, ENT_QUOTES, 'UTF-8') ?>">
+  <meta name="twitter:image" content="<?= htmlspecialchars($ogShareImage, ENT_QUOTES, 'UTF-8') ?>">
   <meta name="twitter:image:alt" content="<?= htmlspecialchars($title, ENT_QUOTES, 'UTF-8') ?>">
 
   <!-- Favicon e Ícones PWA -->
@@ -1238,6 +1240,64 @@ if ($isPreview) {
         </div>
       </div>
 
+      <!-- Barra de Compartilhamento Rápido no Início do Artigo -->
+      <div id="share-bar-top" class="flex flex-wrap items-center justify-between gap-3 px-4 py-3 mb-8 rounded-2xl bg-slate-50 border border-slate-200/80" aria-label="Compartilhar este artigo">
+        <span class="text-xs font-bold text-slate-600 flex items-center gap-1.5">
+          <i data-lucide="share-2" class="w-3.5 h-3.5 text-emerald-600"></i>
+          <span>Compartilhar artigo:</span>
+        </span>
+        <div class="flex items-center gap-2 flex-wrap">
+          <button
+            type="button"
+            id="share-native-top-btn"
+            class="js-share-native-btn px-3 py-1.5 rounded-xl bg-[#002776] hover:bg-[#001a4e] text-white font-black text-xs shadow-2xs transition-transform hover:scale-105 flex items-center gap-1.5 cursor-pointer"
+            title="Compartilhar no celular"
+          >
+            <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+            <span>Compartilhar</span>
+          </button>
+          <a
+            href="https://api.whatsapp.com/send?text=<?= urlencode('Confira este excelente artigo no Você Pode Tudo: "' . $title . '" — ' . $canonicalUrl) ?>"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-3 py-1.5 rounded-xl bg-[#25D366] hover:bg-[#20ba59] text-white font-bold text-xs shadow-2xs transition-transform hover:scale-105 flex items-center gap-1.5 cursor-pointer"
+            title="Compartilhar no WhatsApp"
+          >
+            <svg class="w-3.5 h-3.5 fill-current text-white flex-shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+            <span>WhatsApp</span>
+          </a>
+          <a
+            href="https://www.linkedin.com/sharing/share-offsite/?url=<?= urlencode($canonicalUrl) ?>"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-3 py-1.5 rounded-xl bg-[#0077b5] hover:bg-[#006097] text-white font-bold text-xs shadow-2xs transition-transform hover:scale-105 flex items-center gap-1.5 cursor-pointer"
+            title="Compartilhar no LinkedIn"
+          >
+            <i data-lucide="linkedin" class="w-3.5 h-3.5"></i>
+            <span class="hidden sm:inline">LinkedIn</span>
+          </a>
+          <a
+            href="https://t.me/share/url?url=<?= urlencode($canonicalUrl) ?>&text=<?= urlencode($title) ?>"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-3 py-1.5 rounded-xl bg-[#229ED9] hover:bg-[#1b80b0] text-white font-bold text-xs shadow-2xs transition-transform hover:scale-105 flex items-center gap-1.5 cursor-pointer"
+            title="Compartilhar no Telegram"
+          >
+            <i data-lucide="send" class="w-3.5 h-3.5"></i>
+            <span class="hidden sm:inline">Telegram</span>
+          </a>
+          <button
+            type="button"
+            id="share-copy-link-top-btn"
+            class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-200 text-slate-700 font-bold text-xs border border-slate-200 shadow-2xs transition-colors flex items-center gap-1.5 cursor-pointer"
+            title="Copiar Link"
+          >
+            <i data-lucide="copy" class="w-3.5 h-3.5 text-slate-600"></i>
+            <span class="hidden sm:inline">Copiar Link</span>
+          </button>
+        </div>
+      </div>
+
       <!-- Imagem de Capa em Destaque -->
       <?php if (!empty($post['cover_image'])): ?>
       <figure class="mb-8 rounded-2xl overflow-hidden border border-slate-200/80 shadow-xs bg-slate-100">
@@ -1467,7 +1527,7 @@ if ($isPreview) {
             <button 
               type="button" 
               id="share-native-mobile-btn" 
-              class="px-4 py-2.5 rounded-xl bg-[#002776] hover:bg-[#001a4e] text-white font-black text-xs shadow-xs transition-transform hover:scale-105 flex items-center gap-1.5 cursor-pointer"
+              class="js-share-native-btn px-4 py-2.5 rounded-xl bg-[#002776] hover:bg-[#001a4e] text-white font-black text-xs shadow-xs transition-transform hover:scale-105 flex items-center gap-1.5 cursor-pointer"
               title="Compartilhar no celular"
             >
               <i data-lucide="share-2" class="w-4 h-4"></i>
@@ -1776,13 +1836,14 @@ if ($isPreview) {
       });
     }
     setupCopyLinkBtn('article-copy-link-top-btn');
+    setupCopyLinkBtn('share-copy-link-top-btn');
     setupCopyLinkBtn('share-copy-link-bottom-btn');
 
-    // Botão Nativo de Compartilhamento (Web Share API)
-    const nativeShareBtn = document.getElementById('share-native-mobile-btn');
-    if (nativeShareBtn) {
+    // Botões Nativos de Compartilhamento (Web Share API - topo e rodapé)
+    const nativeShareBtns = document.querySelectorAll('.js-share-native-btn');
+    nativeShareBtns.forEach((btn) => {
       if (navigator.share) {
-        nativeShareBtn.addEventListener('click', async () => {
+        btn.addEventListener('click', async () => {
           try {
             const bootShare = (() => { try { return JSON.parse(document.getElementById('vpt-article-boot')?.textContent || '{}'); } catch (e) { return {}; } })();
             await navigator.share({
@@ -1793,9 +1854,9 @@ if ($isPreview) {
           } catch (e) {}
         });
       } else {
-        nativeShareBtn.classList.add('hidden');
+        btn.classList.add('hidden');
       }
-    }
+    });
 
     // Reações Sim/Não
     function handleReaction(isPositive) {

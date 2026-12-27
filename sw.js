@@ -1,9 +1,9 @@
 /**
- * Service Worker - Você Pode Tudo PWA (v5.74.2)
+ * Service Worker - Você Pode Tudo PWA (v5.74.3)
  * Resiliente, seguro e com expurgo ativo de cache.
  */
 
-const CACHE_NAME = 'vocepodetudo-pwa-v5.74.2';
+const CACHE_NAME = 'vocepodetudo-pwa-v5.74.3';
 
 function canCacheResponse(res) {
   if (!res || res.status !== 200) return false;
@@ -31,6 +31,7 @@ const PRECACHE_ASSETS = [
   '/sobre',
   '/contato',
   '/src/aluno.min.js',
+  '/src/ads-consent-init.js',
   '/src/shared-shell.js',
   '/src/downloads-generator.js',
   '/src/home-blog-carousel.js',

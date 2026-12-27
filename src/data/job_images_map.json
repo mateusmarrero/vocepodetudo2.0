@@ -44,7 +44,7 @@
       "source": "theme:jovem-aprendiz"
     },
     "6": {
-      "src": "/assets/vagas/job-6.jpg",
+      "src": "/assets/vagas/job-6.webp",
       "kind": "cover",
       "source": "og:image"
     },
@@ -194,7 +194,7 @@
       "source": "og:image"
     },
     "36": {
-      "src": "/assets/vagas/job-36.png",
+      "src": "/assets/vagas/job-36.webp",
       "kind": "cover",
       "source": "og:image"
     },

@@ -36,17 +36,14 @@
   }
 
   function applyTheme(isDark) {
-    const freezeStyle = document.createElement('style');
-    freezeStyle.setAttribute('data-vpt-theme-freeze', '1');
-    freezeStyle.textContent = '*,*::before,*::after{transition:none!important}';
-    document.head.appendChild(freezeStyle);
+    document.documentElement.classList.add('vpt-theme-freeze');
 
     document.documentElement.classList.toggle('dark', isDark);
     document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
 
     void document.body.offsetHeight;
     requestAnimationFrame(() => {
-      requestAnimationFrame(() => freezeStyle.remove());
+      requestAnimationFrame(() => document.documentElement.classList.remove('vpt-theme-freeze'));
     });
 
     let colorMeta = document.querySelector('meta[name="color-scheme"]');

@@ -162,6 +162,11 @@ async function deploy() {
       { local: 'assets/pcd/originais/pcd-acessibilidade-digital-braille.jpg', remote: 'assets/pcd/originais/pcd-acessibilidade-digital-braille.jpg' },
       { local: 'assets/pcd/originais/logo-ja-te-contaram-pcd.jpg', remote: 'assets/pcd/originais/logo-ja-te-contaram-pcd.jpg' },
       { local: 'assets/mascote.png', remote: 'assets/mascote.png' },
+      { local: 'assets/mascote.webp', remote: 'assets/mascote.webp' },
+      { local: 'assets/pcd/portfolio/fi-group.webp', remote: 'assets/pcd/portfolio/fi-group.webp' },
+      { local: 'assets/vagas/job-6.webp', remote: 'assets/vagas/job-6.webp' },
+      { local: 'assets/vagas/job-36.webp', remote: 'assets/vagas/job-36.webp' },
+      { local: 'src/ads-consent-init.js', remote: 'src/ads-consent-init.js' },
       { local: 'src/course-cert.js', remote: 'src/course-cert.js' },
       { local: 'src/app.js', remote: 'src/app.js' },
       { local: 'src/app.min.js', remote: 'src/app.min.js' },
@@ -310,7 +315,8 @@ async function deploy() {
       'api/test_db.php',
       'api/reset_admin.php',
       'database.sql',
-      'package.zip'
+      'package.zip',
+      'index.html.bak_v4.15.0_pre_remove_sections'
     ];
 
     for (const obs of obsoleteFiles) {
@@ -350,19 +356,26 @@ async function deploy() {
         history = JSON.parse(fs.readFileSync(historyFile, 'utf8'));
       }
 
-      // Detecção de versão a partir do index.html ou changelog
-      let detectedVersion = 'v4.9.4';
+      // Detecção de versão a partir do package.json (fallback para index.html)
+      let detectedVersion = 'v0.0.0';
       try {
-        const indexHtml = fs.readFileSync(path.resolve(projectRoot, 'index.html'), 'utf8');
-        const match = indexHtml.match(/app\.js\?v=([0-9\.]+)/);
-        if (match) detectedVersion = `v${match[1]}`;
+        const pkg = JSON.parse(fs.readFileSync(path.resolve(projectRoot, 'package.json'), 'utf8'));
+        if (pkg && pkg.version) detectedVersion = `v${pkg.version}`;
       } catch (e) {}
+      if (detectedVersion === 'v0.0.0') {
+        try {
+          const indexHtml = fs.readFileSync(path.resolve(projectRoot, 'index.html'), 'utf8');
+          const match = indexHtml.match(/app(?:\.min)?\.js\?v=([0-9\.]+)/);
+          if (match) detectedVersion = `v${match[1]}`;
+        } catch (e) {}
+      }
 
       const customTitle = process.argv[2] || 'Deploy automático via FTP';
       const customDesc = process.argv[3] || 'Deploy e sincronização de arquivos para ambiente de produção.';
+      const lastNumber = history.length > 0 ? Number(history[history.length - 1].deployNumber || history.length) : 0;
 
       history.push({
-        deployNumber: history.length + 1,
+        deployNumber: lastNumber + 1,
         version: process.env.DEPLOY_VERSION || detectedVersion,
         title: customTitle,
         description: customDesc,
@@ -374,8 +387,14 @@ async function deploy() {
         files: uploadedFilesLog
       });
 
+      // Mantém histórico enxuto com os últimos 30 deploys
+      const MAX_HISTORY_ENTRIES = 30;
+      if (history.length > MAX_HISTORY_ENTRIES) {
+        history = history.slice(-MAX_HISTORY_ENTRIES);
+      }
+
       fs.writeFileSync(historyFile, JSON.stringify(history, null, 2), 'utf8');
-      console.log(`📝 Registro de deploy salvo automaticamente em ${historyFile} com ${uploadedFilesLog.length} arquivos.`);
+      console.log(`📝 Registro de deploy (${process.env.DEPLOY_VERSION || detectedVersion}) salvo em ${historyFile} (${uploadedFilesLog.length} arquivos, mantendo últimos ${history.length} deploys).`);
     } catch (histErr) {
       console.warn('⚠️ Não foi possível salvar registro no histórico:', histErr.message);
     }

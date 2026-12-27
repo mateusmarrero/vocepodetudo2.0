@@ -3088,10 +3088,7 @@ function renderCourses(resetPagination = true) {
   }
 
   function applyTheme(isDark) {
-    const freezeStyle = document.createElement('style');
-    freezeStyle.setAttribute('data-vpt-theme-freeze', '1');
-    freezeStyle.textContent = '*,*::before,*::after{transition:none!important}';
-    document.head.appendChild(freezeStyle);
+    document.documentElement.classList.add('vpt-theme-freeze');
 
     document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
     let colorMeta = document.querySelector('meta[name="color-scheme"]');
@@ -3114,7 +3111,7 @@ function renderCourses(resetPagination = true) {
 
     void document.body.offsetHeight;
     requestAnimationFrame(() => {
-      requestAnimationFrame(() => freezeStyle.remove());
+      requestAnimationFrame(() => document.documentElement.classList.remove('vpt-theme-freeze'));
     });
 
     const toggleBtn = document.getElementById('btn-dark-mode-toggle');

@@ -1613,3 +1613,10 @@ html:not(.dark) .article-body blockquote {
 
 
 
+
+/* Congela transições durante troca de tema sem injetar <style> inline (CSP-safe) */
+html.vpt-theme-freeze *,
+html.vpt-theme-freeze *::before,
+html.vpt-theme-freeze *::after {
+  transition: none !important;
+}

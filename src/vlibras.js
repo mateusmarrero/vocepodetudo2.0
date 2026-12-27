@@ -38,16 +38,21 @@
     var host = document.getElementById('vlibras-access-wrapper');
     if (!host || !host.shadowRoot) return false;
 
-    if (!host.shadowRoot.getElementById('vpt-vlibras-aspect-fix')) {
-      var style = document.createElement('style');
-      style.id = 'vpt-vlibras-aspect-fix';
-      style.textContent =
+    if (!host.shadowRoot.__vptAspectPatched) {
+      host.shadowRoot.__vptAspectPatched = true;
+      var cssText =
         '#vlibras-access { overflow: hidden; border-radius: 8px; top: auto !important; bottom: calc(1rem + env(safe-area-inset-bottom, 0px)) !important; right: 0.75rem !important; z-index: 40 !important; transform: scale(0.85) !important; transform-origin: bottom right !important; }' +
         '#vlibras-access:has(#vlibras-button:focus-visible) { overflow: visible; }' +
         '#vlibras-popup { width: 150px !important; min-width: 150px !important; height: 40px !important; flex-shrink: 0 !important; object-fit: contain !important; }' +
         '@media (max-width: 767px) { #vlibras-access { top: auto !important; bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px)) !important; right: 0.5rem !important; transform: scale(0.68) !important; transform-origin: bottom right !important; } }' +
         '@media (prefers-reduced-motion: reduce) { #vlibras-access, #vlibras-button, #vlibras-popup { transition: none !important; animation: none !important; } }';
-      host.shadowRoot.appendChild(style);
+      try {
+        if (typeof CSSStyleSheet === 'function' && 'adoptedStyleSheets' in host.shadowRoot) {
+          var sheet = new CSSStyleSheet();
+          sheet.replaceSync(cssText);
+          host.shadowRoot.adoptedStyleSheets = host.shadowRoot.adoptedStyleSheets.concat([sheet]);
+        }
+      } catch (e) {}
     }
 
     var popup = host.shadowRoot.getElementById('vlibras-popup');
